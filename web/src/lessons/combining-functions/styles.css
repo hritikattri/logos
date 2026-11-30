@@ -1,0 +1,1202 @@
+.cf-lesson {
+  --cf-teal: #14777a;
+  --cf-gold: #865b0e;
+  --cf-coral: #aa4265;
+  --cf-text: #566b49;
+  --cf-line: #d8dfcb;
+  color: #293f32;
+}
+.cf-lesson p {
+  line-height: 1.85;
+}
+.cf-orientation {
+  display: flex;
+  gap: 32px;
+  padding: 0 0 20px;
+  font-size: 10px;
+  color: #647754;
+}
+.cf-orientation > span {
+  display: flex;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.cf-orientation > span > span {
+  color: #637456;
+}
+.cf-rule-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #d4deca;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 31px;
+}
+.cf-rule-tabs > button {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  text-align: left;
+  padding: 20px 22px;
+  background: #fafbf3;
+  border-right: 1px solid #dce3d1;
+  color: #526a43;
+  position: relative;
+}
+.cf-rule-tabs > button:last-child {
+  border-right: 0;
+}
+.cf-rule-tabs > button:hover {
+  background: #edf2e2;
+}
+.cf-rule-tabs > button.active {
+  background: #e8efdc;
+  box-shadow: inset 0 -3px #68834f;
+}
+.cf-tab-symbol {
+  font:
+    36px/1 Georgia,
+    serif;
+  color: #66824f;
+  min-width: 32px;
+  text-align: center;
+}
+.cf-rule-tabs small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  color: #5a7049;
+  margin-bottom: 6px;
+}
+.cf-rule-tabs strong {
+  font-weight: 500;
+  font-size: 14px;
+}
+.cf-rule-tabs > button > svg {
+  margin-left: auto;
+  color: #597a40;
+}
+.cf-intro {
+  margin-bottom: 24px;
+}
+.cf-intro .eyebrow {
+  color: #5c7448;
+  font-size: 9px;
+  margin-bottom: 10px;
+}
+.cf-intro h2 {
+  font: 30px/1.25 var(--serif);
+  letter-spacing: -0.7px;
+  margin: 0 0 10px;
+}
+.cf-intro > p:last-child {
+  font-size: 12px;
+  color: #637654;
+  margin: 0;
+}
+.cf-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 23px;
+  align-items: start;
+}
+.cf-lab {
+  background: #eff2e6;
+  border: 1px solid #d9e0cd;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.cf-lab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+}
+.cf-lab-top > span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 8px;
+  letter-spacing: 1.1px;
+  color: #566d45;
+}
+.cf-lab-top .live-dot {
+  background: #6a8b51;
+  width: 5px;
+  height: 5px;
+}
+.cf-lab-top .icon-button {
+  color: #5e784b;
+  padding: 6px;
+}
+.cf-function {
+  font-size: 20px;
+  text-align: center;
+  color: #355d3f;
+  padding: 7px 15px 10px;
+}
+.cf-view-toggle {
+  display: flex;
+  width: fit-content;
+  margin: 6px auto 0;
+  border: 1px solid #ccd9bd;
+  padding: 3px;
+  border-radius: 5px;
+  background: #fafbf5;
+}
+.cf-view-toggle button {
+  font-size: 10px;
+  padding: 6px 11px;
+  border-radius: 3px;
+  color: #5a7348;
+}
+.cf-view-toggle button[aria-pressed='true'] {
+  background: #dce8ce;
+  color: #365a2b;
+}
+.cf-diagram {
+  fill: #4e6544;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640/360;
+  margin: 10px 0 0;
+  overflow: hidden;
+}
+.cf-diagram text {
+  font:
+    16px system-ui,
+    sans-serif;
+}
+.cf-diagram .cf-svg-caption {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  fill: #566f45;
+}
+.cf-diagram .cf-svg-value {
+  font:
+    15px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  fill: #3f5d37;
+}
+.cf-diagram .cf-svg-small {
+  font-size: 12px;
+  fill: #586d49;
+}
+.cf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 14px;
+  padding: 9px 20px 18px;
+  color: #546b45;
+  font-size: 10px;
+}
+.cf-legend span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.cf-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: #36533b;
+}
+.cf-legend .teal {
+  background: #17878a;
+}
+.cf-legend .gold {
+  background: #946510;
+}
+.cf-legend .coral {
+  background: #b34b70;
+}
+.cf-controls {
+  padding: 22px;
+  border-top: 1px solid #d6dfc9;
+  background: #f7f9f0;
+}
+.cf-controls > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #536d43;
+  font-size: 11px;
+  gap: 14px;
+}
+.cf-controls > label > span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.cf-controls output {
+  font:
+    12px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  color: #315f3a;
+}
+.cf-controls input[type='range'] {
+  margin: 19px 0 26px;
+}
+.cf-controls #cf-nudge {
+  margin-bottom: 12px;
+}
+.cf-range-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 8px;
+  color: #60754d;
+}
+.cf-control-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 22px;
+}
+.cf-control-actions .button {
+  font-size: 10px;
+  gap: 8px;
+  padding: 8px 12px;
+}
+.cf-control-actions .text-button {
+  font-size: 10px;
+  color: #496c37;
+}
+.cf-chain-presets {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.cf-chain-presets button {
+  font-size: 9px;
+  color: #597746;
+  border-bottom: 1px dashed #9aac86;
+  padding: 3px 0;
+}
+.cf-domain {
+  font-size: 10px;
+  color: #607651;
+  line-height: 1.8 !important;
+  margin: 19px 0 0;
+}
+.cf-reasoning {
+  border: 1px solid #d9e1cc;
+  background: #fcfcf6;
+  border-radius: 7px;
+  overflow: hidden;
+  min-width: 0;
+}
+.cf-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid #dce4ce;
+  background: #f2f5e9;
+}
+.cf-stages button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 6px;
+  font-size: 9px;
+  color: #596f49;
+  position: relative;
+}
+.cf-stages button > span {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #a9bb96;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 8px;
+}
+.cf-stages button.active {
+  background: #e8f0db;
+  color: #3f6030;
+  box-shadow: inset 0 -2px #68834f;
+}
+.cf-stages button.active > span {
+  background: #6b8752;
+  color: #fff;
+  border-color: #6b8752;
+}
+.cf-stages button:hover {
+  background: #eaf0df;
+}
+.cf-reasoning-body {
+  padding: 27px 25px;
+}
+.cf-explanation h3 {
+  font: 26px/1.3 var(--serif);
+  letter-spacing: -0.5px;
+  margin: 0 0 18px;
+}
+.cf-explanation p {
+  font-size: 13px;
+  color: var(--cf-text);
+  margin-bottom: 19px;
+}
+.cf-equation {
+  margin: 20px 0;
+  color: #31563a;
+  font-size: 16px;
+  overflow: auto;
+  padding-bottom: 2px;
+}
+.cf-equation > span:first-child:not(.math-display) {
+  display: block;
+  font:
+    9px/1.5 system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.05px;
+  color: #5d744c;
+  margin-bottom: 12px;
+}
+.cf-equation .math-display {
+  display: block;
+  overflow: auto;
+}
+.cf-equation .katex-display {
+  margin: 0.65em 0 !important;
+}
+.cf-insight {
+  border-left: 2px solid #bccfa6;
+  padding: 4px 0 4px 14px;
+  font-size: 12px !important;
+  color: #587146 !important;
+  margin-top: 22px;
+}
+.cf-explanation details {
+  margin-top: 20px;
+  font-size: 11px;
+  color: #52703e;
+}
+.cf-explanation summary {
+  cursor: pointer;
+  line-height: 1.8;
+}
+.cf-explanation details p {
+  margin-top: 14px;
+  font-size: 12px;
+}
+.cf-explanation details .cf-equation {
+  font-size: 14px;
+}
+.cf-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #e0e7d5;
+  margin-top: 26px;
+  padding-top: 21px;
+}
+.cf-step-actions .button {
+  font-size: 10px;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.cf-step-actions .text-button {
+  font-size: 10px;
+}
+.cf-live-rates {
+  margin-top: 25px;
+}
+.cf-mini-label {
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  color: #5b7549;
+  display: block;
+}
+.cf-live-rates > .cf-mini-label {
+  margin-bottom: 13px;
+}
+.cf-rate-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  background: #eaf1dd;
+  border: 1px solid #d4e1c4;
+  border-radius: 5px;
+}
+.cf-rate-pair > div {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.cf-rate-pair span {
+  font-size: 9px;
+  color: #526d41;
+}
+.cf-rate-pair strong {
+  font:
+    21px/1.1 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  color: #3c6837;
+  font-weight: 400;
+}
+.cf-table-scroll {
+  overflow: auto;
+  margin-top: 22px;
+}
+.cf-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.cf-table-scroll caption {
+  text-align: left;
+  padding: 0 0 11px;
+  color: #5a7347;
+  font-size: 10px;
+}
+.cf-table-scroll th {
+  font-size: 8px;
+  font-weight: 500;
+  color: #586e48;
+  padding: 9px 5px;
+  border-bottom: 1px solid #d5dfc6;
+}
+.cf-table-scroll td {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding: 12px 5px;
+  border-bottom: 1px solid #e4ead9;
+  color: #536e41;
+}
+.cf-rounding {
+  font-size: 9px;
+  color: #607750;
+  margin: 12px 0 0;
+}
+.cf-contributions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.cf-contributions > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+  font-size: 10px;
+}
+.cf-contributions b {
+  font:
+    12px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.cf-contributions .teal {
+  color: var(--cf-teal);
+}
+.cf-contributions .gold {
+  color: var(--cf-gold);
+}
+.cf-contributions .coral {
+  color: var(--cf-coral);
+}
+.cf-chain-rates {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  margin: 15px 0 20px;
+  padding: 0 6px;
+}
+.cf-chain-rates > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cf-chain-rates small {
+  font-size: 9px;
+  color: #5c734c;
+}
+.cf-chain-rates strong {
+  font:
+    17px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  color: #416936;
+  font-weight: 400;
+}
+.cf-chain-rates > span {
+  font:
+    21px Georgia,
+    serif;
+  color: #6c8058;
+}
+.cf-special {
+  padding: 13px;
+  background: #f5ecdb;
+  border: 1px solid #e3ccab;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #805b31;
+  margin: 0 0 16px;
+}
+.cf-prediction {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 27px;
+  border: 1px solid #d9e3ca;
+  border-radius: 7px;
+  background: #f4f7eb;
+  padding: 27px;
+}
+.cf-prediction .eyebrow {
+  font-size: 8px;
+  color: #52713d;
+  margin-bottom: 13px;
+}
+.cf-prediction h3 {
+  font: 23px/1.5 var(--serif);
+  color: #3c5d30;
+  margin-bottom: 0;
+}
+.cf-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cf-options > button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #d2dfc0;
+  border-radius: 4px;
+  padding: 12px;
+  background: #fbfdf6;
+  color: #4b6b37;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.cf-options > button > span:first-child {
+  font-size: 9px;
+  border: 1px solid #c4d5b1;
+  border-radius: 3px;
+  min-width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+}
+.cf-options > button > svg {
+  margin-left: auto;
+}
+.cf-options > button:hover {
+  background: #eaf3dc;
+  border-color: #95b279;
+}
+.cf-options > button.correct {
+  background: #e3efd3;
+  border-color: #8aab6c;
+  color: #385d23;
+}
+.cf-options > button.wrong {
+  background: #f7ebdf;
+  border-color: #bc957b;
+  color: #865731;
+}
+.cf-feedback {
+  font-size: 11px;
+  color: #536f40;
+  margin: 15px 0 0;
+}
+.cf-takeaway {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px 25px;
+  align-items: center;
+  margin: 27px 0;
+  padding: 22px 7px;
+  border-bottom: 1px solid #d9e1cc;
+}
+.cf-takeaway .cf-equation {
+  margin: 0;
+  justify-self: end;
+  font-size: 19px;
+}
+.cf-takeaway p {
+  grid-column: 1/-1;
+  font: italic 15px var(--serif);
+  color: #59764a;
+  margin: 0;
+}
+.cf-practice-details {
+  border: 1px solid #cddcbf;
+  border-radius: 7px;
+  background: #fafcf3;
+  scroll-margin-top: 25px;
+  overflow: hidden;
+}
+.cf-practice-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  list-style: none;
+  padding: 25px;
+  cursor: pointer;
+}
+.cf-practice-details > summary::-webkit-details-marker {
+  display: none;
+}
+.cf-practice-details > summary strong {
+  display: block;
+  font: 21px/1.4 var(--serif);
+  margin-top: 10px;
+  letter-spacing: -0.2px;
+  max-width: 600px;
+}
+.cf-practice-details[open] > summary {
+  border-bottom: 1px solid #d9e4cb;
+}
+.cf-practice-details[open] > summary > svg {
+  transform: rotate(90deg);
+}
+.cf-practice {
+  padding: 30px;
+  max-width: 850px;
+}
+.cf-practice-heading .eyebrow {
+  font-size: 8px;
+  color: #55743e;
+}
+.cf-practice h3 {
+  font: 29px var(--serif);
+  margin-bottom: 13px;
+}
+.cf-practice p {
+  font-size: 12px;
+  color: #5a7347;
+}
+.cf-practice > .cf-equation {
+  font-size: 23px;
+  padding: 14px 0;
+}
+.cf-practice-trail {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 27px;
+}
+.cf-practice-trail li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: #5d754a;
+}
+.cf-practice-trail li > span {
+  width: 21px;
+  height: 21px;
+  border: 1px solid #bccdab;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 8px;
+}
+.cf-practice-trail li.current > span {
+  background: #6b8752;
+  color: #fff;
+  border-color: #6b8752;
+}
+.cf-practice-trail li.solved {
+  color: #3c752d;
+}
+.cf-practice-question {
+  padding: 25px;
+  border: 1px solid #dae5cd;
+  background: #f3f7e9;
+  border-radius: 5px;
+}
+.cf-practice h4 {
+  font: 25px/1.4 var(--serif);
+  margin: 14px 0 8px;
+}
+.cf-practice-question > .cf-options {
+  margin-top: 20px;
+}
+.cf-practice-solved {
+  padding: 25px;
+  background: #eaf3dd;
+  border: 1px solid #c6dab2;
+  border-radius: 5px;
+  color: #3d6b31;
+}
+.cf-practice-solved h4 {
+  margin-top: 10px;
+}
+.cf-practice-solved p {
+  font-size: 12px;
+}
+.cf-practice-solved .cf-equation {
+  font-size: 18px;
+}
+.cf-completion {
+  display: flex;
+  gap: 24px;
+  align-items: start;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding: 0 5px;
+}
+.cf-completion > span {
+  font-size: 10px;
+  color: #4d7040;
+  white-space: nowrap;
+}
+.cf-completion > p {
+  font-size: 9px;
+  color: #596f4c;
+  max-width: 460px;
+  margin: 0;
+}
+@media (max-width: 1180px) {
+  .cf-rule-tabs > button {
+    padding: 17px 15px;
+    gap: 12px;
+  }
+  .cf-rule-tabs small {
+    font-size: 7px;
+  }
+  .cf-rule-tabs strong {
+    font-size: 12px;
+  }
+  .cf-workbench {
+    gap: 17px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cf-reasoning-body {
+    padding: 23px 20px;
+  }
+  .cf-equation {
+    font-size: 14px;
+  }
+  .cf-explanation h3 {
+    font-size: 24px;
+  }
+  .cf-explanation p {
+    font-size: 12px;
+  }
+  .cf-control-actions {
+    gap: 10px;
+  }
+  .cf-control-actions .text-button {
+    font-size: 9px;
+  }
+  .cf-controls {
+    padding: 20px;
+  }
+  .cf-intro h2 {
+    font-size: 28px;
+  }
+  .cf-prediction {
+    gap: 25px;
+  }
+  .cf-table-scroll table {
+    font-size: 9px;
+  }
+  .cf-table-scroll th {
+    font-size: 7px;
+  }
+}
+@media (max-width: 1000px) {
+  .cf-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cf-lab {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .cf-lab-top {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .cf-function {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .cf-view-toggle {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .cf-diagram {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .cf-legend {
+    grid-column: 1;
+    grid-row: 5;
+    font-size: 9px;
+  }
+  .cf-controls {
+    grid-column: 2;
+    grid-row: 1/6;
+    border-top: 0;
+    border-left: 1px solid #d6dfc9;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cf-controls > label {
+    font-size: 10px;
+  }
+  .cf-control-actions {
+    flex-wrap: wrap;
+  }
+  .cf-stages button {
+    flex-direction: row;
+    gap: 10px;
+    font-size: 11px;
+  }
+  .cf-reasoning-body {
+    padding: 28px;
+  }
+  .cf-explanation h3 {
+    font-size: 28px;
+  }
+  .cf-explanation p {
+    font-size: 14px;
+  }
+  .cf-equation {
+    font-size: 18px;
+  }
+  .cf-table-scroll th {
+    font-size: 9px;
+  }
+  .cf-table-scroll table {
+    font-size: 11px;
+  }
+  .cf-domain {
+    font-size: 9px;
+  }
+  .cf-prediction {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+  .cf-prediction h3 {
+    font-size: 22px;
+  }
+  .cf-intro h2 {
+    font-size: 29px;
+  }
+  .cf-orientation {
+    gap: 18px;
+    font-size: 9px;
+  }
+  .cf-practice > .cf-equation {
+    font-size: 23px;
+  }
+}
+@media (max-width: 680px) {
+  .cf-orientation {
+    gap: 13px;
+    justify-content: space-between;
+    font-size: 8px;
+    padding: 0 0 19px;
+  }
+  .cf-orientation > span {
+    gap: 5px;
+  }
+  .cf-orientation > span > span {
+    max-width: 67px;
+    line-height: 1.6;
+  }
+  .cf-rule-tabs {
+    margin-bottom: 26px;
+  }
+  .cf-rule-tabs > button {
+    padding: 14px 8px;
+    gap: 8px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .cf-tab-symbol {
+    font-size: 28px;
+    min-width: 24px;
+  }
+  .cf-rule-tabs small {
+    font-size: 6px;
+    letter-spacing: 0.6px;
+    line-height: 1.7;
+    margin-bottom: 5px;
+  }
+  .cf-rule-tabs strong {
+    font-size: 11px;
+  }
+  .cf-rule-tabs > button > svg {
+    position: absolute;
+    right: 7px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+  }
+  .cf-intro h2 {
+    font-size: 27px;
+    line-height: 1.3;
+  }
+  .cf-intro .eyebrow {
+    font-size: 7px;
+    letter-spacing: 1.1px;
+  }
+  .cf-intro > p:last-child {
+    font-size: 12px;
+  }
+  .cf-lab {
+    display: block;
+  }
+  .cf-controls {
+    display: block;
+    border-left: 0;
+    border-top: 1px solid #d6dfc9;
+    padding: 23px 20px;
+  }
+  .cf-controls > label {
+    font-size: 11px;
+  }
+  .cf-lab-top {
+    padding: 12px 14px;
+  }
+  .cf-lab-top > span {
+    font-size: 7px;
+  }
+  .cf-function {
+    font-size: 21px;
+    padding-top: 3px;
+  }
+  .cf-legend {
+    font-size: 10px;
+    padding: 9px 18px 19px;
+    gap: 9px 13px;
+  }
+  .cf-diagram {
+    margin-top: 17px;
+  }
+  .cf-diagram text {
+    font-size: 18px;
+  }
+  .cf-diagram .cf-svg-small {
+    font-size: 13px;
+  }
+  .cf-control-actions {
+    flex-wrap: nowrap;
+    margin-top: 23px;
+  }
+  .cf-control-actions .text-button {
+    font-size: 10px;
+  }
+  .cf-chain-presets button {
+    font-size: 10px;
+  }
+  .cf-domain {
+    font-size: 10px;
+  }
+  .cf-stages button {
+    flex-direction: column;
+    font-size: 9px;
+    gap: 8px;
+    padding: 13px 4px;
+  }
+  .cf-reasoning-body {
+    padding: 24px 20px;
+  }
+  .cf-explanation h3 {
+    font-size: 26px;
+  }
+  .cf-explanation p {
+    font-size: 13px;
+  }
+  .cf-equation {
+    font-size: 16px;
+  }
+  .cf-explanation details .cf-equation {
+    font-size: 14px;
+  }
+  .cf-step-actions .button,
+  .cf-step-actions .text-button {
+    font-size: 10px;
+  }
+  .cf-rate-pair {
+    padding: 14px 12px;
+  }
+  .cf-rate-pair span {
+    font-size: 8px;
+  }
+  .cf-rate-pair strong {
+    font-size: 19px;
+  }
+  .cf-table-scroll th {
+    font-size: 7px;
+  }
+  .cf-table-scroll table {
+    font-size: 9px;
+  }
+  .cf-rounding {
+    font-size: 8px;
+  }
+  .cf-chain-rates {
+    gap: 10px;
+    padding: 0 2px;
+  }
+  .cf-chain-rates strong {
+    font-size: 16px;
+  }
+  .cf-chain-rates small {
+    font-size: 8px;
+  }
+  .cf-prediction {
+    grid-template-columns: 1fr;
+    padding: 23px 20px;
+    gap: 22px;
+  }
+  .cf-prediction h3 {
+    font-size: 24px;
+  }
+  .cf-options > button {
+    font-size: 12px;
+    min-height: 49px;
+  }
+  .cf-feedback {
+    font-size: 12px;
+  }
+  .cf-takeaway {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 22px 0;
+  }
+  .cf-takeaway .cf-equation {
+    justify-self: start;
+    font-size: 20px;
+  }
+  .cf-takeaway p {
+    font-size: 14px;
+  }
+  .cf-practice-details > summary {
+    padding: 22px 18px;
+  }
+  .cf-practice-details > summary strong {
+    font-size: 22px;
+    margin-top: 12px;
+  }
+  .cf-practice-details > summary > svg {
+    width: 16px;
+    height: 16px;
+  }
+  .cf-practice {
+    padding: 23px 18px;
+  }
+  .cf-practice h3 {
+    font-size: 27px;
+  }
+  .cf-practice > .cf-equation {
+    font-size: 18px;
+  }
+  .cf-practice-trail {
+    gap: 13px;
+    justify-content: space-between;
+  }
+  .cf-practice-trail li {
+    gap: 5px;
+    font-size: 8px;
+  }
+  .cf-practice-question {
+    padding: 21px 14px;
+  }
+  .cf-practice h4 {
+    font-size: 24px;
+  }
+  .cf-practice .cf-options > button {
+    font-size: 11px;
+  }
+  .cf-practice-solved {
+    padding: 22px 15px;
+  }
+  .cf-practice-solved .cf-equation {
+    font-size: 16px;
+  }
+  .cf-completion {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cf-completion > p {
+    font-size: 10px;
+  }
+  .cf-completion > span {
+    font-size: 10px;
+  }
+}
+.cf-map-values {
+  margin: 0 20px 18px;
+  padding: 14px 0 0;
+  border-top: 1px solid #d4dfc7;
+  display: grid;
+  gap: 9px;
+  grid-column: 1;
+  grid-row: 6;
+}
+.cf-map-values > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cf-map-values dt {
+  font-size: 10px;
+  color: #526c43;
+}
+.cf-map-values dd {
+  font:
+    11px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  color: #365e36;
+  margin: 0;
+  white-space: nowrap;
+}
+.cf-map-values dd > span {
+  color: #5f7950;
+  padding: 0 6px;
+}
+@media (min-width: 681px) and (max-width: 1000px) {
+  .cf-controls {
+    grid-row: 1/7;
+  }
+  .cf-map-values {
+    margin: 0 17px 18px;
+  }
+  .cf-map-values dt {
+    font-size: 9px;
+  }
+  .cf-map-values dd {
+    font-size: 9px;
+  }
+  .cf-map-values dd > span {
+    padding: 0 3px;
+  }
+}

@@ -1482,3 +1482,8 @@ dialog .button {
   text-align: center;
   padding: 20px;
 }
+
+.lesson-grid {
+  display: grid;
+  gap: 24px;
+}
