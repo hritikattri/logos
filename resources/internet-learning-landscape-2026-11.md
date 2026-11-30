@@ -4,6 +4,8 @@ Researched: 2026-11-30. Scope: public courses, explanations, exercises, experime
 
 ## Recommendation
 
+For the subsequently clarified preference for distinctive explanations and progressive subject depth, see the [creative teaching shortlist](creative-teaching-shortlist.md). It adds stronger candidates for that particular learning style, especially Active Calculus and author-led interactive explanations.
+
 We can assemble a strong education from free public material, including structured courses, exercises with solutions, computational projects, and experiments. The useful paid purchase will depend on the obstacle we encounter: prerequisite repair, choosing what to study next, staying consistent, or receiving criticism of our work.
 
 Start with one mathematics sequence and one physics sequence, then add a visual explanation and a small investigation for the topic being studied. Keep advanced material available as a source of questions. We do not need to postpone every interesting question until completing years of prerequisites.
