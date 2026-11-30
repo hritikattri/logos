@@ -28,6 +28,8 @@ Repeat a week or change this sequence whenever the problems show that you need t
 
 Use one primary sequence per subject. The course weeks are university pacing, not deadlines for this project. Both courses include exercises and solutions; attempt the exercises first. Keep the source list in [resources](resources/README.md) small.
 
+For alternative explanations, practical labs, and a comparison of free and paid options, see the [Internet learning landscape](resources/internet-learning-landscape-2026-11.md). Choose supplements for a specific topic rather than enrolling in everything.
+
 ## A possible seven-hour week
 
 | Activity | Time |

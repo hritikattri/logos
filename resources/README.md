@@ -2,6 +2,8 @@
 
 Keep one main resource per active subject. Add another when it addresses a specific gap. Record section or exercise references in your own notes.
 
+Read the [Internet learning landscape](internet-learning-landscape-2026-11.md) for the researched comparison of courses, visual explanations, labs, astronomy projects, philosophy resources, and paid options. It explains which resources serve which purpose and how to judge their value for your time. The wider survey is a reference; the short table below remains our proposed starting set.
+
 | Resource | Intended use | Status |
 | --- | --- | --- |
 | [MIT 18.01SC Single Variable Calculus](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/) | Calculus course with lectures, exercises, and solutions | Candidate after prerequisite review |
