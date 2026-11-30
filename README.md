@@ -8,6 +8,8 @@ The ambition is to develop enough understanding to form, test, and revise inform
 
 Open [START_HERE.md](START_HERE.md). It contains the first month's plan and a suggested weekly rhythm. Use [ROADMAP.md](ROADMAP.md) for direction, with progress determined by understanding rather than dates.
 
+Try the first interactive lesson: [See the derivative happen](mathematics/calculus/geometric-derivatives/index.html). The proposed Rust CLI, named `logos`, and the design for a growing interactive lesson library are described in [the product direction](docs/product-direction.md).
+
 ## Repository map
 
 ```text

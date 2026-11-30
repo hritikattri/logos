@@ -1,6 +1,6 @@
 # Five derivatives through geometry
 
-Open [index.html](index.html) in a browser. The lesson works directly from a local file, without a server, package installation, or network connection.
+Open [index.html](index.html) in a browser. The lesson works directly from a local file, without a server, package installation, or network connection. Keep its directory structure intact so it can load the shared, bundled KaTeX renderer and fonts from `assets/vendor/katex/`.
 
 Choose an example, change the input and finite change sliders, and follow the four stages from the changing shape to its derivative. The prediction questions give explanatory feedback. The cube can be separated into its component pieces; the sine lesson includes a geometric justification of the small-angle limit.
 
@@ -16,4 +16,6 @@ The displayed finite-change identities are exact. Decimal readouts are rounded. 
 
 Original SVG diagrams and lesson text for Logos, inspired by [3Blue1Brown's Derivative formulas through geometry](https://www.3blue1brown.com/lessons/derivatives-power-rule/). No video assets or artwork were copied.
 
-Run `node verify.cjs` from this folder to check finite-change identities, geometric accounting, limit behavior, and controls using a lightweight DOM harness. The harness is not a browser layout or rendering test. It writes diagram snapshots to the ignored `outputs/` folder for optional inspection.
+Equations are authored in LaTeX and rendered by the locally bundled KaTeX 0.19.1. Display equations use proper fractions, radicals, limits, aligned equalities, and the same colors as the diagrams. Inline mathematical notation is typeset too. KaTeX emits accessible MathML alongside its visual HTML. Repeated formulas are cached so slider animations do not repeatedly typeset the same expressions.
+
+Run `node verify.cjs` from this folder to check finite-change identities, geometric accounting, limit behavior, LaTeX parsing, accessible math output, caching, and controls using a lightweight DOM harness. The harness is not a browser layout or rendering test. It writes diagram snapshots to the ignored `outputs/` folder for optional inspection.

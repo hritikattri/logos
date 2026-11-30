@@ -3,6 +3,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
+const katex = require(path.resolve(__dirname, '../../../assets/vendor/katex/katex.min.js'));
+const renderedMath=new Set();
+let renderCalls=0;
+const mathRenderer={renderToString(source,options){renderCalls++;const result=katex.renderToString(source,options);assert.ok(result.includes('<math'),'Accessible MathML missing');assert.ok(!result.includes('katex-error'),'Math parse error');renderedMath.add(source);return result}};
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 const script = html.match(/<script id="lesson-code">([\s\S]*?)<\/script>/)[1];
 class Element {
@@ -14,10 +18,12 @@ class Element {
 const elements=Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],new Element()]));
 const lessons=[...html.matchAll(/data-lesson="([^"]+)"/g)].map(m=>new Element({lesson:m[1]}));
 const stages=[...html.matchAll(/data-stage="([^"]+)"/g)].map(m=>new Element({stage:m[1]}));
+const staticMath=[...html.matchAll(/data-tex="([^"]+)"/g)].map(m=>new Element({tex:m[1]}));
 let now=0,frameId=0,reduced=false;
 const frames=new Map();
 const context=vm.createContext({
-  document:{getElementById:id=>{assert.ok(elements[id],`Missing element ${id}`);return elements[id]},querySelectorAll:q=>q==='[data-lesson]'?lessons:q==='[data-stage]'?stages:[]},
+  document:{getElementById:id=>{assert.ok(elements[id],`Missing element ${id}`);return elements[id]},querySelectorAll:q=>q==='[data-lesson]'?lessons:q==='[data-stage]'?stages:q==='[data-tex]'?staticMath:[]},
+  katex:mathRenderer,
   window:{matchMedia:()=>({matches:reduced})},performance:{now:()=>now},
   requestAnimationFrame:fn=>{frames.set(++frameId,fn);return frameId},cancelAnimationFrame:id=>frames.delete(id)
 });
@@ -52,6 +58,7 @@ for(const b of lessons){
     stage.fire('click');
     assert.equal(run('state.stage'),+stage.dataset.stage);
     assert.ok(elements.story.innerHTML.length>100);
+    assert.ok(elements.story.innerHTML.includes('katex'),'Equation not typeset');
     assert.ok(!/NaN|Infinity|undefined/.test(elements.scene.innerHTML+elements.story.innerHTML));
   }
   elements['h-range'].fire('input',1000);
@@ -78,4 +85,9 @@ for(const tick of [1000,3000,6500]){now=tick;const [id,fn]=[...frames][0];frames
 assert.equal(run('state.slider'),1000);assert.equal(frames.size,0);
 reduced=true;elements.reset.fire('click');elements.shrink.fire('click');
 assert.equal(run('state.slider'),1000);assert.equal(frames.size,0);
-console.log(`Passed ${checks} finite-change checks, derivative checks, geometric partitions, five lesson renders, navigation, and animation controls.`);
+assert.ok(renderedMath.size>=50,`Too few math expressions checked: ${renderedMath.size}`);
+const count=renderCalls;
+for(let i=0;i<20;i++){elements['h-range'].fire('input',i*50)}
+assert.equal(renderCalls,count,'Unchanged equations were re-typeset during slider updates');
+assert.ok(staticMath.every(node=>node.innerHTML.includes('katex')),'Static formulas not typeset');
+console.log(`Passed ${checks} finite-change checks, derivative checks, geometric partitions, five lesson renders, navigation, and animation controls. Validated ${renderedMath.size} LaTeX expressions with MathML and cached slider rendering.`);
