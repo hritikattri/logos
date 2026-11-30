@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "measurement",
+      "title": "Speed looks simple until the clocks are far apart",
+      "paragraphs": [
+        "To measure a speed, divide distance by travel time. For a light pulse traveling from A to B, the departure and arrival occur at different places. Measuring that one-way time requires clocks at both places whose readings can be compared.",
+        "The video’s title is a provocation: the speed of light is extremely well established operationally, and c has an exact SI value of 299,792,458 m/s. The subtle question is how to split a measured outward-and-return travel time into two separate one-way times.",
+        "A single clock at A can time a pulse sent to a mirror at B and reflected back. It does not require synchronizing a distant clock. The two-way measurement is therefore our clean starting point."
+      ],
+      "equations": [
+        "c_{\\rm round\\ trip}=\\frac{2L}{t_{\\rm return}-t_{\\rm send}}"
+      ]
+    },
+    {
+      "id": "attempts",
+      "title": "Why obvious fixes bring a timing assumption with them",
+      "paragraphs": [
+        "You could connect a finish-line detector to the starting clock with a cable, but then the signal in the cable has a return propagation time to calibrate. You could send a clock from A to B, but transporting it introduces assumptions about clock behavior and synchronization.",
+        "Slow transport is consistent with Einstein synchronization in standard special-relativistic coordinates. It does not give an entirely convention-free comparison if you simultaneously change the distant-time convention and transform the clock description consistently.",
+        "The video walks through proposed workarounds because the trap is often hidden in the auxiliary signal. A high-speed camera, reflected pulse, or synchronization message can quietly turn a purported one-way measurement into a round trip."
+      ],
+      "equations": []
+    },
+    {
+      "id": "einstein",
+      "title": "Einstein synchronization assigns the midpoint",
+      "paragraphs": [
+        "Let a pulse leave A at local time t₁, reflect at B, and return at t₃. Einstein synchronization assigns the distant reflection the time (t₁+t₃)/2. That sets equal coordinate travel times in the two directions.",
+        "This is a useful, symmetric convention in an inertial frame. Calling it a convention does not weaken the observed round-trip regularity or mean that clocks can be set arbitrarily while every other formula stays unchanged.",
+        "A different consistent assignment changes the coordinate description of simultaneity and associated one-way coordinate speeds. When all quantities are transformed together, the local observations remain the same."
+      ],
+      "equations": [
+        "t_B=\\frac{t_1+t_3}{2}"
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Change the assignment while keeping the return event",
+      "paragraphs": [
+        "Write the assigned outward fraction of the round-trip time as ε. The remaining fraction 1−ε belongs to the return leg. The standard midpoint choice is ε=1/2.",
+        "Move ε and watch the reflection event move horizontally in the coordinate diagram while the measured return event stays fixed. You are changing distant timestamps, not sending a physical signal to alter light."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "clocks",
+        "mode": "",
+        "title": "Split one round trip into two coordinate times",
+        "instructions": "Compare ε=0.5 with ε=0.25 and ε=0.75. Identify which events have readings on the same local clock and which one requires a distant-time assignment.",
+        "caption": "This one-dimensional resynchronization model uses 0<ε<1 and a fixed measured round-trip c. It illustrates coordinate freedom; a full multidirectional convention must be applied consistently to clocks and dynamics.",
+        "controls": [
+          {
+            "key": "epsilon",
+            "label": "Synchronization fraction ε",
+            "min": 0.1,
+            "max": 0.9,
+            "initial": 0.5,
+            "step": 0.05
+          },
+          {
+            "key": "distance",
+            "label": "One-way separation (L units)",
+            "min": 0.5,
+            "max": 2,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "formula",
+      "title": "Two coordinate speeds can share one round-trip result",
+      "paragraphs": [
+        "If the one-way distance is L and the measured round trip lasts 2L/c, the assigned outward time is 2εL/c. Dividing distance by that time gives c/(2ε). The return speed similarly becomes c/[2(1−ε)].",
+        "Their reciprocal travel times always add back to 2L/c. At ε=1/4 the assigned speeds are 2c and 2c/3. The first is a coordinate speed, not a locally measured signal outrunning the invariant light cone.",
+        "The video discusses an extreme one-instantaneous-direction description. That is a limiting, unusual coordinate assignment; our controls stay away from ε=0 and 1 to keep both assigned times finite."
+      ],
+      "equations": [
+        "c_{\\to}=\\frac c{2\\varepsilon},\\qquad c_{\\leftarrow}=\\frac c{2(1-\\varepsilon)}",
+        "\\frac L{c_{\\to}}+\\frac L{c_{\\leftarrow}}=\\frac{2L}{c}"
+      ]
+    },
+    {
+      "id": "mars",
+      "title": "The Mars conversation exposes what can actually be observed",
+      "paragraphs": [
+        "Imagine sending a message to Mars and receiving an immediate reply after 20 minutes on Earth’s clock. The usual symmetric convention assigns ten minutes to each leg, excluding any response delay.",
+        "An alternate synchronized coordinate description can assign unequal outbound and inbound times while preserving the same locally measured 20-minute interval. The astronaut’s assigned distant clock reading changes with that description.",
+        "This does not establish a hidden preferred direction of nature, a failure of relativity, or an experimental loophole for instant messaging. A genuine physical anisotropy would require an operationally distinct prediction, not merely relabeling distant time."
+      ],
+      "equations": []
+    },
+    {
+      "id": "worked",
+      "title": "Check the arithmetic with a 2-microsecond round trip",
+      "paragraphs": [
+        "Let the measured round trip be 2 μs, so L is about 299.8 m. Einstein synchronization assigns 1 μs to each leg. Choosing ε=1/4 assigns 0.5 μs outward and 1.5 μs back.",
+        "Both descriptions predict the same pulse returning to the same clock after 2 μs. The measured event pair has not changed. Only the assigned remote reflection time has changed."
+      ],
+      "equations": [
+        "t_{\\to}=0.5\\,\\mu\\mathrm s,\\quad t_{\\leftarrow}=1.5\\,\\mu\\mathrm s,\\quad t_{\\to}+t_{\\leftarrow}=2\\,\\mu\\mathrm s"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "An operational distinction, not a denial of measured c",
+      "paragraphs": [
+        "The lasting lesson is to locate every clock and every signal path in a measurement. A synchronization convention and a physical hypothesis can look similar in words while having different observable content."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Changing ε in this model does what?",
+        "choices": [
+          "Changes assigned distant times and one-way coordinate speeds, preserving the measured round trip.",
+          "Changes the locally measured speed of light through a physical mechanism.",
+          "Makes round-trip measurements unreliable."
+        ],
+        "correct": 0,
+        "explanation": "The same local send-and-return events are retained. The remote time assignment and coordinate one-way speeds change together."
+      }
+    }
+  ]
+}

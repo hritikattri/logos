@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "one-way-speed-of-light",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "The one-way speed of light: where the clock convention enters",
+  "subtitle": "Follow a pulse out and back, then inspect the assumption hidden in distant timestamps.",
+  "description": "To measure a speed, divide distance by travel time. For a light pulse traveling from A to B, the departure and arrival occur at different places. Measuring that one-way time requires clocks at both places whose readings can be compared.",
+  "subject": "Physics",
+  "topic": "Relativity and measurement",
+  "collection": "research",
+  "format": "video",
+  "tags": [
+    "Veritasium",
+    "video article",
+    "relativity and measurement"
+  ],
+  "objectives": [
+    "Locate the synchronization assumption in one-way timing",
+    "Distinguish coordinate conventions from measurable physical anisotropy"
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+  ],
+  "outline": [
+    {
+      "id": "measurement",
+      "title": "Speed looks simple until the clocks are far apart"
+    },
+    {
+      "id": "attempts",
+      "title": "Why obvious fixes bring a timing assumption with them"
+    },
+    {
+      "id": "einstein",
+      "title": "Einstein synchronization assigns the midpoint"
+    },
+    {
+      "id": "experiment",
+      "title": "Change the assignment while keeping the return event"
+    },
+    {
+      "id": "formula",
+      "title": "Two coordinate speeds can share one round-trip result"
+    },
+    {
+      "id": "mars",
+      "title": "The Mars conversation exposes what can actually be observed"
+    },
+    {
+      "id": "worked",
+      "title": "Check the arithmetic with a 2-microsecond round trip"
+    },
+    {
+      "id": "check",
+      "title": "An operational distinction, not a denial of measured c"
+    }
+  ],
+  "suggested_minutes": 50,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "Veritasium · Why No One Has Measured The Speed Of Light",
+      "url": "https://www.youtube.com/watch?v=pTn6Ewhb27k",
+      "note": "Primary teaching source. This is an original, expanded Logos article with worked examples and models; follow the linked video for its original demonstrations."
+    },
+    {
+      "id": "transcript",
+      "title": "Transcript access · Why No One Has Measured The Speed Of Light",
+      "url": "https://sum.video/en/www.youtube.com/watch?v=pTn6Ewhb27k",
+      "note": "A third-party rendering of the source video’s speech, used for navigation and analysis. Automated captions can mishear names and equations. The original video remains the primary source."
+    }
+  ],
+  "concepts": [
+    "relativity",
+    "evidence"
+  ],
+  "claims": [
+    {
+      "id": "round-trip",
+      "text": "A single local clock can measure an outward-and-return travel interval.",
+      "kind": "established",
+      "part": "measurement",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "The mirror experiment and historical speed measurements",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "The path length and local elapsed time are specified"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "synchronization",
+      "text": "Einstein synchronization assigns the remote reflection the midpoint of local send and return times.",
+      "kind": "model",
+      "part": "einstein",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Einstein’s synchronization convention",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "An inertial-frame synchronization procedure"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "coordinate-freedom",
+      "text": "Consistent resynchronization changes coordinate one-way speeds without changing the same local round-trip observations.",
+      "kind": "established",
+      "part": "formula",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Unequal outward and return speeds and the Mars example",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Clock readings and dynamics are transformed consistently"
+      ],
+      "corrections": [
+        "This is not evidence for physical preferred-direction propagation or usable faster-than-light signaling."
+      ]
+    }
+  ],
+  "content_file": "lessons/one-way-speed-of-light/content.json"
+}

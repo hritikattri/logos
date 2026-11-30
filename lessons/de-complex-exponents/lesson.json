@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "de-complex-exponents",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Complex exponentials: growth meets rotation",
+  "subtitle": "One exponent describes both amplitude and phase.",
+  "description": "A real exponential grows at a rate proportional to its current value. A complex exponential adds a second possibility: the rate can point sideways to the current state, turning growth into rotation.",
+  "subject": "Mathematics",
+  "topic": "Differential equations",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-differential-equations",
+    "title": "3Blue1Brown · Differential equations",
+    "position": 5,
+    "total": 10
+  },
+  "tags": [
+    "3Blue1Brown",
+    "differential-equations",
+    "complex-exponents"
+  ],
+  "objectives": [
+    "Interpret real and imaginary exponential rates",
+    "Connect damped oscillation to complex modes"
+  ],
+  "prerequisites": [
+    "de-fourier-series"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "oscillator",
+      "title": "Why oscillator roots live in the complex plane"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · The Physics of Euler's Formula | Laplace Transform Prelude",
+      "url": "https://www.3blue1brown.com/lessons/complex-exponents",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "The Physics of Euler's Formula | Laplace Transform Prelude",
+      "url": "https://www.youtube.com/watch?v=-j8PzkZ70Lg",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    },
+    {
+      "id": "transcript",
+      "title": "Transcript access · complex exponents",
+      "url": "https://www.usetranscribe.io/yt/-j8PzkZ70Lg/eulers-formula",
+      "note": "Third-party access to the source video’s speech. The original video remains primary; mathematical examples and wording here are original."
+    }
+  ],
+  "concepts": [
+    "complex-numbers",
+    "waves",
+    "differential-equations"
+  ],
+  "content_file": "lessons/de-complex-exponents/content.json"
+}

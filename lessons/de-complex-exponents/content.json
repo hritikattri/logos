@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "A real exponential grows at a rate proportional to its current value. A complex exponential adds a second possibility: the rate can point sideways to the current state, turning growth into rotation.",
+        "Multiplication by i rotates an arrow 90°. If a moving point has velocity i times its position, it follows a circle at constant speed. Adding a real multiplier makes that circle expand or contract into a spiral.",
+        "This is useful for physical oscillations. A damped sinusoid is the real component of a decaying complex rotation. Complex notation packages two real coordinates into one object."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Keep the radial growth rate at zero and vary angular speed. Then add negative or positive growth. Predict the radius without using the rotation angle."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "flow",
+        "mode": "complex",
+        "title": "Separate growth from turning",
+        "instructions": "Keep the radial growth rate at zero and vary angular speed. Then add negative or positive growth. Predict the radius without using the rotation angle.",
+        "caption": "The model evaluates z(t)=z₀ exp((σ+iω)t) exactly. Its real and imaginary components form a two-dimensional display; it is not a numerical integration.",
+        "controls": [
+          {
+            "key": "time",
+            "label": "Time",
+            "min": 0,
+            "max": 8,
+            "initial": 3,
+            "step": 0.05
+          },
+          {
+            "key": "rate",
+            "label": "Radial growth rate",
+            "min": -0.3,
+            "max": 0.3,
+            "initial": 0,
+            "step": 0.01
+          },
+          {
+            "key": "omega",
+            "label": "Angular speed",
+            "min": -2,
+            "max": 2,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "start",
+            "label": "Starting radius",
+            "min": 0.3,
+            "max": 1.5,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Write the exponent as σ+iω. Because these scalar terms commute, the exponential factors into a real scale exp(σt) and a unit rotation exp(iωt). Euler’s formula expresses the rotation using sine and cosine.",
+        "Differentiation multiplies the result by the same complex rate. That makes complex exponentials natural building blocks for linear differential equations and, later, the Laplace transform."
+      ],
+      "equations": [
+        "e^{(\\sigma+i\\omega)t}=e^{\\sigma t}(\\cos\\omega t+i\\sin\\omega t)",
+        "\\frac{d}{dt}e^{st}=s e^{st},\\qquad s=\\sigma+i\\omega"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Let z(t)=e^(−0.2t)e^(2it). After t=π, the angle has increased by 2π, so the point has completed one turn. Its radius is e^(−0.2π), approximately 0.533.",
+        "The real coordinate is a decaying cosine. The decay rate and frequency are independent parameters; doubling frequency does not double the exponential decay."
+      ],
+      "equations": [
+        "z(\\pi)=e^{-0.2\\pi}(\\cos2\\pi+i\\sin2\\pi)=e^{-0.2\\pi}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "What does the imaginary part of an exponential rate control?",
+        "choices": [
+          "Angular rotation rate",
+          "Radial exponential growth",
+          "The initial radius only"
+        ],
+        "correct": 0,
+        "explanation": "The factor exp(iωt) has unit magnitude and phase ωt. The real part controls exp(σt)."
+      }
+    },
+    {
+      "id": "oscillator",
+      "title": "Why oscillator roots live in the complex plane",
+      "paragraphs": [
+        "For a mass-spring system, m x″+b x′+k x=0. Try x=e^(st). Both derivatives retain the same exponential factor, leaving the characteristic equation ms²+bs+k=0. Its roots are the rates of the exponential building blocks.",
+        "With m=1, b=2, and k=5, the roots are −1±2i. Combining conjugate modes with matching coefficients gives the real solution e^(−t)(C cos 2t+D sin 2t). The initial position and velocity determine C and D. A repeated characteristic root requires an additional t·e^(st) solution; a simple two-distinct-exponentials account needs that qualification."
+      ],
+      "equations": [
+        "ms^2+bs+k=0,\\qquad s=\\frac{-b\\pm\\sqrt{b^2-4mk}}{2m}",
+        "x(t)=e^{-t}(C\\cos2t+D\\sin2t)\\quad\\text{when }x^{\\prime\\prime}+2x^{\\prime}+5x=0"
+      ]
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Complex notation is bookkeeping for a real physical model unless the state itself has a quantum or other complex interpretation. Specify which component is observed.",
+        "Not every nonlinear signal is one complex exponential. The power comes from combining such modes and stating when superposition is valid."
+      ],
+      "equations": []
+    }
+  ]
+}

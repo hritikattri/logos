@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "A matrix need not map a space back to itself. It can take two input coordinates and return three output coordinates, embedding a plane in 3D.",
+        "A 3×2 matrix has two columns because there are two input basis arrows. Each column has three entries because its destination lives in three-dimensional space.",
+        "Adding output coordinates does not create a third independent input direction. The image still has dimension at most two. This distinction between coordinate count and reachable dimension is the key idea."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Change the two input coordinates. The output is (x,y,x+y). Verify that every destination lies on the plane z=x+y, even though the output has three entries."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "space",
+        "mode": "embedding",
+        "title": "Embed a plane in three dimensions",
+        "instructions": "Change the two input coordinates. The output is (x,y,x+y). Verify that every destination lies on the plane z=x+y, even though the output has three entries.",
+        "caption": "This is the exact linear embedding with columns (1,0,1) and (0,1,1), displayed through a fixed oblique projection.",
+        "controls": [
+          {
+            "key": "x",
+            "label": "Input x",
+            "min": -2,
+            "max": 2,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "y",
+            "label": "Input y",
+            "min": -2,
+            "max": 2,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "For an m×n matrix, the domain is Rⁿ and the codomain is Rᵐ. The rank cannot exceed either m or n.",
+        "A 2×3 map back to the plane may discard a direction. A 3×2 embedding can be one-to-one without being onto all of 3D, so a two-sided square inverse is the wrong expectation."
+      ],
+      "equations": [
+        "A=\\begin{pmatrix}1&0\\\\0&1\\\\1&1\\end{pmatrix},\\quad A\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\\\x+y\\end{pmatrix}",
+        "A\\in\\mathbb R^{m\\times n}:\\mathbb R^n\\to\\mathbb R^m,\\qquad \\operatorname{rank}A\\le\\min(m,n)"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Input (2,−1) maps to (2,−1,1). Could the output (2,−1,5) occur? No: its first two components fix the inputs, which force the third component to be 1.",
+        "The 1×2 row [3,−2] is another nonsquare map. It sends (x,y) to the single number 3x−2y, setting up the dot-product viewpoint."
+      ],
+      "equations": [
+        "A(2,-1)^T=(2,-1,1)^T,\\qquad \\begin{pmatrix}3&-2\\end{pmatrix}(x,y)^T=3x-2y"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "What are the input and output dimensions of a 4×3 matrix?",
+        "choices": [
+          "3 input, 4 output",
+          "4 input, 3 output",
+          "12 input, 1 output"
+        ],
+        "correct": 0,
+        "explanation": "There are three input basis directions, each assigned a four-component output column."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "The codomain is the declared output space; the image is the part actually reached. They need not be equal.",
+        "Dimension mismatch also determines which products exist: an m×n matrix can multiply an n-component vector."
+      ],
+      "equations": []
+    }
+  ]
+}

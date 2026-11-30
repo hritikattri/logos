@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "id": "quantum-paths-action",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Quantum paths and action: how classical motion emerges",
+  "subtitle": "Add phase arrows before squaring, and see why stationary paths survive.",
+  "description": "Imagine rescuing someone in water when you can run faster than you can swim. The straight route is shortest in distance, but a longer route with more running can take less time. Changing the crossing point changes the total travel time.",
+  "subject": "Physics",
+  "topic": "Quantum mechanics",
+  "collection": "research",
+  "format": "video",
+  "tags": [
+    "Veritasium",
+    "video article",
+    "quantum mechanics"
+  ],
+  "objectives": [
+    "Connect action, phase, interference, and stationary variation",
+    "Interpret the optical demonstration without turning a formalism into an observed hidden trajectory"
+  ],
+  "prerequisites": [
+    "de-eulers-formula-dynamically",
+    "integration"
+  ],
+  "preparation": [
+    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+  ],
+  "outline": [
+    {
+      "id": "beach",
+      "title": "A shortest path is not always the fastest path"
+    },
+    {
+      "id": "blackbody",
+      "title": "Quantization enters through a constant with units of action"
+    },
+    {
+      "id": "matter",
+      "title": "Matter waves bring phase into particle motion"
+    },
+    {
+      "id": "standing-waves",
+      "title": "Standing waves connect quantization to allowed states"
+    },
+    {
+      "id": "paths",
+      "title": "Feynman’s move: sum amplitudes over histories"
+    },
+    {
+      "id": "experiment",
+      "title": "A bend costs action, and action rotates an arrow"
+    },
+    {
+      "id": "stationary",
+      "title": "Why large-scale motion concentrates around classical paths"
+    },
+    {
+      "id": "grating",
+      "title": "The foil demonstration changes which phases cancel"
+    },
+    {
+      "id": "worked",
+      "title": "Calculate a phase cancellation and a trial action"
+    },
+    {
+      "id": "everything",
+      "title": "A common framework still needs the right laws"
+    }
+  ],
+  "suggested_minutes": 50,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "Veritasium · The Strangest Implication of Quantum Mechanics",
+      "url": "https://www.youtube.com/watch?v=qJZ1Ez28C-A",
+      "note": "Primary teaching source. This is an original, expanded Logos article with worked examples and models; follow the linked video for its original demonstrations."
+    },
+    {
+      "id": "publisher",
+      "title": "Veritasium · publisher notes and references",
+      "url": "https://www.veritasium.com/videos/2025/12/25/something-strange-happens-when-you-trust-quantum-mechanics",
+      "note": "The creator’s accompanying description, acknowledgments, and bibliography."
+    },
+    {
+      "id": "transcript",
+      "title": "Transcript access · The Strangest Implication of Quantum Mechanics",
+      "url": "https://pickscribe.com/v/qJZ1Ez28C-A",
+      "note": "A third-party rendering of the source video’s speech, used for navigation and analysis. Automated captions can mishear names and equations. The original video remains the primary source."
+    }
+  ],
+  "concepts": [
+    "quantum-states",
+    "complex-numbers",
+    "energy",
+    "waves",
+    "evidence"
+  ],
+  "claims": [
+    {
+      "id": "amplitudes",
+      "text": "Coherent alternatives combine by adding amplitudes before taking a squared magnitude.",
+      "kind": "established",
+      "part": "matter",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "15:16 · the double slit and adding alternatives",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Alternatives are coherent and no distinguishing record is retained"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "stationary-phase",
+      "text": "Stationary action underlies the classical stationary-phase approximation.",
+      "kind": "established",
+      "part": "stationary",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "20:00 onward · Feynman phases and classical paths",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Appropriate semiclassical regime and a well-defined amplitude calculation"
+      ],
+      "corrections": [
+        "Stationary is more general than a global minimum."
+      ]
+    },
+    {
+      "id": "grating",
+      "text": "A patterned aperture or reflector can remove cancelling contributions and redirect intensity.",
+      "kind": "established",
+      "part": "grating",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "25:01 · mirror and patterned-foil demonstration",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Wave interference with a specified optical geometry"
+      ],
+      "corrections": [
+        "This redistributes power and does not establish directly observed classical trajectories."
+      ]
+    },
+    {
+      "id": "framework",
+      "text": "A path-integral framework does not by itself supply a complete theory of everything.",
+      "kind": "open",
+      "part": "everything",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "31:16 · Lagrangians and the theory-of-everything discussion",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "The dynamics and relevant degrees of freedom still need to be specified"
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/quantum-paths-action/content.json"
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "de-pdes",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "PDEs: when an entire shape changes",
+  "subtitle": "Heat flow turns nearby differences into a time derivative.",
+  "description": "A cooling rod has a temperature at every position. Its state is not a small list of numbers but a whole temperature profile. As heat flows, that profile changes shape.",
+  "subject": "Mathematics",
+  "topic": "Differential equations",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-differential-equations",
+    "title": "3Blue1Brown · Differential equations",
+    "position": 2,
+    "total": 10
+  },
+  "tags": [
+    "3Blue1Brown",
+    "differential-equations",
+    "pdes"
+  ],
+  "objectives": [
+    "Distinguish temporal and spatial partial derivatives",
+    "Derive diffusion from neighbor differences"
+  ],
+  "prerequisites": [
+    "de-differential-equations"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · But what is a partial differential equation?",
+      "url": "https://www.3blue1brown.com/lessons/pdes",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "But what is a partial differential equation?",
+      "url": "https://www.youtube.com/watch?v=ly4S0oi3Yz8",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "differential-equations",
+    "derivatives"
+  ],
+  "content_file": "lessons/de-pdes/content.json"
+}

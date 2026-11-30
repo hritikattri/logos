@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "two-rules",
+      "title": "One equation for motion, another rule for measurement",
+      "paragraphs": [
+        "The video starts with a tension in textbook quantum mechanics. Between measurements the wave function evolves continuously through the Schrödinger equation. During measurement, a separate rule assigns a definite outcome with probabilities from the Born rule.",
+        "What exactly counts as a measurement? A detector is made of the same kinds of atoms as the object it measures. If those atoms follow quantum dynamics, why should a special boundary suddenly trigger a different process?",
+        "This is a version of the measurement problem. Many-worlds is one proposed answer: apply the same unitary quantum evolution to the system, detector, environment, and observer, with no fundamental collapse."
+      ],
+      "equations": [
+        "i\\hbar\\frac{d}{dt}|\\psi\\rangle=H|\\psi\\rangle"
+      ]
+    },
+    {
+      "id": "superposition",
+      "title": "Superposition is not simply ignorance about a hidden label",
+      "paragraphs": [
+        "A coherent superposition combines amplitudes. If two alternatives are recombined, their relative phase can change the outcome probabilities through interference. Merely not knowing which of two ordinary alternatives occurred does not produce that phase effect.",
+        "The Born rule converts amplitudes into probabilities through squared magnitudes. It is not a license to add probabilities first when the alternatives remain coherent.",
+        "Schrödinger’s cat magnifies the question. A microscopic alternative is coupled to a detector and then to a macroscopic record. The thought experiment asks how definite experience fits into the state description; it is not an experimental recipe for handling animals."
+      ],
+      "equations": []
+    },
+    {
+      "id": "entanglement",
+      "title": "Let the detector obey the same linear dynamics",
+      "paragraphs": [
+        "An ideal detector maps one input state to a record labeled 0 and another to a record labeled 1. Linearity then says a superposed input evolves into a sum of correlated system–detector states.",
+        "The detector does not have its own independent pure state in this joint description. It is entangled with the system. Including an observer adds another correlation, rather than changing the basic algebra.",
+        "The many-worlds reading treats these differently recorded components as physically real parts of one universal state. A collapse theory changes the dynamical story; an interpretive comparison must specify which claims are dynamical and which concern what the state represents."
+      ],
+      "equations": [
+        "(\\alpha|0\\rangle+\\beta|1\\rangle)|D_{\\rm ready}\\rangle\\longrightarrow\\alpha|0\\rangle|D_0\\rangle+\\beta|1\\rangle|D_1\\rangle"
+      ]
+    },
+    {
+      "id": "decoherence",
+      "title": "The environment carries away the relative-phase information",
+      "paragraphs": [
+        "A macroscopic detector interacts with photons, air molecules, and surrounding material. Different detector records become correlated with different environment states. If those environment states are nearly distinguishable, local interference is suppressed.",
+        "Mathematically, the interference term for the accessible system is multiplied by the overlap between its associated environment states. Ignoring the environment gives a reduced density matrix that looks approximately like a classical mixture for the relevant measurements.",
+        "That does not by itself select one global outcome. Decoherence explains the suppression of local interference and the stability of records; how to interpret the remaining joint state is the disputed step."
+      ],
+      "equations": [
+        "\\rho_{01}^{\\rm reduced}\\propto\\alpha\\beta^*\\langle E_1|E_0\\rangle"
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Suppress interference without pretending to count worlds",
+      "paragraphs": [
+        "The coherence slider represents the magnitude of the environment overlap in a balanced two-alternative interference model. Lower it and see fringes lose contrast. At zero overlap the local interference term vanishes.",
+        "The same reduced interference curve can arise in different interpretations. The plot contains no measurement that decides whether branches are all real, one outcome collapses, or another account is appropriate."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "quantum",
+        "mode": "many-worlds",
+        "title": "From coherent alternatives to lost fringes",
+        "instructions": "Change the relative phase with full coherence, then lower the overlap. Which effect of phase becomes inaccessible? Explain what the graph does and does not establish.",
+        "caption": "The curve is a normalized two-alternative measurement probability with real nonnegative environment overlap. It models accessible interference; it neither counts branches nor distinguishes quantum interpretations.",
+        "controls": [
+          {
+            "key": "phase",
+            "label": "Relative phase (rad)",
+            "min": -3.14,
+            "max": 3.14,
+            "initial": 0,
+            "step": 0.05
+          },
+          {
+            "key": "visibility",
+            "label": "Coherence / overlap",
+            "min": 0,
+            "max": 1,
+            "initial": 1,
+            "step": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "id": "objections",
+      "title": "What the conversation with Sean Carroll is addressing",
+      "paragraphs": [
+        "The source discusses energy conservation, how often branching occurs, and whether “everything possible” must happen. In a time-independent closed quantum model, unitary evolution preserves the energy expectation of the full normalized state. Branch talk does not require inventing an independent full-energy copy by hand.",
+        "The count of worlds is not an exact primitive integer supplied by the usual decoherence calculation. Branches are an approximate description of effectively separate records. Treating them as equal-weight lottery tickets ignores their amplitudes.",
+        "Nor does the interpretation imply every imaginable event occurs. The dynamics and conservation laws constrain the allowed state. A story with zero amplitude does not become permitted just because someone can describe it."
+      ],
+      "equations": []
+    },
+    {
+      "id": "weights",
+      "title": "Outcome weights remain an essential question",
+      "paragraphs": [
+        "For amplitudes α and β, the Born weights are |α|² and |β|². A simple count of two branches does not replace those unequal weights with 50–50 probabilities.",
+        "Everettian accounts offer arguments for how to interpret probability and recover the Born rule when all components remain in the universal state. Those arguments and their assumptions are debated. Saying “the equation keeps evolving” does not, on its own, settle that issue.",
+        "There is also no ordinary mechanism here for sending messages between decohered macroscopic branches. The video’s parallel universes belong to a quantum-interpretation discussion, distinct from the second exterior in an eternal black-hole spacetime."
+      ],
+      "equations": []
+    },
+    {
+      "id": "worked",
+      "title": "Two unequal amplitudes",
+      "paragraphs": [
+        "Take a normalized state with amplitudes √3/2 for 0 and 1/2 for 1. Squaring gives weights 3/4 and 1/4. After ideal measurement, the joint state retains those coefficients on the corresponding records.",
+        "If environment states become orthogonal, the accessible interference term disappears. The record probabilities remain 3/4 and 1/4 under the Born rule; the presence of two terms does not make them equal."
+      ],
+      "equations": [
+        "|\\Psi\\rangle=\\frac{\\sqrt3}{2}|0,D_0,E_0\\rangle+\\frac12|1,D_1,E_1\\rangle",
+        "\\langle E_1|E_0\\rangle=0\\quad\\Rightarrow\\quad P(0)=3/4,\\ P(1)=1/4"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "A compelling interpretation is still an interpretation",
+      "paragraphs": [
+        "Superposition, interference, and environmental decoherence have strong experimental foundations. The further assertion that all decohered branches are equally real is an interpretation of that framework, not an additional result proved by our diagram or the video title."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Does observing decoherence alone establish the many-worlds interpretation uniquely?",
+        "choices": [
+          "No; multiple accounts can reproduce local decoherence.",
+          "Yes; vanished fringes are photographs of other worlds.",
+          "Yes; every branch must have equal probability."
+        ],
+        "correct": 0,
+        "explanation": "Decoherence suppresses interference in a subsystem. The ontology of the full state and probability interpretation require additional arguments."
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Define a moving complex number z by two rules: it starts at 1, and its velocity is i times its current position. Multiplication by i turns the position arrow 90°, so the velocity is always tangent to a circle.",
+        "The velocity has the same length as the position. Starting on the unit circle therefore gives speed one. In π time units it travels an arc of length π: exactly half the circumference.",
+        "The point lands at −1. That is the dynamic meaning of e^(iπ)=−1, rather than a coincidence among five famous symbols."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Set radial growth to zero, angular speed to 1, starting radius to 1, and time close to π. Compare the point’s position with −1. Then reach 2π for a full turn."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "flow",
+        "mode": "rotation",
+        "title": "Travel half a circle",
+        "instructions": "Set radial growth to zero, angular speed to 1, starting radius to 1, and time close to π. Compare the point’s position with −1. Then reach 2π for a full turn.",
+        "caption": "Time is continuous but sliders use finite steps. The formula evaluates the exact position at the selected time; a setting near π only approximates Euler’s identity.",
+        "controls": [
+          {
+            "key": "time",
+            "label": "Time",
+            "min": 0,
+            "max": 8,
+            "initial": 3,
+            "step": 0.05
+          },
+          {
+            "key": "rate",
+            "label": "Radial growth rate",
+            "min": -0.3,
+            "max": 0.3,
+            "initial": 0,
+            "step": 0.01
+          },
+          {
+            "key": "omega",
+            "label": "Angular speed",
+            "min": -2,
+            "max": 2,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "start",
+            "label": "Starting radius",
+            "min": 0.3,
+            "max": 1.5,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Write z=x+iy. The equation z′=iz becomes x′=−y and y′=x. The candidate cos t+i sin t satisfies those equations and starts at 1.",
+        "This constructs the same exponential solution from its defining differential equation. Imaginary exponentiation extends a consistent rule for proportional change."
+      ],
+      "equations": [
+        "z^{\\prime}=iz,\\quad z(0)=1,\\qquad z(t)=\\cos t+i\\sin t",
+        "e^{i\\pi}=\\cos\\pi+i\\sin\\pi=-1"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "At t=π/2 the point has moved a quarter turn, so z=i. Its velocity is then i·i=−1, pointing left, exactly tangent to the top of the unit circle.",
+        "At t=π it is −1, with downward velocity −i. These checkpoints test both the position and the derivative rule."
+      ],
+      "equations": [
+        "z(\\pi/2)=i,\\quad z^{\\prime}(\\pi/2)=-1"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "If z′=2iz and z(0)=1, when does z first reach −1?",
+        "choices": [
+          "t=π/2",
+          "t=π",
+          "t=2π"
+        ],
+        "correct": 0,
+        "explanation": "The angular speed is doubled to 2 radians per time unit, so a half-turn takes π/2."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Radians are essential: the derivative identities for sine and cosine take this form when angles are measured in radians.",
+        "The geometric interpretation follows from a definition of the complex exponential via differential equations or a convergent power series. It does not define i as an ordinary real growth rate."
+      ],
+      "equations": []
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Suppose a test returns positive. To interpret it, first ask which population you are now considering. You are no longer sampling from everyone; you are sampling only from people who would receive that positive result.",
+        "Some positives come from the condition of interest, and some are false positives. The fraction belonging to the condition depends both on the test behavior and on how common the condition was before testing.",
+        "Bayes’ theorem is this change of reference population written mathematically. It connects a prior probability, the likelihood of the evidence, and the posterior probability after observing it."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Hold the test rates fixed and decrease the prior. Watch the true-positive area shrink while the false-positive area remains substantial. Use counts per 10,000 to explain the posterior."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "bayes",
+        "mode": "",
+        "title": "Compare the two kinds of positive result",
+        "instructions": "Hold the test rates fixed and decrease the prior. Watch the true-positive area shrink while the false-positive area remains substantial. Use counts per 10,000 to explain the posterior.",
+        "caption": "This is a hypothetical binary condition and test. Rates are assumed applicable to the same population; no diagnosis or testing recommendation is implied.",
+        "controls": [
+          {
+            "key": "prior",
+            "label": "Prior probability",
+            "min": 0.001,
+            "max": 0.5,
+            "initial": 0.01,
+            "step": 0.001
+          },
+          {
+            "key": "sensitivity",
+            "label": "True-positive rate",
+            "min": 0.1,
+            "max": 1,
+            "initial": 0.99,
+            "step": 0.01
+          },
+          {
+            "key": "false-positive",
+            "label": "False-positive rate",
+            "min": 0.001,
+            "max": 0.3,
+            "initial": 0.05,
+            "step": 0.001
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Let H be the hypothesis and E the observed evidence. The overlap H and E can be counted from either starting set: P(H)P(E|H)=P(E)P(H|E). Divide by the evidence probability to obtain Bayes’ theorem.",
+        "For two exhaustive hypotheses, expand P(E) into its contributions from H and not-H. This denominator is what ensures the posterior uses the entire evidence-compatible population."
+      ],
+      "equations": [
+        "P(H\\mid E)=\\frac{P(E\\mid H)P(H)}{P(E)}",
+        "P(E)=P(E\\mid H)P(H)+P(E\\mid\\neg H)P(\\neg H)"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "In a population of 10,000, let the condition occur in 1%, the true-positive rate be 90%, and the false-positive rate be 5%. There are 90 true positives and 495 false positives.",
+        "Among 585 total positives, 90 have the condition. The posterior is 90/585≈15.4%, even though the test catches 90% of affected people."
+      ],
+      "equations": [
+        "P(H\\mid+) = \\frac{0.9\\cdot0.01}{0.9\\cdot0.01+0.05\\cdot0.99}\\approx0.154"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Why can a high true-positive rate coexist with a low probability of the condition after a positive result?",
+        "choices": [
+          "A large unaffected population can supply many false positives.",
+          "Bayes’ theorem ignores the test.",
+          "Positive results never provide information."
+        ],
+        "correct": 0,
+        "explanation": "The relevant denominator contains all positives. When the condition is rare, the unaffected group can dominate despite a modest false-positive rate."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "A prior should reflect the actual sampling context. A randomly selected person and a person selected because of symptoms can have different priors.",
+        "A posterior is conditional on the model and input rates. It is not automatically an objective certainty about an individual case."
+      ],
+      "equations": []
+    }
+  ]
+}

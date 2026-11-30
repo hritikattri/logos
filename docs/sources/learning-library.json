@@ -1,0 +1,1342 @@
+{
+  "schema_version": 1,
+  "audited_on": "2026-12-01",
+  "publisher_topics": [
+    "https://www.3blue1brown.com/?topic=linear-algebra",
+    "https://www.3blue1brown.com/?topic=differential-equations",
+    "https://www.3blue1brown.com/?topic=probability"
+  ],
+  "lessons": [
+    {
+      "id": "la-vectors",
+      "slug": "vectors",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/vectors",
+      "video_id": "fNk_zzaMoSs",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/vectors/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "2babcc24934995681388e24120e5f0a6352d861350ac2bcfa68485bad90f55e9"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/vectors/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "e8faf77a47688d387b323cb20a3472422d99fc7b56c5e57db0be7ecada87ac27"
+        }
+      ]
+    },
+    {
+      "id": "la-span",
+      "slug": "span",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/span",
+      "video_id": "k7RM-ot2NWY",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/span/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "6f073a0b4816cf0028f3715c58e9a7a2641cc703c902d555b131bb3be66f3a0d"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/span/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "62b94565cdff6c5b1946497b8e888bb52251b06e51a9153e07623ac975c170d8"
+        }
+      ]
+    },
+    {
+      "id": "la-linear-transformations",
+      "slug": "linear-transformations",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/linear-transformations",
+      "video_id": "kYB8IZa5AuE",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/linear-transformations/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "043f1834b1efa565cd46bfde3e59b2f77b21a5bd665823b1a6a1ec682559d799"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/linear-transformations/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "32713a705dfef38c8177ea7c4896378faef4b0ea9766ebf2dbd7d84efa3cbbfb"
+        }
+      ]
+    },
+    {
+      "id": "la-matrix-multiplication",
+      "slug": "matrix-multiplication",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/matrix-multiplication",
+      "video_id": "XkY2DOUCWMU",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/matrix-multiplication/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "f29b0efef09cfab9e7b781245d603db83bda9e90f90a9ba01f77777c5494b09b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/matrix-multiplication/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "f64fa929e3c27a45597b9b96d7cc7309acf7320933e9b82a13ca2ec521fbfc44"
+        }
+      ]
+    },
+    {
+      "id": "la-3d-transformations",
+      "slug": "3d-transformations",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/3d-transformations",
+      "video_id": "rHLEWRxRGiM",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/3d-transformations/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "c6f7f585730e66c1b622dd0bf9011be337eb25897e84d521229151b92be5d2a8"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/3d-transformations/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "0dfa6d92fb1925cfb2e2bf51ccb6c2e0009f26159d5ca88fefb700955a9b202b"
+        }
+      ]
+    },
+    {
+      "id": "la-determinant",
+      "slug": "determinant",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/determinant",
+      "video_id": "Ip3X9LOh2dk",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/determinant/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "01f5bdd923b75a7f3a79200f1694b6fa8148860d3e1c451e5ae015370269f1f0"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/determinant/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "a9c355dd50712b0897e00a8fe8d549c95193ac1548d70de5e858681a39accff3"
+        }
+      ]
+    },
+    {
+      "id": "la-inverse-matrices",
+      "slug": "inverse-matrices",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/inverse-matrices",
+      "video_id": "uQhTuRlWMxw",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/inverse-matrices/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "7fcf1285a3283c17c2851ec071d5b511b2439f368598ba3f91b7cc407602a7cb"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/inverse-matrices/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "a3953472b04fe7a2eab7e3d2caeac3bd074a760fe6fb092f4179855f412c67e4"
+        }
+      ]
+    },
+    {
+      "id": "la-nonsquare-matrices",
+      "slug": "nonsquare-matrices",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/nonsquare-matrices",
+      "video_id": "v8VSDg_WQlA",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/nonsquare-matrices/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "c3a8e0f576d72980b6c24ab4cf91c18adecd5cd7bc7433a6c36f201b84f07c05"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/nonsquare-matrices/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "1b5d3a60623aa9ae69e2fb64bf51e3698f24c47173f9ea6dbcab791a28b2cfec"
+        }
+      ]
+    },
+    {
+      "id": "la-dot-products",
+      "slug": "dot-products",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/dot-products",
+      "video_id": "LyGKycYT2v0",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/dot-products/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "cc3d089dca0a77430102d2cfa550dd13507c8d35534a0c825a579d055e9bd8ff"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/dot-products/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "65ad8a60cc9508f057e61bfb3597caa65c45621513ea01fb695658cff5430762"
+        }
+      ]
+    },
+    {
+      "id": "la-cross-products",
+      "slug": "cross-products",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/cross-products",
+      "video_id": "eu6i7WJeinw",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/cross-products/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "d6811117fa79169a5e6dd19cc0b88c7d0bb8e8f7d9244f9edc3d388264d517f7"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/cross-products/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "ddec66800f8ec134e51b340b53e385109f638d79a45541c14ec4ecf754ad5201"
+        }
+      ]
+    },
+    {
+      "id": "la-cross-products-extended",
+      "slug": "cross-products-extended",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/cross-products-extended",
+      "video_id": "BaM7OCEm3G0",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/cross-products-extended/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "e1a509ea01434c7afacea8cefb4696b37101f68dad0aaf72f115c86dde4c19b1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/cross-products-extended/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "428405bf1dc7e2fafccf4dec72b441a4be9e5648ea4249571ee854e426bdbb5e"
+        }
+      ]
+    },
+    {
+      "id": "la-cramers-rule",
+      "slug": "cramers-rule",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/cramers-rule",
+      "video_id": "jBsC34PxzoM",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/cramers-rule/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "b9ef1db4880e0caa0b5f76161f9780e485dc3fa3010c015247604ef8d1552fb2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/cramers-rule/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "de677df6638c9f9aeaf83890694f6bccee7965c6cd9b3762072d0179eab3c1d0"
+        }
+      ]
+    },
+    {
+      "id": "la-change-of-basis",
+      "slug": "change-of-basis",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/change-of-basis",
+      "video_id": "P2LTAUO1TdA",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/change-of-basis/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "32790abe05088d6e4f1bb7a6486d6584e56c68e899a386dcc0e332f71ffc1a3b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/change-of-basis/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "b16a017a2c401326d7cbf76afecb8e4f93b5dd4dcae95602f227d6cf3b3d390d"
+        }
+      ]
+    },
+    {
+      "id": "la-eigenvalues",
+      "slug": "eigenvalues",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/eigenvalues",
+      "video_id": "PFDu9oVAE-g",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/eigenvalues/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "f1f8dad7b8a429142eb9b6003f86671520512a4c00c761dae2654b5707386155"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/eigenvalues/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "d086ecfa1a3e760966aa525c52a49273fc8643c3851a5d1794b81b95c7c15cd6"
+        }
+      ]
+    },
+    {
+      "id": "la-quick-eigen",
+      "slug": "quick-eigen",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/quick-eigen",
+      "video_id": "e50Bj7jn9IQ",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2021/quick-eigen/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "b4f55ddefd84e681c316b71f16a3c87667465f0b4b77be040d2b78b0afc85d92"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2021/quick-eigen/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "1d0af2d905cf15c86a8b383f63f0ab60f042f063c88ca3d1c058543cb0ffb7fb"
+        }
+      ]
+    },
+    {
+      "id": "la-abstract-vector-spaces",
+      "slug": "abstract-vector-spaces",
+      "topic": "linear-algebra",
+      "source_url": "https://www.3blue1brown.com/lessons/abstract-vector-spaces",
+      "video_id": "TgKwz5Ikpc8",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/abstract-vector-spaces/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "9542581018dfd8a108231a9a3d4422988dea788aa9e14a5fd854049b1c59d427"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/abstract-vector-spaces/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "bfb83b609ebac008003c52398712c676624b4d6e72679363600e475399d3b8c6"
+        }
+      ]
+    },
+    {
+      "id": "de-differential-equations",
+      "slug": "differential-equations",
+      "topic": "differential-equations",
+      "source_url": "https://www.3blue1brown.com/lessons/differential-equations",
+      "video_id": "p_di4Zn4wz4",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/differential-equations/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "f7ce53f69b941ad5476a33a79bc8a8564df68faad6416a84eceaa166b4d45844"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/differential-equations/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "6f0723723365e79d39084d81cc556891c08f80861fc313ca3d39a02bac2e56c2"
+        }
+      ]
+    },
+    {
+      "id": "de-pdes",
+      "slug": "pdes",
+      "topic": "differential-equations",
+      "source_url": "https://www.3blue1brown.com/lessons/pdes",
+      "video_id": "ly4S0oi3Yz8",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/pdes/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "8d695bff930d6896b9b0b30fee2bb7d23063a1e1f73f13768add45debc78ee73"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/pdes/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "a61f4b1667395127c1abdea6d1a5a26b1bd075997f9e3248e05fab99bc8d5633"
+        }
+      ]
+    },
+    {
+      "id": "de-heat-equation",
+      "slug": "heat-equation",
+      "topic": "differential-equations",
+      "source_url": "https://www.3blue1brown.com/lessons/heat-equation",
+      "video_id": "ToIXSwZ1pJU",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/heat-equation/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "c02237e507244260916f937bcb4cc1bf3c756c68c9e0ff209e516e3adafdf749"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/heat-equation/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "1933790a8b63cd95eb6c588fe495c7c6b7e4f4a2cc03f4f990a7fcc593745c8f"
+        }
+      ]
+    },
+    {
+      "id": "de-fourier-series",
+      "slug": "fourier-series",
+      "topic": "differential-equations",
+      "source_url": "https://www.3blue1brown.com/lessons/fourier-series",
+      "video_id": "r6sGWTCMz2k",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/fourier-series/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "4e134bd81510b81d0a9b9edef4d47799fac5f70420f5b7bb41ff54af4489998d"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/fourier-series/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "e6fbd8e511a4a148d79ddb07ac628edb74fdc4a6f91d461d79784c89a5b53924"
+        }
+      ]
+    },
+    {
+      "id": "de-complex-exponents",
+      "slug": "complex-exponents",
+      "topic": "differential-equations",
+      "source_url": "https://www.3blue1brown.com/lessons/complex-exponents",
+      "video_id": "-j8PzkZ70Lg",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2025/complex-exponents/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "0619b62c280d5488cca177d48ef5c4bfd826cc60f1cf2026d82b9bc99f767106"
+        },
+        {
+          "url": "https://www.usetranscribe.io/yt/-j8PzkZ70Lg/eulers-formula",
+          "kind": "video transcript mirror",
+          "sha256": "e608f47d5bc5eba37f1594da2314f9d079739fac8af4fc4e2bb9a233819d27c4"
+        }
+      ]
+    },
+    {
+      "id": "de-laplace-transform",
+      "slug": "laplace-transform",
+      "topic": "differential-equations",
+      "source_url": "https://www.3blue1brown.com/lessons/laplace-transform",
+      "video_id": "j0wJBEZdwLs",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2025/laplace-transform/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "61ce50b5a013d6aed91c826dba0681b030a02275b3188a80c1213bc4c441efff"
+        },
+        {
+          "url": "https://www.usetranscribe.io/yt/j0wJBEZdwLs/laplace-transform",
+          "kind": "video transcript mirror",
+          "sha256": "9904f046c4a1b61eb78f563f87a2c6addfcb0a0ba35ff19532a81a010f6aa35d"
+        }
+      ]
+    },
+    {
+      "id": "de-laplace-for-odes",
+      "slug": "laplace-for-odes",
+      "topic": "differential-equations",
+      "source_url": "https://www.3blue1brown.com/lessons/laplace-for-odes",
+      "video_id": "FE-hM1kRK4Y",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2025/laplace-for-odes/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "71432355e6d3172a1b8a9f7f55452971be67849dd35110228bd1946bc655d2d8"
+        },
+        {
+          "url": "https://www.usetranscribe.io/yt/FE-hM1kRK4Y/laplace-transforms",
+          "kind": "video transcript mirror",
+          "sha256": "bd584a7b97c2b751f95b872fe6e99b6ed1dfa70857727d8ffc7a55e7cf422525"
+        }
+      ]
+    },
+    {
+      "id": "de-eulers-formula-dynamically",
+      "slug": "eulers-formula-dynamically",
+      "topic": "differential-equations",
+      "source_url": "https://www.3blue1brown.com/lessons/eulers-formula-dynamically",
+      "video_id": "v0YEaeIClKY",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/eulers-formula-dynamically/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "b7819c154c90f1e58c22748c463c9c7565ac550233d7c832119c9b4ed5d4fb63"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/eulers-formula-dynamically/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "6c51d4ba6077eb61a223ec6e5eb050accdaff9560b1071c59aa35200148c3981"
+        }
+      ]
+    },
+    {
+      "id": "de-matrix-exponents",
+      "slug": "matrix-exponents",
+      "topic": "differential-equations",
+      "source_url": "https://www.3blue1brown.com/lessons/matrix-exponents",
+      "video_id": "O85OWBJ2ayo",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2021/matrix-exponents/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "fcbd00e8d56575818871cbafc0ad85f32f31adef1cd84cad569094ade08d09a8"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2021/matrix-exponents/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "740209665c7aa527884d946dd1704fa6658bd17ca04cd11349a875516721bed2"
+        }
+      ]
+    },
+    {
+      "id": "de-exponential-and-epidemics",
+      "slug": "exponential-and-epidemics",
+      "topic": "differential-equations",
+      "source_url": "https://www.3blue1brown.com/lessons/exponential-and-epidemics",
+      "video_id": "Kas0tIxDvrg",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2020/exponential-and-epidemics/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "554fd1ffd3c84e6f84d5fb816260ce288e2194385b3a13224b5d2110bd316fce"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2020/exponential-and-epidemics/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "6f97c3b6cf511ed96729033e1c7eb11fe709f32c7aa7a812e6e15e2ce463a0d7"
+        }
+      ]
+    },
+    {
+      "id": "pr-bayes-theorem",
+      "slug": "bayes-theorem",
+      "topic": "probability",
+      "source_url": "https://www.3blue1brown.com/lessons/bayes-theorem",
+      "video_id": "HZGCoVF3YvM",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/bayes-theorem/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "1e8250634ebed1b85fc2b0bbb6aea24762f6fdaf196665956dc1ae5378bb0e1f"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/bayes-theorem/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "85ceb2eec3dadba8decda4ce69d0843ca6d37522a5ac74386b5a2c9ae0423511"
+        }
+      ]
+    },
+    {
+      "id": "pr-clt",
+      "slug": "clt",
+      "topic": "probability",
+      "source_url": "https://www.3blue1brown.com/lessons/clt",
+      "video_id": "zeJD6dqJ5lo",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2023/clt/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "07a3176ae327fa0e17e7e8a1aefe48ba4da947039451ca6dfb6f45553f797855"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2023/clt/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "fde2809b26c36af49b957e6c7bfba589f8d06ba8749749ac39847fa11edc4d05"
+        }
+      ]
+    },
+    {
+      "id": "pr-gaussian-integral",
+      "slug": "gaussian-integral",
+      "topic": "probability",
+      "source_url": "https://www.3blue1brown.com/lessons/gaussian-integral",
+      "video_id": "cy8r7WSuT1I",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2023/gaussian-integral/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "f02e77402fa12e572baa42ede5f5c017e53be5fa51e4b55526e116600c20b754"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2023/gaussian-integral/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "abae2abccfa047406587b415fbd5e9eb11680c0b7f6544400a1a27c2f78daba3"
+        }
+      ]
+    },
+    {
+      "id": "pr-convolutions2",
+      "slug": "convolutions2",
+      "topic": "probability",
+      "source_url": "https://www.3blue1brown.com/lessons/convolutions2",
+      "video_id": "IaSGqQa5O-M",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2023/convolutions2/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "9f7e73efbbed9d68093bf617239ecc9d46fc1fb83424035a110fc2e1985728f7"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2023/convolutions2/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "fd3d816d736f054ffafbfda986322e55f7fdba73e57e225b6c0583b503caae54"
+        }
+      ]
+    },
+    {
+      "id": "pr-gaussian-convolution",
+      "slug": "gaussian-convolution",
+      "topic": "probability",
+      "source_url": "https://www.3blue1brown.com/lessons/gaussian-convolution",
+      "video_id": "d_qvLDhkg00",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2023/gaussian-convolution/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "f06d50c085721923cbcb26bea1b8925b606289604397c3c027d27f9559a1c4fc"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2023/gaussian-convolution/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "c4e24c0d49bbc859ceb15d701f1962a66b2efae5e0395b5742942a93b6161a7a"
+        }
+      ]
+    },
+    {
+      "id": "pr-better-bayes",
+      "slug": "better-bayes",
+      "topic": "probability",
+      "source_url": "https://www.3blue1brown.com/lessons/better-bayes",
+      "video_id": "lG4VkPoG3ko",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2020/better-bayes/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "ce782423e69c4bfa162e4f94d36a503360cc3768b29d0b571ba38b8754a87d35"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2020/better-bayes/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "699bbe42924544ed940cbde50967e0b847fc3b4e9ae16174311a0e53c0562b7a"
+        }
+      ]
+    },
+    {
+      "id": "pr-bayes-theorem-quick",
+      "slug": "bayes-theorem-quick",
+      "topic": "probability",
+      "source_url": "https://www.3blue1brown.com/lessons/bayes-theorem-quick",
+      "video_id": "U_85TaXbeIo",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/bayes-theorem-quick/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "b9203b8afcb1e2c44e6fcd7978f79829456ef0ae5ee31a4b5477da3ae550988b"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/bayes-theorem-quick/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "3a3665284c13565370d0f769fb7cb376a6f818d98b43271173bbbad6e6343f48"
+        }
+      ]
+    },
+    {
+      "id": "pr-binomial-distributions",
+      "slug": "binomial-distributions",
+      "topic": "probability",
+      "source_url": "https://www.3blue1brown.com/lessons/binomial-distributions",
+      "video_id": "8idr1WZ1A7Q",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2020/binomial-distributions/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "80cecccef0eeb8dc1d1696bd40e113090252e2ce62eb8b7b7121e18c3f0392e9"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2020/binomial-distributions/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "c8c888e49a5bd4e17eacdb838fa9501baaad5de48bc1bd33c268adaf4caaa6f7"
+        }
+      ]
+    },
+    {
+      "id": "pr-pdfs",
+      "slug": "pdfs",
+      "topic": "probability",
+      "source_url": "https://www.3blue1brown.com/lessons/pdfs",
+      "video_id": "ZA4JkHKZM50",
+      "evidence": [
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2020/pdfs/index.mdx",
+          "kind": "publisher lesson source",
+          "sha256": "213f210e36ad0dc982fcf29a1fdb61508a97596f5a98dd71434e7c17a9aa5694"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/3b1b/captions/main/2020/pdfs/english/transcript.txt",
+          "kind": "publisher English captions",
+          "sha256": "6541f57fe81c66646afdc40bcaffcc1f78650803dae147b9ac2b4e052f0308f9"
+        }
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "black-holes-white-holes",
+      "video_id": "6akmv1bsz1M",
+      "title": "White holes and wormholes are probably real. Here's why.",
+      "topic": "General relativity",
+      "source_url": "https://www.youtube.com/watch?v=6akmv1bsz1M",
+      "evidence": [
+        {
+          "url": "https://pickscribe.com/v/6akmv1bsz1M",
+          "kind": "video transcript mirror",
+          "sha256": "f3096190b3c861fcbad10614d981ff3b8c0e028194c77bc101989810d3e67c13"
+        }
+      ]
+    },
+    {
+      "id": "markov-chains-prediction",
+      "video_id": "KZeIEiBrT_w",
+      "title": "The Strange Math That Predicts (Almost) Anything",
+      "topic": "Probability and computation",
+      "source_url": "https://www.youtube.com/watch?v=KZeIEiBrT_w",
+      "evidence": [
+        {
+          "url": "https://www.usetranscribe.io/yt/KZeIEiBrT_w/strange-math-predicts",
+          "kind": "video transcript mirror",
+          "sha256": "33a26fd9607afe4f4eb1ce640d368826aacaec14924ab11cd46feec423134de3"
+        }
+      ]
+    },
+    {
+      "id": "entropy-energy-time",
+      "video_id": "DxL2HoqLbyA",
+      "title": "The Most Misunderstood Concept in Physics",
+      "topic": "Thermodynamics",
+      "source_url": "https://www.youtube.com/watch?v=DxL2HoqLbyA",
+      "evidence": [
+        {
+          "url": "https://pickscribe.com/v/DxL2HoqLbyA",
+          "kind": "video transcript mirror",
+          "sha256": "e647431d28705607802d9462eafa3032edf5c3dde3153ef764c73a9335f46a7a"
+        }
+      ]
+    },
+    {
+      "id": "electricity-fields-energy",
+      "video_id": "bHIhgxav9LY",
+      "title": "The Biggest Misconception About Electricity",
+      "topic": "Electromagnetism",
+      "source_url": "https://www.youtube.com/watch?v=bHIhgxav9LY",
+      "evidence": [
+        {
+          "url": "https://pickscribe.com/v/bHIhgxav9LY",
+          "kind": "video transcript mirror",
+          "sha256": "153d840cb83f11541d0bc8777511e8be0b03cea5e8d7349ad188522a556b8b95"
+        }
+      ]
+    },
+    {
+      "id": "synchronization-coupled-oscillators",
+      "video_id": "t-_VPRCtiUg",
+      "title": "The Surprising Secret of Synchronization",
+      "topic": "Dynamical systems",
+      "source_url": "https://www.youtube.com/watch?v=t-_VPRCtiUg",
+      "evidence": [
+        {
+          "url": "https://pickscribe.com/v/t-_VPRCtiUg",
+          "kind": "video transcript mirror",
+          "sha256": "17be2c0fbc9f30c978f7aeb34fe4734940c3a4112ba392342470f3882288f9c1"
+        }
+      ]
+    },
+    {
+      "id": "many-worlds-measurement",
+      "video_id": "kTXTPe3wahc",
+      "title": "Why Parallel Universes Are Probably Real",
+      "topic": "Quantum foundations",
+      "source_url": "https://www.youtube.com/watch?v=kTXTPe3wahc",
+      "evidence": [
+        {
+          "url": "https://sum.video/en/www.youtube.com/watch?v=kTXTPe3wahc",
+          "kind": "video transcript mirror",
+          "sha256": "f0853227cd4330c07ef3ba3e412d3ae11225a8cfd2a5aa20d5d61a5340f78656"
+        }
+      ]
+    },
+    {
+      "id": "one-way-speed-of-light",
+      "video_id": "pTn6Ewhb27k",
+      "title": "Why No One Has Measured The Speed Of Light",
+      "topic": "Relativity and measurement",
+      "source_url": "https://www.youtube.com/watch?v=pTn6Ewhb27k",
+      "evidence": [
+        {
+          "url": "https://sum.video/en/www.youtube.com/watch?v=pTn6Ewhb27k",
+          "kind": "video transcript mirror",
+          "sha256": "5f6c9604209ee4f409d587a929ffd9e27e0c85b6aaccd10d322c144f4382487c"
+        }
+      ]
+    },
+    {
+      "id": "quantum-paths-action",
+      "video_id": "qJZ1Ez28C-A",
+      "title": "The Strangest Implication of Quantum Mechanics",
+      "topic": "Quantum mechanics",
+      "source_url": "https://www.youtube.com/watch?v=qJZ1Ez28C-A",
+      "evidence": [
+        {
+          "url": "https://pickscribe.com/v/qJZ1Ez28C-A",
+          "kind": "video transcript mirror",
+          "sha256": "c0f69948255a4de5bb13c3ad9a6c7da63ce30a625ebf79ca1b60a45ffe05d7ab"
+        }
+      ]
+    }
+  ],
+  "source_files": [
+    {
+      "cache_file": "vectors-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/vectors/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "2babcc24934995681388e24120e5f0a6352d861350ac2bcfa68485bad90f55e9",
+      "bytes": 14100
+    },
+    {
+      "cache_file": "vectors-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/vectors/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "e8faf77a47688d387b323cb20a3472422d99fc7b56c5e57db0be7ecada87ac27",
+      "bytes": 10178
+    },
+    {
+      "cache_file": "span-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/span/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "6f073a0b4816cf0028f3715c58e9a7a2641cc703c902d555b131bb3be66f3a0d",
+      "bytes": 18046
+    },
+    {
+      "cache_file": "span-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/span/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "62b94565cdff6c5b1946497b8e888bb52251b06e51a9153e07623ac975c170d8",
+      "bytes": 9380
+    },
+    {
+      "cache_file": "linear-transformations-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/linear-transformations/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "043f1834b1efa565cd46bfde3e59b2f77b21a5bd665823b1a6a1ec682559d799",
+      "bytes": 25169
+    },
+    {
+      "cache_file": "linear-transformations-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/linear-transformations/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "32713a705dfef38c8177ea7c4896378faef4b0ea9766ebf2dbd7d84efa3cbbfb",
+      "bytes": 10353
+    },
+    {
+      "cache_file": "matrix-multiplication-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/matrix-multiplication/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "f29b0efef09cfab9e7b781245d603db83bda9e90f90a9ba01f77777c5494b09b",
+      "bytes": 18467
+    },
+    {
+      "cache_file": "matrix-multiplication-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/matrix-multiplication/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "f64fa929e3c27a45597b9b96d7cc7309acf7320933e9b82a13ca2ec521fbfc44",
+      "bytes": 9541
+    },
+    {
+      "cache_file": "3d-transformations-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/3d-transformations/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "c6f7f585730e66c1b622dd0bf9011be337eb25897e84d521229151b92be5d2a8",
+      "bytes": 14048
+    },
+    {
+      "cache_file": "3d-transformations-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/3d-transformations/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "0dfa6d92fb1925cfb2e2bf51ccb6c2e0009f26159d5ca88fefb700955a9b202b",
+      "bytes": 4182
+    },
+    {
+      "cache_file": "determinant-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/determinant/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "01f5bdd923b75a7f3a79200f1694b6fa8148860d3e1c451e5ae015370269f1f0",
+      "bytes": 14080
+    },
+    {
+      "cache_file": "determinant-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/determinant/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "a9c355dd50712b0897e00a8fe8d549c95193ac1548d70de5e858681a39accff3",
+      "bytes": 9688
+    },
+    {
+      "cache_file": "inverse-matrices-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/inverse-matrices/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "7fcf1285a3283c17c2851ec071d5b511b2439f368598ba3f91b7cc407602a7cb",
+      "bytes": 21490
+    },
+    {
+      "cache_file": "inverse-matrices-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/inverse-matrices/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "a3953472b04fe7a2eab7e3d2caeac3bd074a760fe6fb092f4179855f412c67e4",
+      "bytes": 11412
+    },
+    {
+      "cache_file": "nonsquare-matrices-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/nonsquare-matrices/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "c3a8e0f576d72980b6c24ab4cf91c18adecd5cd7bc7433a6c36f201b84f07c05",
+      "bytes": 5922
+    },
+    {
+      "cache_file": "nonsquare-matrices-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/nonsquare-matrices/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "1b5d3a60623aa9ae69e2fb64bf51e3698f24c47173f9ea6dbcab791a28b2cfec",
+      "bytes": 4262
+    },
+    {
+      "cache_file": "dot-products-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/dot-products/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "cc3d089dca0a77430102d2cfa550dd13507c8d35534a0c825a579d055e9bd8ff",
+      "bytes": 24160
+    },
+    {
+      "cache_file": "dot-products-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/dot-products/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "65ad8a60cc9508f057e61bfb3597caa65c45621513ea01fb695658cff5430762",
+      "bytes": 13248
+    },
+    {
+      "cache_file": "cross-products-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/cross-products/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "d6811117fa79169a5e6dd19cc0b88c7d0bb8e8f7d9244f9edc3d388264d517f7",
+      "bytes": 16194
+    },
+    {
+      "cache_file": "cross-products-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/cross-products/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "ddec66800f8ec134e51b340b53e385109f638d79a45541c14ec4ecf754ad5201",
+      "bytes": 8248
+    },
+    {
+      "cache_file": "cross-products-extended-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/cross-products-extended/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "e1a509ea01434c7afacea8cefb4696b37101f68dad0aaf72f115c86dde4c19b1",
+      "bytes": 17556
+    },
+    {
+      "cache_file": "cross-products-extended-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/cross-products-extended/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "428405bf1dc7e2fafccf4dec72b441a4be9e5648ea4249571ee854e426bdbb5e",
+      "bytes": 11625
+    },
+    {
+      "cache_file": "cramers-rule-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/cramers-rule/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "b9ef1db4880e0caa0b5f76161f9780e485dc3fa3010c015247604ef8d1552fb2",
+      "bytes": 22976
+    },
+    {
+      "cache_file": "cramers-rule-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/cramers-rule/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "de677df6638c9f9aeaf83890694f6bccee7965c6cd9b3762072d0179eab3c1d0",
+      "bytes": 12094
+    },
+    {
+      "cache_file": "change-of-basis-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/change-of-basis/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "32790abe05088d6e4f1bb7a6486d6584e56c68e899a386dcc0e332f71ffc1a3b",
+      "bytes": 20735
+    },
+    {
+      "cache_file": "change-of-basis-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/change-of-basis/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "b16a017a2c401326d7cbf76afecb8e4f93b5dd4dcae95602f227d6cf3b3d390d",
+      "bytes": 11168
+    },
+    {
+      "cache_file": "eigenvalues-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/eigenvalues/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "f1f8dad7b8a429142eb9b6003f86671520512a4c00c761dae2654b5707386155",
+      "bytes": 37978
+    },
+    {
+      "cache_file": "eigenvalues-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/eigenvalues/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "d086ecfa1a3e760966aa525c52a49273fc8643c3851a5d1794b81b95c7c15cd6",
+      "bytes": 14621
+    },
+    {
+      "cache_file": "quick-eigen-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2021/quick-eigen/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "b4f55ddefd84e681c316b71f16a3c87667465f0b4b77be040d2b78b0afc85d92",
+      "bytes": 17268
+    },
+    {
+      "cache_file": "quick-eigen-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2021/quick-eigen/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "1d0af2d905cf15c86a8b383f63f0ab60f042f063c88ca3d1c058543cb0ffb7fb",
+      "bytes": 13004
+    },
+    {
+      "cache_file": "abstract-vector-spaces-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2016/abstract-vector-spaces/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "9542581018dfd8a108231a9a3d4422988dea788aa9e14a5fd854049b1c59d427",
+      "bytes": 18632
+    },
+    {
+      "cache_file": "abstract-vector-spaces-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2016/abstract-vector-spaces/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "bfb83b609ebac008003c52398712c676624b4d6e72679363600e475399d3b8c6",
+      "bytes": 14558
+    },
+    {
+      "cache_file": "differential-equations-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/differential-equations/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "f7ce53f69b941ad5476a33a79bc8a8564df68faad6416a84eceaa166b4d45844",
+      "bytes": 274
+    },
+    {
+      "cache_file": "differential-equations-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/differential-equations/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "6f0723723365e79d39084d81cc556891c08f80861fc313ca3d39a02bac2e56c2",
+      "bytes": 26418
+    },
+    {
+      "cache_file": "pdes-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/pdes/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "8d695bff930d6896b9b0b30fee2bb7d23063a1e1f73f13768add45debc78ee73",
+      "bytes": 20375
+    },
+    {
+      "cache_file": "pdes-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/pdes/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "a61f4b1667395127c1abdea6d1a5a26b1bd075997f9e3248e05fab99bc8d5633",
+      "bytes": 17827
+    },
+    {
+      "cache_file": "heat-equation-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/heat-equation/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "c02237e507244260916f937bcb4cc1bf3c756c68c9e0ff209e516e3adafdf749",
+      "bytes": 194
+    },
+    {
+      "cache_file": "heat-equation-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/heat-equation/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "1933790a8b63cd95eb6c588fe495c7c6b7e4f4a2cc03f4f990a7fcc593745c8f",
+      "bytes": 14604
+    },
+    {
+      "cache_file": "fourier-series-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/fourier-series/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "4e134bd81510b81d0a9b9edef4d47799fac5f70420f5b7bb41ff54af4489998d",
+      "bytes": 33872
+    },
+    {
+      "cache_file": "fourier-series-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/fourier-series/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "e6fbd8e511a4a148d79ddb07ac628edb74fdc4a6f91d461d79784c89a5b53924",
+      "bytes": 24625
+    },
+    {
+      "cache_file": "complex-exponents-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2025/complex-exponents/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "0619b62c280d5488cca177d48ef5c4bfd826cc60f1cf2026d82b9bc99f767106",
+      "bytes": 415
+    },
+    {
+      "cache_file": "complex-full.html",
+      "url": "https://www.usetranscribe.io/yt/-j8PzkZ70Lg/eulers-formula",
+      "kind": "video transcript mirror",
+      "sha256": "e608f47d5bc5eba37f1594da2314f9d079739fac8af4fc4e2bb9a233819d27c4",
+      "bytes": 83300
+    },
+    {
+      "cache_file": "laplace-transform-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2025/laplace-transform/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "61ce50b5a013d6aed91c826dba0681b030a02275b3188a80c1213bc4c441efff",
+      "bytes": 282
+    },
+    {
+      "cache_file": "laplace-full.html",
+      "url": "https://www.usetranscribe.io/yt/j0wJBEZdwLs/laplace-transform",
+      "kind": "video transcript mirror",
+      "sha256": "9904f046c4a1b61eb78f563f87a2c6addfcb0a0ba35ff19532a81a010f6aa35d",
+      "bytes": 92911
+    },
+    {
+      "cache_file": "laplace-for-odes-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2025/laplace-for-odes/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "71432355e6d3172a1b8a9f7f55452971be67849dd35110228bd1946bc655d2d8",
+      "bytes": 263
+    },
+    {
+      "cache_file": "laplace-odes-full.html",
+      "url": "https://www.usetranscribe.io/yt/FE-hM1kRK4Y/laplace-transforms",
+      "kind": "video transcript mirror",
+      "sha256": "bd584a7b97c2b751f95b872fe6e99b6ed1dfa70857727d8ffc7a55e7cf422525",
+      "bytes": 72984
+    },
+    {
+      "cache_file": "eulers-formula-dynamically-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/eulers-formula-dynamically/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "b7819c154c90f1e58c22748c463c9c7565ac550233d7c832119c9b4ed5d4fb63",
+      "bytes": 6484
+    },
+    {
+      "cache_file": "eulers-formula-dynamically-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/eulers-formula-dynamically/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "6c51d4ba6077eb61a223ec6e5eb050accdaff9560b1071c59aa35200148c3981",
+      "bytes": 3743
+    },
+    {
+      "cache_file": "matrix-exponents-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2021/matrix-exponents/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "fcbd00e8d56575818871cbafc0ad85f32f31adef1cd84cad569094ade08d09a8",
+      "bytes": 277
+    },
+    {
+      "cache_file": "matrix-exponents-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2021/matrix-exponents/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "740209665c7aa527884d946dd1704fa6658bd17ca04cd11349a875516721bed2",
+      "bytes": 25945
+    },
+    {
+      "cache_file": "exponential-and-epidemics-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2020/exponential-and-epidemics/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "554fd1ffd3c84e6f84d5fb816260ce288e2194385b3a13224b5d2110bd316fce",
+      "bytes": 240
+    },
+    {
+      "cache_file": "exponential-and-epidemics-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2020/exponential-and-epidemics/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "6f97c3b6cf511ed96729033e1c7eb11fe709f32c7aa7a812e6e15e2ce463a0d7",
+      "bytes": 8338
+    },
+    {
+      "cache_file": "bayes-theorem-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/bayes-theorem/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "1e8250634ebed1b85fc2b0bbb6aea24762f6fdaf196665956dc1ae5378bb0e1f",
+      "bytes": 19140
+    },
+    {
+      "cache_file": "bayes-theorem-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/bayes-theorem/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "85ceb2eec3dadba8decda4ce69d0843ca6d37522a5ac74386b5a2c9ae0423511",
+      "bytes": 15432
+    },
+    {
+      "cache_file": "clt-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2023/clt/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "07a3176ae327fa0e17e7e8a1aefe48ba4da947039451ca6dfb6f45553f797855",
+      "bytes": 237
+    },
+    {
+      "cache_file": "clt-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2023/clt/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "fde2809b26c36af49b957e6c7bfba589f8d06ba8749749ac39847fa11edc4d05",
+      "bytes": 34569
+    },
+    {
+      "cache_file": "gaussian-integral-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2023/gaussian-integral/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "f02e77402fa12e572baa42ede5f5c017e53be5fa51e4b55526e116600c20b754",
+      "bytes": 421
+    },
+    {
+      "cache_file": "gaussian-integral-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2023/gaussian-integral/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "abae2abccfa047406587b415fbd5e9eb11680c0b7f6544400a1a27c2f78daba3",
+      "bytes": 27455
+    },
+    {
+      "cache_file": "convolutions2-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2023/convolutions2/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "9f7e73efbbed9d68093bf617239ecc9d46fc1fb83424035a110fc2e1985728f7",
+      "bytes": 290
+    },
+    {
+      "cache_file": "convolutions2-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2023/convolutions2/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "fd3d816d736f054ffafbfda986322e55f7fdba73e57e225b6c0583b503caae54",
+      "bytes": 28109
+    },
+    {
+      "cache_file": "gaussian-convolution-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2023/gaussian-convolution/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "f06d50c085721923cbcb26bea1b8925b606289604397c3c027d27f9559a1c4fc",
+      "bytes": 338
+    },
+    {
+      "cache_file": "gaussian-convolution-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2023/gaussian-convolution/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "c4e24c0d49bbc859ceb15d701f1962a66b2efae5e0395b5742942a93b6161a7a",
+      "bytes": 14115
+    },
+    {
+      "cache_file": "better-bayes-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2020/better-bayes/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "ce782423e69c4bfa162e4f94d36a503360cc3768b29d0b571ba38b8754a87d35",
+      "bytes": 188
+    },
+    {
+      "cache_file": "better-bayes-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2020/better-bayes/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "699bbe42924544ed940cbde50967e0b847fc3b4e9ae16174311a0e53c0562b7a",
+      "bytes": 22156
+    },
+    {
+      "cache_file": "bayes-theorem-quick-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2019/bayes-theorem-quick/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "b9203b8afcb1e2c44e6fcd7978f79829456ef0ae5ee31a4b5477da3ae550988b",
+      "bytes": 286
+    },
+    {
+      "cache_file": "bayes-theorem-quick-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2019/bayes-theorem-quick/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "3a3665284c13565370d0f769fb7cb376a6f818d98b43271173bbbad6e6343f48",
+      "bytes": 3318
+    },
+    {
+      "cache_file": "binomial-distributions-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2020/binomial-distributions/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "80cecccef0eeb8dc1d1696bd40e113090252e2ce62eb8b7b7121e18c3f0392e9",
+      "bytes": 278
+    },
+    {
+      "cache_file": "binomial-distributions-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2020/binomial-distributions/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "c8c888e49a5bd4e17eacdb838fa9501baaad5de48bc1bd33c268adaf4caaa6f7",
+      "bytes": 11647
+    },
+    {
+      "cache_file": "pdfs-source.mdx",
+      "url": "https://raw.githubusercontent.com/3b1b/3blue1brown.com/main/app/pages/lessons/2020/pdfs/index.mdx",
+      "kind": "publisher lesson source",
+      "sha256": "213f210e36ad0dc982fcf29a1fdb61508a97596f5a98dd71434e7c17a9aa5694",
+      "bytes": 269
+    },
+    {
+      "cache_file": "pdfs-transcript.txt",
+      "url": "https://raw.githubusercontent.com/3b1b/captions/main/2020/pdfs/english/transcript.txt",
+      "kind": "publisher English captions",
+      "sha256": "6541f57fe81c66646afdc40bcaffcc1f78650803dae147b9ac2b4e052f0308f9",
+      "bytes": 9455
+    },
+    {
+      "cache_file": "6akmv1bsz1M-mirror.html",
+      "url": "https://pickscribe.com/v/6akmv1bsz1M",
+      "kind": "video transcript mirror",
+      "sha256": "f3096190b3c861fcbad10614d981ff3b8c0e028194c77bc101989810d3e67c13",
+      "bytes": 437784
+    },
+    {
+      "cache_file": "KZeIEiBrT_w-alternative.html",
+      "url": "https://www.usetranscribe.io/yt/KZeIEiBrT_w/strange-math-predicts",
+      "kind": "video transcript mirror",
+      "sha256": "33a26fd9607afe4f4eb1ce640d368826aacaec14924ab11cd46feec423134de3",
+      "bytes": 67981
+    },
+    {
+      "cache_file": "DxL2HoqLbyA-mirror.html",
+      "url": "https://pickscribe.com/v/DxL2HoqLbyA",
+      "kind": "video transcript mirror",
+      "sha256": "e647431d28705607802d9462eafa3032edf5c3dde3153ef764c73a9335f46a7a",
+      "bytes": 337973
+    },
+    {
+      "cache_file": "bHIhgxav9LY-mirror.html",
+      "url": "https://pickscribe.com/v/bHIhgxav9LY",
+      "kind": "video transcript mirror",
+      "sha256": "153d840cb83f11541d0bc8777511e8be0b03cea5e8d7349ad188522a556b8b95",
+      "bytes": 273922
+    },
+    {
+      "cache_file": "t-_VPRCtiUg-mirror.html",
+      "url": "https://pickscribe.com/v/t-_VPRCtiUg",
+      "kind": "video transcript mirror",
+      "sha256": "17be2c0fbc9f30c978f7aeb34fe4734940c3a4112ba392342470f3882288f9c1",
+      "bytes": 292733
+    },
+    {
+      "cache_file": "kTXTPe3wahc-alternative.html",
+      "url": "https://sum.video/en/www.youtube.com/watch?v=kTXTPe3wahc",
+      "kind": "video transcript mirror",
+      "sha256": "f0853227cd4330c07ef3ba3e412d3ae11225a8cfd2a5aa20d5d61a5340f78656",
+      "bytes": 564457
+    },
+    {
+      "cache_file": "light-full.html",
+      "url": "https://sum.video/en/www.youtube.com/watch?v=pTn6Ewhb27k",
+      "kind": "video transcript mirror",
+      "sha256": "5f6c9604209ee4f409d587a929ffd9e27e0c85b6aaccd10d322c144f4382487c",
+      "bytes": 494438
+    },
+    {
+      "cache_file": "qJZ1Ez28C-A-mirror.html",
+      "url": "https://pickscribe.com/v/qJZ1Ez28C-A",
+      "kind": "video transcript mirror",
+      "sha256": "c0f69948255a4de5bb13c3ad9a6c7da63ce30a625ebf79ca1b60a45ffe05d7ab",
+      "bytes": 389703
+    }
+  ],
+  "publisher_snapshot": {
+    "site_tree": "0206d66abe58794dc33a152ae478edad318b4de3",
+    "captions_tree": "9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9"
+  }
+}

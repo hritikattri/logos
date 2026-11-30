@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "A pendulum’s angle does not tell you what it will do next. At the same angle it might be moving left, moving right, or momentarily stopped. To predict its motion, you need angular velocity as well.",
+        "The pair (angle, angular velocity) is a state. Each state comes with a rule for its rate of change. A differential equation specifies that rule; a solution is a trajectory that follows it from a chosen starting state.",
+        "This changes the goal from guessing one formula to understanding the landscape of possible motions. Damping makes trajectories spiral toward rest; without damping, energy-conserving trajectories can loop."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Start with zero damping and inspect the loop. Increase damping and see the trajectory spiral inward. Vary the initial angle and compare small swings with large ones."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "flow",
+        "mode": "pendulum",
+        "title": "Follow a pendulum through state space",
+        "instructions": "Start with zero damping and inspect the loop. Increase damping and see the trajectory spiral inward. Vary the initial angle and compare small swings with large ones.",
+        "caption": "The model uses θ″+γθ′+sin θ=0 in dimensionless time. A semi-implicit Euler step of 0.01 approximates 12 time units; it is not an exact orbit or a rigorous stability certificate.",
+        "controls": [
+          {
+            "key": "rate",
+            "label": "Damping coefficient",
+            "min": 0,
+            "max": 1,
+            "initial": 0.15,
+            "step": 0.05
+          },
+          {
+            "key": "start",
+            "label": "Initial angle (rad)",
+            "min": 0.2,
+            "max": 2.8,
+            "initial": 2,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Newton’s law gives angular acceleration proportional to −sin θ, plus a damping term opposing angular velocity. Introduce ω=θ′ to replace one second-order equation with two first-order equations.",
+        "The first equation says how position changes; the second says how velocity changes. An initial condition supplies both θ(0) and ω(0). Without it, you are describing a family of solutions."
+      ],
+      "equations": [
+        "\\theta^{\\prime}=\\omega,\\qquad\\omega^{\\prime}=-\\sin\\theta-\\gamma\\omega",
+        "\\theta(0)=\\theta_0,\\qquad\\omega(0)=0"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Near the bottom, sin θ≈θ, so an undamped small swing satisfies θ″≈−θ. Starting at angle a with zero velocity gives θ≈a cos t and ω≈−a sin t.",
+        "The state therefore traces an approximate circle. At larger angles the sine cannot be replaced accurately by θ, and the period changes."
+      ],
+      "equations": [
+        "\\theta(t)\\approx a\\cos t,\\qquad\\omega(t)\\approx-a\\sin t\\quad(|a|\\ll1)"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Why is the pendulum’s angle alone insufficient to specify its state?",
+        "choices": [
+          "The same angle can have different angular velocities.",
+          "Angles cannot be measured.",
+          "Every pendulum has a different mass."
+        ],
+        "correct": 0,
+        "explanation": "Direction and speed matter for the future. Angle plus angular velocity supplies the necessary initial data for this model."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Many differential equations have no useful elementary closed form. Numerical integration and qualitative geometry still give valuable information.",
+        "A plotted trajectory does not establish uniqueness for every possible equation. Existence and uniqueness depend on the rate law and its regularity."
+      ],
+      "equations": []
+    }
+  ]
+}

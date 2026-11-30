@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "If each member of a population creates new members at a roughly constant rate, more members mean more opportunities for growth. The absolute increase grows because it is proportional to the current population.",
+        "A constant percentage increase is therefore different from a constant numerical increase. Repeated percentage changes multiply; repeated fixed additions do not.",
+        "The source used an emerging epidemic to explain this mathematics. Here we use a hypothetical population with explicit fixed assumptions. Real epidemic forecasts require changing contact rates, susceptibility, reporting, and uncertainty."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Keep the starting population fixed. Lower the proportional rate slightly and compare the population after the same elapsed time. Use the doubling-time readout to explain the change."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "flow",
+        "mode": "growth",
+        "title": "Compare a rate with its long-term effect",
+        "instructions": "Keep the starting population fixed. Lower the proportional rate slightly and compare the population after the same elapsed time. Use the doubling-time readout to explain the change.",
+        "caption": "This is continuous N′=rN with a constant illustrative rate. It excludes susceptible depletion, recovery, stochasticity, reporting delays, and interventions; it is not a current disease forecast.",
+        "controls": [
+          {
+            "key": "time",
+            "label": "Elapsed time",
+            "min": 0,
+            "max": 12,
+            "initial": 5,
+            "step": 0.1
+          },
+          {
+            "key": "rate",
+            "label": "Proportional growth rate",
+            "min": -0.2,
+            "max": 0.5,
+            "initial": 0.2,
+            "step": 0.01
+          },
+          {
+            "key": "start",
+            "label": "Initial population",
+            "min": 1,
+            "max": 10,
+            "initial": 2,
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "For discrete growth at fraction g per step, multiply by 1+g each step. After n steps the population is N₀(1+g)ⁿ. For continuous proportional rate r, the corresponding solution is N₀e^(rt).",
+        "The rates g and r are related by r=ln(1+g) when a step has unit duration. They are close only for small g. Doubling occurs when e^(rt)=2."
+      ],
+      "equations": [
+        "N_n=N_0(1+g)^n,\\qquad N(t)=N_0e^{rt}",
+        "t_{\\rm double}=\\frac{\\ln2}{r}\\quad(r>0)"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Starting from 100 units, a continuous rate of 0.1 per day gives 100e≈272 after 10 days. A rate of 0.05 gives 100√e≈165 over the same period.",
+        "The first rate is twice the second, but the final populations are not simply in a two-to-one ratio. Their ratio grows as e^(0.05t)."
+      ],
+      "equations": [
+        "\\frac{100e^{0.1t}}{100e^{0.05t}}=e^{0.05t}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "At a fixed positive continuous growth rate, what happens to the doubling time as the population grows?",
+        "choices": [
+          "It stays constant.",
+          "It doubles every cycle.",
+          "It becomes zero."
+        ],
+        "correct": 0,
+        "explanation": "The doubling time ln 2/r depends on the rate, not the current population size."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Constant exponential growth cannot continue indefinitely in a finite population. Its usefulness is local and conditional on its assumptions.",
+        "Observed case counts and underlying infections are different quantities. Changing testing or reporting can imitate a change in growth rate."
+      ],
+      "equations": []
+    }
+  ]
+}

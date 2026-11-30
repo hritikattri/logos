@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "la-dot-products",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Dot products: a vector becomes a measurement",
+  "subtitle": "Projection and linear maps meet in the same formula.",
+  "description": "Suppose you want to measure how much of a displacement points along a chosen direction. Project the displacement onto that direction. Forward alignment counts positively; backward alignment counts negatively.",
+  "subject": "Mathematics",
+  "topic": "Linear algebra",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-linear-algebra",
+    "title": "3Blue1Brown · Linear algebra",
+    "position": 9,
+    "total": 16
+  },
+  "tags": [
+    "3Blue1Brown",
+    "linear-algebra",
+    "dot-products"
+  ],
+  "objectives": [
+    "Derive the dot product from signed projection",
+    "Interpret a row vector as a linear measurement"
+  ],
+  "prerequisites": [
+    "la-nonsquare-matrices"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Dot products and duality",
+      "url": "https://www.3blue1brown.com/lessons/dot-products",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Dot products and duality",
+      "url": "https://www.youtube.com/watch?v=LyGKycYT2v0",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "vectors",
+    "matrices"
+  ],
+  "content_file": "lessons/la-dot-products/content.json"
+}

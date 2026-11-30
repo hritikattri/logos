@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "A signal can contain both oscillation and decay. To examine it, weight it by a chosen exponential and add its contributions over time. Varying the weight reveals which kinds of behavior the signal contains.",
+        "The Laplace transform uses a complex probe s=σ+iω. The real part controls how strongly the future is discounted; the imaginary part tests oscillation. Its output is a complex number for each probe.",
+        "The integral may fail to converge. A transform is therefore an expression together with a region where that expression actually represents the integral."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Match the analyzing frequency to the signal frequency. Change the real weight σ. Try a negative enough value that the weighted signal grows, and distinguish a finite-window readout from an infinite transform."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "laplace",
+        "mode": "",
+        "title": "Tune an exponential probe",
+        "instructions": "Match the analyzing frequency to the signal frequency. Change the real weight σ. Try a negative enough value that the weighted signal grows, and distinguish a finite-window readout from an infinite transform.",
+        "caption": "The displayed transform is Simpson quadrature over 0≤t≤12 of a decaying cosine times exp(−st). It is a finite-window approximation, explicitly not proof of infinite-integral convergence.",
+        "controls": [
+          {
+            "key": "sigma",
+            "label": "Real part σ",
+            "min": -0.8,
+            "max": 2,
+            "initial": 0.8,
+            "step": 0.05
+          },
+          {
+            "key": "omega",
+            "label": "Analyzing frequency ω",
+            "min": 0,
+            "max": 4,
+            "initial": 1,
+            "step": 0.05
+          },
+          {
+            "key": "frequency",
+            "label": "Signal frequency",
+            "min": 0.5,
+            "max": 3,
+            "initial": 1,
+            "step": 0.05
+          },
+          {
+            "key": "damping",
+            "label": "Signal decay rate",
+            "min": 0,
+            "max": 1,
+            "initial": 0.3,
+            "step": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "The one-sided transform integrates f(t)e^(−st) from zero to infinity. For f(t)=e^(at), this becomes the integral of exp(−(s−a)t). It converges when Re(s)>Re(a).",
+        "Integrating that exponential yields 1/(s−a). A pole at s=a marks the boundary and records the original exponential mode. This links a time-domain behavior to geometry in the complex s plane."
+      ],
+      "equations": [
+        "F(s)=\\mathcal L\\{f\\}(s)=\\int_0^\\infty f(t)e^{-st}\\,dt",
+        "\\mathcal L\\{e^{at}\\}=\\frac1{s-a},\\qquad\\operatorname{Re}s>\\operatorname{Re}a"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "For f(t)=e^(−2t), choose s=1. The integrand is e^(−3t), whose integral is 1/3. At s=−3 the integrand grows as e^t, so the defining integral diverges.",
+        "The algebraic expression 1/(s+2) still has a value at −3. That analytic continuation must not be mistaken for a convergent integral there."
+      ],
+      "equations": [
+        "F(1)=\\int_0^\\infty e^{-3t}\\,dt=\\frac13,\\qquad\\operatorname{Re}s>-2"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "For f(t)=e^(3t), where does its one-sided Laplace integral converge?",
+        "choices": [
+          "Re(s)>3",
+          "Re(s)<3",
+          "At every s except 3"
+        ],
+        "correct": 0,
+        "explanation": "The weighting leaves exp((3−s)t), which decays at infinity only when Re(s)>3."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "A Laplace transform is not simply a Fourier transform with another label. Its exponential weighting and convergence region matter.",
+        "A finite observation window changes the transform. Resolution, truncation, and convergence must be separated when interpreting a plotted numerical result."
+      ],
+      "equations": []
+    }
+  ]
+}

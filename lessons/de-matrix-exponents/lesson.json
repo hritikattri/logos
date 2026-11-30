@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "de-matrix-exponents",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Matrix exponentials: a continuous transformation",
+  "subtitle": "Tiny linear steps accumulate into a flow.",
+  "description": "For a scalar state, x′=ax has solution x(t)=e^(at)x(0). For a vector state whose components influence each other, the analogous equation is x′=Ax. Its solution uses a matrix exponential.",
+  "subject": "Mathematics",
+  "topic": "Differential equations",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-differential-equations",
+    "title": "3Blue1Brown · Differential equations",
+    "position": 9,
+    "total": 10
+  },
+  "tags": [
+    "3Blue1Brown",
+    "differential-equations",
+    "matrix-exponents"
+  ],
+  "objectives": [
+    "Construct e^(At) from tiny steps and powers",
+    "Solve a coupled linear system"
+  ],
+  "prerequisites": [
+    "la-eigenvalues",
+    "de-eulers-formula-dynamically"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · How (and why) to raise e to the power of a matrix",
+      "url": "https://www.3blue1brown.com/lessons/matrix-exponents",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "How (and why) to raise e to the power of a matrix",
+      "url": "https://www.youtube.com/watch?v=O85OWBJ2ayo",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "matrices",
+    "differential-equations",
+    "complex-numbers"
+  ],
+  "content_file": "lessons/de-matrix-exponents/content.json"
+}

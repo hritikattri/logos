@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "de-differential-equations",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Differential equations: rules for change",
+  "subtitle": "A pendulum becomes a moving point in a space of states.",
+  "description": "A pendulum’s angle does not tell you what it will do next. At the same angle it might be moving left, moving right, or momentarily stopped. To predict its motion, you need angular velocity as well.",
+  "subject": "Mathematics",
+  "topic": "Differential equations",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-differential-equations",
+    "title": "3Blue1Brown · Differential equations",
+    "position": 1,
+    "total": 10
+  },
+  "tags": [
+    "3Blue1Brown",
+    "differential-equations",
+    "differential-equations"
+  ],
+  "objectives": [
+    "Translate a second-order equation into state-space motion",
+    "Explain initial conditions and numerical approximation"
+  ],
+  "prerequisites": [
+    "geometric-derivatives"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Differential equations, a tourist's guide",
+      "url": "https://www.3blue1brown.com/lessons/differential-equations",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Differential equations, a tourist's guide",
+      "url": "https://www.youtube.com/watch?v=p_di4Zn4wz4",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "derivatives",
+    "differential-equations"
+  ],
+  "content_file": "lessons/de-differential-equations/content.json"
+}

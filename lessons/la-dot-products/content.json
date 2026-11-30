@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Suppose you want to measure how much of a displacement points along a chosen direction. Project the displacement onto that direction. Forward alignment counts positively; backward alignment counts negatively.",
+        "The dot product adds one scale factor: multiply the signed projection length by the length of the measuring vector. A unit measuring vector returns the projection length directly.",
+        "This also defines a linear map from the plane to a number. Every row of a matrix performs exactly such a measurement. That connection between a vector and a linear functional is called duality."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Rotate w while holding the input vector fixed. Find zero, positive, and negative dot products. Double the length of w and check that the projection length stays fixed while the dot product doubles."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "dot",
+        "mode": "",
+        "title": "Turn a direction into a measuring device",
+        "instructions": "Rotate w while holding the input vector fixed. Find zero, positive, and negative dot products. Double the length of w and check that the projection length stays fixed while the dot product doubles.",
+        "caption": "The projection is onto the line through the nonzero vector w. Euclidean length and the usual orthonormal coordinate axes are assumed.",
+        "controls": [
+          {
+            "key": "angle",
+            "label": "Direction of w (degrees)",
+            "min": -180,
+            "max": 180,
+            "initial": 45,
+            "step": 5
+          },
+          {
+            "key": "length",
+            "label": "Length of w",
+            "min": 0.5,
+            "max": 3,
+            "initial": 2,
+            "step": 0.1
+          },
+          {
+            "key": "x",
+            "label": "Input x",
+            "min": -4,
+            "max": 4,
+            "initial": 1.5,
+            "step": 0.1
+          },
+          {
+            "key": "y",
+            "label": "Input y",
+            "min": -4,
+            "max": 4,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "For orthonormal coordinates, dotting with (w₁,w₂) is the row map w₁x+w₂y. Its geometric expression is the product of both lengths and the cosine of their angle.",
+        "The projection vector is the scalar projection times a unit vector along w. These are different quantities: the dot product is a scalar, while the projection vector is an arrow."
+      ],
+      "equations": [
+        "\\mathbf w\\cdot\\mathbf v=w_1x+w_2y=\\|\\mathbf w\\|\\|\\mathbf v\\|\\cos\\theta",
+        "\\operatorname{proj}_{\\mathbf w}\\mathbf v=\\frac{\\mathbf w\\cdot\\mathbf v}{\\mathbf w\\cdot\\mathbf w}\\mathbf w"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Take w=(2,0) and v=(3,4). The signed projection length is 3, but the dot product is 6 because w has length 2.",
+        "For u=(0,1), u·v=4. The two coordinate-extraction maps are therefore dot products with the unit basis arrows."
+      ],
+      "equations": [
+        "(2,0)\\cdot(3,4)=6,\\qquad \\operatorname{proj}_{(2,0)}(3,4)=(3,0)"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Two nonzero vectors have dot product zero. What does this mean geometrically?",
+        "choices": [
+          "They are perpendicular.",
+          "They point in the same direction.",
+          "They must have equal lengths."
+        ],
+        "correct": 0,
+        "explanation": "The length factors are nonzero, so cos θ=0. Their angle is 90°."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "In a non-orthonormal basis, simply multiplying matching coordinate entries does not generally give the Euclidean dot product. The basis geometry must be included.",
+        "Not every vector space comes with a preferred inner product. Duality is more general than this particularly convenient Euclidean identification."
+      ],
+      "equations": []
+    }
+  ]
+}

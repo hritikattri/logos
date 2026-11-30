@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Suppose a seller has ten positive reviews out of ten. Another has many more reviews with a few negatives. To compare evidence, begin with a model of how reviews arise from an unknown success probability.",
+        "Assume each experience is an independent success or failure with the same probability p. The binomial distribution describes how many successes appear in a fixed number of trials.",
+        "There are two questions to keep distinct: how likely is a particular count for a given p, and what should we believe about p after observing that count? The second question needs Bayesian inference and a prior."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Choose n and p, then inspect the probability of a selected success count k. Compare distributions with the same p but different n. If k exceeds n, explain the zero probability."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "distribution",
+        "mode": "binomial",
+        "title": "Move from a success rate to a count distribution",
+        "instructions": "Choose n and p, then inspect the probability of a selected success count k. Compare distributions with the same p but different n. If k exceeds n, explain the zero probability.",
+        "caption": "The exact binomial mass assumes independent identically distributed Bernoulli trials. Real reviews can be biased, correlated, or selectively reported.",
+        "controls": [
+          {
+            "key": "trials",
+            "label": "Number of trials n",
+            "min": 2,
+            "max": 100,
+            "initial": 12,
+            "step": 1
+          },
+          {
+            "key": "probability",
+            "label": "Success probability p",
+            "min": 0.05,
+            "max": 0.95,
+            "initial": 0.4,
+            "step": 0.05
+          },
+          {
+            "key": "successes",
+            "label": "Selected successes k",
+            "min": 0,
+            "max": 100,
+            "initial": 5,
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "One specific sequence with k successes and n−k failures has probability p^k(1−p)^(n−k). The number of distinct orderings of those outcomes is the binomial coefficient n choose k.",
+        "Multiplying gives the probability of the count. Holding the observed k and n fixed while varying p instead gives a likelihood curve; that curve becomes a posterior density only after multiplying by a prior and normalizing."
+      ],
+      "equations": [
+        "P(K=k\\mid p)=\\binom nk p^k(1-p)^{n-k}",
+        "\\binom nk=\\frac{n!}{k!(n-k)!}"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "For four independent trials with p=1/2, exactly three successes can occur in four positions for the failure. Each sequence has probability 1/16, so the count probability is 4/16=1/4.",
+        "Ten successes out of ten has likelihood p¹⁰. It is largest at p=1, but does not logically establish that the unknown success probability equals 1."
+      ],
+      "equations": [
+        "P(K=3\\mid n=4,p=1/2)=4(1/2)^4=1/4"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "After observing ten successes, does the maximum-likelihood estimate p=1 imply the next trial is certain to succeed?",
+        "choices": [
+          "No; an estimate from finite data is not certainty.",
+          "Yes; ten successes prove p=1.",
+          "Only if the trials were independent."
+        ],
+        "correct": 0,
+        "explanation": "The likelihood is maximized at 1, but other p values also make the data possible. A predictive probability requires a specified inferential model."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "A fixed n and a constant p are part of the model. Stopping only after a selected pattern or combining dissimilar populations changes the inference problem.",
+        "The next density lesson explains how a continuous range of possible p values can carry probability through area, even when each exact value has probability zero."
+      ],
+      "equations": []
+    }
+  ]
+}

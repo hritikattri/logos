@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "la-nonsquare-matrices",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Nonsquare matrices: moving between dimensions",
+  "subtitle": "Rows tell the output size; columns tell the input size.",
+  "description": "A matrix need not map a space back to itself. It can take two input coordinates and return three output coordinates, embedding a plane in 3D.",
+  "subject": "Mathematics",
+  "topic": "Linear algebra",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-linear-algebra",
+    "title": "3Blue1Brown · Linear algebra",
+    "position": 8,
+    "total": 16
+  },
+  "tags": [
+    "3Blue1Brown",
+    "linear-algebra",
+    "nonsquare-matrices"
+  ],
+  "objectives": [
+    "Read matrix shape as input/output dimensions",
+    "Distinguish image dimension from output coordinate count"
+  ],
+  "prerequisites": [
+    "la-inverse-matrices"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Nonsquare matrices as transformations between dimensions",
+      "url": "https://www.3blue1brown.com/lessons/nonsquare-matrices",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Nonsquare matrices as transformations between dimensions",
+      "url": "https://www.youtube.com/watch?v=v8VSDg_WQlA",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "matrices",
+    "vectors"
+  ],
+  "content_file": "lessons/la-nonsquare-matrices/content.json"
+}

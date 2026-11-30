@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "The curve exp(−x²) has a finite area, but its antiderivative is not an elementary function. Trying to integrate it directly hides a useful change of viewpoint.",
+        "Call the whole-line area I. Squaring it turns a one-dimensional problem into the volume under exp(−x²−y²). That surface depends only on distance from the origin, so circles become the natural slices.",
+        "This is where π enters. It comes from the circumference of radial rings in the two-dimensional calculation, not from an arbitrary decoration attached to the normal distribution."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Increase the cutoff radius. Compare the shaded one-dimensional area with √π, and compare the disk integral with π. Explain why neither finite region has already captured the entire infinite surface."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "distribution",
+        "mode": "gaussian-integral",
+        "title": "Compare finite cutoffs with the whole area",
+        "instructions": "Increase the cutoff radius. Compare the shaded one-dimensional area with √π, and compare the disk integral with π. Explain why neither finite region has already captured the entire infinite surface.",
+        "caption": "The 1D area uses Simpson quadrature. The disk readout is the analytic integral π(1−exp(−R²)). A disk cutoff and the square arising from a truncated product integral are different finite regions.",
+        "controls": [
+          {
+            "key": "radius",
+            "label": "Cutoff radius R",
+            "min": 0.1,
+            "max": 4,
+            "initial": 2,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Since the integrand is positive and integrable, the product integral can be viewed as a double integral. In polar coordinates x²+y²=r² and the area element is r dr dθ.",
+        "Integrating the angle gives 2π. The radial integral is 1/2 after the substitution u=r², so I²=π. Since I is positive, I=√π."
+      ],
+      "equations": [
+        "I^2=\\iint_{\\mathbb R^2}e^{-(x^2+y^2)}\\,dx\\,dy=\\int_0^{2\\pi}\\int_0^\\infty e^{-r^2}r\\,dr\\,d\\theta=\\pi",
+        "\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx=\\sqrt\\pi"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "To normalize exp(−x²/2), set u=x/√2. The width scale contributes √2, making the area √(2π). Dividing by that area creates the standard normal density.",
+        "For standard deviation σ, stretching the x axis multiplies the area by σ, requiring the familiar coefficient 1/(σ√(2π))."
+      ],
+      "equations": [
+        "\\int_{-\\infty}^{\\infty}e^{-x^2/2}\\,dx=\\sqrt{2\\pi},\\qquad f(x)=\\frac1{\\sigma\\sqrt{2\\pi}}e^{-(x-\\mu)^2/(2\\sigma^2)}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "What factor must accompany dr dθ when integrating area in polar coordinates?",
+        "choices": [
+          "r",
+          "r²",
+          "1/r"
+        ],
+        "correct": 0,
+        "explanation": "A thin ring sector has arc length r dθ and thickness dr, giving area r dr dθ."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "The integral explains normalization. A separate argument connects normal distributions to sums, independence, and rotational symmetry.",
+        "A radial joint density with independent Cartesian coordinates strongly constrains their shape. The source develops this deeper explanation; the next convolution lesson connects it to adding random variables."
+      ],
+      "equations": []
+    }
+  ]
+}

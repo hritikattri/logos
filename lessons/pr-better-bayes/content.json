@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "A test can correctly detect most affected people and still produce a positive result that is often false. Natural-frequency counts reveal why: a small false-positive fraction applied to a large unaffected population can dominate.",
+        "The usual posterior formula expresses the answer as a fraction. Odds offer another representation: compare the probability of the condition directly with the probability of its absence.",
+        "In odds form, evidence updates by a simple multiplication. The multiplier is the Bayes factor: how much more likely this result is under the condition than under its alternative."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Vary the prior and false-positive rate. Read the Bayes factor, then explain how it multiplies the prior odds. Use the counts to check the result without relying on a memorized formula."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "bayes",
+        "mode": "",
+        "title": "Trade probabilities for odds",
+        "instructions": "Vary the prior and false-positive rate. Read the Bayes factor, then explain how it multiplies the prior odds. Use the counts to check the result without relying on a memorized formula.",
+        "caption": "This is a hypothetical test model. Repeated-test calculations require conditional independence or an explicit joint model; the sliders describe one test only.",
+        "controls": [
+          {
+            "key": "prior",
+            "label": "Prior probability",
+            "min": 0.001,
+            "max": 0.5,
+            "initial": 0.01,
+            "step": 0.001
+          },
+          {
+            "key": "sensitivity",
+            "label": "True-positive rate",
+            "min": 0.1,
+            "max": 1,
+            "initial": 0.99,
+            "step": 0.01
+          },
+          {
+            "key": "false-positive",
+            "label": "False-positive rate",
+            "min": 0.001,
+            "max": 0.3,
+            "initial": 0.05,
+            "step": 0.001
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Prior odds are P(H)/P(not H). Divide Bayes’ theorem for H by the corresponding theorem for not-H. The evidence probability cancels.",
+        "For a positive test, the Bayes factor is sensitivity divided by false-positive rate. Convert updated odds o back to probability using o/(1+o). A negative test uses a different likelihood ratio."
+      ],
+      "equations": [
+        "\\frac{P(H\\mid E)}{P(\\neg H\\mid E)}=\\frac{P(H)}{P(\\neg H)}\\,\\frac{P(E\\mid H)}{P(E\\mid\\neg H)}",
+        "o_{\\rm post}=o_{\\rm prior}\\,B,\\qquad p_{\\rm post}=\\frac{o_{\\rm post}}{1+o_{\\rm post}}"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Suppose the prior is 1%, so the odds are 1:99. A 90% true-positive rate and 10% false-positive rate give a Bayes factor of 9.",
+        "The posterior odds become 9:99, or 1:11. Turning those odds into a probability gives 1/12≈8.33%, not 9% and not 90%."
+      ],
+      "equations": [
+        "\\frac1{99}\\times9=\\frac1{11},\\qquad p=\\frac{1/11}{1+1/11}=\\frac1{12}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Prior odds are 1:4 and the Bayes factor is 8. What is the posterior probability?",
+        "choices": [
+          "2/3",
+          "2",
+          "8/5"
+        ],
+        "correct": 0,
+        "explanation": "Updated odds are (1/4)·8=2, meaning 2:1. The corresponding probability is 2/(2+1)=2/3."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "A test’s sensitivity is P(positive|condition), while predictive value is P(condition|positive). Reversing the conditioning changes the question.",
+        "Odds can exceed 1; probabilities cannot. The representation changes the arithmetic, not the underlying evidence."
+      ],
+      "equations": []
+    }
+  ]
+}

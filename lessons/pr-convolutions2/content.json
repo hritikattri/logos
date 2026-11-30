@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "To find the chance that two dice sum to 7, do not add the chances of rolling each face. List the pairs: (1,6), (2,5), and so on. Each pair contributes to the same total.",
+        "For independent variables, multiply the probability of the two components in a pair. Then add those products over every pair with the required sum. This operation is convolution.",
+        "A table of all pairs reveals diagonal slices: x+y=s. A second view flips and shifts one distribution until matching positions correspond to that same total. Both pictures express one calculation."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Change the target sum and read the contributing pairs. Compare the edge sums with the middle sums. Change the number of faces and reconstruct the triangular shape from pair counts."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "convolution",
+        "mode": "",
+        "title": "Move across constant-sum diagonals",
+        "instructions": "Change the target sum and read the contributing pairs. Compare the edge sums with the middle sums. Change the number of faces and reconstruct the triangular shape from pair counts.",
+        "caption": "The model uses two independent fair dice with the selected number of faces. It calculates exact discrete probabilities; the displayed vertical bars represent masses, not a continuous density.",
+        "controls": [
+          {
+            "key": "sum",
+            "label": "Target sum",
+            "min": 2,
+            "max": 16,
+            "initial": 7,
+            "step": 1
+          },
+          {
+            "key": "sides",
+            "label": "Faces per die",
+            "min": 2,
+            "max": 8,
+            "initial": 6,
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "For a discrete sum S=X+Y, condition on the value k of X. The matching Y value must be s−k. Under independence, that pair has probability P(X=k)P(Y=s−k).",
+        "For independent continuous variables, the sum over pairs becomes an integral of density products. Without independence, the full joint distribution is needed."
+      ],
+      "equations": [
+        "P(X+Y=s)=\\sum_k P(X=k)P(Y=s-k)",
+        "f_{X+Y}(s)=\\int_{-\\infty}^{\\infty}f_X(x)f_Y(s-x)\\,dx"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Two fair six-sided dice have 36 equally likely ordered pairs. Six pairs sum to 7, so the probability is 6/36=1/6. Only one pair sums to 2, so its probability is 1/36.",
+        "If instead Y is forced to equal X, the sum can only be even. The individual die distributions look unchanged, but independence has disappeared and so has the triangular sum law."
+      ],
+      "equations": [
+        "P(X+Y=7)=\\sum_{k=1}^6\\frac16\\frac16=\\frac16"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Why is independence needed to convolve the two marginal distributions directly?",
+        "choices": [
+          "It lets each joint pair probability factor into a product.",
+          "It makes every sum equally likely.",
+          "It makes all outcomes continuous."
+        ],
+        "correct": 0,
+        "explanation": "Without independence, knowing the marginals is insufficient to compute P(X=k,Y=s−k)."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Convolution adds random variables; a pointwise sum of density curves generally describes a different object and may not even be normalized.",
+        "For continuous variables, each exact pair has probability zero. The integral uses probability densities and infinitesimal area, rather than counting positive-probability points."
+      ],
+      "equations": []
+    }
+  ]
+}

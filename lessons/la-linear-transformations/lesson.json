@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "la-linear-transformations",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Matrices move an entire space",
+  "subtitle": "Follow the basis arrows and every other point follows.",
+  "description": "A transformation takes an input vector and returns an output vector. Think of moving every point of graph paper at once. A linear transformation preserves vector addition and scalar multiplication.",
+  "subject": "Mathematics",
+  "topic": "Linear algebra",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-linear-algebra",
+    "title": "3Blue1Brown · Linear algebra",
+    "position": 3,
+    "total": 16
+  },
+  "tags": [
+    "3Blue1Brown",
+    "linear-algebra",
+    "linear-transformations"
+  ],
+  "objectives": [
+    "Derive matrix-vector multiplication from basis images",
+    "Recognize linearity and distinguish a translation"
+  ],
+  "prerequisites": [
+    "la-span"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Linear transformations and matrices",
+      "url": "https://www.3blue1brown.com/lessons/linear-transformations",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Linear transformations and matrices",
+      "url": "https://www.youtube.com/watch?v=kYB8IZa5AuE",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "matrices",
+    "vectors"
+  ],
+  "content_file": "lessons/la-linear-transformations/content.json"
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "id": "markov-chains-prediction",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Markov chains: prediction with a carefully chosen state",
+  "subtitle": "From a mistaken argument about free will to random walks, search, and language.",
+  "description": "The video begins with a dispute between Andrei Markov and Pavel Nekrasov. A law of large numbers says that under suitable assumptions, averages settle near an expected value. Nekrasov tried to infer independence—and then free will—from regularity in social statistics.",
+  "subject": "Mathematics",
+  "topic": "Probability and computation",
+  "collection": "research",
+  "format": "video",
+  "tags": [
+    "Veritasium",
+    "video article",
+    "probability and computation"
+  ],
+  "objectives": [
+    "Build and iterate a transition model",
+    "Separate dependence, stationarity, convergence, and prediction"
+  ],
+  "prerequisites": [
+    "pr-bayes-theorem",
+    "la-matrix-multiplication"
+  ],
+  "preparation": [
+    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+  ],
+  "outline": [
+    {
+      "id": "feud",
+      "title": "A mathematical result cannot be read backward for free"
+    },
+    {
+      "id": "state",
+      "title": "A state summarizes what the next step needs"
+    },
+    {
+      "id": "experiment",
+      "title": "Turn local transitions into a population forecast"
+    },
+    {
+      "id": "stationary",
+      "title": "Stationarity balances probability flow"
+    },
+    {
+      "id": "monte-carlo",
+      "title": "Monte Carlo: simulate a distribution, then estimate a quantity"
+    },
+    {
+      "id": "pagerank",
+      "title": "PageRank: importance becomes a long-run visit frequency"
+    },
+    {
+      "id": "language",
+      "title": "Language prediction and the limits of the analogy"
+    },
+    {
+      "id": "worked",
+      "title": "Calculate a forecast and a stationary fraction"
+    },
+    {
+      "id": "check",
+      "title": "Memoryless does not mean independent"
+    }
+  ],
+  "suggested_minutes": 50,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "Veritasium · The Strange Math That Predicts (Almost) Anything",
+      "url": "https://www.youtube.com/watch?v=KZeIEiBrT_w",
+      "note": "Primary teaching source. This is an original, expanded Logos article with worked examples and models; follow the linked video for its original demonstrations."
+    },
+    {
+      "id": "publisher",
+      "title": "Veritasium · publisher notes and references",
+      "url": "https://www.veritasium.com/videos/2025/12/25/the-strange-math-that-predicts-almost-anything",
+      "note": "The creator’s accompanying description, acknowledgments, and bibliography."
+    },
+    {
+      "id": "transcript",
+      "title": "Transcript access · The Strange Math That Predicts (Almost) Anything",
+      "url": "https://www.usetranscribe.io/yt/KZeIEiBrT_w/strange-math-predicts",
+      "note": "A third-party rendering of the source video’s speech, used for navigation and analysis. Automated captions can mishear names and equations. The original video remains the primary source."
+    }
+  ],
+  "concepts": [
+    "probability",
+    "matrices",
+    "evidence"
+  ],
+  "claims": [
+    {
+      "id": "dependence",
+      "text": "Dependent chains can exhibit stable long-run averages under suitable conditions.",
+      "kind": "established",
+      "part": "feud",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Markov’s counterexample using vowels and consonants",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "The relevant ergodic or law-of-large-numbers conditions hold"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "stationary",
+      "text": "A stationary distribution need not attract every initial distribution.",
+      "kind": "model",
+      "part": "stationary",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Transition probabilities and long-run proportions",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Time-homogeneous finite-state chain"
+      ],
+      "corrections": [
+        "The periodic alternating chain is a counterexample to unconditional convergence."
+      ]
+    },
+    {
+      "id": "memory",
+      "text": "Feedback does not by itself rule out a Markov representation.",
+      "kind": "model",
+      "part": "language",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "27:10 · memorylessness and the discussion of feedback",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "The state may need additional variables and a changing transition rule"
+      ],
+      "corrections": [
+        "A small fixed transition table can be inadequate even when a richer Markov model is possible."
+      ]
+    }
+  ],
+  "content_file": "lessons/markov-chains-prediction/content.json"
+}

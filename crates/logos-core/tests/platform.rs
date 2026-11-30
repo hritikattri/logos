@@ -27,6 +27,85 @@ fn draft(revision: u64, note: &str) -> SaveProgress {
         notes: note.into(),
     }
 }
+
+fn lab_document() -> serde_json::Value {
+    json!({"schema_version":1,"sections":[{"id":"explore","title":"A flow","paragraphs":["Inspect a complex rotation."],"equations":[],"lab":{"kind":"flow","mode":"rotation","title":"Rotate","instructions":"Change time.","caption":"An analytic solution.","controls":[{"key":"time","label":"Time","min":0,"max":8,"initial":3,"step":0.1}]}}]})
+}
+#[test]
+fn data_labs_reject_unsupported_controls_and_unbounded_computation() {
+    use logos_core::content::Document;
+    let value = lab_document();
+    serde_json::from_value::<Document>(value.clone())
+        .unwrap()
+        .validate()
+        .unwrap();
+    for (field, bad) in [
+        ("max", json!(1000000)),
+        ("step", json!(0)),
+        ("key", json!("unimplemented-control")),
+    ] {
+        let mut invalid = value.clone();
+        invalid["sections"][0]["lab"]["controls"][0][field] = bad;
+        assert!(
+            serde_json::from_value::<Document>(invalid)
+                .unwrap()
+                .validate()
+                .is_err()
+        );
+    }
+}
+#[test]
+fn new_labs_require_api_two_and_legacy_packs_remain_supported() {
+    let (_temp, ws) = workspace();
+    authoring::create(
+        &ws,
+        "a-flow",
+        "A flow",
+        "Mathematics",
+        "Differential equations",
+        false,
+    )
+    .unwrap();
+    std::fs::write(
+        ws.lessons.join("a-flow/content.json"),
+        serde_json::to_vec(&lab_document()).unwrap(),
+    )
+    .unwrap();
+    let pack = packs::build(&ws, "flows", "Flows", 1, &["a-flow".into()]).unwrap();
+    assert_eq!(pack.content_api, 2);
+    assert!(packs::supports_content_api(1));
+    assert!(packs::supports_content_api(2));
+    assert!(!packs::supports_content_api(3));
+    let (_target_temp, target) = workspace();
+    let mut mislabeled = pack.clone();
+    mislabeled.content_api = 1;
+    assert!(packs::install(&target, mislabeled, false).is_err());
+    packs::install(&target, pack, false).unwrap();
+    assert!(
+        Catalog::load(&target).unwrap().documents["a-flow"].sections[0]
+            .lab
+            .is_some()
+    );
+}
+#[test]
+fn course_position_must_be_within_the_declared_series() {
+    let (_temp, ws) = workspace();
+    authoring::create(
+        &ws,
+        "a-course",
+        "A course",
+        "Mathematics",
+        "Linear algebra",
+        false,
+    )
+    .unwrap();
+    let path = ws.lessons.join("a-course/lesson.json");
+    let mut manifest: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    manifest["series"] = json!({"id":"a-series","title":"A series","position":0,"total":16});
+    std::fs::write(&path, serde_json::to_vec(&manifest).unwrap()).unwrap();
+    assert!(Catalog::load(&ws).is_err());
+}
 #[test]
 fn scaffolding_produces_valid_immediately_loadable_packages_and_never_overwrites() {
     let (_temp, ws) = workspace();

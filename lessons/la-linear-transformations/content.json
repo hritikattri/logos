@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "A transformation takes an input vector and returns an output vector. Think of moving every point of graph paper at once. A linear transformation preserves vector addition and scalar multiplication.",
+        "That preservation is powerful: once you know where the unit arrows go, you know where every vector goes. You can decompose a vector into its unit-arrow pieces, transform the pieces, and add them again.",
+        "A matrix records those destination arrows as columns. The grid of numbers becomes a compact description of a global action on space. The experiment lets you change that action directly."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Change one matrix column at a time. Predict where (1,0), (0,1), and (1,1) will land before looking at the output. Find a shear that preserves area but changes angles."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "linear",
+        "mode": "",
+        "title": "Move the basis; watch the grid follow",
+        "instructions": "Change one matrix column at a time. Predict where (1,0), (0,1), and (1,1) will land before looking at the output. Find a shear that preserves area but changes angles.",
+        "caption": "These are linear maps fixing the origin. A general translation is affine and is not represented by a 2×2 matrix acting on these coordinates alone.",
+        "controls": [
+          {
+            "key": "a",
+            "label": "First column · x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "c",
+            "label": "First column · y",
+            "min": -3,
+            "max": 3,
+            "initial": 0,
+            "step": 0.1
+          },
+          {
+            "key": "b",
+            "label": "Second column · x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "d",
+            "label": "Second column · y",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "x",
+            "label": "Input x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "y",
+            "label": "Input y",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Suppose e₁ lands at (a,c) and e₂ lands at (b,d). Since (x,y)=x e₁+y e₂, linearity forces its image to be x(a,c)+y(b,d). Expanding the two components produces matrix-vector multiplication.",
+        "The first column is therefore the image of the first basis vector, not a recipe for a separate row operation. Rows and columns are two views of the same computation."
+      ],
+      "equations": [
+        "A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix},\\qquad A\\begin{pmatrix}x\\\\y\\end{pmatrix}=x\\begin{pmatrix}a\\\\c\\end{pmatrix}+y\\begin{pmatrix}b\\\\d\\end{pmatrix}"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Let the first unit arrow land at (2,0), and the second at (1,1). For the input (3,2), take three copies of the first destination and two of the second. The result is (8,2).",
+        "Notice that this one rule also specifies the destinations of all intermediate points. You do not need a separate formula for each arrow."
+      ],
+      "equations": [
+        "\\begin{pmatrix}2&1\\\\0&1\\end{pmatrix}\\begin{pmatrix}3\\\\2\\end{pmatrix}=\\begin{pmatrix}8\\\\2\\end{pmatrix}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "A matrix has columns (2,1) and (−1,3). Where does (1,1) land?",
+        "choices": [
+          "(1,4)",
+          "(2,3)",
+          "(3,2)"
+        ],
+        "correct": 0,
+        "explanation": "The input (1,1) asks for one copy of each column: (2,1)+(−1,3)=(1,4)."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Straight, evenly spaced grid lines and a fixed origin are useful visual clues. The actual definition is preservation of sums and scalar multiples.",
+        "A deformation can preserve straight lines without being linear: translating the plane moves the origin. Test the algebraic properties when the picture is ambiguous."
+      ],
+      "equations": []
+    }
+  ]
+}

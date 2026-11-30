@@ -27,6 +27,9 @@ export function LessonPage({ catalog }: { catalog: Catalog }) {
       lesson={lesson}
       concepts={catalog.concepts ?? []}
       prerequisites={catalog.lessons.filter((l) => lesson.prerequisites.includes(l.id))}
+      course={
+        lesson.series ? catalog.lessons.filter((l) => l.series?.id === lesson.series?.id) : []
+      }
     />
   );
 }
@@ -34,10 +37,12 @@ function LessonWorkspace({
   lesson,
   prerequisites,
   concepts,
+  course,
 }: {
   lesson: Lesson;
   prerequisites: Lesson[];
   concepts: Concept[];
+  course: Lesson[];
 }) {
   const session = sessionFor(lesson);
   const saved = useSyncExternalStore(session.subscribe, session.getSnapshot);
@@ -127,6 +132,11 @@ function LessonWorkspace({
           {lesson.title}
           <span className="title-period">.</span>
         </h1>
+        {lesson.series && (
+          <p className="series-position">
+            {lesson.series.title} · Lesson {lesson.series.position} of {lesson.series.total}
+          </p>
+        )}
         <p>{lesson.subtitle}</p>
         <details className="preparation">
           <summary>Before you begin</summary>
@@ -232,6 +242,21 @@ function LessonWorkspace({
             </ErrorBoundary>
           </div>
         </Suspense>
+      )}
+      {lesson.series && (
+        <nav className="course-steps" aria-label="Continue this course">
+          {[-1, 1].map((direction) => {
+            const adjacent = course.find(
+              (l) => l.series?.position === lesson.series!.position + direction,
+            );
+            return adjacent ? (
+              <Link key={direction} to={`/lesson/${adjacent.id}`}>
+                <span>{direction < 0 ? 'Previous lesson' : 'Next lesson'}</span>
+                <strong>{adjacent.title}</strong>
+              </Link>
+            ) : null;
+          })}
+        </nav>
       )}
       <Evidence lesson={lesson} />
       {lesson.sources.length > 0 && (

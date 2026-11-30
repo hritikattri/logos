@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "falling",
+      "title": "Can you watch someone cross a horizon?",
+      "paragraphs": [
+        "Imagine an astronaut falling toward a black hole while sending a light pulse every second. Far away, you receive the pulses increasingly slowly and redshifted. The astronaut’s own clock continues to tick normally along their fall.",
+        "This is the opening puzzle of the video. A distant coordinate description appears to freeze the astronaut at the horizon, while the astronaut can cross it in finite proper time. Proper time means the time measured by a clock traveling with the object.",
+        "The fading image is not a permanently visible museum of everything that fell in. Signals become redder, fainter, and more delayed; a realistic finite signal can cease to be detectable. We need to distinguish what a distant observer receives from what happens along the falling worldline."
+      ],
+      "equations": []
+    },
+    {
+      "id": "geometry",
+      "title": "Gravity changes the geometry of possible motion",
+      "paragraphs": [
+        "Newton describes gravity as a force between masses. General relativity describes a spacetime geometry related to matter and energy. Free-falling objects follow locally straight paths in that geometry, called geodesics.",
+        "To reason about causality, draw one space direction horizontally and time vertically. A flash of light defines the boundary between events you could influence and events you cannot. These boundaries are light cones. The paths of massive objects remain inside their future cones.",
+        "A coordinate map is a labeling system for events. Like a map of Earth, it can have misleading distortions or a failure at a location where the physical surface is regular. A divergent coordinate coefficient must therefore be investigated, rather than immediately treated as a physical catastrophe."
+      ],
+      "equations": [
+        "ds^2=-c^2dt^2+dx^2\\quad\\text{(flat spacetime in one spatial dimension)}"
+      ]
+    },
+    {
+      "id": "schwarzschild",
+      "title": "A spherical solution and two very different singularities",
+      "paragraphs": [
+        "Schwarzschild found the exterior geometry of an ideal spherical, nonrotating mass. Its horizon radius is rₛ=2GM/c². In Schwarzschild coordinates a coefficient diverges at that radius.",
+        "Coordinates that cross the horizon smoothly remove that divergence. For a sufficiently large black hole, the horizon need not involve extreme local tidal effects. The central singularity at r=0 is different: curvature invariants diverge in this classical solution.",
+        "The history in the video matters because intuition initially resisted the possibility of collapse. Electron degeneracy can support white dwarfs only within a mass range; neutron pressure also has limits. Those support mechanisms do not establish that every collapsing star must stop outside its horizon."
+      ],
+      "equations": [
+        "r_s=\\frac{2GM}{c^2}",
+        "ds^2=-\\left(1-\\frac{r_s}{r}\\right)c^2dt^2+\\left(1-\\frac{r_s}{r}\\right)^{-1}dr^2+r^2d\\Omega^2"
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "A horizon is a causal boundary",
+      "paragraphs": [
+        "A useful horizon-crossing coordinate system describes space as flowing inward. Outgoing light still moves locally at c, but its radial coordinate speed can decrease to zero at the horizon and become negative inside.",
+        "Move the selected radius across r/rₛ=1. Explain the sign change without saying that light locally slows below c. A coordinate speed and a speed measured by a nearby freely falling observer answer different questions."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "horizon",
+        "mode": "",
+        "title": "Follow outward light across the horizon",
+        "instructions": "Move the radius from outside to inside the marked horizon. Then change the mass and compare the normalized geometry with the horizon size in kilometers.",
+        "caption": "The exact radial null speed shown is for ingoing Painlevé–Gullstrand coordinates of an ideal Schwarzschild black hole. Rotation, charge, accretion, and quantum effects are absent.",
+        "controls": [
+          {
+            "key": "radius",
+            "label": "Radius r / rₛ",
+            "min": 0.2,
+            "max": 5,
+            "initial": 2,
+            "step": 0.05
+          },
+          {
+            "key": "mass",
+            "label": "Mass in solar masses",
+            "min": 1,
+            "max": 30,
+            "initial": 10,
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "extensions",
+      "title": "Why the complete mathematical map contains more regions",
+      "paragraphs": [
+        "Kruskal–Szekeres coordinates extend the eternal Schwarzschild solution across its coordinate horizon. A Penrose diagram additionally compresses infinite distances and times while retaining the light-cone structure.",
+        "The maximal eternal solution contains an exterior region like ours, a black-hole interior, a second exterior, and a white-hole region. A white hole is the time-reversed causal behavior: future-directed paths can emerge from its interior but cannot enter it from outside.",
+        "These regions belong to a particular complete mathematical solution. A black hole formed by a collapsing star has a different global history; it does not automatically include the eternal solution’s second exterior and past white hole. Solving the equations is only part of choosing a physical model."
+      ],
+      "equations": []
+    },
+    {
+      "id": "bridges",
+      "title": "A bridge on a spatial slice is not a usable route",
+      "paragraphs": [
+        "The Einstein–Rosen bridge connects the two exteriors on certain spatial slices of the eternal geometry. A tempting picture suggests a tunnel you could cross. But a connected spatial picture does not guarantee a future-directed timelike or lightlike path.",
+        "Following the causal diagram shows that the Schwarzschild bridge is not traversable from one exterior to the other. Inside the black-hole region, the future leads toward the singularity, not out into the second exterior.",
+        "The video then explores ideal rotating, or Kerr, extensions. Their extra horizons and mathematical regions are more elaborate, but inner-horizon instability makes the naive travel interpretation physically precarious. A vacuum exact solution can be unstable to small realistic disturbances."
+      ],
+      "equations": []
+    },
+    {
+      "id": "worked",
+      "title": "Put a scale on the horizon",
+      "paragraphs": [
+        "For one solar mass, rₛ is approximately 2.95 km. For ten solar masses it is about 29.5 km. Doubling the mass doubles the radius; this simple scaling does not require solving the full field equations again.",
+        "At r=2rₛ, a clock held static ticks at √(1−1/2)=1/√2 times the rate of a static clock far away. This is a comparison between specified static observers, not the complete observed pulse pattern of a falling astronaut. At or inside the horizon there is no static observer of this type."
+      ],
+      "equations": [
+        "r_s(10M_\\odot)\\approx29.5\\text{ km},\\qquad \\frac{d\\tau}{dt}=\\sqrt{1-\\frac{r_s}{r}}\\quad(r>r_s)"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Separate a coordinate failure from a physical claim",
+      "paragraphs": [
+        "Before using an evocative diagram as evidence for a new universe, identify the assumptions of the solution and whether the path you want is causally permitted."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "What does the maximal eternal Schwarzschild solution establish about white holes?",
+        "choices": [
+          "They occur as regions of that ideal mathematical extension.",
+          "They have been observed in collapsing stars.",
+          "Every astrophysical black hole contains a traversable exit."
+        ],
+        "correct": 0,
+        "explanation": "The extension contains a white-hole region. That does not establish its formation or observation in our universe."
+      }
+    },
+    {
+      "id": "status",
+      "title": "What is established, and what remains speculative",
+      "paragraphs": [
+        "Black holes are supported by observations including orbital dynamics, gravitational waves, and horizon-scale imaging. These observations do not establish white holes, traversable wormholes, or access to another universe.",
+        "The video ends by weighing reasons for skepticism: eternal idealizations, instability, and the conditions needed for traversability. Exotic stress-energy constructions and quantum-gravity proposals are questions for further research, not consequences demonstrated by our slider.",
+        "The transferable skill is to read a spacetime diagram as a map of possible causal paths, while checking the model’s global history. The word “solution” is the beginning of the interpretation, not its completion."
+      ],
+      "equations": []
+    }
+  ]
+}

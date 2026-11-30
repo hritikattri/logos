@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "A forced oscillator combines inertia, damping, restoring force, and an external input. Direct time-domain calculations can become cumbersome when the input switches on or changes shape.",
+        "The Laplace transform turns differentiation into multiplication by s plus terms containing the initial state. A differential equation becomes an algebraic equation for the transformed response.",
+        "The denominator’s roots are poles. Their positions encode decaying, growing, or oscillating modes. The numerator and initial conditions decide how strongly those modes appear."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Vary the signal decay and frequency. Match the probing frequency, then change σ. Relate the damping and oscillation to the pair of poles at −damping ± i·frequency."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "laplace",
+        "mode": "",
+        "title": "Probe a damped oscillation",
+        "instructions": "Vary the signal decay and frequency. Match the probing frequency, then change σ. Relate the damping and oscillation to the pair of poles at −damping ± i·frequency.",
+        "caption": "The lab analyzes a specified damped cosine, rather than numerically solving a forced oscillator. It shows the modes a pole calculation predicts, using a finite transform window.",
+        "controls": [
+          {
+            "key": "sigma",
+            "label": "Real part σ",
+            "min": -0.8,
+            "max": 2,
+            "initial": 0.8,
+            "step": 0.05
+          },
+          {
+            "key": "omega",
+            "label": "Analyzing frequency ω",
+            "min": 0,
+            "max": 4,
+            "initial": 1,
+            "step": 0.05
+          },
+          {
+            "key": "frequency",
+            "label": "Signal frequency",
+            "min": 0.5,
+            "max": 3,
+            "initial": 1,
+            "step": 0.05
+          },
+          {
+            "key": "damping",
+            "label": "Signal decay rate",
+            "min": 0,
+            "max": 1,
+            "initial": 0.3,
+            "step": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Integration by parts gives L{f′}=sF−f(0). Applying it twice gives the second-derivative rule, including both initial position and velocity.",
+        "For x″+2γx′+ω₀²x=u(t), collect X(s) terms. With zero initial data, the transfer function is 1/(s²+2γs+ω₀²). Its poles are −γ±√(γ²−ω₀²)."
+      ],
+      "equations": [
+        "\\mathcal L\\{x^{\\prime\\prime}\\}=s^2X(s)-sx(0)-x^{\\prime}(0)",
+        "X(s)=\\frac{U(s)+(s+2\\gamma)x(0)+x^{\\prime}(0)}{s^2+2\\gamma s+\\omega_0^2}"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Solve x″+2x′+2x=0 with x(0)=1 and x′(0)=0. Transforming gives X(s)=(s+2)/(s²+2s+2). Rewrite the denominator as (s+1)²+1.",
+        "Split the numerator into (s+1)+1. The inverse transform is e^(−t)(cos t+sin t). Differentiate at t=0 to check the zero initial velocity."
+      ],
+      "equations": [
+        "X(s)=\\frac{s+1}{(s+1)^2+1}+\\frac1{(s+1)^2+1}",
+        "x(t)=e^{-t}(\\cos t+\\sin t)"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "A mode has a pole at s=−2+3i. What behavior does it represent?",
+        "choices": [
+          "Decay rate 2 with angular frequency 3",
+          "Growth rate 3 with frequency 2",
+          "An unchanging constant"
+        ],
+        "correct": 0,
+        "explanation": "Its exponential is exp((−2+3i)t)=exp(−2t)(cos 3t+i sin 3t)."
+      }
+    },
+    {
+      "id": "oscillator",
+      "title": "Follow a switched-on force through the transform",
+      "paragraphs": [
+        "Now give the damped oscillator x″+2x′+2x a unit step input for t≥0, starting from rest. The input transform is U(s)=1/s, so X(s)=1/[s(s²+2s+2)]. A pole at zero contributes a constant; the pair −1±i contributes a decaying oscillation.",
+        "Partial fractions give x(t)=[1−e^(−t)(cos t+sin t)]/2. At time zero both position and velocity are zero. At long times the oscillatory transient dies out and x approaches 1/2, exactly the static balance 2x=1. This illustrates why the transformed expression is informative before doing the full inverse calculation."
+      ],
+      "equations": [
+        "X(s)=\\frac1{s(s^2+2s+2)}=\\frac1{2s}-\\frac{s+2}{2(s^2+2s+2)}",
+        "x(t)=\\frac12\\left[1-e^{-t}(\\cos t+\\sin t)\\right]"
+      ]
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Transform rules depend on conventions, existence, and initial data. Dropping the initial terms solves a different problem.",
+        "Poles indicate available modes, but a numerator can cancel a pole in an input-output response. Nonlinear equations do not generally become algebraic this way."
+      ],
+      "equations": []
+    }
+  ]
+}

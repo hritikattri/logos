@@ -10,12 +10,23 @@ use std::{
     path::Path,
     time::{SystemTime, UNIX_EPOCH},
 };
-pub const CONTENT_API: u32 = 1;
+pub const CONTENT_API: u32 = 2;
+pub fn supports_content_api(version: u32) -> bool {
+    (1..=CONTENT_API).contains(&version)
+}
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Entry {
     pub manifest: Lesson,
     pub document: Document,
+}
+fn needs_api_two(entry: &Entry) -> bool {
+    entry.manifest.series.is_some()
+        || entry
+            .document
+            .sections
+            .iter()
+            .any(|section| section.lab.is_some())
 }
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -104,7 +115,11 @@ pub fn build(
     }
     Ok(Pack {
         schema_version: 1,
-        content_api: CONTENT_API,
+        content_api: if entries.iter().any(needs_api_two) {
+            2
+        } else {
+            1
+        },
         id: id.into(),
         title: title.into(),
         version,
@@ -114,12 +129,13 @@ pub fn build(
 }
 pub fn install(workspace: &Workspace, pack: Pack, allow_downgrade: bool) -> Result<()> {
     if pack.schema_version != 1
-        || pack.content_api != CONTENT_API
+        || !supports_content_api(pack.content_api)
         || !valid_id(&pack.id)
         || pack.version == 0
         || pack.title.trim().is_empty()
         || pack.lessons.is_empty()
         || pack.lessons.len() > 1000
+        || (pack.content_api == 1 && pack.lessons.iter().any(needs_api_two))
     {
         bail!("Unsupported or invalid content pack");
     }
@@ -194,7 +210,7 @@ pub fn install(workspace: &Workspace, pack: Pack, allow_downgrade: bool) -> Resu
             id: pack.id.clone(),
             version: pack.version,
             title: pack.title,
-            content_api: CONTENT_API,
+            content_api: pack.content_api,
             concepts: pack.concepts,
         };
         write_new(&staging.join("pack.json"), &installed)?;

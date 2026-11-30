@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "la-matrix-multiplication",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Composition: why matrix order matters",
+  "subtitle": "Apply two movements and record the resulting basis images.",
+  "description": "Suppose a picture is sheared, then rotated. Reversing those actions generally produces a different picture. Matrix multiplication describes this sequence without needing to track each point separately.",
+  "subject": "Mathematics",
+  "topic": "Linear algebra",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-linear-algebra",
+    "title": "3Blue1Brown · Linear algebra",
+    "position": 4,
+    "total": 16
+  },
+  "tags": [
+    "3Blue1Brown",
+    "linear-algebra",
+    "matrix-multiplication"
+  ],
+  "objectives": [
+    "Compute a product by following basis vectors",
+    "Explain associativity and order dependence"
+  ],
+  "prerequisites": [
+    "la-linear-transformations"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Matrix multiplication as composition",
+      "url": "https://www.3blue1brown.com/lessons/matrix-multiplication",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Matrix multiplication as composition",
+      "url": "https://www.youtube.com/watch?v=XkY2DOUCWMU",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "matrices"
+  ],
+  "content_file": "lessons/la-matrix-multiplication/content.json"
+}

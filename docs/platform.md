@@ -58,7 +58,7 @@ Put this object in a section’s `experiment` field. It uses the shared scene, a
 
 Pack builds contain only selected data lessons, their content, and concept definitions. Package schema, content API, IDs, source references, concept dependencies, lesson prerequisites, and documents are validated. Installation stages outside the active catalogue, then validates the resulting collection; a failed update restores the previous installation. Earlier successful package versions remain under `.logos/pack-previous-*`. Existing personal records are independent of lesson installation.
 
-Versions must increase. `--allow-downgrade` supports an intentional package rollback. Compatibility is explicit through `content_api`; this release supports API 1. Packs are data-only. Custom React simulations continue to ship with the application, while new readings, exercises, and supported data experiments can install without rebuilding it.
+Versions must increase. `--allow-downgrade` supports an intentional package rollback. Compatibility is explicit through `content_api`; this release supports APIs 1 and 2. Reading/vector packs use API 1; packs with the new exploration labs or series metadata require API 2. Packs are data-only. Custom React simulations continue to ship with the application, while new readings, exercises, and supported data experiments can install without rebuilding it. See [the learning library](learning-library.md) for the new lab families and source audit.
 
 `examples/packs/vectors.json` is a complete installable example. It is not added to your catalogue until you install it. Refresh the browser after installing a collection.
 

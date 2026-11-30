@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "id": "synchronization-coupled-oscillators",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Synchronization: how separate rhythms lock together",
+  "subtitle": "Start with a clock, add a connection, and watch collective behavior emerge.",
+  "description": "London’s Millennium Bridge began swaying sideways as people crossed it. Pedestrians adjusted to the movement, and their forces fed back into the bridge. Understanding a single pedestrian or a single beam was not enough.",
+  "subject": "Physics",
+  "topic": "Dynamical systems",
+  "collection": "research",
+  "format": "video",
+  "tags": [
+    "Veritasium",
+    "video article",
+    "dynamical systems"
+  ],
+  "objectives": [
+    "Explain phase, coupling, and frequency locking",
+    "Relate collective examples while preserving their different mechanisms"
+  ],
+  "prerequisites": [
+    "de-differential-equations"
+  ],
+  "preparation": [
+    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+  ],
+  "outline": [
+    {
+      "id": "bridge",
+      "title": "A crowd and a bridge become one feedback system"
+    },
+    {
+      "id": "clocks",
+      "title": "Huygens’ clocks reveal the importance of coupling"
+    },
+    {
+      "id": "phase",
+      "title": "Describe timing with a point on a circle"
+    },
+    {
+      "id": "experiment",
+      "title": "A population with no master clock"
+    },
+    {
+      "id": "locking",
+      "title": "A two-oscillator calculation makes the mechanism concrete"
+    },
+    {
+      "id": "examples",
+      "title": "Similar mathematics does not make the mechanisms identical"
+    },
+    {
+      "id": "entropy",
+      "title": "Why organized rhythms do not violate thermodynamics"
+    },
+    {
+      "id": "worked",
+      "title": "Calculate a stable phase offset"
+    },
+    {
+      "id": "check",
+      "title": "Distinguish locking from exact agreement"
+    }
+  ],
+  "suggested_minutes": 50,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "Veritasium · The Surprising Secret of Synchronization",
+      "url": "https://www.youtube.com/watch?v=t-_VPRCtiUg",
+      "note": "Primary teaching source. This is an original, expanded Logos article with worked examples and models; follow the linked video for its original demonstrations."
+    },
+    {
+      "id": "publisher",
+      "title": "Veritasium · publisher notes and references",
+      "url": "https://www.veritasium.com/videos/2021/3/31/the-secret-of-synchronization",
+      "note": "The creator’s accompanying description, acknowledgments, and bibliography."
+    },
+    {
+      "id": "transcript",
+      "title": "Transcript access · The Surprising Secret of Synchronization",
+      "url": "https://pickscribe.com/v/t-_VPRCtiUg",
+      "note": "A third-party rendering of the source video’s speech, used for navigation and analysis. Automated captions can mishear names and equations. The original video remains the primary source."
+    }
+  ],
+  "concepts": [
+    "differential-equations",
+    "waves",
+    "entropy",
+    "evidence"
+  ],
+  "claims": [
+    {
+      "id": "coupling",
+      "text": "A shared support can couple mechanical clocks and metronomes.",
+      "kind": "established",
+      "part": "clocks",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Huygens’ clocks and metronomes on a moving base",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Mechanical energy exchange through the support"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "kuramoto",
+      "text": "The displayed Kuramoto model can develop phase coherence when coupling overcomes frequency spread.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Phase circles and the Kuramoto model",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Sixteen all-to-all sinusoidally coupled phase oscillators"
+      ],
+      "corrections": [
+        "This finite simulation does not establish a universal threshold."
+      ]
+    },
+    {
+      "id": "thermo",
+      "text": "Local rhythmic order does not imply a decrease of total thermodynamic entropy.",
+      "kind": "established",
+      "part": "entropy",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Spontaneous order and examples of driven systems",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "The environment and driving are included in the system accounting"
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/synchronization-coupled-oscillators/content.json"
+}

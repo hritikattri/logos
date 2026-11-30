@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "pr-gaussian-integral",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Why π appears in a bell curve",
+  "subtitle": "Square an area and discover a circularly symmetric surface.",
+  "description": "The curve exp(−x²) has a finite area, but its antiderivative is not an elementary function. Trying to integrate it directly hides a useful change of viewpoint.",
+  "subject": "Mathematics",
+  "topic": "Probability",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-probability",
+    "title": "3Blue1Brown · Probability",
+    "position": 3,
+    "total": 9
+  },
+  "tags": [
+    "3Blue1Brown",
+    "probability",
+    "gaussian-integral"
+  ],
+  "objectives": [
+    "Derive the Gaussian integral using radial geometry",
+    "Explain the normalizing constant"
+  ],
+  "prerequisites": [
+    "pr-clt",
+    "integration"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Why π is in the normal distribution (beyond integral tricks)",
+      "url": "https://www.3blue1brown.com/lessons/gaussian-integral",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Why π is in the normal distribution (beyond integral tricks)",
+      "url": "https://www.youtube.com/watch?v=cy8r7WSuT1I",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "probability",
+    "integration"
+  ],
+  "content_file": "lessons/pr-gaussian-integral/content.json"
+}

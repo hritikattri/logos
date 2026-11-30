@@ -2,7 +2,7 @@
 
 Status: working first release. The command is `logos`; the repository launcher is `./logos`.
 
-Logos is a personal workbench for understanding ideas through interaction. It contains fourteen built-in explorations, Learn and Research shelves, full-content search, a concept map, durable checkpoints and reflections, and independently installable data collections. The architecture supports more subjects without forcing them into one lesson layout. See [platform workflows](platform.md) for authoring, recovery, collections, and compatibility.
+Logos is a personal workbench for understanding ideas through interaction. It contains 57 built-in explorations, Learn and Research shelves, full-content search, a concept map, durable checkpoints and reflections, and independently installable data collections. The architecture supports more subjects without forcing them into one lesson layout. See [platform workflows](platform.md) for authoring, recovery, collections, and compatibility, and [the learning library](learning-library.md) for the audited source collections.
 
 ## Boundaries
 

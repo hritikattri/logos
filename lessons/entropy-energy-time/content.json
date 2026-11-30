@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "sun",
+      "title": "If Earth sends energy back out, what does sunlight provide?",
+      "paragraphs": [
+        "The video opens with an unexpectedly difficult question: what does Earth get from the Sun? Energy is a useful first answer, but Earth also emits energy into space. In an approximate steady state the outgoing and incoming powers balance.",
+        "What matters is the quality and distribution of that energy. Sunlight arrives from a hot source and Earth radiates at a much lower temperature. The flow supports processes that consume useful differences while producing entropy.",
+        "A living planet can therefore maintain local structure while the combined environment gains entropy. Earth is an open system. “Everything must become locally messier” is not the second law."
+      ],
+      "equations": []
+    },
+    {
+      "id": "engine",
+      "title": "A heat engine needs both a hot side and a cold side",
+      "paragraphs": [
+        "A cyclic engine absorbs heat Qh from a hot reservoir, converts part into work W, and rejects the remaining Qc into a colder reservoir. Energy conservation says W=Qh−Qc.",
+        "Carnot’s ideal reversible engine puts a limit on efficiency depending only on the reservoir temperatures. A reversible cycle can be run backward without leaving net changes elsewhere; a real engine introduces additional irreversibility.",
+        "Temperatures in this formula are absolute kelvin values. Even a frictionless cyclic engine cannot turn all the heat taken from one finite-temperature reservoir into work while leaving no other effect."
+      ],
+      "equations": [
+        "\\eta=\\frac W{Q_h}=1-\\frac{Q_c}{Q_h}\\le1-\\frac{T_c}{T_h}"
+      ]
+    },
+    {
+      "id": "counting",
+      "title": "Macrostates hide many microscopic arrangements",
+      "paragraphs": [
+        "A macrostate records coarse features such as how much energy is in each part of a system. A microstate specifies a detailed arrangement compatible with those features. Many microstates can look identical at the coarse scale.",
+        "A balanced distribution often corresponds to vastly more microstates than an extreme imbalance. Typical evolution therefore leads toward the larger collection, assuming dynamics that explore the accessible possibilities appropriately.",
+        "Boltzmann entropy relates entropy to multiplicity: S=kB ln Ω. The logarithm makes independent multiplicities additive. This counting explanation is more precise than treating entropy as a visual messiness score."
+      ],
+      "equations": [
+        "S=k_B\\ln\\Omega"
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Watch multiplicity overwhelm an extreme arrangement",
+      "paragraphs": [
+        "As a simpler counting model, let each of N particles occupy the left or right half independently with equal probability. The macrostate is the number in the left half; its multiplicity is a binomial coefficient.",
+        "Increase N. Compare the number of balanced arrangements with the single all-left arrangement. The same panel separately calculates an ideal engine efficiency and an entropy change for heat transfer; these are related ideas, not one shared molecular simulation."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "entropy",
+        "mode": "",
+        "title": "Count arrangements and compare temperature differences",
+        "instructions": "Increase the particle count, then vary the two reservoir temperatures. Explain why the total number of arrangements grows even when the most likely fraction stays near one half.",
+        "caption": "The spatial counting model assigns independent left/right positions. It does not simulate the video’s energy-packet solid. Reservoir formulas use ideal fixed temperatures in kelvin and a transfer of 1 joule.",
+        "controls": [
+          {
+            "key": "particles",
+            "label": "Number of particles",
+            "min": 4,
+            "max": 40,
+            "initial": 20,
+            "step": 2
+          },
+          {
+            "key": "hot",
+            "label": "Hot reservoir (K)",
+            "min": 400,
+            "max": 1000,
+            "initial": 600,
+            "step": 10
+          },
+          {
+            "key": "cold",
+            "label": "Cold reservoir (K)",
+            "min": 200,
+            "max": 390,
+            "initial": 300,
+            "step": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "heat",
+      "title": "Why spontaneous heat flow produces entropy",
+      "paragraphs": [
+        "For a small reversible heat transfer, dS=dQrev/T. If an amount Q flows from a hot reservoir to a cold one, the hot side loses Q/Th and the cold side gains Q/Tc.",
+        "Since Tc<Th, the gain exceeds the loss. Energy is conserved, but the total entropy increases. Reversing that transfer requires another effect, such as work input to a refrigerator.",
+        "Statistical fluctuations can lower entropy in small systems for a time. The second law is overwhelmingly reliable at macroscopic scales, rather than a claim that every microscopic trajectory has strictly increasing coarse-grained entropy."
+      ],
+      "equations": [
+        "\\Delta S_{\\rm total}=\\frac Q{T_c}-\\frac Q{T_h}>0\\qquad(T_h>T_c)"
+      ]
+    },
+    {
+      "id": "life",
+      "title": "Life uses a flow through the system",
+      "paragraphs": [
+        "A refrigerator maintains a cold interior by consuming work and releasing more heat outside. Living systems similarly maintain local organization by exchanging energy and matter with their surroundings.",
+        "For thermal radiation, the entropy flux depends on the temperature of the radiation source, not merely the energy flux. In a blackbody approximation its ratio to power is 4/(3T). Low-temperature outgoing radiation therefore carries more entropy per unit energy than incoming high-temperature sunlight.",
+        "Real Earth radiation, reflected sunlight, atmosphere, and temporary energy storage complicate the accounting. The conceptual point survives: a near-balanced energy budget can coexist with substantial entropy production."
+      ],
+      "equations": [
+        "\\dot S_{\\rm blackbody}=\\frac{4P}{3T}"
+      ]
+    },
+    {
+      "id": "past",
+      "title": "Why an arrow of time needs an unusual past",
+      "paragraphs": [
+        "Microscopic reversibility alone does not explain why we see entropy rising toward what we call the future. A low-entropy past boundary condition is an essential part of the usual statistical explanation.",
+        "The early universe’s smoothness needs care. For matter interacting mainly through short-range forces, smoothness often suggests equilibrium. With gravity, a nearly uniform distribution can have low gravitational entropy compared with collapsed structures such as black holes.",
+        "The video reaches black-hole entropy and the long-term cosmic picture. Black-hole thermodynamics associates entropy with horizon area. Its implications for ultimate equilibrium depend on cosmology and quantum gravity; our counting slider establishes none of those distant forecasts."
+      ],
+      "equations": []
+    },
+    {
+      "id": "worked",
+      "title": "A 600 K source and a 300 K sink",
+      "paragraphs": [
+        "An ideal reversible engine between 600 K and 300 K has maximum efficiency 1−300/600=0.5. If it takes 100 J from the source, at most 50 J becomes work and 50 J must be rejected in that reversible cycle.",
+        "For a separate direct transfer of 1 J from 600 K to 300 K, the total reservoir entropy gain is 1/300−1/600=1/600 J/K. Energy still totals the same amount. Entropy tracks a different aspect of the process."
+      ],
+      "equations": [
+        "\\eta_{\\max}=\\frac12,\\qquad\\Delta S_{\\rm direct}=\\frac1{600}\\text{ J/K}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Local order does not settle the entropy budget",
+      "paragraphs": [
+        "To assess a claim about the second law, draw the system boundary first. Identify heat, work, and matter crossing it before comparing entropies."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Does a plant growing in sunlight violate the second law because it creates local structure?",
+        "choices": [
+          "No; include sunlight and entropy exported to the environment.",
+          "Yes; the second law forbids all structure.",
+          "No; living things have no entropy."
+        ],
+        "correct": 0,
+        "explanation": "The plant is an open system. Local organization can increase while the total entropy of the process and environment increases."
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "la-eigenvalues",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Eigenvectors: directions a map preserves",
+  "subtitle": "Find the arrows that only stretch, shrink, or reverse.",
+  "description": "Most arrows turn when a matrix acts on them. Some special directions stay on their original line. Along those directions, the complicated transformation behaves like multiplication by a single number.",
+  "subject": "Mathematics",
+  "topic": "Linear algebra",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-linear-algebra",
+    "title": "3Blue1Brown · Linear algebra",
+    "position": 14,
+    "total": 16
+  },
+  "tags": [
+    "3Blue1Brown",
+    "linear-algebra",
+    "eigenvalues"
+  ],
+  "objectives": [
+    "Find eigenpairs geometrically and algebraically",
+    "Use an eigenbasis to understand repeated action"
+  ],
+  "prerequisites": [
+    "la-change-of-basis"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Eigenvectors and eigenvalues",
+      "url": "https://www.3blue1brown.com/lessons/eigenvalues",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Eigenvectors and eigenvalues",
+      "url": "https://www.youtube.com/watch?v=PFDu9oVAE-g",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "matrices"
+  ],
+  "content_file": "lessons/la-eigenvalues/content.json"
+}

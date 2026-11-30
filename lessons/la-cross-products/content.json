@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Two arrows span a parallelogram. Its area measures how much two-dimensional space the arrows enclose. Parallel arrows enclose none; perpendicular arrows maximize area for fixed lengths.",
+        "In three dimensions we can encode that oriented area using an arrow perpendicular to the parallelogram. Its length is the area, and its direction records the order of the inputs through the right-hand rule.",
+        "This perpendicular area arrow is the cross product. Swapping the inputs reverses it. Unlike the dot product, its result is a vector."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Change the angle between the inputs and watch the area go to zero when they align. Add a vertical component to u; use the dot-product checks to verify perpendicularity despite the oblique screen view."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "cross",
+        "mode": "",
+        "title": "Build an oriented area arrow",
+        "instructions": "Change the angle between the inputs and watch the area go to zero when they align. Add a vertical component to u; use the dot-product checks to verify perpendicularity despite the oblique screen view.",
+        "caption": "The ordinary 3D cross product uses a chosen orientation and Euclidean inner product. The projected screen drawing does not preserve right angles.",
+        "controls": [
+          {
+            "key": "angle",
+            "label": "Angle in the xy plane (degrees)",
+            "min": -180,
+            "max": 180,
+            "initial": 60,
+            "step": 5
+          },
+          {
+            "key": "u",
+            "label": "u horizontal component",
+            "min": 0.5,
+            "max": 3,
+            "initial": 2,
+            "step": 0.1
+          },
+          {
+            "key": "v",
+            "label": "Length of v",
+            "min": 0.5,
+            "max": 3,
+            "initial": 1.5,
+            "step": 0.1
+          },
+          {
+            "key": "z",
+            "label": "u vertical component",
+            "min": -1,
+            "max": 1,
+            "initial": 0,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "The parallelogram base is the length of u. Its height is the length of v times sin θ. That gives the magnitude of u×v.",
+        "The component formula is chosen so the result is perpendicular to both inputs and its scalar product with any third vector gives signed volume. You will derive that second viewpoint in the next lesson."
+      ],
+      "equations": [
+        "\\|\\mathbf u\\times\\mathbf v\\|=\\|\\mathbf u\\|\\|\\mathbf v\\|\\sin\\theta",
+        "\\mathbf u\\times\\mathbf v=(u_2v_3-u_3v_2,\\ u_3v_1-u_1v_3,\\ u_1v_2-u_2v_1)"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "For u=(2,0,0) and v=(0,3,0), the parallelogram lies in the xy plane with area 6. Its positively oriented normal is (0,0,6).",
+        "Reverse the order and the area stays 6 while the normal becomes (0,0,−6). This is why orientation must be kept separate from an ordinary positive area."
+      ],
+      "equations": [
+        "(2,0,0)\\times(0,3,0)=(0,0,6)"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "What is u×u for any vector u?",
+        "choices": [
+          "The zero vector",
+          "A unit normal",
+          "The squared length of u"
+        ],
+        "correct": 0,
+        "explanation": "The two inputs are parallel and enclose zero area. The cross product is the zero vector."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "The cross product is not componentwise multiplication. It combines pairs of components with signed subtraction.",
+        "The standard three-component cross product does not extend unchanged to arbitrary dimensions. Exterior products provide the more general oriented-area language."
+      ],
+      "equations": []
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "A point in 3D needs three coordinates. Its vector is a combination of the x, y, and z unit arrows. A linear transformation is still determined by the destinations of those arrows.",
+        "Each destination now needs three numbers, giving three columns with three entries each. A 3×3 matrix can rotate, shear, stretch, or collapse three-dimensional space.",
+        "The screen below is only a projection of that space. Use the coordinates to check what the drawing suggests: a projected right angle usually does not look like a right angle."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Rotate about the z axis, then change the vertical scale. Track the output of (1,1,1). Set the vertical scale to zero and ask which dimension disappears."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "space",
+        "mode": "",
+        "title": "Rotate and stretch a 3D frame",
+        "instructions": "Rotate about the z axis, then change the vertical scale. Track the output of (1,1,1). Set the vertical scale to zero and ask which dimension disappears.",
+        "caption": "A fixed oblique projection is used for legibility. The map rotates around z and scales z independently; the true determinant equals the vertical scale.",
+        "controls": [
+          {
+            "key": "angle",
+            "label": "Rotation around z (degrees)",
+            "min": -180,
+            "max": 180,
+            "initial": 30,
+            "step": 5
+          },
+          {
+            "key": "z",
+            "label": "Vertical scale",
+            "min": -2,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "The first, second, and third columns are the images of e₁, e₂, and e₃. Multiplication weights all three columns by the input coordinates.",
+        "A rotation around z changes x and y while leaving z alone. Scaling z afterward commutes with this particular rotation because they affect independent parts; arbitrary 3D rotations do not commute."
+      ],
+      "equations": [
+        "A\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=xA\\mathbf e_1+yA\\mathbf e_2+zA\\mathbf e_3",
+        "R_z(\\theta)=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Rotate (1,0,2) through 90° around z. Its horizontal unit displacement turns into the positive y direction; its height remains 2. The answer is (0,1,2).",
+        "Now multiply the height by 3. The result becomes (0,1,6), and any small volume is tripled because the horizontal rotation preserves area."
+      ],
+      "equations": [
+        "\\operatorname{diag}(1,1,3)R_z(\\pi/2)(1,0,2)^T=(0,1,6)^T"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "A 3×3 map sends every vector to (x,y,0). What happens to volume?",
+        "choices": [
+          "It becomes zero.",
+          "It stays unchanged.",
+          "It doubles."
+        ],
+        "correct": 0,
+        "explanation": "The z direction collapses. Every 3D box lands in a plane and has zero 3D volume."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Projection onto the screen is not part of the transformation being studied. It is the camera used to display its result.",
+        "Homogeneous coordinates add a fourth component when graphics systems need to represent translations with matrix multiplication. That is a different construction from a linear map of ordinary 3D vectors."
+      ],
+      "equations": []
+    }
+  ]
+}

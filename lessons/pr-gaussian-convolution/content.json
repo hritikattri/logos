@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Two independent Gaussian quantities add to another Gaussian. This is a special closure property: the family preserves its shape under independent addition, while its center and width change.",
+        "For equal centered Gaussians, the joint density depends on x²+y². Its surface is rotationally symmetric. A slice along x+y=s can be rotated into a simpler coordinate direction without changing its shape.",
+        "The coordinate along the diagonal is (x+y)/√2. That √2 explains the wider distribution of the sum. For unequal widths, the corresponding rule is that variances add."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Keep both means fixed and vary the two standard deviations. Compare the blue sum density with each input. Double one standard deviation and inspect the sum variance."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "convolution",
+        "mode": "gaussian",
+        "title": "Add widths through their squares",
+        "instructions": "Keep both means fixed and vary the two standard deviations. Compare the blue sum density with each input. Double one standard deviation and inspect the sum variance.",
+        "caption": "The curves are analytic normalized densities for independent normal variables. The plot truncates the tails visually but the formulas use the whole real line.",
+        "controls": [
+          {
+            "key": "sigma-one",
+            "label": "Standard deviation of X",
+            "min": 0.5,
+            "max": 2,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "sigma-two",
+            "label": "Standard deviation of Y",
+            "min": 0.5,
+            "max": 2,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "mean",
+            "label": "Mean of Y",
+            "min": -2,
+            "max": 2,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "For independent X and Y, E(X+Y)=E(X)+E(Y) and Var(X+Y)=Var(X)+Var(Y). Gaussian closure adds the stronger statement that these two numbers fully determine the sum’s distribution.",
+        "The equal-variance geometric argument rotates the joint distribution. A direct convolution calculation handles unequal variances and gives the same mean and variance rule."
+      ],
+      "equations": [
+        "X\\sim N(\\mu_1,\\sigma_1^2),\\ Y\\sim N(\\mu_2,\\sigma_2^2),\\ X\\perp Y",
+        "X+Y\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Let X have mean 2 and standard deviation 3; let independent Y have mean −1 and standard deviation 4. The sum has mean 1, variance 9+16=25, and standard deviation 5.",
+        "Adding the standard deviations would give 7, which is wrong for independence. If the variables are correlated, a covariance term changes the answer."
+      ],
+      "equations": [
+        "\\mu_{X+Y}=2-1=1,\\qquad\\sigma_{X+Y}=\\sqrt{3^2+4^2}=5"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Independent standard normal variables X and Y are added. What is the sum’s standard deviation?",
+        "choices": [
+          "√2",
+          "2",
+          "1"
+        ],
+        "correct": 0,
+        "explanation": "Each variance is 1. The sum variance is 2, giving standard deviation √2."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Gaussian marginals alone do not guarantee their sum is Gaussian under arbitrary dependence. Independence is a sufficient assumption here.",
+        "Closure identifies a special family, while the central limit theorem explains why many other starting distributions approach this family after repeated addition and standardization."
+      ],
+      "equations": []
+    }
+  ]
+}

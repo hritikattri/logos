@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "For a 2×2 matrix, the two eigenvalues have a sum and a product that can be read without finding eigenvectors. Their sum is the trace; their product is the determinant.",
+        "Imagine the eigenvalues as two numbers equally spaced around their average. That average is half the trace. Once their product is fixed, their squared separation from the average is fixed too.",
+        "This makes a useful mental shortcut and also reveals when the eigenvalues become a complex conjugate pair. It is the quadratic formula organized around a geometric midpoint."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Use equal diagonal entries and vary the off-diagonal entries. Compare the trace, determinant, and reported eigenvalues. Find a matrix with a repeated eigenvalue and then one with complex values."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "linear",
+        "mode": "eigen",
+        "title": "Watch the discriminant change sign",
+        "instructions": "Use equal diagonal entries and vary the off-diagonal entries. Compare the trace, determinant, and reported eigenvalues. Find a matrix with a repeated eigenvalue and then one with complex values.",
+        "caption": "This shortcut applies to 2×2 matrices. The displayed values solve the characteristic polynomial; they do not certify diagonalizability.",
+        "controls": [
+          {
+            "key": "a",
+            "label": "First column · x",
+            "min": -3,
+            "max": 3,
+            "initial": 2,
+            "step": 0.1
+          },
+          {
+            "key": "c",
+            "label": "First column · y",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "b",
+            "label": "Second column · x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "d",
+            "label": "Second column · y",
+            "min": -3,
+            "max": 3,
+            "initial": 2,
+            "step": 0.1
+          },
+          {
+            "key": "x",
+            "label": "Input x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "y",
+            "label": "Input y",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Let m=(a+d)/2. Write the eigenvalues as m+s and m−s. Their product is m²−s²=det A, so s²=m²−det A.",
+        "Positive s² gives two real values, zero gives a repeated value, and negative s² gives complex conjugates. Equivalently, the discriminant is (a−d)²+4bc."
+      ],
+      "equations": [
+        "\\lambda_{\\pm}=\\frac{\\operatorname{tr}A}{2}\\pm\\sqrt{\\left(\\frac{\\operatorname{tr}A}{2}\\right)^2-\\det A}",
+        "\\lambda_++\\lambda_-=\\operatorname{tr}A,\\qquad\\lambda_+\\lambda_-=\\det A"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "For A=[[3,2],[2,3]], the midpoint is 3 and the determinant is 5. The squared spread is 9−5=4, so the eigenvalues are 3±2: 5 and 1.",
+        "For the 90° rotation [[0,−1],[1,0]], the midpoint is zero and the determinant is 1. The eigenvalues are ±i, agreeing with the absence of a real invariant line."
+      ],
+      "equations": [
+        "\\begin{pmatrix}3&2\\\\2&3\\end{pmatrix}:\\quad\\lambda=3\\pm\\sqrt{9-5}=5,1"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "A 2×2 matrix has trace 6 and determinant 8. What are its eigenvalues?",
+        "choices": [
+          "2 and 4",
+          "1 and 8",
+          "3 and 3"
+        ],
+        "correct": 0,
+        "explanation": "Their midpoint is 3 and squared spread is 9−8=1, giving 3±1."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Trace and determinant determine the eigenvalues of a 2×2 matrix, but not its eigenvectors.",
+        "For larger matrices, trace and determinant still encode the sum and product of eigenvalues with multiplicity, but do not determine the full spectrum."
+      ],
+      "equations": []
+    }
+  ]
+}

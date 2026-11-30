@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "la-abstract-vector-spaces",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Vectors beyond arrows: functions as coordinates",
+  "subtitle": "The same linear structure appears in a different kind of object.",
+  "description": "A vector space is a collection of objects that can be added and scaled while obeying the vector-space rules. Arrows are one example. Polynomials are another: add two polynomials or multiply one by a number and you still have a polynomial.",
+  "subject": "Mathematics",
+  "topic": "Linear algebra",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-linear-algebra",
+    "title": "3Blue1Brown · Linear algebra",
+    "position": 16,
+    "total": 16
+  },
+  "tags": [
+    "3Blue1Brown",
+    "linear-algebra",
+    "abstract-vector-spaces"
+  ],
+  "objectives": [
+    "Recognize a function space and choose a basis",
+    "Represent differentiation by a matrix"
+  ],
+  "prerequisites": [
+    "la-quick-eigen"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Abstract vector spaces",
+      "url": "https://www.3blue1brown.com/lessons/abstract-vector-spaces",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Abstract vector spaces",
+      "url": "https://www.youtube.com/watch?v=TgKwz5Ikpc8",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "vectors",
+    "matrices",
+    "derivatives"
+  ],
+  "content_file": "lessons/la-abstract-vector-spaces/content.json"
+}

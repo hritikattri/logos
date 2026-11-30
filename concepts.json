@@ -176,5 +176,68 @@
     ],
     "prerequisites": [],
     "related": []
+  },
+  {
+    "id": "probability",
+    "title": "Probability",
+    "description": "Probability assigns weights to events under a specified model; conditioning changes the reference set.",
+    "aliases": [],
+    "prerequisites": [],
+    "related": [
+      "evidence"
+    ]
+  },
+  {
+    "id": "differential-equations",
+    "title": "Differential equations",
+    "description": "A differential equation specifies a rate law; initial and boundary conditions determine a particular evolution.",
+    "aliases": [],
+    "prerequisites": [
+      "derivatives"
+    ],
+    "related": [
+      "integration",
+      "matrices",
+      "waves"
+    ]
+  },
+  {
+    "id": "entropy",
+    "title": "Entropy and multiplicity",
+    "description": "Entropy relates thermodynamic changes and the multiplicity of microscopic arrangements. System boundaries and assumptions matter.",
+    "aliases": [],
+    "prerequisites": [
+      "probability",
+      "energy"
+    ],
+    "related": [
+      "evidence"
+    ]
+  },
+  {
+    "id": "general-relativity",
+    "title": "General relativity",
+    "description": "General relativity relates matter and energy to spacetime geometry; causal structure distinguishes horizons from coordinate artifacts.",
+    "aliases": [],
+    "prerequisites": [
+      "relativity"
+    ],
+    "related": [
+      "differential-equations",
+      "evidence"
+    ]
+  },
+  {
+    "id": "electromagnetism",
+    "title": "Electromagnetic fields",
+    "description": "Electric and magnetic fields mediate interactions and carry energy. Charges, currents, and boundary conditions determine their configurations.",
+    "aliases": [],
+    "prerequisites": [
+      "vectors",
+      "energy"
+    ],
+    "related": [
+      "waves"
+    ]
   }
 ]

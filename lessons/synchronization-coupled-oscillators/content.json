@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "bridge",
+      "title": "A crowd and a bridge become one feedback system",
+      "paragraphs": [
+        "London’s Millennium Bridge began swaying sideways as people crossed it. Pedestrians adjusted to the movement, and their forces fed back into the bridge. Understanding a single pedestrian or a single beam was not enough.",
+        "The video connects this event to clocks, metronomes, fireflies, orbital resonances, chemical reactions, and the heart. These systems differ physically, but share interactions between repeating processes.",
+        "The organizing question is: can a weak connection change relative timing until independent rhythms become coordinated? Coordination can be beneficial, harmless, or dangerous depending on the system."
+      ],
+      "equations": []
+    },
+    {
+      "id": "clocks",
+      "title": "Huygens’ clocks reveal the importance of coupling",
+      "paragraphs": [
+        "Christiaan Huygens noticed that pendulum clocks on a shared support could settle into a stable timing relationship. Disturbing them did not necessarily destroy that relationship permanently.",
+        "The support transmits small mechanical influences. A pendulum slightly ahead or behind can gain or lose energy at a phase-dependent moment, altering its timing. The clocks can lock in opposite phase, rather than all pointing the same way.",
+        "Metronomes on a moving base provide another demonstration. The base is an active part of the coupled system. Fixing it rigidly changes the interaction and can remove the synchronizing mechanism."
+      ],
+      "equations": []
+    },
+    {
+      "id": "phase",
+      "title": "Describe timing with a point on a circle",
+      "paragraphs": [
+        "An oscillator’s phase specifies where it is in its cycle. One full turn represents one full cycle. Its natural angular frequency is how quickly that phase advances without coupling.",
+        "Equal frequency does not mean equal phase: two clocks can run at the same speed while remaining half a cycle apart. Frequency locking means their relative phase stops drifting; in-phase synchronization is the more specific case of nearly equal phases.",
+        "The Kuramoto model discards many amplitude details and retains phase, natural frequency, and a sinusoidal coupling rule. It is a deliberately simplified way to study collective timing."
+      ],
+      "equations": [
+        "\\dot\\theta_i=\\omega_i+\\frac K N\\sum_{j=1}^N\\sin(\\theta_j-\\theta_i)"
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "A population with no master clock",
+      "paragraphs": [
+        "Every point is an oscillator phase on the unit circle. Their natural frequencies differ. Increase coupling and see whether the moving phases cluster despite that difference.",
+        "The mean arrow is an order parameter. Its length r is close to one when the phases align and close to zero when they spread around the circle. It measures phase coherence; it is not a direct measurement of thermodynamic entropy."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "synchronization",
+        "mode": "",
+        "title": "Couple sixteen different rhythms",
+        "instructions": "Begin with coupling zero, then increase it. Increase the frequency spread and find out whether the previous coupling still produces alignment. Compare the same elapsed time after each change.",
+        "caption": "A deterministic finite-N, all-to-all Kuramoto model with 16 oscillators is stepped using explicit Euler with Δt=0.025. Natural frequencies are fixed across the comparison. Finite-time coherence is not a proof of a sharp infinite-population transition.",
+        "controls": [
+          {
+            "key": "coupling",
+            "label": "Coupling strength K",
+            "min": 0,
+            "max": 4,
+            "initial": 1.5,
+            "step": 0.1
+          },
+          {
+            "key": "spread",
+            "label": "Natural frequency spread",
+            "min": 0,
+            "max": 1,
+            "initial": 0.5,
+            "step": 0.05
+          },
+          {
+            "key": "time",
+            "label": "Elapsed time",
+            "min": 0,
+            "max": 30,
+            "initial": 15,
+            "step": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "locking",
+      "title": "A two-oscillator calculation makes the mechanism concrete",
+      "paragraphs": [
+        "For two reciprocally coupled oscillators, let their phase difference be δ. Under the convention θ₁′=ω₁+k sin(θ₂−θ₁) and θ₂′=ω₂+k sin(θ₁−θ₂), the difference evolves as δ′=Δω−2k sin δ.",
+        "A locked state needs sin δ=Δω/(2k). It can only exist when the frequency mismatch is no larger than 2|k|. For positive coupling, the branch with positive cos δ is stable.",
+        "This small calculation explains why interaction must compete with frequency differences. It also shows that locked oscillators can have a persistent nonzero phase offset."
+      ],
+      "equations": [
+        "\\dot\\delta=\\Delta\\omega-2k\\sin\\delta,\\qquad |\\Delta\\omega|\\le2|k|\\ \\text{for a fixed phase difference}"
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Similar mathematics does not make the mechanisms identical",
+      "paragraphs": [
+        "Fireflies can adjust their timing in response to nearby flashes, producing collective waves. Local pulse interactions differ from the all-to-all sinusoidal coupling in our experiment.",
+        "Tidal locking involves gravitational deformation and dissipation; orbital resonances involve integer relationships between orbital periods. They share timing structure but are not simply identical phase models.",
+        "The Belousov–Zhabotinsky reaction produces waves of chemical concentration. Cardiac tissue produces waves of electrical excitation. Spiral waves can be useful analogies across these systems, while quantitative conclusions require the correct reaction or tissue model."
+      ],
+      "equations": []
+    },
+    {
+      "id": "entropy",
+      "title": "Why organized rhythms do not violate thermodynamics",
+      "paragraphs": [
+        "Many of these oscillators are driven and dissipative: metronomes need stored energy, organisms metabolize, and chemical oscillators consume available chemical free energy. Their local pattern is maintained through exchanges and dissipation.",
+        "The bridge problem also involves feedback between people and structure, rather than a universal rule that crowds always synchronize. Adding damping changed that coupled dynamics and reduced the unwanted motion.",
+        "The broader lesson of the video is to study interactions when putting parts together. Emergent collective behavior can be compatible with ordinary physical laws while being difficult to infer from isolated components."
+      ],
+      "equations": []
+    },
+    {
+      "id": "worked",
+      "title": "Calculate a stable phase offset",
+      "paragraphs": [
+        "Let the two natural angular frequencies differ by 0.4 and let each reciprocal coupling have k=0.5. Then sin δ=0.4/(2·0.5)=0.4, giving a stable offset about 0.412 radians, or 23.6°.",
+        "If the mismatch rises to 1.2 while k stays 0.5, the required sine would be 1.2. No fixed phase difference exists in this two-oscillator model; the phases slip."
+      ],
+      "equations": [
+        "\\delta_* = \\arcsin(0.4)\\approx0.412\\text{ rad}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Distinguish locking from exact agreement",
+      "paragraphs": [
+        "A coherent final picture can hide several different relationships. Ask whether the quantities agree in phase, share a frequency with an offset, or exhibit a ratio of frequencies."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Can two oscillators be frequency-locked while remaining out of phase?",
+        "choices": [
+          "Yes; a constant nonzero phase difference is possible.",
+          "No; locking always means identical phase.",
+          "Only if they stop oscillating."
+        ],
+        "correct": 0,
+        "explanation": "Equal average frequency makes their phase difference constant. That constant need not be zero."
+      }
+    }
+  ]
+}

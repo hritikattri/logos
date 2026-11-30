@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import type { Catalog } from '../src/lib/types';
 import { accessibilityReport } from './accessibility';
 const ids = [
   'energy',
@@ -18,8 +19,13 @@ const ids = [
 const correct = [1, 2, 0, 2, 1, 0, 2, 0, 2, 1, 0, 2];
 export async function checkResearch(page: Page) {
   await page.goto('/');
-  await expect(page.locator('.lesson-card')).toHaveCount(13);
+  const catalog = (await (await page.request.get('/api/catalog')).json()) as Catalog;
   await page.getByLabel('Filter by topic').selectOption('Calculus');
+  await expect(page.locator('.lesson-card')).toHaveCount(
+    catalog.lessons.filter(
+      (lesson) => lesson.topic === 'Calculus' && lesson.collection !== 'research',
+    ).length,
+  );
   await page.reload();
   await expect(page.getByLabel('Filter by topic')).toHaveValue('Calculus');
   await page
@@ -28,14 +34,19 @@ export async function checkResearch(page: Page) {
     .click();
   await expect(page.getByRole('heading', { name: 'Research', exact: true })).toBeVisible();
   await page.reload();
-  await expect(page.locator('.lesson-card')).toHaveCount(1);
-  await expect(page.locator('.art-label')).toHaveText('VIDEO EXPLORATION');
+  await expect(page.locator('.lesson-card')).toHaveCount(
+    catalog.lessons.filter((lesson) => lesson.collection === 'research').length,
+  );
+  const dirac = page
+    .locator('.lesson-card')
+    .filter({ has: page.locator('a[href="/lesson/dirac-antimatter"]') });
+  await expect(dirac.locator('.art-label')).toHaveText('VIDEO EXPLORATION');
   await page.screenshot({
     path: '../outputs/research-library.png',
     fullPage: true,
     animations: 'disabled',
   });
-  await page.getByRole('link', { name: 'Open the exploration', exact: true }).click();
+  await dirac.getByRole('link', { name: 'Open the exploration', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Primary source' })).toContainText('Veritasium');
   const reading = (name: string) =>
     page
@@ -206,10 +217,19 @@ export async function checkResearch(page: Page) {
     animations: 'disabled',
   });
   await page.getByRole('link', { name: 'Research library', exact: true }).click();
-  await expect(page.locator('.lesson-card')).toHaveCount(1);
+  await expect(page.locator('.lesson-card')).toHaveCount(
+    catalog.lessons.filter((lesson) => lesson.collection === 'research').length,
+  );
   await page.getByRole('button', { name: 'Physics', exact: true }).click();
   await page.getByLabel('Filter by topic').selectOption('Quantum physics');
-  await expect(page.locator('.lesson-card')).toHaveCount(1);
+  await expect(page.locator('.lesson-card')).toHaveCount(
+    catalog.lessons.filter(
+      (lesson) =>
+        lesson.collection === 'research' &&
+        lesson.subject === 'Physics' &&
+        lesson.topic === 'Quantum physics',
+    ).length,
+  );
   await page.setViewportSize({ width: 390, height: 900 });
   await page.screenshot({
     path: '../outputs/research-library-mobile.png',

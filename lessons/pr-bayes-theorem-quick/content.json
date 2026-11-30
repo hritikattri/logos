@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Take two events A and B. The overlap where both occur is the same set whichever event you mention first. Its probability can therefore be decomposed in two ways.",
+        "First restrict to A, then take the fraction of A that also lies in B. Or first restrict to B, then take the fraction of B that also lies in A. These routes must produce the same overlap probability.",
+        "This symmetry derives Bayes’ theorem immediately and also shows why multiplying unconditional probabilities is usually incorrect when the events depend on each other."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Treat the condition as A and a positive test as B. Compare the true-positive count with the total-positive count and the condition count. Explain the two different conditional fractions."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "bayes",
+        "mode": "",
+        "title": "Inspect the overlap behind the formula",
+        "instructions": "Treat the condition as A and a positive test as B. Compare the true-positive count with the total-positive count and the condition count. Explain the two different conditional fractions.",
+        "caption": "The rectangular areas describe one joint distribution split into a condition and its complement. The priors and conditional rates define that distribution.",
+        "controls": [
+          {
+            "key": "prior",
+            "label": "Prior probability",
+            "min": 0.001,
+            "max": 0.5,
+            "initial": 0.01,
+            "step": 0.001
+          },
+          {
+            "key": "sensitivity",
+            "label": "True-positive rate",
+            "min": 0.1,
+            "max": 1,
+            "initial": 0.99,
+            "step": 0.01
+          },
+          {
+            "key": "false-positive",
+            "label": "False-positive rate",
+            "min": 0.001,
+            "max": 0.3,
+            "initial": 0.05,
+            "step": 0.001
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "The multiplication rule is P(A∩B)=P(A)P(B|A). Writing the same overlap from B gives P(B)P(A|B). Equate the two and divide by P(B), assuming it is positive.",
+        "Independence is the special case P(B|A)=P(B). It is an extra property of the distribution, not a general law allowing conditional probabilities to be discarded."
+      ],
+      "equations": [
+        "P(A\\cap B)=P(A)P(B\\mid A)=P(B)P(A\\mid B)",
+        "P(A\\mid B)=\\frac{P(A)P(B\\mid A)}{P(B)}\\quad(P(B)>0)"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "A bag contains three red balls and two blue balls. Draw two without replacement. The chance of two reds is (3/5)(2/4)=3/10.",
+        "Using (3/5)² would wrongly treat the second draw as independent of the first. The first draw changes the composition of the bag."
+      ],
+      "equations": [
+        "P(R_1\\cap R_2)=P(R_1)P(R_2\\mid R_1)=\\frac35\\frac24=\\frac3{10}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "When is P(A and B)=P(A)P(B) justified?",
+        "choices": [
+          "When A and B are independent.",
+          "Whenever A and B can both happen.",
+          "Whenever their probabilities are equal."
+        ],
+        "correct": 0,
+        "explanation": "The general product rule has a conditional probability. Independence is precisely what allows replacing it with the marginal probability."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Conditioning on a probability-zero event needs additional definitions in continuous models. The elementary ratio above assumes P(B)>0.",
+        "Dependence does not necessarily mean causation. Bayes’ theorem reorganizes joint probabilities without identifying a causal mechanism."
+      ],
+      "equations": []
+    }
+  ]
+}

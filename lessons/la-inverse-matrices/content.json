@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Solving Ax=b asks: which input vector lands at b? If A stretches and shears without collapsing a direction, each destination has one preimage. The inverse map takes destinations back to their inputs.",
+        "The column space is the set of destinations the map can reach. The null space is the set of inputs that land at zero. These are two sides of understanding whether an equation has solutions and how many.",
+        "A collapsed map can miss a destination entirely. If it does reach a destination, it may reach it from infinitely many inputs differing by a null-space vector."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Set the second column equal to the first. Try to recover two independent input components from the output. Then restore nonzero area and observe that distinct inputs separate again."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "linear",
+        "mode": "",
+        "title": "Watch invertibility disappear",
+        "instructions": "Set the second column equal to the first. Try to recover two independent input components from the output. Then restore nonzero area and observe that distinct inputs separate again.",
+        "caption": "This diagram shows square 2D maps. It illustrates column and null spaces but does not implement general Gaussian elimination.",
+        "controls": [
+          {
+            "key": "a",
+            "label": "First column · x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "c",
+            "label": "First column · y",
+            "min": -3,
+            "max": 3,
+            "initial": 0,
+            "step": 0.1
+          },
+          {
+            "key": "b",
+            "label": "Second column · x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "d",
+            "label": "Second column · y",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "x",
+            "label": "Input x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "y",
+            "label": "Input y",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "An inverse satisfies A⁻¹A=I and AA⁻¹=I. In two dimensions the determinant decides whether the basis images retain enough information to undo the transformation.",
+        "If x₀ reaches b and n lies in the null space, then x₀+n also reaches b. That follows directly by applying linearity to A(x₀+n)."
+      ],
+      "equations": [
+        "A\\mathbf x=\\mathbf b,\\qquad \\ker A=\\{\\mathbf n:A\\mathbf n=0\\}",
+        "A(\\mathbf x_0+\\mathbf n)=\\mathbf b,\\qquad A^{-1}=\\frac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\ \\text{if }ad-bc\\ne0"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Let A=[[1,1],[0,0]]. The equation Ax=(3,0) says x+y=3, so (3,0), (2,1), and infinitely many others work.",
+        "The destination (3,1) is unreachable because every output has second component zero. The null space is the line (t,−t), precisely the changes of input that cancel in the output."
+      ],
+      "equations": [
+        "A\\begin{pmatrix}3-t\\\\t\\end{pmatrix}=\\begin{pmatrix}3\\\\0\\end{pmatrix},\\qquad A\\begin{pmatrix}t\\\\-t\\end{pmatrix}=0"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "If a square matrix has determinant zero, does Ax=b always have no solution?",
+        "choices": [
+          "No: it may have no solution or infinitely many.",
+          "Yes, for every b.",
+          "No: it always has one solution."
+        ],
+        "correct": 0,
+        "explanation": "Reachable b have preimages plus null-space directions. Unreachable b have none."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Rank is the dimension of the column space. A rank-one map of the plane reaches a line, even when its output vectors have two numerical entries.",
+        "For numerical work, solving a linear system is usually preferable to explicitly forming the inverse. Near-collapse also makes solutions sensitive to small input errors."
+      ],
+      "equations": []
+    }
+  ]
+}

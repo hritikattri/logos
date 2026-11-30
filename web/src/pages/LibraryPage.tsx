@@ -100,6 +100,23 @@ export function LibraryPage({ catalog, collection }: { catalog: Catalog; collect
           <b>{catalog.lessons.filter((l) => collectionOf(l) === 'research').length}</b>
         </Link>
       </nav>
+      {topic === 'all' && !query && (
+        <nav className="course-grid" aria-label="Browse by topic">
+          {topics.map((name) => {
+            const count = entries.filter(
+              (l) => l.topic === name && (subject === 'all' || l.subject === subject),
+            ).length;
+            return (
+              <button key={name} onClick={() => filter('topic', name)}>
+                <strong>{name}</strong>
+                <span>
+                  {count} {count === 1 ? 'exploration' : 'explorations'} <ArrowRight size={16} />
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
       {latest && (
         <Link className="continue-strip" to={`/lesson/${latest.lesson_id}`}>
           <span className="continue-icon">
@@ -241,6 +258,12 @@ function LessonCard({ lesson, record }: { lesson: Lesson; record?: Progress }) {
         </span>
       </Link>
       <div className="card-copy">
+        {lesson.series && (
+          <p className="series-position">
+            {lesson.series.title} · {String(lesson.series.position).padStart(2, '0')} /{' '}
+            {lesson.series.total}
+          </p>
+        )}
         <div className="card-meta">
           <span>{lesson.subject}</span>
           <span className="meta-dot">/</span>

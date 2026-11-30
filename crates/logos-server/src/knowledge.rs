@@ -185,9 +185,14 @@ pub async fn search(
                 part: section.id.clone(),
                 title: section.title.clone(),
                 text: format!(
-                    "{} {}",
+                    "{} {} {}",
                     section.paragraphs.join(" "),
-                    section.equations.join(" ")
+                    section.equations.join(" "),
+                    section
+                        .lab
+                        .as_ref()
+                        .map(|lab| format!("{} {} {}", lab.title, lab.instructions, lab.caption))
+                        .unwrap_or_default()
                 ),
                 kind: "explanation".into(),
             });

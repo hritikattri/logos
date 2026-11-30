@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Suppose the unknown probability of heads could be any real number between zero and one. There are infinitely many possibilities. Assigning a positive probability to every exact value would not produce a normalized distribution.",
+        "Instead use a probability density. The height describes probability per unit width; the probability of an interval is its area under the curve. A single point has zero width and can have probability zero without being logically impossible.",
+        "After observing successes and failures, a continuous posterior can express which ranges of the unknown probability are plausible. Its assumptions include both the trial model and the prior."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Change the observed successes and failures. Move the interval endpoints and watch its area. Shrink the interval around the peak: a high density does not stop its probability from shrinking toward zero."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "distribution",
+        "mode": "density",
+        "title": "Give probability to an interval",
+        "instructions": "Change the observed successes and failures. Move the interval endpoints and watch its area. Shrink the interval around the peak: a high density does not stop its probability from shrinking toward zero.",
+        "caption": "The model uses a uniform Beta(1,1) prior and independent Bernoulli observations, yielding Beta(successes+1, failures+1). The interval is integrated numerically, with endpoints ordered automatically.",
+        "controls": [
+          {
+            "key": "successes",
+            "label": "Observed successes",
+            "min": 0,
+            "max": 25,
+            "initial": 7,
+            "step": 1
+          },
+          {
+            "key": "failures",
+            "label": "Observed failures",
+            "min": 0,
+            "max": 25,
+            "initial": 3,
+            "step": 1
+          },
+          {
+            "key": "lower",
+            "label": "Interval lower endpoint",
+            "min": 0,
+            "max": 1,
+            "initial": 0.6,
+            "step": 0.01
+          },
+          {
+            "key": "upper",
+            "label": "Interval upper endpoint",
+            "min": 0,
+            "max": 1,
+            "initial": 0.8,
+            "step": 0.01
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "For a continuous variable, probabilities are integrals of its density. Densities can exceed one because only area, not height, must remain between zero and one.",
+        "A uniform prior for p updated by k successes and n−k failures gives density proportional to p^k(1−p)^(n−k). Normalizing produces a beta distribution, with posterior mean (k+1)/(n+2)."
+      ],
+      "equations": [
+        "P(a\\le X\\le b)=\\int_a^b f_X(x)\\,dx,\\qquad P(X=x)=0\\ \\text{for a continuous density}",
+        "p\\mid\\text{data}\\sim\\operatorname{Beta}(k+1,n-k+1),\\qquad E[p\\mid\\text{data}]=\\frac{k+1}{n+2}"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "For a uniform variable on [0,0.5], the density is 2 throughout that interval. Its total area is 2·0.5=1, so a density above one is perfectly valid.",
+        "For seven successes and three failures with the stated uniform prior, the posterior is Beta(8,4), whose mean is 8/12=2/3. That differs from the maximum-likelihood fraction 7/10."
+      ],
+      "equations": [
+        "\\int_0^{1/2}2\\,dx=1,\\qquad E[p\\mid7\\text{ successes},3\\text{ failures}]=\\frac8{12}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Can a valid probability density have height 3 somewhere?",
+        "choices": [
+          "Yes; probabilities are areas, not heights.",
+          "No; every density must be at most 1.",
+          "Only if its total area is 3."
+        ],
+        "correct": 0,
+        "explanation": "A density of 3 over an interval of width 1/3 has total probability 1. The normalization constrains the integral."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Continuous does not mean every conceivable value is possible. A point outside the support is impossible under the model; zero probability inside a continuous support has a different meaning.",
+        "Mixed distributions can have point masses and a continuous part. The claim that every exact value has probability zero applies to the continuous-density case."
+      ],
+      "equations": []
+    }
+  ]
+}

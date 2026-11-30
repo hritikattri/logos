@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Fix two vectors u and v. Now let a third vector w vary. The determinant with columns u, v, w gives the signed volume of the resulting parallelepiped.",
+        "As a function of w alone, that volume is linear. But the dot-product lesson showed that a linear measurement can be represented by a particular vector. The vector representing this volume measurement is u×v.",
+        "This explains the seemingly mysterious determinant mnemonic: the cross product is the coefficient vector of a signed-volume map."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Tilt u out of the xy plane and read the three components of its cross product with v. Check that dotting this normal with either input gives zero, as a volume with a repeated direction must."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "cross",
+        "mode": "",
+        "title": "Verify the hidden measurement vector",
+        "instructions": "Tilt u out of the xy plane and read the three components of its cross product with v. Check that dotting this normal with either input gives zero, as a volume with a repeated direction must.",
+        "caption": "The cross product is evaluated exactly from the slider components. A 3D volume calculation, not the projected area on the screen, establishes the identity.",
+        "controls": [
+          {
+            "key": "angle",
+            "label": "Angle in the xy plane (degrees)",
+            "min": -180,
+            "max": 180,
+            "initial": 60,
+            "step": 5
+          },
+          {
+            "key": "u",
+            "label": "u horizontal component",
+            "min": 0.5,
+            "max": 3,
+            "initial": 2,
+            "step": 0.1
+          },
+          {
+            "key": "v",
+            "label": "Length of v",
+            "min": 0.5,
+            "max": 3,
+            "initial": 1.5,
+            "step": 0.1
+          },
+          {
+            "key": "z",
+            "label": "u vertical component",
+            "min": -1,
+            "max": 1,
+            "initial": 0.5,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Expand det[u v w] along the w column. The coefficients of w₁,w₂,w₃ are the three signed 2×2 minors. Dotting their coefficient vector with w recovers the same volume for every w.",
+        "A vector in the plane of u and v gives zero volume. Therefore the representing vector is perpendicular to that plane, and its magnitude is the base area."
+      ],
+      "equations": [
+        "\\det[\\mathbf u\\ \\mathbf v\\ \\mathbf w]=(\\mathbf u\\times\\mathbf v)\\cdot\\mathbf w",
+        "\\det[\\mathbf u\\ \\mathbf v\\ \\mathbf w]=(u_2v_3-u_3v_2)w_1+(u_3v_1-u_1v_3)w_2+(u_1v_2-u_2v_1)w_3"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Take u=(1,0,1) and v=(0,2,0). The cross product is (−2,0,2). Dot it with w=(0,0,3) and the result is 6.",
+        "That is also the signed volume from the determinant. Choosing w=u instead gives −2+2=0, verifying that a third edge inside the base plane produces no volume."
+      ],
+      "equations": [
+        "((1,0,1)\\times(0,2,0))\\cdot(0,0,3)=(-2,0,2)\\cdot(0,0,3)=6"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "For fixed u and v, why is det[u v w] a linear function of w?",
+        "choices": [
+          "Determinants are linear in each column when the others are fixed.",
+          "Every volume is positive.",
+          "Cross products commute."
+        ],
+        "correct": 0,
+        "explanation": "The signed determinant distributes over sums and scalings of the variable third column, giving a linear measurement."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "The displayed determinant order matters. Permuting two columns changes its sign.",
+        "This argument depends on identifying a linear functional with a vector using an inner product and orientation. These are geometric choices, not hidden numerical accidents."
+      ],
+      "equations": []
+    }
+  ]
+}

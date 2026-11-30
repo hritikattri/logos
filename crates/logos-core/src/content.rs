@@ -63,6 +63,29 @@ pub struct Section {
     pub question: Option<Question>,
     #[serde(default)]
     pub experiment: Option<VectorExperiment>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lab: Option<ExplorationLab>,
+}
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ExplorationLab {
+    pub kind: String,
+    #[serde(default)]
+    pub mode: String,
+    pub title: String,
+    pub instructions: String,
+    pub caption: String,
+    pub controls: Vec<LabControl>,
+}
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct LabControl {
+    pub key: String,
+    pub label: String,
+    pub min: f64,
+    pub max: f64,
+    pub step: f64,
+    pub initial: f64,
 }
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -90,6 +113,56 @@ impl Document {
         }
         let mut ids = BTreeSet::new();
         for s in &self.sections {
+            if let Some(lab) = &s.lab {
+                let kinds = [
+                    "linear",
+                    "space",
+                    "dot",
+                    "cross",
+                    "polynomial",
+                    "flow",
+                    "heat",
+                    "fourier",
+                    "laplace",
+                    "bayes",
+                    "distribution",
+                    "convolution",
+                    "markov",
+                    "entropy",
+                    "horizon",
+                    "electricity",
+                    "synchronization",
+                    "quantum",
+                    "clocks",
+                    "action",
+                ];
+                let mut keys = BTreeSet::new();
+                if !kinds.contains(&lab.kind.as_str())
+                    || lab.title.trim().is_empty()
+                    || lab.instructions.trim().is_empty()
+                    || lab.caption.trim().is_empty()
+                    || lab.mode.len() > 60
+                    || lab.controls.is_empty()
+                    || lab.controls.len() > 8
+                    || lab.controls.iter().any(|c| {
+                        !valid_id(&c.key)
+                            || !keys.insert(&c.key)
+                            || c.label.trim().is_empty()
+                            || [c.min, c.max, c.step, c.initial]
+                                .iter()
+                                .any(|n| !n.is_finite() || n.abs() > 1e12)
+                            || c.min >= c.max
+                            || c.step <= 0.
+                            || c.step > c.max - c.min
+                            || c.initial < c.min
+                            || c.initial > c.max
+                            || !lab_control_domain(&lab.kind, &c.key)
+                                .is_some_and(|(min, max)| c.min >= min && c.max <= max)
+                    })
+                {
+                    bail!("Invalid or unsupported exploration lab in {}", s.id);
+                }
+            }
             if let Some(e) = &s.experiment {
                 if e.kind != "vector-addition"
                     || e.a
@@ -127,6 +200,74 @@ impl Document {
         }
         Ok(())
     }
+}
+
+// Keep authored data within each numerical model's supported domain and cost.
+fn lab_control_domain(kind: &str, key: &str) -> Option<(f64, f64)> {
+    let keys: &[&str] = match kind {
+        "linear" => &["a", "b", "c", "d", "x", "y", "blend"],
+        "space" => &["angle", "z", "x", "y"],
+        "dot" => &["angle", "length", "x", "y"],
+        "cross" => &["angle", "u", "v", "z"],
+        "polynomial" => &["a", "b", "c"],
+        "flow" => &["time", "rate", "omega", "start"],
+        "heat" => &["time", "diffusivity", "harmonic"],
+        "fourier" => &["terms", "time", "rate"],
+        "laplace" => &["sigma", "omega", "frequency", "damping"],
+        "bayes" => &["prior", "sensitivity", "false-positive"],
+        "distribution" => &[
+            "trials",
+            "probability",
+            "successes",
+            "failures",
+            "lower",
+            "upper",
+            "radius",
+        ],
+        "convolution" => &["sum", "sides", "sigma-one", "sigma-two", "mean"],
+        "markov" => &["a", "b", "initial", "steps"],
+        "entropy" => &["particles", "hot", "cold"],
+        "horizon" => &["radius", "mass"],
+        "electricity" => &["voltage", "resistance", "distance", "wire-length"],
+        "synchronization" => &["coupling", "spread", "time"],
+        "quantum" => &["phase", "visibility", "paths"],
+        "clocks" => &["epsilon", "distance"],
+        "action" => &["bend", "paths", "scale"],
+        _ => return None,
+    };
+    if !keys.contains(&key) {
+        return None;
+    }
+    Some(match key {
+        "a" | "b" if kind == "markov" => (0., 1.),
+        "prior" | "sensitivity" | "false-positive" | "lower" | "upper" | "visibility"
+        | "initial" | "blend" => (0., 1.),
+        "probability" => (0.001, 0.999),
+        "epsilon" => (0.01, 0.99),
+        "time" => (0., 30.),
+        "trials" => (2., 200.),
+        "particles" => (2., 60.),
+        "successes" | "failures" => (0., 200.),
+        "paths" => (3., 101.),
+        "terms" => (1., 40.),
+        "harmonic" => (2., 20.),
+        "sides" => (2., 12.),
+        "sum" => (2., 24.),
+        "steps" => (0., 40.),
+        "hot" | "cold" => (1., 4000.),
+        "angle" => (-360., 360.),
+        "sigma-one" | "sigma-two" | "length" | "u" | "v" | "start" | "radius" | "diffusivity" => {
+            (0.01, 10.)
+        }
+        "wire-length" => (0., 1e10),
+        "mass" => (0.01, 1e9),
+        "distance" | "resistance" => (0.01, 1e6),
+        "voltage" => (0., 1000.),
+        "scale" => (0.1, 100.),
+        "coupling" | "spread" | "damping" => (0., 10.),
+        "rate" => (-1., 1.),
+        _ => (-10., 10.),
+    })
 }
 pub fn validate_concepts(concepts: &[Concept]) -> Result<()> {
     let map: BTreeMap<_, _> = concepts.iter().map(|c| (c.id.as_str(), c)).collect();

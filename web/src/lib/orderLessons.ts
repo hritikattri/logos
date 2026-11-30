@@ -16,5 +16,13 @@ export function orderLessons(lessons: Lesson[]): Lesson[] {
     depths.set(id, value);
     return value;
   }
-  return [...lessons].sort((a, b) => depth(a.id) - depth(b.id) || a.id.localeCompare(b.id));
+  return [...lessons].sort(
+    (a, b) =>
+      a.subject.localeCompare(b.subject) ||
+      a.topic.localeCompare(b.topic) ||
+      (a.series?.id ?? '').localeCompare(b.series?.id ?? '') ||
+      (a.series && b.series ? a.series.position - b.series.position : 0) ||
+      depth(a.id) - depth(b.id) ||
+      a.id.localeCompare(b.id),
+  );
 }

@@ -1,4 +1,5 @@
 export interface Lesson {
+  series?: { id: string; title: string; position: number; total: number } | null;
   content_file?: string | null;
   concepts?: string[];
   claims?: Claim[];
@@ -65,6 +66,7 @@ export interface ContentDocument {
     paragraphs: string[];
     equations: string[];
     experiment?: import('../lessons/document/VectorExperiment').VectorSpec | null;
+    lab?: import('../components/explorations/types').LabSpec | null;
     question?: { prompt: string; choices: string[]; correct: number; explanation: string } | null;
   }[];
 }

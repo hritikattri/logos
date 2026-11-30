@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "feud",
+      "title": "A mathematical result cannot be read backward for free",
+      "paragraphs": [
+        "The video begins with a dispute between Andrei Markov and Pavel Nekrasov. A law of large numbers says that under suitable assumptions, averages settle near an expected value. Nekrasov tried to infer independence—and then free will—from regularity in social statistics.",
+        "That inference reverses the logic. Even if independence can imply a convergence result, observing convergence does not establish independence. Markov sought a concrete counterexample built from dependent events.",
+        "Letters in a poem supply the idea. The chance that the next letter is a vowel can depend on whether the current letter is a vowel or a consonant. Yet a sufficiently well-behaved process of such dependent transitions can still have stable long-run averages."
+      ],
+      "equations": []
+    },
+    {
+      "id": "state",
+      "title": "A state summarizes what the next step needs",
+      "paragraphs": [
+        "A Markov chain has a set of states and probabilities for moving between them. Its defining property is conditional: once the present state is known, the remaining earlier history adds no further information about the next state.",
+        "This does not say consecutive outcomes are independent. Tomorrow can depend strongly on today. It says today’s chosen state carries all the history needed by the model’s transition rule.",
+        "Choosing that state is often the real modeling work. A single letter may be insufficient for realistic language prediction. A longer context, or a richer state, can preserve more relevant information."
+      ],
+      "equations": [
+        "P(X_{t+1}=j\\mid X_t=i,X_{t-1},\\ldots)=P(X_{t+1}=j\\mid X_t=i)"
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Turn local transitions into a population forecast",
+      "paragraphs": [
+        "Let state A represent one category and B the other. The slider a is the chance of moving A→B; b is the chance of B→A. We update the probability of occupying A rather than generating a single random trajectory.",
+        "Try a=b=1. The state alternates forever. A stationary distribution exists at equal weights, but a nonstationary starting distribution does not converge to it. This is why convergence needs conditions."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "markov",
+        "mode": "",
+        "title": "A two-state transition machine",
+        "instructions": "Change both transition probabilities and the initial state distribution. Find a chain that converges, one that alternates, and one that never changes.",
+        "caption": "This is a finite, time-homogeneous two-state chain. Iteration is exact arithmetic up to floating-point rounding. Irreducibility and aperiodicity govern convergence; they are not assumed by the sliders.",
+        "controls": [
+          {
+            "key": "a",
+            "label": "P(B next | A now)",
+            "min": 0,
+            "max": 1,
+            "initial": 0.2,
+            "step": 0.05
+          },
+          {
+            "key": "b",
+            "label": "P(A next | B now)",
+            "min": 0,
+            "max": 1,
+            "initial": 0.3,
+            "step": 0.05
+          },
+          {
+            "key": "initial",
+            "label": "Initial P(A)",
+            "min": 0,
+            "max": 1,
+            "initial": 1,
+            "step": 0.05
+          },
+          {
+            "key": "steps",
+            "label": "Selected step",
+            "min": 0,
+            "max": 40,
+            "initial": 20,
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "stationary",
+      "title": "Stationarity balances probability flow",
+      "paragraphs": [
+        "If p is the probability of A, the next step retains p(1−a) from A and gains (1−p)b from B. A stationary value p* remains unchanged by this update.",
+        "Solving gives p*=b/(a+b) when a+b>0. This is a balance of flows: p*a=(1−p*)b. In a general finite irreducible chain a unique stationary distribution exists; convergence from every starting distribution also needs aperiodicity."
+      ],
+      "equations": [
+        "p_{t+1}=p_t(1-a)+(1-p_t)b",
+        "p_*a=(1-p_*)b\\quad\\Longrightarrow\\quad p_*=\\frac{b}{a+b}"
+      ]
+    },
+    {
+      "id": "monte-carlo",
+      "title": "Monte Carlo: simulate a distribution, then estimate a quantity",
+      "paragraphs": [
+        "The video follows Stanislaw Ulam from solitaire to simulation of complicated physical histories. When enumerating every possible outcome is impractical, sample many representative histories and summarize the outcomes.",
+        "A neutron-transport model might track a particle’s current position, direction, and energy, then sample its next interaction. The state must include the variables that determine the next-step distribution. This article does not model a weapon or compute a critical mass.",
+        "Monte Carlo is broader than Markov chains: independent random samples also qualify. Markov chain Monte Carlo deliberately uses dependence to sample a target distribution. Correlation affects the effective information in the resulting sample and must be assessed."
+      ],
+      "equations": []
+    },
+    {
+      "id": "pagerank",
+      "title": "PageRank: importance becomes a long-run visit frequency",
+      "paragraphs": [
+        "Imagine a browser following links at random. A page gets substantial long-run attention when other frequently visited pages send probability toward it. Counting incoming links alone misses this recursive structure.",
+        "The original PageRank model includes random teleportation: a fraction of steps jump to a page chosen from a prescribed distribution. This helps prevent trapping in disconnected components or closed loops. Pages with no outgoing links need an explicit dangling-page rule.",
+        "For the common uniform-teleportation version, the update mixes link-following with a uniform restart. With positive restart probability and appropriate dangling-page handling, the finite chain has a unique attracting stationary distribution. This historical model is not a claim about every signal in modern search ranking."
+      ],
+      "equations": [
+        "\\boldsymbol\\pi=\\alpha P^T\\boldsymbol\\pi+(1-\\alpha)\\mathbf u,\\qquad0<\\alpha<1"
+      ]
+    },
+    {
+      "id": "language",
+      "title": "Language prediction and the limits of the analogy",
+      "paragraphs": [
+        "Claude Shannon explored text generation by preserving progressively longer contexts. Character pairs can produce fragments resembling words; word contexts can produce locally plausible phrases. The model’s state determines which dependencies it can represent.",
+        "Modern transformer language models use far richer context-dependent computations than a small fixed transition table. Describing token generation as conditional next-step prediction does not make a two-state Markov chain an adequate description of their mechanism.",
+        "Likewise, feedback does not categorically forbid Markov modeling. A feedback system may be Markovian with a sufficiently rich state, or need nonstationary dynamics. The difficulty is capturing the relevant variables and how their transition law changes."
+      ],
+      "equations": []
+    },
+    {
+      "id": "worked",
+      "title": "Calculate a forecast and a stationary fraction",
+      "paragraphs": [
+        "Let a=0.2 and b=0.3, starting entirely in A. The first probability is 0.8. The second is 0.8·0.8+0.2·0.3=0.70. The stationary A fraction is 0.3/(0.2+0.3)=0.6.",
+        "Subtracting 0.6 from the recurrence shows each remaining deviation is multiplied by 0.5. Thus pₜ=0.6+0.4·0.5ᵗ. We can predict a distribution reliably while remaining uncertain about an individual next outcome."
+      ],
+      "equations": [
+        "p_t=0.6+0.4(0.5)^t"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Memoryless does not mean independent",
+      "paragraphs": [
+        "Card shuffling is another chain on a very large state space. The familiar “seven riffles” result concerns a particular random-riffle model and a chosen closeness-to-uniform measure. It does not certify that any seven physical shuffles are perfectly random."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "A process is Markovian. Must consecutive states be independent?",
+        "choices": [
+          "No; the next state may depend on the present state.",
+          "Yes; all history including the present is irrelevant.",
+          "Yes, whenever a stationary distribution exists."
+        ],
+        "correct": 0,
+        "explanation": "The Markov property discards additional earlier history after conditioning on the current state. It retains dependence on that current state."
+      }
+    }
+  ]
+}

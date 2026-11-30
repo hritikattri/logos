@@ -16,7 +16,7 @@ Open [START_HERE.md](START_HERE.md). It contains the first month's plan and a su
 
 The Rust CLI opens a local, offline learning app in your browser. Explore five basic derivative rules through geometry, then build the sum, product, and chain rules in **One nudge, three rules**. Discover exponential rates, Euler’s number, and logarithms in **Find the natural growth clock**. All explorations include LaTeX typesetting, predictions, saved experiments, and personal reflections. Search the library, use Focus to widen the workbench, and find saved work in **Your practice**.
 
-The library now contains thirteen explorations, including implicit differentiation, limits, epsilon-delta reasoning, L’Hôpital’s rule, integration, averages, higher derivatives, Taylor series, and the transformation view of derivatives. Cards follow prerequisite order; **Before you begin** links to the foundations. See the [calculus collection](docs/calculus-collection.md) for lesson IDs and experiment descriptions.
+The library contains **57 explorations**: thirteen calculus lessons, three ordered 3Blue1Brown courses (16 linear algebra, 10 differential equations, and 9 probability lessons), and nine video-led research explorations. Choose a topic card to browse a course; **Before you begin** links to its foundations. See the [calculus collection](docs/calculus-collection.md) and [source-led learning library](docs/learning-library.md) for coverage, source references, and experiment descriptions.
 
 On a fresh checkout, install Rust 1.85+ and Node.js 22.12+ (Node 24 LTS recommended), then build once:
 

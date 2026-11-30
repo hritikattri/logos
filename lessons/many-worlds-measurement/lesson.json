@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "id": "many-worlds-measurement",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Many-worlds: what happens if the wave function never collapses?",
+  "subtitle": "Follow entanglement into a measuring device, then separate the calculation from its interpretation.",
+  "description": "The video starts with a tension in textbook quantum mechanics. Between measurements the wave function evolves continuously through the Schrödinger equation. During measurement, a separate rule assigns a definite outcome with probabilities from the Born rule.",
+  "subject": "Physics",
+  "topic": "Quantum foundations",
+  "collection": "research",
+  "format": "video",
+  "tags": [
+    "Veritasium",
+    "video article",
+    "quantum foundations"
+  ],
+  "objectives": [
+    "Follow measurement as entanglement with records",
+    "Distinguish decoherence, Born weights, and interpretive claims"
+  ],
+  "prerequisites": [
+    "la-abstract-vector-spaces",
+    "pr-bayes-theorem"
+  ],
+  "preparation": [
+    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+  ],
+  "outline": [
+    {
+      "id": "two-rules",
+      "title": "One equation for motion, another rule for measurement"
+    },
+    {
+      "id": "superposition",
+      "title": "Superposition is not simply ignorance about a hidden label"
+    },
+    {
+      "id": "entanglement",
+      "title": "Let the detector obey the same linear dynamics"
+    },
+    {
+      "id": "decoherence",
+      "title": "The environment carries away the relative-phase information"
+    },
+    {
+      "id": "experiment",
+      "title": "Suppress interference without pretending to count worlds"
+    },
+    {
+      "id": "objections",
+      "title": "What the conversation with Sean Carroll is addressing"
+    },
+    {
+      "id": "weights",
+      "title": "Outcome weights remain an essential question"
+    },
+    {
+      "id": "worked",
+      "title": "Two unequal amplitudes"
+    },
+    {
+      "id": "check",
+      "title": "A compelling interpretation is still an interpretation"
+    }
+  ],
+  "suggested_minutes": 50,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "Veritasium · Why Parallel Universes Are Probably Real",
+      "url": "https://www.youtube.com/watch?v=kTXTPe3wahc",
+      "note": "Primary teaching source. This is an original, expanded Logos article with worked examples and models; follow the linked video for its original demonstrations."
+    },
+    {
+      "id": "transcript",
+      "title": "Transcript access · Why Parallel Universes Are Probably Real",
+      "url": "https://sum.video/en/www.youtube.com/watch?v=kTXTPe3wahc",
+      "note": "A third-party rendering of the source video’s speech, used for navigation and analysis. Automated captions can mishear names and equations. The original video remains the primary source."
+    }
+  ],
+  "concepts": [
+    "quantum-states",
+    "probability",
+    "complex-numbers",
+    "evidence"
+  ],
+  "claims": [
+    {
+      "id": "decoherence",
+      "text": "Environment entanglement can suppress interference in an accessible subsystem.",
+      "kind": "established",
+      "part": "decoherence",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Environment interactions and decoherence",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Subsystem observables and environment states are specified"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "everett",
+      "text": "Many-worlds applies unitary evolution universally and treats decohered components as real.",
+      "kind": "interpretation",
+      "part": "entanglement",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Discarding collapse and the conversation with Sean Carroll",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Everettian interpretation and effective branch structure"
+      ],
+      "corrections": [
+        "Decoherence alone does not select this interpretation uniquely."
+      ]
+    },
+    {
+      "id": "weights",
+      "text": "A count of differently recorded components does not substitute for Born weights.",
+      "kind": "established",
+      "part": "weights",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Probability and the interpretation of branches",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Normalized amplitudes and the Born rule"
+      ],
+      "corrections": [
+        "Branching is not an equal-weight lottery over a well-defined number of worlds."
+      ]
+    }
+  ],
+  "content_file": "lessons/many-worlds-measurement/content.json"
+}

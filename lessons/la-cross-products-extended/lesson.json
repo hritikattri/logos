@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "la-cross-products-extended",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Why the cross-product formula works",
+  "subtitle": "A volume measurement secretly determines a vector.",
+  "description": "Fix two vectors u and v. Now let a third vector w vary. The determinant with columns u, v, w gives the signed volume of the resulting parallelepiped.",
+  "subject": "Mathematics",
+  "topic": "Linear algebra",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-linear-algebra",
+    "title": "3Blue1Brown · Linear algebra",
+    "position": 11,
+    "total": 16
+  },
+  "tags": [
+    "3Blue1Brown",
+    "linear-algebra",
+    "cross-products-extended"
+  ],
+  "objectives": [
+    "Derive cross-product components from volume",
+    "Connect determinants, dot products, and duality"
+  ],
+  "prerequisites": [
+    "la-cross-products"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Cross products in the light of linear transformations",
+      "url": "https://www.3blue1brown.com/lessons/cross-products-extended",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Cross products in the light of linear transformations",
+      "url": "https://www.youtube.com/watch?v=BaM7OCEm3G0",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "vectors",
+    "matrices"
+  ],
+  "content_file": "lessons/la-cross-products-extended/content.json"
+}

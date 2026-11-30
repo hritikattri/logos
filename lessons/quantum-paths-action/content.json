@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "beach",
+      "title": "A shortest path is not always the fastest path",
+      "paragraphs": [
+        "Imagine rescuing someone in water when you can run faster than you can swim. The straight route is shortest in distance, but a longer route with more running can take less time. Changing the crossing point changes the total travel time.",
+        "Light refraction has a related stationary-travel-time description. The deeper physics story in the video concerns action: a quantity built from a system’s motion whose stationary variation produces classical equations.",
+        "The word stationary matters. The relevant first-order change vanishes around the classical path; a minimum is a common example, not a universal guarantee. The system does not need to know its destination and consciously choose a route."
+      ],
+      "equations": []
+    },
+    {
+      "id": "blackbody",
+      "title": "Quantization enters through a constant with units of action",
+      "paragraphs": [
+        "The video traces quantum ideas through thermal radiation. Classical equipartition applied to infinitely many short-wavelength cavity modes leads to a high-frequency divergence, often called the ultraviolet catastrophe.",
+        "Planck’s radiation formula uses energy quanta proportional to frequency, E=hf. High-frequency excitations then require larger energy packets and are statistically suppressed at a given temperature.",
+        "The historical sequence is subtler than a single failed prediction suddenly forcing a fully formed theory. The source’s references include discussion of that historical nuance. What we need for the later argument is h: a constant with units of energy times time, the units of action."
+      ],
+      "equations": [
+        "E=hf,\\qquad [h]=\\text{joule}\\cdot\\text{second},\\qquad\\hbar=\\frac h{2\\pi}"
+      ]
+    },
+    {
+      "id": "matter",
+      "title": "Matter waves bring phase into particle motion",
+      "paragraphs": [
+        "Einstein applied the quantum idea to light, and de Broglie proposed a wavelength associated with matter momentum: λ=h/p. A particle description and a wave description can therefore be connected by phase.",
+        "In a two-slit experiment, the probability at a detector depends on adding the amplitudes associated with alternatives and then taking the squared magnitude. Adding the separate probabilities misses the interference term.",
+        "Which-path records change the situation. When the alternatives are correlated with distinguishable environmental states, their local interference is suppressed. The amplitude calculation must include what is actually measured and recorded."
+      ],
+      "equations": [
+        "\\lambda=\\frac hp,\\qquad P\\propto|A_1+A_2|^2=|A_1|^2+|A_2|^2+2\\operatorname{Re}(A_1A_2^*)"
+      ]
+    },
+    {
+      "id": "standing-waves",
+      "title": "Standing waves connect quantization to allowed states",
+      "paragraphs": [
+        "The source uses the old Bohr–de Broglie picture to connect a matter wavelength with a quantization condition. If a wave is required to fit around a circular orbit, its circumference must contain a whole number of wavelengths. Substituting λ=h/p gives the angular-momentum rule pr=nℏ.",
+        "This is a historical model illustrating phase consistency, not a literal account of modern hydrogen orbitals. Modern bound states come from solving the wave equation with the relevant potential and boundary conditions. The broader idea survives: allowed wave patterns are constrained by how their phases fit together.",
+        "The photoelectric effect supplies a different constraint: a photon needs energy hf at least equal to a material’s work function to eject an electron in the elementary single-photon model. Raising brightness at a frequency below threshold does not replace that energy requirement in this model."
+      ],
+      "equations": [
+        "2\\pi r=n\\lambda=n\\frac hp\\quad\\Longrightarrow\\quad pr=n\\hbar",
+        "K_{\\max}=hf-\\Phi\\quad\\text{when }hf\\ge\\Phi"
+      ]
+    },
+    {
+      "id": "paths",
+      "title": "Feynman’s move: sum amplitudes over histories",
+      "paragraphs": [
+        "The path-integral formulation replaces a single guessed trajectory with an amplitude sum over possible histories connecting specified endpoints. In the elementary nonrelativistic picture, a path contributes a phase related to its action S.",
+        "For a particle with kinetic energy T and potential energy V, the Lagrangian is L=T−V and the action is its time integral. The phase factor is exp(iS/ℏ), a unit arrow in the complex plane.",
+        "Saying the particle “takes every path” is an evocative description of this mathematical sum. The experimentally supported object is the resulting amplitude prediction. It does not amount to observing a set of simultaneous ordinary hidden trajectories."
+      ],
+      "equations": [
+        "S[x]=\\int_{t_i}^{t_f}L(x,\\dot x,t)\\,dt,\\qquad L=T-V",
+        "K(x_f,t_f;x_i,t_i)=\\int\\mathcal D x\\ e^{iS[x]/\\hbar}"
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "A bend costs action, and action rotates an arrow",
+      "paragraphs": [
+        "Take a unit-mass free particle that starts and ends at x=0 over a time interval of length 1. Explore the family x(t)=a sin(πt). The straight stationary path is a=0.",
+        "Increasing the bend increases the kinetic action. Increasing the action-to-phase scale makes small changes rotate the phase more rapidly. The finite path readout adds a sample of these arrows, illustrating cancellation without pretending to evaluate the full path integral."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "action",
+        "mode": "",
+        "title": "Compare a trial path with the stationary path",
+        "instructions": "Move the bend through zero and watch its action. Then increase the action-to-phase scale. Explain why nearby alternatives away from stationarity acquire rapidly changing phases.",
+        "caption": "The action difference is evaluated exactly for x(t)=a sin(πt) with mass and duration set to 1. The finite equal-weight phasor sum samples only this one-parameter family and omits a propagator’s normalization and path measure.",
+        "controls": [
+          {
+            "key": "bend",
+            "label": "Trial path bend a",
+            "min": -1.3,
+            "max": 1.3,
+            "initial": 1,
+            "step": 0.05
+          },
+          {
+            "key": "paths",
+            "label": "Sampled paths",
+            "min": 5,
+            "max": 81,
+            "initial": 31,
+            "step": 2
+          },
+          {
+            "key": "scale",
+            "label": "Action-to-phase scale 1/ℏ",
+            "min": 1,
+            "max": 40,
+            "initial": 10,
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "stationary",
+      "title": "Why large-scale motion concentrates around classical paths",
+      "paragraphs": [
+        "For most histories, a small change of the path changes S to first order. When those action changes are large compared with ℏ, nearby phase arrows point in many different directions and tend to cancel in the sum.",
+        "At a stationary path, the first variation δS is zero. Nearby paths have more similar phases to first order and can reinforce one another. This is the stationary-phase connection to classical mechanics.",
+        "More than one stationary contribution can matter, and quantum effects can remain important when relevant action differences are comparable with ℏ. This is an approximation regime, not a rule that every nonclassical contribution is exactly zero."
+      ],
+      "equations": [
+        "\\delta S=0\\quad\\Longrightarrow\\quad\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot x}-\\frac{\\partial L}{\\partial x}=0"
+      ]
+    },
+    {
+      "id": "grating",
+      "title": "The foil demonstration changes which phases cancel",
+      "paragraphs": [
+        "The source’s striking optical demonstration blocks selected strips of a reflecting surface. An ordinary mirror gives strong reflection near the stationary optical path because contributions elsewhere largely cancel.",
+        "A patterned surface changes the amplitude sum by removing selected contributions. Directions that were suppressed by cancellation can then receive detectable light. This is the logic of diffraction and grating design.",
+        "Blocking part of the light can therefore increase intensity at a previously dark location, while reducing or redistributing the total transmitted or reflected power. It does not create energy. A full calculation must include wavelength, geometry, aperture, and material response."
+      ],
+      "equations": []
+    },
+    {
+      "id": "worked",
+      "title": "Calculate a phase cancellation and a trial action",
+      "paragraphs": [
+        "Two equal unit amplitudes with phases 0 and π add to zero. Block the second contribution and the remaining amplitude has squared magnitude 1 at that selected detector location. This small example captures the cancellation idea, not the complete grating field.",
+        "For x(t)=a sin(πt), the velocity is aπ cos(πt). Integrating kinetic energy over t from 0 to 1 gives S=a²π²/4 for unit mass. It is stationary at a=0, and its first derivative with respect to a vanishes there."
+      ],
+      "equations": [
+        "|1+e^{i\\pi}|^2=0,\\qquad|1|^2=1",
+        "S(a)=\\frac12\\int_0^1a^2\\pi^2\\cos^2(\\pi t)\\,dt=\\frac{a^2\\pi^2}{4}"
+      ]
+    },
+    {
+      "id": "everything",
+      "title": "A common framework still needs the right laws",
+      "paragraphs": [
+        "Action methods organize classical mechanics, electromagnetism, and quantum field theory. But writing an integral over histories does not determine the correct Lagrangian, resolve quantum gravity, or select a unique theory of everything.",
+        "That is the point to carry into our larger journey: a powerful framework tells you how a proposed model generates predictions. Experiments and consistency still constrain which model describes nature."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Why do stationary paths matter in the classical limit?",
+        "choices": [
+          "Nearby action phases vary less to first order and can reinforce.",
+          "Nature measures every route and chooses the shortest distance.",
+          "All other paths have exactly zero amplitude individually."
+        ],
+        "correct": 0,
+        "explanation": "Stationary phase concerns the sum of complex contributions. It does not assign zero amplitude to each alternative or require a conscious optimization."
+      }
+    }
+  ]
+}

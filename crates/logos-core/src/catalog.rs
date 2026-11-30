@@ -49,6 +49,8 @@ pub enum Format {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Lesson {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub series: Option<Series>,
     #[serde(default)]
     pub concepts: Vec<String>,
     #[serde(default)]
@@ -80,6 +82,15 @@ pub struct Lesson {
     #[serde(default)]
     pub sources: Vec<Source>,
     pub standalone: Option<Standalone>,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Series {
+    pub id: String,
+    pub title: String,
+    pub position: u32,
+    pub total: u32,
 }
 
 #[derive(Clone, Debug, Default, Serialize)]
@@ -179,7 +190,7 @@ impl Catalog {
                     let relative = path.strip_prefix(&workspace.root)?;
                     let pack: crate::packs::InstalledPack =
                         serde_json::from_slice(&std::fs::read(workspace.resolve(relative)?)?)?;
-                    if pack.content_api != crate::packs::CONTENT_API
+                    if !crate::packs::supports_content_api(pack.content_api)
                         || !valid_id(&pack.id)
                         || pack.version == 0
                     {
@@ -287,6 +298,16 @@ impl Catalog {
         }
         if lesson.renderer == "document" && lesson.content_file.is_none() {
             bail!("Document renderer needs content_file");
+        }
+        if let Some(series) = &lesson.series {
+            if !valid_id(&series.id)
+                || series.title.trim().is_empty()
+                || series.position == 0
+                || series.position > series.total
+                || series.total > 200
+            {
+                bail!("Invalid series position in {}", lesson.id);
+            }
         }
         if let Some(export) = &lesson.standalone {
             if !workspace.resolve(&export.entry)?.is_file() {

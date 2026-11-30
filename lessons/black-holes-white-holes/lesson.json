@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "id": "black-holes-white-holes",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Black holes, white holes, and the maps between them",
+  "subtitle": "Follow the light cones, then ask which parts of the mathematics describe our universe.",
+  "description": "Imagine an astronaut falling toward a black hole while sending a light pulse every second. Far away, you receive the pulses increasingly slowly and redshifted. The astronaut’s own clock continues to tick normally along their fall.",
+  "subject": "Physics",
+  "topic": "General relativity",
+  "collection": "research",
+  "format": "video",
+  "tags": [
+    "Veritasium",
+    "video article",
+    "general relativity"
+  ],
+  "objectives": [
+    "Distinguish proper time, coordinate time, and received signals",
+    "Read horizons causally and separate ideal extensions from observed objects"
+  ],
+  "prerequisites": [
+    "de-pdes"
+  ],
+  "preparation": [
+    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+  ],
+  "outline": [
+    {
+      "id": "falling",
+      "title": "Can you watch someone cross a horizon?"
+    },
+    {
+      "id": "geometry",
+      "title": "Gravity changes the geometry of possible motion"
+    },
+    {
+      "id": "schwarzschild",
+      "title": "A spherical solution and two very different singularities"
+    },
+    {
+      "id": "experiment",
+      "title": "A horizon is a causal boundary"
+    },
+    {
+      "id": "extensions",
+      "title": "Why the complete mathematical map contains more regions"
+    },
+    {
+      "id": "bridges",
+      "title": "A bridge on a spatial slice is not a usable route"
+    },
+    {
+      "id": "worked",
+      "title": "Put a scale on the horizon"
+    },
+    {
+      "id": "check",
+      "title": "Separate a coordinate failure from a physical claim"
+    },
+    {
+      "id": "status",
+      "title": "What is established, and what remains speculative"
+    }
+  ],
+  "suggested_minutes": 50,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "Veritasium · White holes and wormholes are probably real. Here's why.",
+      "url": "https://www.youtube.com/watch?v=6akmv1bsz1M",
+      "note": "Primary teaching source. This is an original, expanded Logos article with worked examples and models; follow the linked video for its original demonstrations."
+    },
+    {
+      "id": "publisher",
+      "title": "Veritasium · publisher notes and references",
+      "url": "https://www.veritasium.com/videos/2024/6/19/something-strange-happens-when-you-follow-einsteins-math",
+      "note": "The creator’s accompanying description, acknowledgments, and bibliography."
+    },
+    {
+      "id": "transcript",
+      "title": "Transcript access · White holes and wormholes are probably real. Here's why.",
+      "url": "https://pickscribe.com/v/6akmv1bsz1M",
+      "note": "A third-party rendering of the source video’s speech, used for navigation and analysis. Automated captions can mishear names and equations. The original video remains the primary source."
+    }
+  ],
+  "concepts": [
+    "relativity",
+    "general-relativity",
+    "evidence"
+  ],
+  "claims": [
+    {
+      "id": "regular-horizon",
+      "text": "The Schwarzschild horizon is a coordinate singularity removable in horizon-crossing coordinates.",
+      "kind": "established",
+      "part": "schwarzschild",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Schwarzschild coordinates and the transition to horizon-crossing maps",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Ideal Schwarzschild exterior and its extension"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "eternal-extension",
+      "text": "The maximal eternal Schwarzschild solution includes a white-hole region and a second exterior.",
+      "kind": "model",
+      "part": "extensions",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Kruskal–Szekeres and Penrose diagrams",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Eternal, nonrotating vacuum solution"
+      ],
+      "corrections": [
+        "Collapse does not automatically realize the entire eternal extension."
+      ]
+    },
+    {
+      "id": "traversability",
+      "text": "The Schwarzschild Einstein–Rosen bridge is not traversable by causal travelers.",
+      "kind": "established",
+      "part": "bridges",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Einstein–Rosen bridge and the causal diagram",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Classical eternal Schwarzschild geometry"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "white-hole-status",
+      "text": "The video does not establish that white holes or traversable inter-universe routes exist physically.",
+      "kind": "open",
+      "part": "status",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Closing discussion of formation, instability, and exotic matter",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Mathematical possibilities must be separated from observational evidence"
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/black-holes-white-holes/content.json"
+}

@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "electricity-fields-energy",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Electricity: follow the fields carrying the energy",
+  "subtitle": "Separate charge motion, signal propagation, and power delivered to a load.",
+  "description": "The video asks you to imagine a battery and a bulb one meter apart, connected by an enormous loop of wire. The wire is so long that light takes a substantial fraction of a second to travel along it. After closing the switch, when does the bulb respond?",
+  "subject": "Physics",
+  "topic": "Electromagnetism",
+  "collection": "research",
+  "format": "video",
+  "tags": [
+    "Veritasium",
+    "video article",
+    "electromagnetism"
+  ],
+  "objectives": [
+    "Calculate and interpret electromagnetic energy flux",
+    "Distinguish carrier drift, onset delay, and settled power"
+  ],
+  "prerequisites": [
+    "la-cross-products"
+  ],
+  "preparation": [
+    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+  ],
+  "outline": [
+    {
+      "id": "puzzle",
+      "title": "A bulb nearby, with wires stretching toward the Moon"
+    },
+    {
+      "id": "electrons",
+      "title": "Charge motion is part of the circuit, not its delivery timetable"
+    },
+    {
+      "id": "poynting",
+      "title": "The Poynting vector points along electromagnetic energy flow"
+    },
+    {
+      "id": "experiment",
+      "title": "A schematic field picture with explicit limits"
+    },
+    {
+      "id": "ac",
+      "title": "Alternating current can still deliver net forward power"
+    },
+    {
+      "id": "transients",
+      "title": "Return to the giant loop carefully"
+    },
+    {
+      "id": "worked",
+      "title": "Compare a nanosecond onset scale with wattage"
+    },
+    {
+      "id": "check",
+      "title": "Which event have you actually timed?"
+    }
+  ],
+  "suggested_minutes": 50,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "Veritasium · The Biggest Misconception About Electricity",
+      "url": "https://www.youtube.com/watch?v=bHIhgxav9LY",
+      "note": "Primary teaching source. This is an original, expanded Logos article with worked examples and models; follow the linked video for its original demonstrations."
+    },
+    {
+      "id": "publisher",
+      "title": "Veritasium · publisher notes and references",
+      "url": "https://www.veritasium.com/videos/2021/11/19/the-big-misconception-about-electricity",
+      "note": "The creator’s accompanying description, acknowledgments, and bibliography."
+    },
+    {
+      "id": "transcript",
+      "title": "Transcript access · The Biggest Misconception About Electricity",
+      "url": "https://pickscribe.com/v/bHIhgxav9LY",
+      "note": "A third-party rendering of the source video’s speech, used for navigation and analysis. Automated captions can mishear names and equations. The original video remains the primary source."
+    }
+  ],
+  "concepts": [
+    "energy",
+    "electromagnetism",
+    "vectors",
+    "evidence"
+  ],
+  "claims": [
+    {
+      "id": "field-energy",
+      "text": "Poynting’s theorem accounts locally for electromagnetic energy transport and work on matter.",
+      "kind": "established",
+      "part": "poynting",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "The Poynting vector and energy flow around the circuit",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Vacuum form S=E×B/μ₀ in the displayed explanation"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "early-onset",
+      "text": "Direct field coupling can produce an early load response before a disturbance traverses an entire giant wire loop.",
+      "kind": "model",
+      "part": "transients",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "The giant circuit answer and the note about partial initial voltage",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "The ideal geometry supports coupling and an ideal load detects the response"
+      ],
+      "corrections": [
+        "A first response is not immediate full brightness or full power."
+      ]
+    },
+    {
+      "id": "ac-example",
+      "text": "Simultaneously reversing E and B preserves their cross-product direction in the matched resistive example.",
+      "kind": "model",
+      "part": "ac",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Alternating current and field reversal",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Matched resistive load with in-phase fields"
+      ],
+      "corrections": [
+        "Reactive loads and reflections can exchange energy back toward the source."
+      ]
+    }
+  ],
+  "content_file": "lessons/electricity-fields-energy/content.json"
+}

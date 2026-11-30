@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "puzzle",
+      "title": "A bulb nearby, with wires stretching toward the Moon",
+      "paragraphs": [
+        "The video asks you to imagine a battery and a bulb one meter apart, connected by an enormous loop of wire. The wire is so long that light takes a substantial fraction of a second to travel along it. After closing the switch, when does the bulb respond?",
+        "This question deliberately exposes a familiar picture: electrons carrying packets of battery energy all the way around the wire. That picture confuses the motion of charge carriers with the propagation of an electromagnetic disturbance.",
+        "There is another distinction to keep in view. The earliest nonzero influence at a load, enough power to produce visible light, and eventual steady operation need not occur at the same time. The wire geometry and the meaning of “lights up” matter."
+      ],
+      "equations": []
+    },
+    {
+      "id": "electrons",
+      "title": "Charge motion is part of the circuit, not its delivery timetable",
+      "paragraphs": [
+        "In a metal, conduction electrons respond to local electric fields. Their average drift speed can be tiny compared with electromagnetic signal speeds. In alternating current they can oscillate near their original locations while energy travels over large distances.",
+        "A transformer provides a useful clue: energy crosses between coils without electrons crossing the insulating gap. The electromagnetic field supplies the connection.",
+        "This does not make charges irrelevant. Surface-charge distributions, currents, conductor shape, and materials help establish the fields and their boundary conditions. A field account explains how the circuit works, rather than removing the circuit from the story."
+      ],
+      "equations": []
+    },
+    {
+      "id": "poynting",
+      "title": "The Poynting vector points along electromagnetic energy flow",
+      "paragraphs": [
+        "Electric and magnetic fields contain energy. In vacuum, the vector S=(E×B)/μ₀ gives electromagnetic energy flux: energy per unit area per unit time, with a direction.",
+        "The cross product makes S perpendicular to both fields. Around an ordinary resistive circuit, energy can leave the source into the surrounding field and enter the load through its surface. For a resistive wire itself, some field energy enters the conductor and becomes heat.",
+        "This is local bookkeeping. Poynting’s theorem relates changing field energy, outward field flux, and work done on matter. It replaces the misleading idea that we must track one electron from the power station to the toaster."
+      ],
+      "equations": [
+        "\\mathbf S=\\frac1{\\mu_0}\\mathbf E\\times\\mathbf B",
+        "\\frac{\\partial u}{\\partial t}+\\nabla\\cdot\\mathbf S=-\\mathbf J\\cdot\\mathbf E"
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "A schematic field picture with explicit limits",
+      "paragraphs": [
+        "The diagram represents an ideal two-conductor transmission line supplying a resistive load. It shows the field and energy directions, while the readouts compare circuit power with two different travel distances.",
+        "Vary voltage and resistance to verify the steady-power relationship. Then compare the direct vacuum separation with the long wire length. The short travel bound permits an early influence; it does not calculate how much power that coupling delivers."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "electricity",
+        "mode": "",
+        "title": "Follow energy alongside two conductors",
+        "instructions": "Double the voltage and predict the power before reading it. Compare the direct-separation delay with the wire-length delay, and say which question each answers.",
+        "caption": "This is an ideal matched-line schematic plus elementary steady-state circuit accounting. It does not solve Maxwell’s equations for the giant loop, calculate transient coupling amplitude, or model a real bulb’s thermal response.",
+        "controls": [
+          {
+            "key": "voltage",
+            "label": "Voltage (V)",
+            "min": 1,
+            "max": 24,
+            "initial": 12,
+            "step": 1
+          },
+          {
+            "key": "resistance",
+            "label": "Resistance (Ω)",
+            "min": 1,
+            "max": 24,
+            "initial": 6,
+            "step": 1
+          },
+          {
+            "key": "distance",
+            "label": "Direct separation (m)",
+            "min": 1,
+            "max": 100,
+            "initial": 1,
+            "step": 1
+          },
+          {
+            "key": "wire-length",
+            "label": "Wire length (m)",
+            "min": 30000000,
+            "max": 300000000,
+            "initial": 300000000,
+            "step": 30000000
+          }
+        ]
+      }
+    },
+    {
+      "id": "ac",
+      "title": "Alternating current can still deliver net forward power",
+      "paragraphs": [
+        "For a matched resistive line, voltage and current reverse together. The associated electric and magnetic fields reverse together too, so their cross product retains the forward direction.",
+        "A real AC load can also store energy temporarily in inductive or capacitive fields and return some of it. Reactive power and reflections therefore require more detail than the claim that energy always flows forward at every point and instant.",
+        "The useful lesson is that average charge displacement does not set the range of energy transfer. Time-dependent fields can carry energy even when a charge carrier does not migrate from source to destination."
+      ],
+      "equations": [
+        "P(t)=V(t)I(t),\\qquad\\langle P\\rangle=V_{\\rm rms}I_{\\rm rms}\\cos\\phi"
+      ]
+    },
+    {
+      "id": "transients",
+      "title": "Return to the giant loop carefully",
+      "paragraphs": [
+        "Closing the switch launches an electromagnetic disturbance. No influence reaches a point faster than the relevant causal propagation permits. A load only one meter away can receive an early field disturbance through space without waiting for a signal to follow the entire wire route.",
+        "Its amplitude depends on the complete geometry, distributed capacitance and inductance, source and load impedances, and subsequent reflections. The source video itself notes that the bulb does not immediately receive the full battery voltage.",
+        "An ideal load with no response threshold can register a tiny early signal. A visible incandescent bulb needs enough energy deposited over time to heat its filament. Thus “roughly one meter divided by c” is an onset scale under idealizations, not a universal full-brightness prediction."
+      ],
+      "equations": []
+    },
+    {
+      "id": "worked",
+      "title": "Compare a nanosecond onset scale with wattage",
+      "paragraphs": [
+        "Across one meter of vacuum, the causal travel time is about 3.34 ns. Along 300,000 km at c, the travel time is about one second. Real guided signals often propagate slower than c depending on the line’s dielectric and structure.",
+        "Separately, a settled 12 V source across a 6 Ω resistor produces current 2 A and power 24 W. This steady-state calculation says nothing by itself about the first few nanoseconds of the giant-loop transient."
+      ],
+      "equations": [
+        "\\frac{1\\text{ m}}c\\approx3.34\\text{ ns},\\qquad I=V/R=2\\text{ A},\\qquad P=VI=24\\text{ W}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Which event have you actually timed?",
+      "paragraphs": [
+        "When reading an electricity demonstration, identify whether it measures first signal arrival, a threshold voltage, a visible response, or an established steady state. Those measurements can all be legitimate while giving different times."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Does an early electromagnetic signal at the bulb imply immediate full steady-state power?",
+        "choices": [
+          "No; amplitude and settling depend on the circuit.",
+          "Yes; causality fixes the full voltage.",
+          "Yes; electrons instantly traverse the whole loop."
+        ],
+        "correct": 0,
+        "explanation": "A causal onset is only the earliest influence. Power requires a field amplitude and a load response, determined by the full transient problem."
+      }
+    }
+  ]
+}

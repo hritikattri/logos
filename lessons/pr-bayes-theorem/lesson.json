@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "pr-bayes-theorem",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Bayes’ theorem: resize the world around new evidence",
+  "subtitle": "Update a belief by keeping only the possibilities compatible with what you saw.",
+  "description": "Suppose a test returns positive. To interpret it, first ask which population you are now considering. You are no longer sampling from everyone; you are sampling only from people who would receive that positive result.",
+  "subject": "Mathematics",
+  "topic": "Probability",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-probability",
+    "title": "3Blue1Brown · Probability",
+    "position": 1,
+    "total": 9
+  },
+  "tags": [
+    "3Blue1Brown",
+    "probability",
+    "bayes-theorem"
+  ],
+  "objectives": [
+    "Derive Bayes’ theorem by conditioning on an overlap",
+    "Use natural frequencies and account for base rates"
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Bayes theorem, the geometry of changing beliefs",
+      "url": "https://www.3blue1brown.com/lessons/bayes-theorem",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Bayes theorem, the geometry of changing beliefs",
+      "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "probability",
+    "evidence"
+  ],
+  "content_file": "lessons/pr-bayes-theorem/content.json"
+}

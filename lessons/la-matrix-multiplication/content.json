@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Suppose a picture is sheared, then rotated. Reversing those actions generally produces a different picture. Matrix multiplication describes this sequence without needing to track each point separately.",
+        "For column-vector notation, AB means apply B first, then A. Read the operations from the vector outward: A(Bv). The rightmost action touches the input first.",
+        "To build the combined matrix, follow each original unit arrow through both transformations. Those two final arrows are the columns of the product."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "The fixed map B is a vertical shear: B(x,y)=(x,x+y). Your sliders define A. Compare the gold AB arrow with the plum BA arrow. Make A a horizontal shear to see a clear difference."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "linear",
+        "mode": "composition",
+        "title": "Compare the two orders",
+        "instructions": "The fixed map B is a vertical shear: B(x,y)=(x,x+y). Your sliders define A. Compare the gold AB arrow with the plum BA arrow. Make A a horizontal shear to see a clear difference.",
+        "caption": "The teal grid displays A alone. The two additional output arrows compare exact compositions with the same fixed B; they are not intermediate animation frames.",
+        "controls": [
+          {
+            "key": "a",
+            "label": "First column · x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "c",
+            "label": "First column · y",
+            "min": -3,
+            "max": 3,
+            "initial": 0,
+            "step": 0.1
+          },
+          {
+            "key": "b",
+            "label": "Second column · x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "d",
+            "label": "Second column · y",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "x",
+            "label": "Input x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "y",
+            "label": "Input y",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Write B as two column vectors b₁ and b₂. Applying A to each produces the columns Ab₁ and Ab₂. This is the origin of the row-times-column computation.",
+        "Grouping three successive actions does not change their order, so matrix multiplication is associative. Swapping two actions does change the order, so commutativity generally fails."
+      ],
+      "equations": [
+        "AB=\\begin{pmatrix}|&|\\\\A\\mathbf b_1&A\\mathbf b_2\\\\|&|\\end{pmatrix}",
+        "A(BC)=(AB)C,\\qquad AB\\ne BA\\ \\text{in general}"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Take A as a horizontal shear and B as a vertical shear, each of strength one. Apply them to (1,0). B sends it to (1,1), then A sends it to (2,1).",
+        "In the reverse order, A leaves (1,0) unchanged and B sends it to (1,1). The disagreement of a single input proves that AB and BA are different maps."
+      ],
+      "equations": [
+        "A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\ B=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix},\\quad AB=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix},\\ BA=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "In A(Bv), which map acts first?",
+        "choices": [
+          "B",
+          "A",
+          "Both must act simultaneously."
+        ],
+        "correct": 0,
+        "explanation": "B acts directly on v. A then acts on the result, so the combined matrix is AB."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Composition only works when the output dimension of the first action matches the input dimension of the second.",
+        "Some special pairs do commute, such as two scalings by scalar multiples of the identity. One example cannot establish that all pairs commute."
+      ],
+      "equations": []
+    }
+  ]
+}

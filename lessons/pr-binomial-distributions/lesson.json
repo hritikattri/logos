@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "pr-binomial-distributions",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Binomial distributions: count successes and weigh evidence",
+  "subtitle": "A perfect rating from ten reviews is not certainty.",
+  "description": "Suppose a seller has ten positive reviews out of ten. Another has many more reviews with a few negatives. To compare evidence, begin with a model of how reviews arise from an unknown success probability.",
+  "subject": "Mathematics",
+  "topic": "Probability",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-probability",
+    "title": "3Blue1Brown · Probability",
+    "position": 8,
+    "total": 9
+  },
+  "tags": [
+    "3Blue1Brown",
+    "probability",
+    "binomial-distributions"
+  ],
+  "objectives": [
+    "Derive the binomial coefficient and probability mass",
+    "Separate likelihood from posterior belief"
+  ],
+  "prerequisites": [
+    "pr-bayes-theorem"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Binomial distributions | Probabilities of probabilities, part 1",
+      "url": "https://www.3blue1brown.com/lessons/binomial-distributions",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Binomial distributions | Probabilities of probabilities, part 1",
+      "url": "https://www.youtube.com/watch?v=8idr1WZ1A7Q",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "probability"
+  ],
+  "content_file": "lessons/pr-binomial-distributions/content.json"
+}

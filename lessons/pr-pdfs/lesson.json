@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "pr-pdfs",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Probability density: why a point can have probability zero",
+  "subtitle": "An interval has width; one exact value does not.",
+  "description": "Suppose the unknown probability of heads could be any real number between zero and one. There are infinitely many possibilities. Assigning a positive probability to every exact value would not produce a normalized distribution.",
+  "subject": "Mathematics",
+  "topic": "Probability",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-probability",
+    "title": "3Blue1Brown · Probability",
+    "position": 9,
+    "total": 9
+  },
+  "tags": [
+    "3Blue1Brown",
+    "probability",
+    "pdfs"
+  ],
+  "objectives": [
+    "Interpret probability as area and distinguish density height",
+    "Update an unknown Bernoulli rate with a stated prior"
+  ],
+  "prerequisites": [
+    "pr-binomial-distributions",
+    "integration"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Why \"probability of 0\" does not mean \"impossible\" | Probabilities of probabilities, part 2",
+      "url": "https://www.3blue1brown.com/lessons/pdfs",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Why \"probability of 0\" does not mean \"impossible\" | Probabilities of probabilities, part 2",
+      "url": "https://www.youtube.com/watch?v=ZA4JkHKZM50",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "probability",
+    "integration"
+  ],
+  "content_file": "lessons/pr-pdfs/content.json"
+}

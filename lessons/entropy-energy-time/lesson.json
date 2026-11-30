@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "id": "entropy-energy-time",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Entropy: why useful differences disappear",
+  "subtitle": "Count possibilities, build a heat engine, and follow Earth’s energy budget.",
+  "description": "The video opens with an unexpectedly difficult question: what does Earth get from the Sun? Energy is a useful first answer, but Earth also emits energy into space. In an approximate steady state the outgoing and incoming powers balance.",
+  "subject": "Physics",
+  "topic": "Thermodynamics",
+  "collection": "research",
+  "format": "video",
+  "tags": [
+    "Veritasium",
+    "video article",
+    "thermodynamics"
+  ],
+  "objectives": [
+    "Relate multiplicity to entropy",
+    "Separate energy conservation, usable work, and entropy production"
+  ],
+  "prerequisites": [
+    "pr-binomial-distributions"
+  ],
+  "preparation": [
+    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+  ],
+  "outline": [
+    {
+      "id": "sun",
+      "title": "If Earth sends energy back out, what does sunlight provide?"
+    },
+    {
+      "id": "engine",
+      "title": "A heat engine needs both a hot side and a cold side"
+    },
+    {
+      "id": "counting",
+      "title": "Macrostates hide many microscopic arrangements"
+    },
+    {
+      "id": "experiment",
+      "title": "Watch multiplicity overwhelm an extreme arrangement"
+    },
+    {
+      "id": "heat",
+      "title": "Why spontaneous heat flow produces entropy"
+    },
+    {
+      "id": "life",
+      "title": "Life uses a flow through the system"
+    },
+    {
+      "id": "past",
+      "title": "Why an arrow of time needs an unusual past"
+    },
+    {
+      "id": "worked",
+      "title": "A 600 K source and a 300 K sink"
+    },
+    {
+      "id": "check",
+      "title": "Local order does not settle the entropy budget"
+    }
+  ],
+  "suggested_minutes": 50,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "Veritasium · The Most Misunderstood Concept in Physics",
+      "url": "https://www.youtube.com/watch?v=DxL2HoqLbyA",
+      "note": "Primary teaching source. This is an original, expanded Logos article with worked examples and models; follow the linked video for its original demonstrations."
+    },
+    {
+      "id": "publisher",
+      "title": "Veritasium · publisher notes and references",
+      "url": "https://www.veritasium.com/videos/2023/7/18/the-most-misunderstood-concept-in-physics",
+      "note": "The creator’s accompanying description, acknowledgments, and bibliography."
+    },
+    {
+      "id": "transcript",
+      "title": "Transcript access · The Most Misunderstood Concept in Physics",
+      "url": "https://pickscribe.com/v/DxL2HoqLbyA",
+      "note": "A third-party rendering of the source video’s speech, used for navigation and analysis. Automated captions can mishear names and equations. The original video remains the primary source."
+    }
+  ],
+  "concepts": [
+    "entropy",
+    "energy",
+    "probability",
+    "evidence"
+  ],
+  "claims": [
+    {
+      "id": "carnot",
+      "text": "A reversible cyclic heat engine has efficiency 1−Tc/Th.",
+      "kind": "established",
+      "part": "engine",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Ideal engine and the Carnot limit",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Ideal reservoirs at absolute temperatures and a reversible cycle"
+      ],
+      "corrections": []
+    },
+    {
+      "id": "multiplicity",
+      "text": "High-multiplicity macrostates dominate the illustrative counting model.",
+      "kind": "model",
+      "part": "counting",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "Energy spreading and microstate counting",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "Equiprobable accessible microstates and appropriate coarse-graining"
+      ],
+      "corrections": [
+        "The left/right slider is a different toy model from the source’s vibrating solids."
+      ]
+    },
+    {
+      "id": "past-hypothesis",
+      "text": "A low-entropy past condition is part of the statistical account of time’s arrow.",
+      "kind": "interpretation",
+      "part": "past",
+      "references": [
+        {
+          "source_id": "primary",
+          "locator": "The Past Hypothesis and cosmological entropy",
+          "note": "The worked examples and interactive models are original Logos additions."
+        }
+      ],
+      "assumptions": [
+        "A coarse-grained statistical description of the universe"
+      ],
+      "corrections": [
+        "The deeper origin of that boundary condition remains open."
+      ]
+    }
+  ],
+  "content_file": "lessons/entropy-energy-time/content.json"
+}

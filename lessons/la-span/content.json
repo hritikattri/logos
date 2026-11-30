@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Imagine two conveyor belts pointing in different directions. You may move any positive or negative distance along either belt. Which points can you reach by combining their moves? That reachable set is their span.",
+        "A linear combination means scaling each available vector and adding the results. If the directions are not parallel, their combinations fill the plane. If the directions align, changing two coefficients still only moves you along one line.",
+        "A basis supplies enough independent directions to reach every point, with exactly one set of coefficients for each point. Independence means that no listed direction can be reconstructed from the others."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Vary the two column arrows. Find a pair with determinant zero, then vary the input coefficients. Notice that the mapped vector stays on one line even though both coefficients can change."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "linear",
+        "mode": "span",
+        "title": "Make a plane collapse to a line",
+        "instructions": "Vary the two column arrows. Find a pair with determinant zero, then vary the input coefficients. Notice that the mapped vector stays on one line even though both coefficients can change.",
+        "caption": "Columns are generators of a real two-dimensional span. Zero determinant certifies dependence here; this specific numerical test is not the general definition of a basis.",
+        "controls": [
+          {
+            "key": "a",
+            "label": "First column · x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "c",
+            "label": "First column · y",
+            "min": -3,
+            "max": 3,
+            "initial": 0,
+            "step": 0.1
+          },
+          {
+            "key": "b",
+            "label": "Second column · x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "d",
+            "label": "Second column · y",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "x",
+            "label": "Input x",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "y",
+            "label": "Input y",
+            "min": -3,
+            "max": 3,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Write the available arrows as u and v. The expression a u + b v ranges over their span as real numbers a and b vary. To test independence, ask whether a nontrivial combination can equal the zero vector.",
+        "For two plane vectors, the signed area between the arrows detects independence. Nonzero area means the vectors are not parallel. You will derive that area expression in the determinant lesson."
+      ],
+      "equations": [
+        "\\operatorname{span}(\\mathbf u,\\mathbf v)=\\{a\\mathbf u+b\\mathbf v:a,b\\in\\mathbb R\\}",
+        "a\\mathbf u+b\\mathbf v=\\mathbf0\\implies a=b=0\\quad\\text{(independence)}"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Take u=(1,0) and v=(1,2). Reaching (5,6) requires three copies of v to get the vertical component 6; the remaining horizontal component is 2, so use two copies of u.",
+        "Replace v with (2,0). Every combination now has vertical component zero. Two available arrows no longer give two independent directions."
+      ],
+      "equations": [
+        "2(1,0)+3(1,2)=(5,6)"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Do (1,2) and (−2,−4) span the whole plane?",
+        "choices": [
+          "No; the second is −2 times the first.",
+          "Yes; there are two different arrows.",
+          "Only when both coefficients are positive."
+        ],
+        "correct": 0,
+        "explanation": "The second direction adds no new destinations. Their entire span is the line through (1,2)."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "The zero vector spans only itself. Three vectors in the plane can span the plane, but cannot all be independent.",
+        "A basis depends on the space being described. Two vectors can be a basis for a plane inside 3D without being a basis for all of 3D."
+      ],
+      "equations": []
+    }
+  ]
+}

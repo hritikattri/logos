@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "For a scalar state, x′=ax has solution x(t)=e^(at)x(0). For a vector state whose components influence each other, the analogous equation is x′=Ax. Its solution uses a matrix exponential.",
+        "Imagine taking a very short step: the new state is approximately (I+AΔt)x. Repeating many tiny steps builds a smooth flow. The limiting transformation is e^(At).",
+        "This is not exponentiating each matrix entry separately. It is an operation on the whole linear map, built from matrix powers or the limit of small updates."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Use the growth rate σ and angular speed ω. The model solves x′=σx−ωy and y′=ωx+σy. Set σ=0 for rotation; make it negative for a contracting spiral."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "flow",
+        "mode": "matrix",
+        "title": "Watch a two-component linear flow",
+        "instructions": "Use the growth rate σ and angular speed ω. The model solves x′=σx−ωy and y′=ωx+σy. Set σ=0 for rotation; make it negative for a contracting spiral.",
+        "caption": "The analytic example uses A=[[σ,−ω],[ω,σ]], whose two parts commute. It illustrates one important matrix family, not a general matrix-exponential calculator.",
+        "controls": [
+          {
+            "key": "time",
+            "label": "Time",
+            "min": 0,
+            "max": 8,
+            "initial": 3,
+            "step": 0.05
+          },
+          {
+            "key": "rate",
+            "label": "Radial growth rate",
+            "min": -0.3,
+            "max": 0.3,
+            "initial": 0,
+            "step": 0.01
+          },
+          {
+            "key": "omega",
+            "label": "Angular speed",
+            "min": -2,
+            "max": 2,
+            "initial": 1,
+            "step": 0.1
+          },
+          {
+            "key": "start",
+            "label": "Starting radius",
+            "min": 0.3,
+            "max": 1.5,
+            "initial": 1,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "The convergent power series uses I, A, A², and higher matrix powers. Differentiating the series for e^(At) gives A e^(At), exactly the required rate law.",
+        "For A=σI+ωJ, where J rotates by 90°, J²=−I. Separating even and odd powers yields cosines and sines, while σ contributes ordinary growth."
+      ],
+      "equations": [
+        "e^{At}=I+At+\\frac{A^2t^2}{2!}+\\cdots,\\qquad\\mathbf x(t)=e^{At}\\mathbf x(0)",
+        "e^{(\\sigma I+\\omega J)t}=e^{\\sigma t}\\begin{pmatrix}\\cos\\omega t&-\\sin\\omega t\\\\\\sin\\omega t&\\cos\\omega t\\end{pmatrix}"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Take A=[[0,−1],[1,0]]. Starting at (1,0), the state is (cos t,sin t). At t=π the whole flow matrix is −I.",
+        "For the shear generator N=[[0,1],[0,0]], N²=0. Every power-series term after the linear term vanishes, giving e^(Nt)=I+tN. Both examples solve x′=Ax but have different geometry."
+      ],
+      "equations": [
+        "e^{\\pi J}=-I,\\qquad N^2=0\\implies e^{tN}=I+tN"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Is e^(A+B)=e^A e^B true for every pair of square matrices?",
+        "choices": [
+          "No; commutation is a sufficient condition.",
+          "Yes, always.",
+          "Only when both are diagonal in the original basis."
+        ],
+        "correct": 0,
+        "explanation": "Noncommuting matrix products prevent the scalar proof from carrying over. AB=BA is a sufficient condition; diagonal form is not required."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "A matrix exponential is always invertible, with inverse e^(−At), even when A itself is singular.",
+        "A stable-looking sampled trajectory does not prove global stability of an arbitrary nonlinear system. The model here is a constant-coefficient linear equation with an explicit solution."
+      ],
+      "equations": []
+    }
+  ]
+}

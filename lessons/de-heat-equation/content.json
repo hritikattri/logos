@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "Some temperature profiles have an unusually simple future. A sine-shaped hump on a rod with cold ends stays sine-shaped as it cools. Only its amplitude changes.",
+        "That happens because taking two spatial derivatives of a sine reproduces the same sine with a negative multiplier. The heat equation therefore becomes an ordinary differential equation for its amplitude.",
+        "More complicated profiles can be assembled from these simple modes. Since the heat equation is linear, evolve each mode separately and add the answers."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Inspect the broad sine mode and the fine harmonic. Increase the harmonic index and predict the factor by which its decay rate increases. Advance time and compare the amplitude readouts."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "heat",
+        "mode": "",
+        "title": "Compare two decay rates",
+        "instructions": "Inspect the broad sine mode and the fine harmonic. Increase the harmonic index and predict the factor by which its decay rate increases. Advance time and compare the amplitude readouts.",
+        "caption": "The interval is 0≤x≤1 with T(0,t)=T(1,t)=0. The initial condition is sin(πx)+0.4 sin(nπx); both terms evolve analytically.",
+        "controls": [
+          {
+            "key": "time",
+            "label": "Time",
+            "min": 0,
+            "max": 1,
+            "initial": 0.1,
+            "step": 0.01
+          },
+          {
+            "key": "diffusivity",
+            "label": "Diffusivity κ",
+            "min": 0.05,
+            "max": 1,
+            "initial": 0.3,
+            "step": 0.05
+          },
+          {
+            "key": "harmonic",
+            "label": "Fine-scale harmonic",
+            "min": 2,
+            "max": 8,
+            "initial": 3,
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "Try T(x,t)=A(t) sin(nπx). Its second derivative in x is −(nπ)² times itself. Substitution gives A′=−κ(nπ)²A, whose solution is an exponential decay.",
+        "The index n counts half-waves along the rod. Doubling n quadruples the decay rate. This is why diffusion erases sharp detail before broad structure."
+      ],
+      "equations": [
+        "T_n(x,t)=a_n e^{-\\kappa n^2\\pi^2t}\\sin(n\\pi x)",
+        "T(x,t)=\\sum_{n=1}^{\\infty}a_n e^{-\\kappa n^2\\pi^2t}\\sin(n\\pi x)"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "Take κ=1/π² and initial profile 2 sin(πx)+sin(2πx). At t=1, the amplitudes are 2e⁻¹ and e⁻⁴, approximately 0.736 and 0.0183.",
+        "The second mode decays four times as fast in its exponent. It is nearly gone while the broad first mode remains visible."
+      ],
+      "equations": [
+        "T(x,1)=2e^{-1}\\sin(\\pi x)+e^{-4}\\sin(2\\pi x)"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "If the mode index triples, how does its exponential decay rate change?",
+        "choices": [
+          "It becomes 9 times larger.",
+          "It becomes 3 times larger.",
+          "It remains unchanged."
+        ],
+        "correct": 0,
+        "explanation": "The rate is κn²π², so replacing n by 3n multiplies it by 9."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "The sine basis fits these fixed-zero endpoints. Insulated or periodic boundaries require a different mode selection.",
+        "An infinite expansion needs convergence conditions. The finite two-mode experiment is an exact solution of its stated PDE and boundary problem."
+      ],
+      "equations": []
+    }
+  ]
+}

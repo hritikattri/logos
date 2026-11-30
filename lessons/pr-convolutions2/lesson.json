@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "pr-convolutions2",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "title": "Convolution: add outcomes, not curve heights",
+  "subtitle": "Collect every pair that leads to the same total.",
+  "description": "To find the chance that two dice sum to 7, do not add the chances of rolling each face. List the pairs: (1,6), (2,5), and so on. Each pair contributes to the same total.",
+  "subject": "Mathematics",
+  "topic": "Probability",
+  "collection": "learn",
+  "format": "lesson",
+  "series": {
+    "id": "three-blue-one-brown-probability",
+    "title": "3Blue1Brown · Probability",
+    "position": 4,
+    "total": 9
+  },
+  "tags": [
+    "3Blue1Brown",
+    "probability",
+    "convolutions2"
+  ],
+  "objectives": [
+    "Derive convolution from constant-sum pairs",
+    "Recognize the role of independence"
+  ],
+  "prerequisites": [
+    "pr-clt"
+  ],
+  "preparation": [
+    "Read each symbol when it is introduced; the experiment is safe to reset."
+  ],
+  "outline": [
+    {
+      "id": "start",
+      "title": "Start with a picture"
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea"
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics"
+    },
+    {
+      "id": "worked",
+      "title": "A worked example"
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself"
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next"
+    }
+  ],
+  "suggested_minutes": 30,
+  "sources": [
+    {
+      "id": "primary",
+      "title": "3Blue1Brown · Convolutions | Why X+Y in probability is a beautiful mess",
+      "url": "https://www.3blue1brown.com/lessons/convolutions2",
+      "note": "An original Logos explanation and experiment following this lesson. The source video and publisher credits are linked below."
+    },
+    {
+      "id": "video",
+      "title": "Convolutions | Why X+Y in probability is a beautiful mess",
+      "url": "https://www.youtube.com/watch?v=IaSGqQa5O-M",
+      "note": "Original teaching video by Grant Sanderson / 3Blue1Brown. Visual assets and transcript wording are not redistributed."
+    }
+  ],
+  "concepts": [
+    "probability",
+    "integration"
+  ],
+  "content_file": "lessons/pr-convolutions2/content.json"
+}

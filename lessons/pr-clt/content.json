@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start with a picture",
+      "paragraphs": [
+        "A single random trial may be highly asymmetric. Add many independent copies, however, and the distribution of their sum often begins to resemble a bell curve.",
+        "The comparison requires bookkeeping: sums move outward as their mean grows, and spread out as their variance grows. Subtract the mean and divide by the standard deviation to put different sums on the same scale.",
+        "The central limit theorem describes the limiting shape after this standardization. It does not say every random quantity is normal, nor that a small number of terms is enough."
+      ],
+      "equations": []
+    },
+    {
+      "id": "explore",
+      "title": "Try the idea",
+      "paragraphs": [
+        "Change the number of trials and the success probability. Compare the scaled probability bars with the normal curve. Push the probability toward a rare outcome and see why convergence can be slower."
+      ],
+      "equations": [],
+      "lab": {
+        "kind": "distribution",
+        "mode": "clt",
+        "title": "Standardize a growing binomial sum",
+        "instructions": "Change the number of trials and the success probability. Compare the scaled probability bars with the normal curve. Push the probability toward a rare outcome and see why convergence can be slower.",
+        "caption": "The exact distribution is a sum of independent identically distributed Bernoulli variables. Discrete masses are divided by their standardized spacing for a density-style comparison; the finite distribution remains discrete.",
+        "controls": [
+          {
+            "key": "trials",
+            "label": "Number of trials n",
+            "min": 2,
+            "max": 100,
+            "initial": 12,
+            "step": 1
+          },
+          {
+            "key": "probability",
+            "label": "Success probability p",
+            "min": 0.05,
+            "max": 0.95,
+            "initial": 0.4,
+            "step": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "id": "derive",
+      "title": "Build the mathematics",
+      "paragraphs": [
+        "For independent identically distributed variables with mean μ and finite positive variance σ², the sum has mean nμ and variance nσ². Standardization gives Zₙ=(sum−nμ)/(σ√n).",
+        "The theorem states convergence in distribution to the standard normal. The factor √n is essential: standard deviations of independent sums combine through their squares."
+      ],
+      "equations": [
+        "Z_n=\\frac{X_1+\\cdots+X_n-n\\mu}{\\sigma\\sqrt n}\\ \\xrightarrow{\\ d\\ }\\ N(0,1)",
+        "\\phi(z)=\\frac1{\\sqrt{2\\pi}}e^{-z^2/2}"
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A worked example",
+      "paragraphs": [
+        "For 100 independent fair coin tosses, the head count has mean 50 and standard deviation √25=5. A count of 60 is therefore two standard deviations above the mean.",
+        "The normal approximation estimates the region near that count, but an exact probability still comes from the binomial distribution. A continuity correction can improve threshold approximations."
+      ],
+      "equations": [
+        "K\\sim\\operatorname{Bin}(100,1/2),\\qquad \\frac{60-50}{5}=2"
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Use it yourself",
+      "paragraphs": [
+        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Which standardization is appropriate for a sum of n independent copies with variance σ²?",
+        "choices": [
+          "Subtract nμ and divide by σ√n.",
+          "Subtract μ and divide by nσ.",
+          "Divide by n without centering."
+        ],
+        "correct": 0,
+        "explanation": "Means add, variances add, and the standard deviation is the square root of the variance."
+      }
+    },
+    {
+      "id": "boundaries",
+      "title": "What this does—and what comes next",
+      "paragraphs": [
+        "Perfect dependence can defeat this conclusion. If every summand is the same random draw, adding more copies does not create independent averaging.",
+        "The familiar iid theorem assumes finite variance. Heavy-tailed laws such as the Cauchy distribution are an important counterexample to a universal bell-curve claim."
+      ],
+      "equations": []
+    }
+  ]
+}
