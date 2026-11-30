@@ -18,3 +18,13 @@ Thumbs.db
 # Rebuildable output; keep scripts and small reference results elsewhere
 **/outputs/
 **/data/raw/
+
+# Product build output and personal learning records
+.build/
+.logos/
+target/
+node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+*.tsbuildinfo

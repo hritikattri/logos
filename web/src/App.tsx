@@ -1,0 +1,190 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import {
+  ArrowRight,
+  ChevronRight,
+  CircleHelp,
+  Expand,
+  Feather,
+  Focus,
+  Library,
+  X,
+} from 'lucide-react';
+import { Mark } from './components/Mark';
+import { Loading, ErrorState } from './components/Feedback';
+import { LibraryPage } from './pages/LibraryPage';
+import { LessonPage } from './pages/LessonPage';
+import { Practice } from './pages/Practice';
+import { request } from './lib/api';
+import type { Catalog } from './lib/types';
+export default function App() {
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [error, setError] = useState('');
+  const [focus, setFocus] = useState(false);
+  const [help, setHelp] = useState(false);
+  const where = useLocation();
+  const lessonPage = where.pathname.startsWith('/lesson/');
+  const currentLesson = catalog?.lessons.find(
+    (lesson) => where.pathname === `/lesson/${lesson.id}`,
+  );
+  useEffect(() => {
+    document.title = currentLesson
+      ? `${currentLesson.title} · Logos`
+      : where.pathname === '/practice'
+        ? 'Your practice · Logos'
+        : 'Logos · Make an idea yours';
+  }, [currentLesson, where.pathname]);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    request<Catalog>('/api/catalog')
+      .then(setCatalog)
+      .catch((e) => setError(String(e)));
+  }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (!lessonPage) setFocus(false);
+  }, [where.pathname, lessonPage]);
+  useEffect(() => {
+    if (help) dialog.current?.showModal();
+    else dialog.current?.close();
+  }, [help]);
+  return (
+    <div className={`app-shell ${focus ? 'focused' : ''}`}>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <aside className="sidebar">
+        <Link to="/" className="brand" aria-label="Logos home">
+          <Mark />
+          <span>
+            logos<span className="brand-period">.</span>
+          </span>
+        </Link>
+        <div className="sidebar-caption">A WORKBENCH FOR UNDERSTANDING</div>
+        <nav aria-label="Main navigation">
+          <NavLink to="/" end>
+            <Library size={19} />
+            Explore
+            <ChevronRight className="nav-chevron" size={14} />
+          </NavLink>
+          <NavLink to="/practice">
+            <Feather size={19} />
+            Your practice
+            <ChevronRight className="nav-chevron" size={14} />
+          </NavLink>
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="sidebar-quote">
+            <span>“</span>What I cannot create,
+            <br />I do not understand.<small>RICHARD FEYNMAN</small>
+          </div>
+          <button className="sidebar-help" onClick={() => setHelp(true)}>
+            <CircleHelp size={16} />A note on this space
+          </button>
+          <div className="local-label">
+            <span className="live-dot" />
+            Yours. Local. Unhurried.
+          </div>
+        </div>
+      </aside>
+      <div className="main-shell">
+        <header className="topbar">
+          <div className="breadcrumbs">
+            <Link to="/" className="mobile-brand">
+              <Mark small />
+            </Link>
+            <span>
+              {lessonPage
+                ? 'The learning lab'
+                : where.pathname === '/practice'
+                  ? 'Your practice'
+                  : 'The learning library'}
+            </span>
+            <span className="breadcrumb-slash">/</span>
+            <span>{lessonPage ? (currentLesson?.subject ?? 'Lesson') : 'Logos'}</span>
+          </div>
+          <div className="topbar-right">
+            <span className="offline-label">
+              <span className="live-dot" />
+              Local workspace
+            </span>
+            {lessonPage && (
+              <button
+                className="text-button focus-button"
+                aria-pressed={focus}
+                onClick={() => setFocus(!focus)}
+              >
+                {focus ? <Expand size={15} /> : <Focus size={15} />}
+                {focus ? 'Show library' : 'Focus'}
+              </button>
+            )}
+          </div>
+        </header>
+        <main id="main" tabIndex={-1}>
+          {error ? (
+            <ErrorState message={error} retry={() => location.reload()} />
+          ) : !catalog ? (
+            <Loading />
+          ) : (
+            <Routes>
+              <Route path="/" element={<LibraryPage catalog={catalog} />} />
+              <Route path="/practice" element={<Practice catalog={catalog} />} />
+              <Route
+                path="/lesson/:id"
+                element={<LessonPage key={where.pathname} catalog={catalog} />}
+              />
+              <Route
+                path="*"
+                element={
+                  <div className="empty">
+                    <h1>This page has wandered off.</h1>
+                    <Link className="button" to="/">
+                      Back to the library
+                      <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                }
+              />
+            </Routes>
+          )}
+        </main>
+        <footer className="app-footer">
+          <span>
+            LOGOS <span className="footer-dot">·</span> A lifelong work in progress.
+          </span>
+          <span>Build an intuition. Test it. Keep asking.</span>
+        </footer>
+      </div>
+      <dialog
+        ref={dialog}
+        onCancel={() => setHelp(false)}
+        onClick={(event) => {
+          if (event.target === dialog.current) setHelp(false);
+        }}
+      >
+        <button
+          className="dialog-close icon-button"
+          aria-label="Close note"
+          onClick={() => setHelp(false)}
+        >
+          <X size={20} />
+        </button>
+        <Mark />
+        <p className="eyebrow">A note on this space</p>
+        <h2>Understanding takes making.</h2>
+        <p>
+          Move a slider. Make a prediction. Follow the pieces into an equation. The aim is to leave
+          with a way of thinking you can use again.
+        </p>
+        <p>
+          Your experiments and reflections are saved in this workspace. There are no streaks or
+          deadlines. Revisit anything; take the time it needs.
+        </p>
+        <button className="button" onClick={() => setHelp(false)}>
+          Let’s explore
+          <ArrowRight size={16} />
+        </button>
+      </dialog>
+    </div>
+  );
+}

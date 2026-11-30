@@ -1,0 +1,37 @@
+# Adding an exploration
+
+Start with one insight the learner should be able to reconstruct. Design an action that reveals it before expanding the catalogue or shared infrastructure.
+
+## 1. Describe it
+
+Create `lessons/<stable-id>/lesson.json`. Use the existing manifest as a complete example. IDs are lowercase ASCII letters, digits, and hyphens, beginning with a letter. Nested subject folders are also supported; the ID, not the directory, identifies a lesson.
+
+Required metadata includes `schema_version` (currently 1), `id`, `version`, `checkpoint_version`, `renderer`, title, subtitle, description, subject, topic, tags, objectives, prerequisites, preparation, outline, and suggested minutes. Outline entries have unique IDs and titles. Prerequisites reference actual lesson IDs; `logos check` rejects missing IDs and cycles. Put concise, concrete learning outcomes in objectives. Session length is an estimate, not a deadline.
+
+`sources` lists title, HTTPS URL, and a note explaining the relationship to each reference. Attribute conceptual inspiration and verify redistribution rights before copying assets. The existing derivative lesson is an original implementation inspired by the linked 3Blue1Brown video.
+
+An optional `standalone` declares an HTML `entry` and explicit `resources` paths relative to the workspace. Include the entry and every runtime dependency. Keep personal records, source notes, and unrelated directories out of this allowlist. The HTML edition must work directly from disk; merely pointing at a Vite entry is insufficient.
+
+## 2. Make the model independently checkable
+
+Create a module under `web/src/lessons/<renderer-id>/`. Prefer TypeScript for new models and UI. The migrated SVG and prose helpers in the first lesson remain JavaScript modules; they are pure and covered by parity/finite-value checks.
+
+Keep physics or mathematics separate from controls and rendering. Write tests that compare independent identities, invariants, or numerical reference results. State the domain and where an approximation begins. Account for finite changes before taking a limit. Use the first lesson’s tests as an example, not a mandatory structure for every subject.
+
+## 3. Implement its renderer
+
+Export a React component accepting `LessonProps` from `lessons/registry.ts`. The host supplies the loaded record, an optional requested part, and a `ProgressSession`. Validate saved state before using it. Keep controls accessible, label quantities and units, respect reduced motion, and design a useful narrow-screen layout.
+
+Call `session.update({ state, checkpoint_version, lesson_version, location, status })` after meaningful changes. State must be a JSON object no larger than 64 KiB. Keep the checkpoint’s own version explicit. Omit `notes` when updating the experiment: the shared reflection editor owns it. The session merges partial updates and handles autosaving. Flush on unmount if the renderer has pending activity. Avoid writing merely because a component rendered.
+
+Use the shared `MathText` component for TeX in React and `lib/math.ts` for trusted authored HTML. Keep static formula markup independent of animated values. Never inject learner text into HTML or SVG strings. Prefer native buttons, sliders, and details; color should reinforce labeled distinctions.
+
+The host owns navigation, save indicators, version mismatch recovery, and reflections. Your renderer owns its experiment’s structure and the evidence required for the `explored` status. Do not use that label to imply mastery.
+
+## 4. Register and validate
+
+Add an explicit lazy import to `web/src/lessons/registry.ts` and its renderer ID to `web/public/renderer-ids.json`. The registry test catches disagreement. Reuse a renderer for another manifest only when its content really is data-driven; the first derivative renderer intentionally owns a single authored sequence. The library has a derivative-specific illustration and a generic subject/topic preview for new renderers; add a distinct preview when it improves discovery.
+
+Run `./scripts/check`, then the browser checks with `./scripts/check --browser`. Rebuild with `./scripts/build`. Use `./logos check` and open the new lesson. Inspect its narrow and wide layouts, keyboard controls, checkpoint restoration, and any claims about domains, signs, or numerical accuracy.
+
+Increment `checkpoint_version` when the stored shape changes incompatibly and `version` when the lesson’s meaning changes enough to invalidate old experiments. The current host offers a restart with reflections retained; write an explicit migration before promising cross-version checkpoint compatibility. Editorial changes that do not invalidate records need not force a restart.

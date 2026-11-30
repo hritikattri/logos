@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+logos_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$logos_root"
+mkdir -p .build outputs
+printf 'fund=false\naudit=false\n' > .build/npmrc
+touch .build/npm-globalrc
+export CARGO_HOME="$logos_root/.build/cargo"
+export CARGO_TARGET_DIR="$logos_root/.build/target"
+npm ci --prefix web --cache "$logos_root/.build/npm-cache" --userconfig "$logos_root/.build/npmrc" --globalconfig "$logos_root/.build/npm-globalrc"
+npm --prefix web run build
+cargo build --release --locked
+printf '\nBuilt Logos. Run: %s/logos\n' "$logos_root"

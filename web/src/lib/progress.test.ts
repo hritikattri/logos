@@ -1,0 +1,73 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { Lesson, Progress } from './types';
+import { ApiError, request } from './api';
+import { ProgressSession } from './progress';
+const lesson = { id: 'test', version: 1, checkpoint_version: 1 } as Lesson;
+function response(body: string, revision: number): Progress {
+  const { expected_revision: _, ...draft } = JSON.parse(body);
+  return { ...draft, lesson_id: 'test', revision, updated_at: 1 };
+}
+describe('checkpoint saving', () => {
+  it('serializes overlapping changes and keeps notes when updating the experiment', async () => {
+    let finish: (value: Progress) => void = () => {};
+    const writes: string[] = [];
+    const transport = vi.fn(async (_path: string, init?: RequestInit) => {
+      if (!init) return null;
+      writes.push(String(init.body));
+      if (writes.length === 1)
+        return new Promise<Progress>((resolve) => {
+          finish = resolve;
+        });
+      return response(String(init.body), writes.length);
+    }) as typeof request;
+    const session = new ProgressSession(lesson, transport);
+    await session.load();
+    session.update({ notes: 'A corner has area, too.' });
+    const save = session.flush();
+    session.update({ state: { part: 'cube' } });
+    finish(response(writes[0], 1));
+    expect(await save).toBe(true);
+    expect(writes).toHaveLength(2);
+    expect(JSON.parse(writes[1])).toMatchObject({
+      notes: 'A corner has area, too.',
+      state: { part: 'cube' },
+      expected_revision: 1,
+    });
+    expect(Object.keys(JSON.parse(writes[1]))).not.toContain('lesson_id');
+    expect(session.getSnapshot()).toMatchObject({ phase: 'saved', progress: { revision: 2 } });
+  });
+  it('keeps a failed draft and retries without losing new edits', async () => {
+    let fail = true;
+    const transport = vi.fn(async (_path: string, init?: RequestInit) => {
+      if (!init) return null;
+      if (fail) throw new Error('Network unavailable');
+      return response(String(init.body), 1);
+    }) as typeof request;
+    const session = new ProgressSession(lesson, transport);
+    await session.load();
+    session.update({ notes: 'Keep this thought' });
+    expect(await session.flush()).toBe(false);
+    expect(session.getSnapshot()).toMatchObject({
+      phase: 'error',
+      progress: { notes: 'Keep this thought' },
+    });
+    fail = false;
+    expect(await session.flush()).toBe(true);
+    expect(session.getSnapshot().progress?.notes).toBe('Keep this thought');
+  });
+  it('does not automatically overwrite work from another tab', async () => {
+    const transport = vi.fn(async (_path: string, init?: RequestInit) => {
+      if (!init) return null;
+      throw new ApiError(409, 'Updated elsewhere');
+    }) as typeof request;
+    const session = new ProgressSession(lesson, transport);
+    await session.load();
+    session.update({ notes: 'Unsaved, but still visible' });
+    await session.flush();
+    expect(session.getSnapshot().phase).toBe('conflict');
+    session.update({ notes: 'A newer local thought' });
+    await session.flush();
+    expect(transport).toHaveBeenCalledTimes(2);
+    expect(session.getSnapshot().progress?.notes).toBe('A newer local thought');
+  });
+});

@@ -1,0 +1,18 @@
+[package]
+name = "logos-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "logos"
+path = "src/main.rs"
+
+[dependencies]
+logos-core = { path = "../logos-core" }
+logos-server = { path = "../logos-server" }
+anyhow.workspace = true
+serde_json.workspace = true
+clap = { version = "4", features = ["derive"] }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }

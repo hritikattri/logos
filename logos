@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+logos_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+logos_binary="$logos_root/.build/target/release/logos"
+if [[ ! -x "$logos_binary" ]]; then
+  printf 'Build Logos first: %s/scripts/build\n' "$logos_root" >&2
+  exit 1
+fi
+export LOGOS_ROOT="${LOGOS_ROOT:-$logos_root}"
+exec "$logos_binary" "$@"

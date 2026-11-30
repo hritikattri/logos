@@ -8,12 +8,48 @@ The ambition is to develop enough understanding to form, test, and revise inform
 
 Open [START_HERE.md](START_HERE.md). It contains the first month's plan and a suggested weekly rhythm. Use [ROADMAP.md](ROADMAP.md) for direction, with progress determined by understanding rather than dates.
 
-Try the first interactive lesson: [See the derivative happen](mathematics/calculus/geometric-derivatives/index.html). The proposed Rust CLI, named `logos`, and the design for a growing interactive lesson library are described in [the product direction](docs/product-direction.md).
+## Open the learning lab
+
+```bash
+./logos
+```
+
+The Rust CLI opens a local, offline learning app in your browser. Its first lesson rebuilds five derivative rules through interactive geometry, with LaTeX typesetting, predictions, saved experiments, and personal reflections. Search the library, use Focus to widen the workbench, and find saved work in **Your practice**.
+
+On a fresh checkout, install Rust 1.85+ and Node.js 22.12+ (Node 24 LTS recommended), then build once:
+
+```bash
+./scripts/build
+./logos
+```
+
+After building, Node.js is unnecessary for running the app. The executable contains the web interface and math fonts; lesson manifests remain editable workspace files.
+
+```bash
+./logos list
+./logos open geometric-derivatives
+./logos resume
+./logos check
+./logos export geometric-derivatives --output outputs/derivatives-share
+./logos progress --json > outputs/personal-progress.json
+```
+
+The export is the original standalone HTML lesson edition; it excludes your records. The progress JSON contains your reflections and checkpoints. Keep that backup private. Use a new export directory; its parent must already exist.
+
+`--no-open` prints the local address without launching a browser; `--port 0` selects an available port. Stop the local server with Ctrl+C. The launcher uses this repository as its workspace; the Rust binary also supports `--root PATH` and `LOGOS_ROOT`.
+
+Personal records live in `.logos/progress.sqlite3` and are ignored by Git. Build output and caches live in `.build/`. No telemetry, login, or runtime Internet connection is required. The [standalone lesson](mathematics/calculus/geometric-derivatives/index.html) still opens directly from disk.
+
+See [architecture and design](docs/product-direction.md) and [adding a lesson](docs/adding-a-lesson.md). Run `./scripts/check` for source, model, storage, and API checks; `./scripts/check --browser` also exercises the product in Chromium (install it first with `cd web && npx playwright install chromium`).
 
 ## Repository map
 
 ```text
 Logos/
+├── crates/            Rust core, local server, and logos CLI
+├── web/               Modular React interface and lesson renderers
+├── lessons/           Versioned, searchable lesson manifests
+├── docs/              Architecture and authoring guide
 ├── START_HERE.md       First sessions and a sustainable routine
 ├── ROADMAP.md          Learning stages and readiness checkpoints
 ├── mathematics/        Concepts, derivations, and mathematical notes

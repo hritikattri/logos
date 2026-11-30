@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+logos_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$logos_root"
+mkdir -p .build outputs/tmp
+export CARGO_HOME="$logos_root/.build/cargo"
+export CARGO_TARGET_DIR="$logos_root/.build/target"
+export TMPDIR="$logos_root/outputs/tmp"
+npm --prefix web run format:check
+npm --prefix web run test
+npm --prefix web run build
+cargo fmt --all --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+cargo build --locked
+node mathematics/calculus/geometric-derivatives/verify.cjs
+"$CARGO_TARGET_DIR/debug/logos" check
+if [[ "${1:-}" == '--browser' ]]; then
+  npm --prefix web run test:e2e
+fi

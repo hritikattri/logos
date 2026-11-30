@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "geometric-derivatives",
+  "version": 1,
+  "renderer": "geometric-derivatives",
+  "title": "See the derivative happen",
+  "subtitle": "Five familiar rules, rebuilt from shapes you can change.",
+  "description": "Grow a square, separate a cube, reshape a rectangle, and travel around a circle. Follow each finite change all the way to its derivative.",
+  "subject": "Mathematics",
+  "topic": "Calculus",
+  "tags": [
+    "derivatives",
+    "geometry",
+    "limits",
+    "rates of change"
+  ],
+  "objectives": [
+    "Account for exact geometric changes before taking a limit",
+    "Derive five common derivatives from the pieces of a shape",
+    "Distinguish a finite rate from an instantaneous rate"
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Basic algebra and functions",
+    "A first encounter with the idea of a limit"
+  ],
+  "outline": [
+    {
+      "id": "square",
+      "title": "A growing square"
+    },
+    {
+      "id": "cube",
+      "title": "A growing cube"
+    },
+    {
+      "id": "root",
+      "title": "Read the square backwards"
+    },
+    {
+      "id": "reciprocal",
+      "title": "A fixed-area rectangle"
+    },
+    {
+      "id": "sine",
+      "title": "A moving point on a circle"
+    }
+  ],
+  "suggested_minutes": 35,
+  "standalone": {
+    "entry": "mathematics/calculus/geometric-derivatives/index.html",
+    "resources": [
+      "mathematics/calculus/geometric-derivatives/index.html",
+      "assets/vendor/katex"
+    ]
+  },
+  "checkpoint_version": 1,
+  "sources": [
+    {
+      "title": "3Blue1Brown \u00b7 Derivative formulas through geometry",
+      "url": "https://www.youtube.com/watch?v=S0_qX4VJhMQ",
+      "note": "Conceptual inspiration. The interactive models, explanations, and interface here are original implementations."
+    }
+  ]
+}
