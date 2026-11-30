@@ -229,50 +229,37 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
             </div>
           )}
           <Diagram rule={active} experiment={e} />
-          <div className="cf-legend">
-            {active === 'sum' ? (
-              <>
-                <span>
-                  <i className="teal" />
-                  p: the square
-                </span>
-                <span>
-                  <i className="gold" />
-                  q: the line
-                </span>
-                <span>
-                  <i className="ink" />
-                  their total
-                </span>
-              </>
-            ) : active === 'product' ? (
-              <>
-                <span>
-                  <i className="teal" />
-                  right strip: q Δp
-                </span>
-                <span>
-                  <i className="gold" />
-                  top strip: p Δq
-                </span>
-                <span>
-                  <i className="coral" />
-                  hatched corner: Δp Δq
-                </span>
-              </>
-            ) : (
-              <>
-                <span>
-                  <i className="teal" />
-                  inner map: square
-                </span>
-                <span>
-                  <i className="gold" />
-                  outer map: sine
-                </span>
-              </>
-            )}
-          </div>
+          {active !== 'product' && (
+            <div className="cf-legend">
+              {active === 'sum' ? (
+                <>
+                  <span>
+                    <i className="teal" />
+                    p: the square
+                  </span>
+                  <span>
+                    <i className="gold" />
+                    q: the line
+                  </span>
+                  <span>
+                    <i className="ink" />
+                    their total
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span>
+                    <i className="teal" />
+                    inner map: square
+                  </span>
+                  <span>
+                    <i className="gold" />
+                    outer map: sine
+                  </span>
+                </>
+              )}
+            </div>
+          )}
           {chain && (
             <dl className="cf-map-values" aria-label="Values before and after the nudge">
               <div>

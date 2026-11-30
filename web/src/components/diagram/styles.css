@@ -1,0 +1,88 @@
+.diagram-scene {
+  width: 100%;
+  min-width: 0;
+  background: #fcfdfb;
+}
+.diagram-scene > svg {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+.diagram-axes line {
+  stroke: #d6dfe1;
+  stroke-width: 1;
+}
+.diagram-axes circle {
+  fill: #819198;
+}
+.diagram-axes text {
+  fill: #5e7078;
+  font:
+    16px system-ui,
+    sans-serif;
+}
+.diagram-label text {
+  font:
+    16px system-ui,
+    sans-serif;
+}
+.diagram-label rect {
+  fill: #fcfdfb;
+  fill-opacity: 0.96;
+  stroke: #e1e7e8;
+}
+.diagram-label.selectable {
+  cursor: pointer;
+}
+.diagram-label.selectable:hover rect,
+.diagram-label.selectable:focus rect {
+  stroke: #307c85;
+  fill: #edf6f6;
+}
+.diagram-handle > circle:last-child {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.diagram-handle > circle:last-child:active {
+  cursor: grabbing;
+}
+.diagram-handle > circle:last-child:focus-visible {
+  stroke: #177583;
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.diagram-object {
+  cursor: pointer;
+  transition: opacity 160ms;
+  outline: none;
+}
+.diagram-object[data-muted='true'] {
+  opacity: 0.22;
+}
+.diagram-object:focus-visible {
+  filter: drop-shadow(0 0 3px #275d78);
+}
+.diagram-object[data-selected='true'] > rect {
+  stroke-width: 3;
+}
+.diagram-token {
+  padding: 10px 13px;
+  border: 1px solid #cad8d9;
+  border-radius: 8px;
+  background: #fff;
+  font:
+    17px/1.5 system-ui,
+    sans-serif;
+  color: #304550;
+}
+.diagram-token[aria-pressed='true'] {
+  background: #e5f2f2;
+  border-color: #2e7983;
+  box-shadow: inset 0 -2px #2e7983;
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram-object {
+    transition: none;
+  }
+}

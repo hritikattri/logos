@@ -6,7 +6,13 @@ function subscribeMotion(callback: () => void) {
   media.addEventListener('change', callback);
   return () => media.removeEventListener('change', callback);
 }
-export function useTimeline(initial: number, onCommit: (value: number) => void) {
+export function useTimeline(
+  initial: number,
+  onCommit: (value: number) => void,
+  options: { max?: number; millisecondsPerStep?: number } = {},
+) {
+  const max = options.max ?? 2,
+    millisecondsPerStep = options.millisecondsPerStep ?? 2200;
   const value = useMotionValue(initial),
     [progress, setProgress] = useState(initial),
     [playing, setPlaying] = useState(false),
@@ -25,7 +31,7 @@ export function useTimeline(initial: number, onCommit: (value: number) => void) 
   function seek(next: number) {
     running.current = false;
     setPlaying(false);
-    const bounded = Math.max(0, Math.min(2, next));
+    const bounded = Math.max(0, Math.min(max, next));
     value.set(bounded);
     commit.current(bounded);
   }
@@ -36,10 +42,10 @@ export function useTimeline(initial: number, onCommit: (value: number) => void) 
   }
   function play() {
     if (reduced) {
-      seek(value.get() < 1 ? 1 : 2);
+      seek(Math.min(max, Math.floor(value.get()) + 1));
       return;
     }
-    if (value.get() >= 2) value.set(0);
+    if (value.get() >= max) value.set(0);
     running.current = true;
     setPlaying(true);
   }
@@ -49,10 +55,10 @@ export function useTimeline(initial: number, onCommit: (value: number) => void) 
   useAnimationFrame((_time, delta) => {
     if (!running.current) return;
     const before = value.get(),
-      next = Math.min(2, before + Math.min(delta, 64) / 2200);
+      next = Math.min(max, before + Math.min(delta, 64) / millisecondsPerStep);
     value.set(next);
-    if (before < 1 && next >= 1) commit.current(1);
-    if (next >= 2) pause();
+    if (next >= max) pause();
+    else if (Math.floor(before) < Math.floor(next)) commit.current(Math.floor(next));
   });
   useEffect(() => {
     const stop = () => {

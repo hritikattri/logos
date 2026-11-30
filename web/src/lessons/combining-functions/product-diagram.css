@@ -1,0 +1,121 @@
+.product-story {
+  margin-top: 15px;
+  border-block: 1px solid #c9d8d9;
+  background: #f8fbfa;
+  color: #304550;
+}
+.product-story > header {
+  padding: 24px 22px 8px;
+}
+.product-story h3 {
+  font: 500 27px/1.4 var(--serif);
+  margin-bottom: 12px;
+}
+.product-story p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+.product-reveals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px 18px 20px;
+}
+.product-reveals button {
+  border: 1px solid #c5d5d6;
+  border-radius: 7px;
+  background: #fff;
+  padding: 11px 7px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.product-reveals button span {
+  display: block;
+  color: #55747c;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.product-reveals button[aria-pressed='true'] {
+  background: #e4f1f0;
+  border-color: #397f85;
+}
+.product-direct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px 20px;
+}
+.product-direct-actions button {
+  padding: 10px 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  background: white;
+  border: 1px solid #c4d4d6;
+  border-radius: 7px;
+}
+.product-direct-actions button:disabled {
+  opacity: 0.5;
+}
+.product-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 20px 15px;
+  border-block: 1px solid #d8e3e3;
+  background: #fff;
+  font-size: 19px;
+}
+.product-term {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.product-term button span {
+  display: block;
+  font: 21px/1.5 var(--serif);
+}
+.product-term small {
+  display: block;
+  font:
+    16px/1.6 ui-monospace,
+    monospace;
+  margin-top: 5px;
+}
+.product-placeholder {
+  font-size: 16px;
+  color: #5a7078;
+}
+.product-piece-explanation {
+  min-height: 156px;
+  padding: 22px;
+}
+.product-piece-explanation strong {
+  font-size: 18px;
+}
+.product-piece-explanation p {
+  margin: 10px 0 0;
+}
+.product-limit-note {
+  padding: 22px;
+  border-top: 1px solid #d1dfdf;
+}
+.product-limit-note strong {
+  font-size: 18px;
+}
+.product-limit-note summary {
+  font-size: 17px;
+  cursor: pointer;
+  margin: 15px 0;
+}
+@media (max-width: 600px) {
+  .product-reveals {
+    grid-template-columns: 1fr 1fr;
+  }
+  .product-story > header,
+  .product-piece-explanation,
+  .product-limit-note {
+    padding: 22px 17px;
+  }
+}

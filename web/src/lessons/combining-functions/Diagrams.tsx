@@ -1,20 +1,19 @@
 import { useId } from 'react';
 import type { Experiment, Rule } from './model';
-import { chainModel, fmt, inputChange, productModel, sumModel } from './model';
+import { chainModel, fmt, inputChange, sumModel } from './model';
+import { ProductDiagram } from './ProductDiagram';
 
 const teal = '#17878a',
   gold = '#946510',
-  coral = '#b34b70',
   ink = '#304b3d';
 export function Diagram({ rule, experiment }: { rule: Rule; experiment: Experiment }) {
   const marker = useId().replace(/:/g, '');
+  if (rule === 'product') return <ProductDiagram experiment={experiment} />;
   const h = inputChange(experiment.slider);
   const title =
     rule === 'sum'
       ? 'Signed output changes add head to tail'
-      : rule === 'product'
-        ? 'A rectangle with two changing sides'
-        : 'An input change passes through the square map and then sine';
+      : 'An input change passes through the square map and then sine';
   return (
     <svg
       className="cf-diagram"
@@ -34,14 +33,9 @@ export function Diagram({ rule, experiment }: { rule: Rule; experiment: Experime
         >
           <path d="m0 0 6 3.5-6 3.5" fill="none" stroke="context-stroke" strokeWidth="1.5" />
         </marker>
-        <pattern id={`${marker}-corner`} width="6" height="6" patternUnits="userSpaceOnUse">
-          <path d="M-1 1 1-1M0 6 6 0M5 7 7 5" stroke={coral} strokeWidth="1" />
-        </pattern>
       </defs>
       {rule === 'sum' ? (
         <SumPicture experiment={experiment} marker={marker} />
-      ) : rule === 'product' ? (
-        <ProductPicture experiment={experiment} pattern={`${marker}-corner`} />
       ) : (
         <ChainPicture experiment={experiment} marker={marker} />
       )}
@@ -129,67 +123,6 @@ function SumPicture({ experiment: e, marker }: { experiment: Experiment; marker:
       </text>
       <text x="320" y="345" textAnchor="middle" className="cf-svg-small">
         A left-pointing change subtracts. Follow the two arrows in order.
-      </text>
-    </>
-  );
-}
-function ProductPicture({ experiment: e, pattern }: { experiment: Experiment; pattern: string }) {
-  const m = productModel(e.x, inputChange(e.slider), e.frozen),
-    scale = Math.min(300 / (m.p + m.dp), 205 / (m.q + m.dq)),
-    x = 150,
-    base = 287;
-  const w = m.p * scale,
-    height = m.q * scale,
-    dw = m.dp * scale,
-    dh = m.dq * scale;
-  return (
-    <>
-      <text x="30" y="30" className="cf-svg-caption">
-        OUTPUT = WIDTH × HEIGHT
-      </text>
-      <rect x={x} y={base - height} width={w} height={height} fill="#dbe5d5" stroke="#a6baa0" />
-      <rect x={x + w} y={base - height} width={dw} height={height} fill="#5faeb0" stroke={teal} />
-      <rect x={x} y={base - height - dh} width={w} height={dh} fill="#ddbd75" stroke={gold} />
-      <rect x={x + w} y={base - height - dh} width={dw} height={dh} fill="#f2d5de" stroke={coral} />
-      <rect x={x + w} y={base - height - dh} width={dw} height={dh} fill={`url(#${pattern})`} />
-      <text x={x + w / 2} y={base - height / 2 + 5} textAnchor="middle" fill={ink}>
-        old area pq
-      </text>
-      <line x1={x} x2={x + w} y1={base + 19} y2={base + 19} stroke={teal} />
-      <text x={x + w / 2} y={base + 42} textAnchor="middle" fill={teal}>
-        p = {fmt(m.p, 3)}
-      </text>
-      <text x="130" y={base - height / 2} textAnchor="end" fill={gold}>
-        q = {fmt(m.q, 3)}
-      </text>
-      <path d={`M${x + w + dw / 2} ${base - height / 2} H496`} stroke={teal} fill="none" />
-      <text x="505" y={base - height / 2 + 5} fill={teal}>
-        q Δp
-      </text>
-      {dh > 0.1 && (
-        <>
-          <path
-            d={`M${x + w / 2} ${base - height - dh / 2} V${base - height - dh - 17}`}
-            stroke={gold}
-            fill="none"
-          />
-          <text x={x + w / 2} y={base - height - dh - 23} textAnchor="middle" fill={gold}>
-            p Δq
-          </text>
-          <path
-            d={`M${x + w + dw / 2} ${base - height - dh / 2} H496`}
-            stroke={coral}
-            fill="none"
-          />
-          <text x="505" y={base - height - dh / 2 - 5} fill={coral}>
-            Δp Δq
-          </text>
-        </>
-      )}
-      <text x="320" y="351" textAnchor="middle" className="cf-svg-small">
-        {e.frozen
-          ? 'Height is fixed: no top strip, no corner.'
-          : 'Two strips and the hatched corner account for every added piece.'}
       </text>
     </>
   );

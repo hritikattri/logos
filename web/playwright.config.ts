@@ -7,6 +7,7 @@ export default defineConfig({
   timeout: 240_000,
   reporter: 'list',
   use: {
+    actionTimeout: 15_000,
     baseURL: 'http://127.0.0.1:43122',
     viewport: { width: 1440, height: 1080 },
     trace: 'retain-on-failure',

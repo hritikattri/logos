@@ -6,7 +6,8 @@ Keep the Rust CLI, React, TypeScript, and Vite foundation. The upgrade adds spec
 
 | Need | Choice | Role |
 | --- | --- | --- |
-| Interactive Cartesian geometry | Mafs 0.21 | Default reference diagram; controlled dragging, equal coordinate scales, keyboard movement, React composition |
+| Authored diagrams with linked explanations | Logos SVG scene framework | Default reflection and product-rule scenes; attached labels, screen-sized text, keyboard dragging, linked object selection |
+| Interactive Cartesian geometry | Mafs 0.21 | Lazy comparison adapter; available when its plotting primitives suit a lesson |
 | Construction geometry | JSXGraph 1.14 | Working alternative adapter for comparison; available to later lessons when its construction tools are useful |
 | Playback and transitions | Motion 14 | One scrub-able timeline drives the diagram and calculations; reduced motion advances between complete states |
 | Display equations | MathJax 4.1 SVG | Responsive typesetting and assistive MathML in the MDX readings; local, static TeX font |
@@ -18,7 +19,7 @@ These are tools for specific jobs. Handwritten SVG remains useful for carefully 
 
 ## Reference interaction
 
-Run `./logos open dirac-antimatter` and choose chapter 5. Its diagram has a draggable starting point, editable coordinates, reversible operation order, play/pause, a continuous timeline, and buttons for exact completed states. Select either matrix row to see its dot product and coordinate projection. The diagram, unit square, coefficients, input column, and result column all use the same `reflectionFrame` calculation.
+Run `./logos open dirac-antimatter` and choose chapter 5. Two diagrams compare both orders using one draggable starting point and timeline. Attached labels follow the geometry; the active mirror is emphasized. Select a matrix row to see its coordinate projection. At the final stop, place the two resulting arrows head to tail to see them cancel. The [diagram framework guide](diagram-framework.md) explains this sequence and its second application to the product rule.
 
 Between complete states the matrix is interpolated as `I + t(R − I)`. These intermediate maps are deformations, not reflections or rotations. In particular, halfway through a reflection the map projects onto the mirror line. The interface explains that distinction. Only the stop positions represent the reflection itself.
 
@@ -30,11 +31,12 @@ Use these query parameters on the local lesson URL:
 
 ```text
 /lesson/dirac-antimatter?part=reflections
+/lesson/dirac-antimatter?part=reflections&graphics=mafs
 /lesson/dirac-antimatter?part=reflections&graphics=jsxgraph
 /lesson/dirac-antimatter?part=reflections&typesetter=katex
 ```
 
-Both graph adapters consume the same typed inputs and mathematical frame. Compare dragging, keyboard controls, changing order, selected rows, playback, and narrow layouts. Mafs is the default because its controlled React components fit the linked lesson directly; JSXGraph remains isolated behind its own lazy import. This is an authoring and interaction choice, not a claim of universal rendering superiority.
+All three views consume the same mathematical reflection model. Compare dragging, keyboard controls, changing order, selected rows, playback, and narrow layouts. The default SVG scenes let the lesson control the composition, label placement, and staged explanation directly. Mafs and JSXGraph remain isolated comparison adapters behind lazy imports. This is an authoring and interaction choice, not a claim of universal rendering superiority.
 
 MathJax has a larger payload than KaTeX. Keep it in a lazy module and use the static TeX SVG font so no dynamic font ranges or CDN calls are necessary. It rerenders when its container width changes. Wide indivisible expressions can still scroll with a visible hint; ordinary expressions should wrap at valid mathematical breakpoints rather than shrink to unreadable type. Each mounted equation prefixes cached SVG glyph IDs to avoid duplicate identifiers. Accessible MathML accompanies the visible SVG; this is not a claim of human screen-reader validation.
 

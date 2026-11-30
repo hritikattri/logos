@@ -28,6 +28,8 @@ Use the shared `MathText` component for TeX in React and `lib/math.ts` for trust
 
 For new long-form readings, use MDX and the components in `components/reading/Reading.tsx`. `Equation` renders responsive display maths with local MathJax SVG and assistive MathML; KaTeX supplies the immediate fallback. `MathText` remains the lightweight choice for inline formulae and existing lessons. See the [toolkit guide](visualization-toolkit.md) before choosing a diagram engine.
 
+For linked, authored diagrams, start with the [diagram framework](diagram-framework.md). It provides a responsive mathematical camera, attached labels, accessible drag handles, and selection shared between geometry and equations. The reflection and product-rule sequences demonstrate different layouts using the same primitives.
+
 The host owns navigation, save indicators, version mismatch recovery, and reflections. Your renderer owns its experiment’s structure and the evidence required for the `explored` status. Do not use that label to imply mastery.
 
 ## 4. Register and validate

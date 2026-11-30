@@ -75,6 +75,7 @@ export async function checkResearch(page: Page) {
         await expect(reading('Required p² + 1')).toHaveText('2');
       }
       if (i === 4) {
+        await page.locator('.rs-calculation > summary').click();
         await page.locator('#research-order').selectOption('1');
         await expect(page.getByTestId('final-vector')).toHaveText('(-2, 1)');
       }

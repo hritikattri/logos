@@ -1,84 +1,68 @@
 import { lazy, Suspense, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
-import MafsBoard from '../../../components/lab/MafsBoard';
+import { Pause, Play, RotateCcw, ArrowRight } from 'lucide-react';
+import { MathText } from '../../../components/Math';
 import { CoordinateField } from '../../../components/lab/CoordinateField';
+import { SpatialOption } from '../../../components/lab/SpatialOption';
 import { reflectionFrame, showNumber, showVector } from '../../../components/lab/reflections';
 import type { Vec2 } from '../../../components/lab/reflections';
 import { useTimeline } from '../../../components/lab/useTimeline';
 import type { Values } from '../../../components/research/types';
+import { CancellationScene, palette, ReflectionScene } from './Scenes';
 import './styles.css';
-const JSXBoard = lazy(() => import('../../../components/lab/JSXGraphBoard'));
-const Spatial = lazy(() => import('../../../components/lab/Reflection3D'));
-const formatFactor = (n: number) => (n < 0 ? `(${showNumber(n)})` : showNumber(n));
-export default function ReflectionLab({
+const Legacy = lazy(() => import('./LegacyLab'));
+const factor = (n: number) => (n < 0 ? `(${showNumber(n)})` : showNumber(n));
+export default function ReflectionLab(props: {
+  values: Values;
+  onChange: (patch: Values) => void;
+}) {
+  const engine =
+    typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('graphics');
+  return engine === 'mafs' || engine === 'jsxgraph' ? (
+    <Suspense fallback={<p>Loading comparison diagram…</p>}>
+      <Legacy {...props} />
+    </Suspense>
+  ) : (
+    <ReflectionStudio {...props} />
+  );
+}
+function ReflectionStudio({
   values: v,
   onChange,
 }: {
   values: Values;
   onChange: (patch: Values) => void;
 }) {
-  const clock = useTimeline(v.step, (p) => onChange({ step: p })),
-    frame = reflectionFrame([v.x, v.y], v.order, clock.progress),
-    [row, setRow] = useState(0),
-    [compare, setCompare] = useState(true),
-    [spatial, setSpatial] = useState<'closed' | 'open' | 'unavailable'>('closed');
-  const engine =
-    typeof location !== 'undefined' &&
-    new URLSearchParams(location.search).get('graphics') === 'jsxgraph'
-      ? 'jsxgraph'
-      : 'mafs';
-  function input(next: Vec2) {
+  const clock = useTimeline(v.step, (step) => onChange({ step }));
+  const [row, setRow] = useState<number | null>(null),
+    [construction, setConstruction] = useState(false);
+  const f = reflectionFrame([v.x, v.y], v.order, clock.progress),
+    coefficients = f.operator[row ?? 0];
+  const input = (next: Vec2) => {
     clock.pause();
     onChange({ x: next[0], y: next[1], step: clock.progress });
-  }
-  function order(next: number) {
-    clock.seek(0);
-    onChange({ order: next, step: 0 });
-  }
-  function openSpatial() {
-    const canvas = document.createElement('canvas'),
-      gl = canvas.getContext('webgl2');
-    if (!gl) {
-      setSpatial('unavailable');
-      return;
-    }
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    setSpatial('open');
-  }
-  const letters = row === 0 ? 'horizontal (x)' : 'vertical (y)',
-    coefficients = frame.operator[row],
-    output = frame.tip[row],
-    completed = frame.t === 0 || frame.t === 1 || frame.t === 2,
-    firstName = v.order === 0 ? 'diagonal line x = y' : 'horizontal axis y = 0',
-    secondName = v.order === 0 ? 'horizontal axis y = 0' : 'diagonal line x = y';
+  };
+  const zero = v.x === 0 && v.y === 0;
+  const stepText =
+    clock.progress === 0
+      ? 'Begin with one arrow in both pictures.'
+      : clock.progress <= 1
+        ? 'First reflection: each picture uses a different mirror.'
+        : 'Second reflection: each mirror acts on the previous result.';
   return (
     <section
-      className="reflection-lab"
+      className="reflection-studio"
       aria-label="Interactive model"
       data-progress={clock.progress.toFixed(3)}
     >
-      <header>
-        <div>
-          <h3>Apply the reflections yourself</h3>
-          <p>
-            Drag the grey starting point, or edit its coordinates. Then apply each reflection and
-            follow the matching matrix calculation.
-          </p>
-        </div>
-        <button
-          className="text-button"
-          aria-label="Reset model controls"
-          onClick={() => {
-            clock.seek(0);
-            onChange({ x: 1, y: 2, order: 0, step: 0 });
-          }}
-        >
-          <RotateCcw size={18} />
-          Reset
-        </button>
+      <header className="rs-header">
+        <p className="rs-kicker">ONE ARROW · TWO ORDERS</p>
+        <h3>Same mirrors. Opposite answers.</h3>
+        <p>
+          Drag either grey point. Both pictures start with your arrow. Apply the reflections and
+          watch where their tips end up.
+        </p>
       </header>
-      <div className="reflection-inputs">
+      <div className="rs-inputs">
         <CoordinateField
           id="research-x"
           label="Starting x"
@@ -91,130 +75,153 @@ export default function ReflectionLab({
           value={v.y}
           onChange={(y) => input([v.x, y])}
         />
-        <label>
-          Order of operations
+        <button
+          className="rs-reset"
+          aria-label="Reset model controls"
+          onClick={() => {
+            clock.seek(0);
+            setRow(null);
+            onChange({ x: 1, y: 2, order: 0, step: 0 });
+          }}
+        >
+          <RotateCcw size={18} />
+          Reset
+        </button>
+      </div>
+      <div className="rs-pictures">
+        {[0, 1].map((order) => (
+          <div
+            className="rs-picture"
+            key={order}
+            data-order={order}
+            data-selected={v.order === order}
+          >
+            <button
+              className="rs-picture-title"
+              aria-pressed={v.order === order}
+              onClick={() => onChange({ order, step: clock.progress })}
+            >
+              <span
+                className="rs-order-name"
+                style={{ color: order === 0 ? palette.left : palette.right }}
+              >
+                {order === 0 ? 'Diagonal' : 'Horizontal'}
+                <ArrowRight size={18} />
+                {order === 0 ? 'Horizontal' : 'Diagonal'}
+              </span>
+              <span>
+                {v.order === order ? 'Calculation selected below' : 'Select this calculation'}
+              </span>
+            </button>
+            <ReflectionScene
+              input={[v.x, v.y]}
+              order={order}
+              progress={clock.progress}
+              row={row}
+              construction={construction}
+              onInput={input}
+              onRow={setRow}
+            />
+            <div
+              className="rs-path"
+              aria-label={
+                order === 0
+                  ? 'Diagonal then horizontal coordinates'
+                  : 'Horizontal then diagonal coordinates'
+              }
+            >
+              <span>{showVector([v.x, v.y])}</span>
+              {clock.progress >= 1 && (
+                <>
+                  <ArrowRight size={17} />
+                  <span>{showVector(reflectionFrame([v.x, v.y], order, 1).tip)}</span>
+                </>
+              )}
+              {clock.progress === 2 && (
+                <>
+                  <ArrowRight size={17} />
+                  <strong style={{ color: order === 0 ? palette.left : palette.right }}>
+                    {showVector(reflectionFrame([v.x, v.y], order, 2).tip)}
+                  </strong>
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="rs-transport">
+        <p className="rs-stage-caption">{stepText}</p>
+        <div className="rs-play-row">
+          <button
+            className="rs-play"
+            aria-label={clock.playing ? 'Pause transformation' : 'Play transformation'}
+            onClick={clock.playing ? clock.pause : clock.play}
+          >
+            {clock.playing ? <Pause size={18} /> : <Play size={18} />}
+            {clock.playing ? 'Pause' : 'Play'}
+          </button>
+          <label htmlFor="research-step">
+            Transformation timeline <output>{clock.progress.toFixed(2)} / 2</output>
+          </label>
+        </div>
+        <input
+          id="research-step"
+          aria-label="Transformation timeline"
+          type="range"
+          min={0}
+          max={2}
+          step={0.01}
+          value={clock.progress}
+          onChange={(e) => clock.seek(Number(e.target.value))}
+        />
+        <div className="rs-stops">
+          {['Start', 'After first reflection', 'After both'].map((label, t) => (
+            <button key={label} aria-pressed={clock.progress === t} onClick={() => clock.seek(t)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <label className="rs-construction">
+          <input
+            type="checkbox"
+            checked={construction}
+            onChange={(e) => setConstruction(e.target.checked)}
+          />
+          Show the line joining each point to its reflected position
+        </label>
+        {construction && (
+          <p className="rs-note">
+            For a point off the mirror, this line crosses it at a right angle. The dot is halfway
+            between the point and its reflection.
+          </p>
+        )}
+        <p className="rs-note">
+          {clock.reduced
+            ? 'Reduced motion: Play advances to the next completed reflection.'
+            : 'Coordinates are rounded to two decimals. Between stops, arrows move through a deformation. The completed stops are the actual reflections.'}
+        </p>
+      </div>
+      <details className="rs-calculation">
+        <summary>Connect the picture to its matrix</summary>
+        <div className="rs-calculation-body">
+          <label htmlFor="research-order">Read the calculation for</label>
           <select
             id="research-order"
             value={v.order}
-            onChange={(e) => order(Number(e.target.value))}
+            onChange={(e) => onChange({ order: Number(e.target.value), step: clock.progress })}
           >
             <option value={0}>Diagonal, then horizontal</option>
             <option value={1}>Horizontal, then diagonal</option>
           </select>
-        </label>
-      </div>
-      <div className="reflection-linked">
-        <div className="reflection-stage">
-          <Suspense fallback={<p>Loading the diagram…</p>}>
-            {engine === 'mafs' ? (
-              <MafsBoard
-                input={[v.x, v.y]}
-                frame={frame}
-                row={row}
-                compare={compare}
-                onInput={input}
-              />
-            ) : (
-              <JSXBoard
-                input={[v.x, v.y]}
-                frame={frame}
-                row={row}
-                compare={compare}
-                onInput={input}
-              />
-            )}
-          </Suspense>
-          <div className="reflection-legend">
-            <span className="input">Starting vector</span>
-            <span className="current">Current vector</span>
-            {frame.t > 1 && <span className="first">After first reflection</span>}
-            <span className="reverse">Other order’s final result</span>
-          </div>
-          <label className="reflection-compare">
-            <input
-              type="checkbox"
-              checked={compare}
-              onChange={(e) => setCompare(e.target.checked)}
-            />
-            Show the other order’s final result
-          </label>
-          <div className="reflection-transport">
-            <button
-              aria-label={clock.playing ? 'Pause transformation' : 'Play transformation'}
-              onClick={clock.playing ? clock.pause : clock.play}
-            >
-              {clock.playing ? <Pause size={20} /> : <Play size={20} />}{' '}
-              {clock.playing ? 'Pause' : 'Play'}
-            </button>
-            <label htmlFor="research-step">
-              Timeline <output>{clock.progress.toFixed(2)} / 2</output>
-            </label>
-            <input
-              id="research-step"
-              type="range"
-              aria-label="Transformation timeline"
-              min={0}
-              max={2}
-              step={0.01}
-              value={clock.progress}
-              onChange={(e) => clock.seek(Number(e.target.value))}
-            />
-          </div>
-          <div className="reflection-stops">
-            <button onClick={() => clock.seek(0)} aria-pressed={frame.t === 0}>
-              <SkipBack size={16} />
-              Start
-            </button>
-            <button onClick={() => clock.seek(1)} aria-pressed={frame.t === 1}>
-              After first reflection
-            </button>
-            <button onClick={() => clock.seek(2)} aria-pressed={frame.t === 2}>
-              After both
-              <SkipForward size={16} />
-            </button>
-          </div>
-          {clock.reduced && (
-            <p className="reflection-motion-note">
-              Reduced motion is enabled. Play advances to the next completed reflection.
-            </p>
-          )}
-        </div>
-        <div className="reflection-account">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={frame.t === 0 ? 'start' : frame.phase}
-              initial={{ opacity: 0.7 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0.7 }}
-              transition={{ duration: clock.reduced ? 0 : 0.12 }}
-            >
-              <h4>
-                {frame.t === 0
-                  ? '1. Start with your arrow'
-                  : frame.phase === 0
-                    ? '2. First reflection'
-                    : '3. Second reflection'}
-              </h4>
-              <p>
-                {frame.t === 0
-                  ? `Your starting vector is ${showVector([v.x, v.y])}. Apply a reflection using the buttons or play through the timeline.`
-                  : frame.phase === 0
-                    ? `Reflect across the ${firstName}. The matrix acts on the starting coordinates.`
-                    : `Now reflect across the ${secondName}. This matrix acts on the first reflection’s output, not the original coordinates.`}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-          <p className="reflection-interpolation">
-            {completed
-              ? 'This position is an exact starting or completed state.'
-              : 'Between stops, the diagram deforms continuously from one state to the next. Only the completed stops are reflections.'}
+          <p>
+            Each row produces one coordinate. Select a row to locate that coordinate in both
+            pictures.
           </p>
-          <div className="linked-equation" aria-label="Current matrix and coordinates">
-            <div className="coefficient-matrix">
-              {frame.operator.map((r, i) => (
+          <div className="rs-matrix" aria-label="Current matrix and coordinates">
+            <div className="rs-matrix-rows">
+              {f.operator.map((r, i) => (
                 <button
                   key={i}
-                  className={row === i ? 'selected' : ''}
                   aria-pressed={row === i}
                   aria-label={`Explain ${i === 0 ? 'first' : 'second'} matrix row`}
                   onClick={() => setRow(i)}
@@ -226,92 +233,95 @@ export default function ReflectionLab({
               ))}
             </div>
             <span>×</span>
-            <div className="coordinate-column">
-              {frame.operand.map((n, i) => (
+            <div className="rs-column">
+              {f.operand.map((n, i) => (
                 <span key={i}>{showNumber(n)}</span>
               ))}
             </div>
             <span>=</span>
-            <div className="coordinate-column result">
-              {frame.tip.map((n, i) => (
-                <motion.span
+            <div className="rs-column">
+              {f.tip.map((n, i) => (
+                <button
                   key={i}
-                  animate={{ backgroundColor: row === i ? '#d8ead7' : '#ffffff00' }}
-                  transition={{ duration: clock.reduced ? 0 : 0.15 }}
+                  aria-label={`Locate ${i === 0 ? 'x' : 'y'} coordinate`}
+                  aria-pressed={row === i}
+                  onClick={() => setRow(i)}
                 >
                   {showNumber(n)}
-                </motion.span>
+                </button>
               ))}
             </div>
           </div>
-          <p>
-            <strong>Click a matrix row.</strong> The selected row calculates the {letters} output
-            coordinate.
+          <p className="row-arithmetic">
+            {factor(coefficients[0])} × {factor(f.operand[0])} + {factor(coefficients[1])} ×{' '}
+            {factor(f.operand[1])} = <strong>{showNumber(f.tip[row ?? 0])}</strong>
           </p>
-          <div className="row-arithmetic" aria-live={clock.playing ? 'off' : 'polite'}>
-            {formatFactor(coefficients[0])} × {formatFactor(frame.operand[0])} +{' '}
-            {formatFactor(coefficients[1])} × {formatFactor(frame.operand[1])} ={' '}
-            <strong>{showNumber(output)}</strong>
-          </div>
-          <p className="row-meaning">
-            {row === 0
-              ? 'The first row combines the input coordinates to produce the new x. The dashed guide on the diagram points to that horizontal coordinate.'
-              : 'The second row combines them to produce the new y. The dashed guide points to that vertical coordinate.'}
-          </p>
-          <dl className="reflection-readings research-readings">
+          <dl className="rs-readings">
             <div>
               <dt>Current vector</dt>
-              <dd data-testid="current-vector">{showVector(frame.tip)}</dd>
-            </div>
-            <div>
-              <dt>After the first action</dt>
-              <dd>{showVector(frame.firstOutput)}</dd>
+              <dd data-testid="current-vector">{showVector(f.tip)}</dd>
             </div>
             <div>
               <dt>Final vector</dt>
-              <dd data-testid="final-vector">{showVector(frame.final)}</dd>
-            </div>
-            <div>
-              <dt>Other order’s final vector</dt>
-              <dd>{showVector(frame.reverse)}</dd>
+              <dd data-testid="final-vector">{showVector(f.final)}</dd>
             </div>
           </dl>
         </div>
-      </div>
-      <p className="reflection-result">
-        At the final stop, compare teal with pink: <strong>{showVector(frame.final)}</strong> and{' '}
-        <strong>{showVector(frame.reverse)}</strong> are opposites. Adding their corresponding
-        coordinates gives (0, 0).
-      </p>
-      <details
-        className="reflection-spatial-option"
-        open={spatial !== 'closed'}
-        onToggle={(e) => {
-          if (!e.currentTarget.open) setSpatial('closed');
-        }}
-      >
-        <summary
-          onClick={(e) => {
-            if (spatial === 'closed') {
-              e.preventDefault();
-              openSpatial();
-            }
-          }}
-        >
-          View the same arrows in 3D
-        </summary>
-        {spatial === 'open' && (
-          <Suspense fallback={<p>Loading the spatial view…</p>}>
-            <Spatial input={[v.x, v.y]} tip={frame.tip} reverse={frame.reverse} compare={compare} />
-          </Suspense>
-        )}
-        {spatial === 'unavailable' && (
-          <p>
-            3D rendering is unavailable in this browser. You can explore all reflection calculations
-            in the 2D diagram above.
-          </p>
-        )}
       </details>
+      <p className="rs-current" aria-live={clock.playing ? 'off' : 'polite'}>
+        Selected picture: <output data-testid="scene-current-vector">{showVector(f.tip)}</output>
+      </p>
+      {clock.progress === 2 && (
+        <Cancellation key={`${v.x},${v.y}`} input={[v.x, v.y]} zero={zero} />
+      )}
+      <SpatialOption input={[v.x, v.y]} tip={f.tip} reverse={f.reverse} />
+    </section>
+  );
+}
+function Cancellation({ input, zero }: { input: Vec2; zero: boolean }) {
+  const join = useTimeline(0, () => {}, { max: 1, millisecondsPerStep: 1100 });
+  const a = reflectionFrame(input, 0, 2).final,
+    b = reflectionFrame(input, 1, 2).final;
+  return (
+    <section
+      className="rs-cancellation"
+      aria-label="Why the results cancel"
+      data-joined={join.progress.toFixed(3)}
+    >
+      <p className="rs-kicker">BRING THE RESULTS TOGETHER</p>
+      <h4>{zero ? 'The zero arrow stays zero.' : 'What happens when you add them?'}</h4>
+      <p>
+        {zero
+          ? 'Both reflections leave (0, 0) unchanged. Their sum is also (0, 0).'
+          : 'To add vectors, place the tail of the second arrow at the tip of the first. Keep its length and direction unchanged.'}
+      </p>
+      {!zero && (
+        <>
+          <button
+            className="rs-join"
+            onClick={() => (join.progress === 1 ? join.seek(0) : join.play())}
+            disabled={join.playing}
+          >
+            {join.progress === 1 ? 'Separate the arrows' : 'Place arrows head to tail'}
+            <ArrowRight size={18} />
+          </button>
+          <CancellationScene input={input} progress={join.progress} />
+        </>
+      )}
+      {(join.progress === 1 || zero) && (
+        <div className="rs-sum" role="status">
+          <span style={{ color: palette.left }}>{showVector(a)}</span>
+          <span>+</span>
+          <span style={{ color: palette.right }}>{showVector(b)}</span>
+          <span>= (0, 0)</span>
+        </div>
+      )}
+      {(join.progress === 1 || zero) && (
+        <p>
+          The coordinate changes cancel. In matrix language, <MathText tex="ZS+SZ=0" />. This works
+          for every starting arrow.
+        </p>
+      )}
     </section>
   );
 }

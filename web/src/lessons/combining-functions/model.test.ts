@@ -29,16 +29,17 @@ describe('combining changes, independently of the diagrams', () => {
     const states = initialCheckpoint();
     for (const rule of ['sum', 'product', 'chain'] as const)
       for (const x of rule === 'sum' ? [-2, 3] : rule === 'product' ? [0.35, 2] : [-1.8, 1.8])
-        for (const slider of [0, 1000]) {
-          const rendered = renderToStaticMarkup(
-            createElement(Diagram, {
-              rule,
-              experiment: { ...states.experiments[rule], x, slider },
-            }),
-          );
-          expect(rendered).toContain('role="img"');
-          expect(rendered).not.toMatch(/NaN|Infinity|undefined/);
-        }
+        for (const slider of [0, 1000])
+          for (const stage of [0, 3]) {
+            const rendered = renderToStaticMarkup(
+              createElement(Diagram, {
+                rule,
+                experiment: { ...states.experiments[rule], x, slider, stage },
+              }),
+            );
+            expect(rendered).toMatch(/<svg[^>]+role="(?:img|group)"/);
+            expect(rendered).not.toMatch(/NaN|Infinity|undefined/);
+          }
   });
   it('adds signed finite changes, including cancellation and negative inputs', () => {
     for (const x of [-2, -0.2, 0, 1.5, 3])
