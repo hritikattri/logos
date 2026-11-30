@@ -26,6 +26,23 @@ pub struct Source {
     pub note: String,
 }
 
+#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Collection {
+    #[default]
+    Learn,
+    Research,
+}
+
+#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Format {
+    #[default]
+    Lesson,
+    Video,
+    Paper,
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Lesson {
@@ -39,6 +56,10 @@ pub struct Lesson {
     pub description: String,
     pub subject: String,
     pub topic: String,
+    #[serde(default)]
+    pub collection: Collection,
+    #[serde(default)]
+    pub format: Format,
     pub tags: Vec<String>,
     pub objectives: Vec<String>,
     pub prerequisites: Vec<String>,

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "dirac-antimatter",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "dirac-antimatter",
+  "collection": "research",
+  "format": "video",
+  "title": "Dirac and the discovery of antimatter",
+  "subtitle": "Rebuild Veritasium’s explanation—from energy and waves to matrices, positrons, and a cosmic mystery.",
+  "description": "A video-led journey through twelve original interactive models. See why a new kind of equation required a new kind of mathematical object—and a new kind of matter.",
+  "subject": "Physics",
+  "topic": "Quantum physics",
+  "tags": [
+    "Dirac",
+    "antimatter",
+    "Veritasium",
+    "research",
+    "video",
+    "relativity",
+    "matrices",
+    "spin",
+    "positron"
+  ],
+  "objectives": [
+    "Follow the conceptual route from relativistic energy to the Dirac equation",
+    "Use transformations and explicit matrices to understand cancellation of cross terms",
+    "Connect the positron hypothesis to evidence and distinguish it from cosmic asymmetry"
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Follow along with the linked Veritasium video; no original-paper reading required",
+    "Basic algebra; derivatives and matrices are introduced as they appear",
+    "Twelve chapters designed for several sittings, with your place saved"
+  ],
+  "outline": [
+    {
+      "id": "energy",
+      "title": "One relation, two branches"
+    },
+    {
+      "id": "waves",
+      "title": "Let a wave carry the numbers"
+    },
+    {
+      "id": "initial-data",
+      "title": "How much does “now” need to contain?"
+    },
+    {
+      "id": "linearize",
+      "title": "Ask for a square root with structure"
+    },
+    {
+      "id": "reflections",
+      "title": "Do the same two things in a different order"
+    },
+    {
+      "id": "uncertainty",
+      "title": "A packet cannot be sharp in both languages"
+    },
+    {
+      "id": "matrices",
+      "title": "Make every cross term disappear"
+    },
+    {
+      "id": "spin",
+      "title": "Four components, more than we asked for"
+    },
+    {
+      "id": "sea",
+      "title": "A vacancy can behave like a particle"
+    },
+    {
+      "id": "tracks",
+      "title": "Let a track tell you what happened"
+    },
+    {
+      "id": "time",
+      "title": "Turn the arrow, keep the event"
+    },
+    {
+      "id": "universe",
+      "title": "The pair is explained. The excess is not."
+    }
+  ],
+  "suggested_minutes": 120,
+  "sources": [
+    {
+      "title": "Primary teaching source · Veritasium: The Man Who Accidentally Discovered Antimatter",
+      "url": "https://www.youtube.com/watch?v=Y-W-w8yNiKU",
+      "note": "The video leads the route and level of this exploration. Written by Lily Shepherd, Casper Mebius, and Derek Muller. Timestamp links return to the relevant video chapters. Logos supplies original models, examples, prose, and exercises, rather than reproducing the script or artwork."
+    },
+    {
+      "title": "Veritasium · Official chapters, credits, and bibliography",
+      "url": "https://www.veritasium.com/videos/2025/12/25/the-man-who-accidentally-discovered-antimatter",
+      "note": "Official source metadata and references. Some Logos sections share a chapter timestamp because the official index groups several ideas together."
+    },
+    {
+      "title": "Readable video transcript · independently hosted",
+      "url": "https://youtubetotranscript.com/transcript?current_language_code=en&v=Y-W-w8yNiKU",
+      "note": "A navigation aid for the source video. Equations visible only in the video are reconstructed independently; transcription can lose mathematical notation."
+    },
+    {
+      "title": "Optional verification · David Tong: The Dirac Equation",
+      "url": "https://davidtong.org/pdfs/teaching/quantum-field-theory/qft4.pdf",
+      "note": "Technical background for the matrices, spinor modes, and positive-energy field interpretation. Not required reading for this exploration."
+    },
+    {
+      "title": "Optional evidence · Caltech: 1932 positron cloud-chamber photograph",
+      "url": "https://digital.archives.caltech.edu/collections/Images/1.2-7/",
+      "note": "Archival description of the lead-plate inference. The interactive track here is an original schematic, not a reproduction of the photograph."
+    },
+    {
+      "title": "Optional context · CERN: Antimatter",
+      "url": "https://home.cern/science/physics/antimatter",
+      "note": "Particle/antiparticle context and the matter–antimatter asymmetry problem. The population model illustrates accounting, not a cosmological mechanism."
+    }
+  ]
+}

@@ -151,7 +151,11 @@ async fn assets(request: Request) -> Response {
         return StatusCode::NOT_FOUND.into_response();
     }
     let file = WEB.get_file(path).or_else(|| {
-        if path.is_empty() || path == "practice" || path.starts_with("lesson/") {
+        if path.is_empty()
+            || path == "practice"
+            || path == "research"
+            || path.starts_with("lesson/")
+        {
             WEB.get_file("index.html")
         } else {
             None

@@ -4,6 +4,7 @@ import { ArrowLeft, Check, Feather, LoaderCircle } from 'lucide-react';
 import { Loading, ErrorState } from '../components/Feedback';
 import { sessionFor } from '../lib/progress';
 import { renderers } from '../lessons/registry';
+import { collectionOf, collectionPath, formatLabel } from '../lib/catalog';
 import type { Catalog, Lesson, Progress } from '../lib/types';
 export function LessonPage({ catalog }: { catalog: Catalog }) {
   const { id } = useParams();
@@ -77,9 +78,9 @@ function LessonWorkspace({ lesson, prerequisites }: { lesson: Lesson; prerequisi
   return (
     <div className="lesson-page page-enter">
       <div className="lesson-topline">
-        <Link to="/" className="back-link">
+        <Link to={collectionPath(lesson)} className="back-link">
           <ArrowLeft size={15} />
-          The library
+          {collectionOf(lesson) === 'research' ? 'Research library' : 'The library'}
         </Link>
         <div className={`save-indicator ${saved.phase}`} role="status">
           {saved.phase === 'saved' ? (
@@ -101,6 +102,9 @@ function LessonWorkspace({ lesson, prerequisites }: { lesson: Lesson; prerequisi
         </div>
       </div>
       <header className="lesson-title">
+        {collectionOf(lesson) === 'research' && (
+          <span className="source-type-badge">RESEARCH / {formatLabel(lesson).toUpperCase()}</span>
+        )}
         <p className="eyebrow">
           {lesson.subject.toUpperCase()} <span>/</span> {lesson.topic.toUpperCase()}
         </p>

@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { checkCombiningLesson } from './combining';
 import { checkEulerLesson } from './euler';
+import { checkResearch } from './research';
 import { checkCalculusLessons } from './calculus';
 
 async function saved(page: Page) {
@@ -32,6 +33,8 @@ test('library → experiment → reflection → persisted resume, desktop and mo
   page.on('request', (request) => {
     if (!request.url().startsWith('http://127.0.0.1:43122/')) external.push(request.url());
   });
+  await test.step('Navigate Learn and Research; rebuild the Dirac explanation', () =>
+    checkResearch(page));
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Make an idea yours.' })).toBeVisible();
   await page.screenshot({
@@ -113,8 +116,17 @@ test('library → experiment → reflection → persisted resume, desktop and mo
   await expect(page.locator('.sidebar')).toBeHidden();
   await page.getByRole('button', { name: 'Show library', exact: true }).click();
   await page.getByRole('link', { name: 'Your practice' }).click();
-  await expect(page.getByRole('blockquote')).toContainText(reflection);
-  await page.getByRole('link', { name: 'Return to the experiment' }).click();
+  await expect(
+    page
+      .locator('.practice-card')
+      .filter({ has: page.getByRole('heading', { name: 'See the derivative happen' }) })
+      .getByRole('blockquote'),
+  ).toContainText(reflection);
+  await page
+    .locator('.practice-card')
+    .filter({ has: page.getByRole('heading', { name: 'See the derivative happen' }) })
+    .getByRole('link', { name: 'Return to the experiment' })
+    .click();
   await expect(page.getByRole('button', { name: /Around the circle/ })).toHaveAttribute(
     'aria-current',
     'step',
@@ -173,7 +185,11 @@ test('library → experiment → reflection → persisted resume, desktop and mo
       .fill('Keep this unsaved thought through navigation.');
     await expect(page.getByRole('alert')).toContainText('haven’t been saved');
     await page.getByRole('link', { name: 'Your practice' }).click();
-    await page.getByRole('link', { name: 'Return to the experiment' }).click();
+    await page
+      .locator('.practice-card')
+      .filter({ has: page.getByRole('heading', { name: 'See the derivative happen' }) })
+      .getByRole('link', { name: 'Return to the experiment' })
+      .click();
     await expect(page.getByRole('textbox', { name: 'Your reflection' })).toHaveValue(
       'Keep this unsaved thought through navigation.',
     );

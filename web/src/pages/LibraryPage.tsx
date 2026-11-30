@@ -1,14 +1,39 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, BookOpen, Clock3, Search, Sprout } from 'lucide-react';
 import { LessonArtwork } from '../components/LessonArtwork';
 import { useRecords } from '../lib/useRecords';
 import { orderLessons } from '../lib/orderLessons';
+import { collectionOf, formatLabel } from '../lib/catalog';
+import type { Collection } from '../lib/catalog';
 import type { Catalog, Lesson, Progress } from '../lib/types';
-export function LibraryPage({ catalog }: { catalog: Catalog }) {
-  const [query, setQuery] = useState('');
-  const [subject, setSubject] = useState('all');
-  const [status, setStatus] = useState('all');
+export function LibraryPage({ catalog, collection }: { catalog: Catalog; collection: Collection }) {
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '',
+    subject = params.get('subject') ?? 'all',
+    topic = params.get('topic') ?? 'all',
+    status = params.get('status') ?? 'all';
+  function filter(key: string, value: string) {
+    setParams(
+      (previous) => {
+        const next = new URLSearchParams(previous);
+        if (value === 'all' || !value) next.delete(key);
+        else next.set(key, value);
+        if (key === 'subject') next.delete('topic');
+        return next;
+      },
+      { replace: true },
+    );
+  }
+  const setQuery = (value: string) => filter('q', value),
+    setSubject = (value: string) => filter('subject', value),
+    setStatus = (value: string) => filter('status', value);
+  const entries = catalog.lessons.filter((l) => collectionOf(l) === collection);
+  const topics = [
+    ...new Set(
+      entries.filter((l) => subject === 'all' || l.subject === subject).map((l) => l.topic),
+    ),
+  ].sort();
   const { records, error } = useRecords();
   const search = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -29,7 +54,7 @@ export function LibraryPage({ catalog }: { catalog: Catalog }) {
     return () => window.removeEventListener('keydown', handler);
   }, []);
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const filtered = orderLessons(catalog.lessons).filter((lesson) => {
+  const filtered = orderLessons(entries).filter((lesson) => {
     const haystack = [
       lesson.title,
       lesson.description,
@@ -44,26 +69,41 @@ export function LibraryPage({ catalog }: { catalog: Catalog }) {
     return (
       terms.every((term) => haystack.includes(term)) &&
       (subject === 'all' || lesson.subject === subject) &&
+      (topic === 'all' || lesson.topic === topic) &&
       (status === 'all' || (status === 'new' ? !record : record?.status === status))
     );
   });
-  const latest = records.find((record) =>
-    catalog.lessons.some((lesson) => lesson.id === record.lesson_id),
-  );
+  const latest = records.find((record) => entries.some((lesson) => lesson.id === record.lesson_id));
   return (
     <div className="library-page page-enter">
       <section className="library-intro">
         <div>
           <p className="eyebrow">
             <span className="tiny-line" />
-            LESS CONSUMING. MORE UNDERSTANDING.
+            {collection === 'research'
+              ? 'FOLLOW A QUESTION. BUILD YOUR OWN UNDERSTANDING.'
+              : 'LESS CONSUMING. MORE UNDERSTANDING.'}
           </p>
           <h1>
-            Make an idea <em>yours.</em>
+            {collection === 'research' ? (
+              <>
+                Follow an idea <em>further.</em>
+              </>
+            ) : (
+              <>
+                Make an idea <em>yours.</em>
+              </>
+            )}
           </h1>
           <p className="intro-copy">
-            A place to pull things apart, see what changes,
-            <br className="desktop-break" /> and put your understanding back together.
+            {collection === 'research' ? (
+              'Guided explorations of remarkable videos and papers. Rebuild the reasoning, test the evidence, and keep the open questions.'
+            ) : (
+              <>
+                A place to pull things apart, see what changes,
+                <br className="desktop-break" /> and put your understanding back together.
+              </>
+            )}
           </p>
         </div>
         <div className="intro-sketch" aria-hidden="true">
@@ -77,6 +117,26 @@ export function LibraryPage({ catalog }: { catalog: Catalog }) {
           <span>A little curiosity goes a long way.</span>
         </div>
       </section>
+      <nav className="collection-switch" aria-label="Library collections">
+        <Link to="/" aria-current={collection === 'learn' ? 'page' : undefined}>
+          <span>01</span>
+          <strong>Learn</strong>
+          <small>Subjects & foundations</small>
+          <b>{catalog.lessons.filter((l) => collectionOf(l) === 'learn').length}</b>
+        </Link>
+        <Link to="/research" aria-current={collection === 'research' ? 'page' : undefined}>
+          <span>02</span>
+          <strong>Research</strong>
+          <small>Videos & papers, explored</small>
+          <b>{catalog.lessons.filter((l) => collectionOf(l) === 'research').length}</b>
+        </Link>
+      </nav>
+      {collection === 'research' && (
+        <p className="collection-note">
+          Begin with an explanation you can follow. Open the mathematics when you’re ready. Each
+          entry names its primary source.
+        </p>
+      )}
       {latest && (
         <Link className="continue-strip" to={`/lesson/${latest.lesson_id}`}>
           <span className="continue-icon">
@@ -95,8 +155,8 @@ export function LibraryPage({ catalog }: { catalog: Catalog }) {
       <div className="library-tools">
         <div className="section-title">
           <span className="section-index">01 /</span>
-          <h2>The library</h2>
-          <span className="count-badge">{catalog.lessons.length}</span>
+          <h2>{collection === 'learn' ? 'Explore the subjects' : 'The research shelf'}</h2>
+          <span className="count-badge">{entries.length}</span>
         </div>
         <label className="search-box">
           <Search size={17} />
@@ -120,7 +180,7 @@ export function LibraryPage({ catalog }: { catalog: Catalog }) {
           >
             All explorations
           </button>
-          {[...new Set(catalog.lessons.map((l) => l.subject))].sort().map((name) => (
+          {[...new Set(entries.map((l) => l.subject))].sort().map((name) => (
             <button
               key={name}
               className={subject === name ? 'selected' : ''}
@@ -131,6 +191,21 @@ export function LibraryPage({ catalog }: { catalog: Catalog }) {
             </button>
           ))}
         </div>
+        <label className="status-filter topic-filter">
+          <span className="sr-only">Filter by topic</span>
+          <select
+            aria-label="Filter by topic"
+            value={topic}
+            onChange={(e) => filter('topic', e.target.value)}
+          >
+            <option value="all">All topics</option>
+            {topics.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </label>
         <label className="status-filter">
           <span className="sr-only">Filter by progress</span>
           <select
@@ -150,8 +225,18 @@ export function LibraryPage({ catalog }: { catalog: Catalog }) {
           Your saved practice couldn’t be read. {error}
         </p>
       )}
+      <div className="catalogue-path">
+        <span>{collection === 'learn' ? 'Learn' : 'Research'}</span>
+        <span>/</span>
+        <strong>{subject === 'all' ? 'All subjects' : subject}</strong>
+        <span>/</span>
+        <span>{topic === 'all' ? 'All topics' : topic}</span>
+        <small>
+          {filtered.length} {filtered.length === 1 ? 'exploration' : 'explorations'}
+        </small>
+      </div>
       <div
-        className={`lesson-grid ${catalog.lessons.length > 4 ? 'library-catalogue' : ''}`}
+        className={`lesson-grid ${entries.length > 4 ? 'library-catalogue' : ''} ${collection === 'research' ? 'research-shelf' : ''}`}
         aria-live="polite"
       >
         {filtered.length ? (
@@ -170,9 +255,7 @@ export function LibraryPage({ catalog }: { catalog: Catalog }) {
             <button
               className="text-button"
               onClick={() => {
-                setQuery('');
-                setSubject('all');
-                setStatus('all');
+                setParams({}, { replace: true });
               }}
             >
               Clear search & filters
@@ -199,7 +282,7 @@ function LessonCard({ lesson, record }: { lesson: Lesson; record?: Progress }) {
   return (
     <article className="lesson-card">
       <Link className="card-art" to={`/lesson/${lesson.id}`} aria-label={`Explore ${lesson.title}`}>
-        <span className="art-label">AN INTERACTIVE EXPLORATION</span>
+        <span className="art-label">{formatLabel(lesson).toUpperCase()}</span>
         <LessonArtwork lesson={lesson} />
         <span className="art-arrow">
           <ArrowRight size={22} />

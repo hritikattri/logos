@@ -8,6 +8,7 @@ import {
   Feather,
   Focus,
   Library,
+  Telescope,
   X,
 } from 'lucide-react';
 import { Mark } from './components/Mark';
@@ -16,6 +17,7 @@ import { LibraryPage } from './pages/LibraryPage';
 import { LessonPage } from './pages/LessonPage';
 import { Practice } from './pages/Practice';
 import { request } from './lib/api';
+import { collectionOf } from './lib/catalog';
 import type { Catalog } from './lib/types';
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
@@ -62,9 +64,29 @@ export default function App() {
         </Link>
         <div className="sidebar-caption">A WORKBENCH FOR UNDERSTANDING</div>
         <nav aria-label="Main navigation">
-          <NavLink to="/" end>
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              isActive || (currentLesson && collectionOf(currentLesson) === 'learn')
+                ? 'active'
+                : undefined
+            }
+          >
             <Library size={19} />
-            Explore
+            Learn
+            <ChevronRight className="nav-chevron" size={14} />
+          </NavLink>
+          <NavLink
+            to="/research"
+            className={({ isActive }) =>
+              isActive || (currentLesson && collectionOf(currentLesson) === 'research')
+                ? 'active'
+                : undefined
+            }
+          >
+            <Telescope size={19} />
+            Research
             <ChevronRight className="nav-chevron" size={14} />
           </NavLink>
           <NavLink to="/practice">
@@ -95,10 +117,14 @@ export default function App() {
             </Link>
             <span>
               {lessonPage
-                ? 'The learning lab'
+                ? currentLesson && collectionOf(currentLesson) === 'research'
+                  ? 'Research exploration'
+                  : 'The learning lab'
                 : where.pathname === '/practice'
                   ? 'Your practice'
-                  : 'The learning library'}
+                  : where.pathname === '/research'
+                    ? 'The research library'
+                    : 'The learning library'}
             </span>
             <span className="breadcrumb-slash">/</span>
             <span>{lessonPage ? (currentLesson?.subject ?? 'Lesson') : 'Logos'}</span>
@@ -127,7 +153,14 @@ export default function App() {
             <Loading />
           ) : (
             <Routes>
-              <Route path="/" element={<LibraryPage catalog={catalog} />} />
+              <Route
+                path="/"
+                element={<LibraryPage key="learn" catalog={catalog} collection="learn" />}
+              />
+              <Route
+                path="/research"
+                element={<LibraryPage key="research" catalog={catalog} collection="research" />}
+              />
               <Route path="/practice" element={<Practice catalog={catalog} />} />
               <Route
                 path="/lesson/:id"

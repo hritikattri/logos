@@ -85,3 +85,5 @@ Keep folders broad until actual work warrants subfolders. Name topic notes descr
 Plain Markdown and ordinary source files are the default. Add tools when a real task needs them. Store links and reading notes for books and papers; keep redistribution permissions in mind before adding source documents.
 
 This repository begins locally. Add an off-device backup and decide whether any future remote should be private before pushing personal reflections.
+
+The library now has separate **Learn** and **Research** shelves, with subjects and topics generated from the catalog. Research begins with a twelve-chapter, video-led exploration of **Dirac and the discovery of antimatter**: `./logos open dirac-antimatter`. See [Research explorations](docs/research-explorations.md) for its scope and the collection model.

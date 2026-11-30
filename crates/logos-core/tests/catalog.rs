@@ -124,3 +124,25 @@ fn public_exports_refuse_personal_records() {
     assert!(logos_core::export::standalone(&ws, &catalog.lessons[0], &output).is_err());
     assert!(!output.exists());
 }
+
+#[test]
+fn collection_and_format_are_backward_compatible_and_validated() {
+    let temp = tempfile::tempdir().unwrap();
+    let ws = fixture(temp.path());
+    write(temp.path(), "old", manifest("old", &[]));
+    let catalog = Catalog::load(&ws).unwrap();
+    let old = serde_json::to_value(&catalog.lessons[0]).unwrap();
+    assert_eq!(old["collection"], "learn");
+    assert_eq!(old["format"], "lesson");
+    let mut research = manifest("dirac", &[]);
+    research["collection"] = json!("research");
+    research["format"] = json!("video");
+    write(temp.path(), "research", research.clone());
+    let catalog = Catalog::load(&ws).unwrap();
+    let entry = serde_json::to_value(catalog.find("dirac").unwrap()).unwrap();
+    assert_eq!(entry["collection"], "research");
+    assert_eq!(entry["format"], "video");
+    research["format"] = json!("unrecognized");
+    write(temp.path(), "research", research);
+    assert!(Catalog::load(&ws).is_err());
+}

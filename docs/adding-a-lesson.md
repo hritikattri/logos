@@ -45,3 +45,9 @@ Use `Control.when` to show only controls relevant to the current case. `valuesFo
 `Chart` provides labeled Cartesian axes and clipping; a custom SVG remains appropriate when equal coordinate scales, number-line transformations, or stacked quantities communicate the idea better. Charts are sampled illustrations. Use an analytic certificate or explicit witness for claims about all inputs, a limit, or convergence.
 
 Check every authored TeX expression, diagram at control bounds, and independent mathematical identities. The browser journey exercises all ten definitions with real controls, numerical answers, reloads, accessibility checks, and narrow widths in its isolated workspace.
+
+## Research entries and collections
+
+Set `collection` to `research` and `format` to `video` or `paper` for a guided research entry. Existing entries default to the Learn shelf and lesson format. Subject and topic filters are generated from the catalog within each collection. Keep content IDs stable when reorganizing shelves so old bookmarks and saved progress continue to work.
+
+The first video-led renderer is `dirac-antimatter`; its reusable workbench and validated checkpoint are in `web/src/components/research/`. Supply source metadata, independent chapter scenes, clearly stated model assumptions, and original explanations in the study definition. Keep technical verification sources optional when a video is the agreed teaching source. See `docs/research-explorations.md` for the collection and compatibility contract.

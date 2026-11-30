@@ -9,6 +9,8 @@ export interface Lesson {
   description: string;
   subject: string;
   topic: string;
+  collection?: 'learn' | 'research';
+  format?: 'lesson' | 'video' | 'paper';
   tags: string[];
   objectives: string[];
   prerequisites: string[];

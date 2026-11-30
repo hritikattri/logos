@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Feather, Sprout } from 'lucide-react';
 import { Loading, ErrorState } from '../components/Feedback';
 import { useRecords } from '../lib/useRecords';
+import { collectionOf } from '../lib/catalog';
 import type { Catalog } from '../lib/types';
 export function Practice({ catalog }: { catalog: Catalog }) {
   const { records, error, loaded } = useRecords();
@@ -44,7 +45,8 @@ export function Practice({ catalog }: { catalog: Catalog }) {
               <article className="practice-card" key={record.lesson_id}>
                 <div className="practice-card-top">
                   <span className="eyebrow">
-                    {lesson.subject.toUpperCase()} / {lesson.topic.toUpperCase()}
+                    {collectionOf(lesson).toUpperCase()} / {lesson.subject.toUpperCase()} /{' '}
+                    {lesson.topic.toUpperCase()}
                   </span>
                   <span className="lesson-status started">
                     {record.status === 'explored' ? 'Explored' : 'In progress'}
