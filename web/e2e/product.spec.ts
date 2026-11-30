@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { checkCombiningLesson } from './combining';
 import { checkEulerLesson } from './euler';
+import { checkCalculusLessons } from './calculus';
 
 async function saved(page: Page) {
   await expect(page.getByRole('status').filter({ hasText: 'Saved on this device' })).toBeVisible();
@@ -183,4 +184,5 @@ test('library → experiment → reflection → persisted resume, desktop and mo
   await test.step('Explore the sum, product, and chain rules', () => checkCombiningLesson(page));
   await test.step('Explore Euler’s number, logarithms, and growth clocks', () =>
     checkEulerLesson(page));
+  await test.step('Explore the ten new calculus lessons', () => checkCalculusLessons(page));
 });

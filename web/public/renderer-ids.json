@@ -1,1 +1,15 @@
-["geometric-derivatives", "combining-functions", "eulers-number"]
+[
+  "geometric-derivatives",
+  "combining-functions",
+  "eulers-number",
+  "implicit-differentiation",
+  "limits",
+  "epsilon-delta",
+  "l-hopitals-rule",
+  "integration",
+  "area-and-slope",
+  "higher-order-derivatives",
+  "taylor-series",
+  "taylor-series-geometric-view",
+  "derivatives-and-transforms"
+]

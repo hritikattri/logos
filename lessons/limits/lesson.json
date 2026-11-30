@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "limits",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "limits",
+  "title": "Approach the point, keep the question",
+  "subtitle": "Separate nearby behavior from an assigned value, and test limits with exact counterexamples.",
+  "description": "Separate nearby behavior from an assigned value, and test limits with exact counterexamples.",
+  "subject": "Mathematics",
+  "topic": "Calculus",
+  "tags": [
+    "limits",
+    "calculus",
+    "interactive learning"
+  ],
+  "objectives": [
+    "Distinguish an assigned value from a punctured-neighborhood limit",
+    "Compare one-sided approaches and exact sequences",
+    "Use algebra and witnesses instead of treating samples as proof"
+  ],
+  "prerequisites": [
+    "geometric-derivatives"
+  ],
+  "preparation": [
+    "The ideas in the linked prerequisite explorations",
+    "Basic algebra and functions"
+  ],
+  "outline": [
+    {
+      "id": "hole",
+      "title": "A removable hole and an independent point value"
+    },
+    {
+      "id": "failure",
+      "title": "Jumps and oscillating witness sequences"
+    }
+  ],
+  "suggested_minutes": 35,
+  "sources": [
+    {
+      "title": "3Blue1Brown · Limits",
+      "url": "https://www.3blue1brown.com/lessons/limits/",
+      "note": "Conceptual reference by Grant Sanderson. The models, diagrams, examples, explanations, and exercises here are original implementations for Logos."
+    }
+  ]
+}

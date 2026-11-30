@@ -1,0 +1,778 @@
+.ck-lesson {
+  color: #2c4435;
+  --ck-text: #536d44;
+  --ck-line: #d5e1c9;
+}
+.ck-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border: 1px solid #d0ddc2;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 4px 0 29px;
+}
+.ck-tabs > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 19px 17px;
+  text-align: left;
+  background: #fafcf3;
+  border-right: 1px solid #d8e3cc;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #4e6e3d;
+}
+.ck-tabs > button:last-child {
+  border-right: 0;
+}
+.ck-tabs > button > span {
+  font-size: 9px;
+  color: #547740;
+}
+.ck-tabs > button.active {
+  background: #e5efd7;
+  box-shadow: inset 0 -3px #65874b;
+}
+.ck-tabs > button:hover {
+  background: #edf4e1;
+}
+.ck-intro .eyebrow {
+  font-size: 8px;
+  color: #53723f;
+  margin-bottom: 12px;
+}
+.ck-intro h2 {
+  font: 30px/1.3 var(--serif);
+  letter-spacing: -0.6px;
+  margin: 0 0 11px;
+}
+.ck-intro > p:last-child {
+  font-size: 13px;
+  color: #59724a;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+.ck-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.ck-lab {
+  border: 1px solid var(--ck-line);
+  border-radius: 7px;
+  overflow: hidden;
+  background: #edf3e3;
+}
+.ck-lab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 17px;
+}
+.ck-lab-top > span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  color: #4e6e3e;
+}
+.ck-lab-top .live-dot {
+  width: 5px;
+  height: 5px;
+  background: #739555;
+}
+.ck-lab-top .icon-button {
+  color: #537541;
+  padding: 5px;
+}
+.ck-function {
+  padding: 8px 15px 10px;
+  text-align: center;
+  font-size: 20px;
+  color: #345d38;
+  overflow: auto;
+}
+.ck-chart,
+.ck-custom-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640/350;
+  fill: #47643a;
+}
+.ck-chart .ck-tick {
+  font:
+    13px system-ui,
+    sans-serif;
+  fill: #4c683f;
+}
+.ck-chart .ck-axis-label {
+  font:
+    12px system-ui,
+    sans-serif;
+  fill: #4b6b3b;
+  letter-spacing: 0.8px;
+}
+.ck-custom-diagram text {
+  font:
+    15px system-ui,
+    sans-serif;
+}
+.ck-custom-diagram .small {
+  font-size: 12px;
+}
+.ck-plot-note {
+  font-size: 10px;
+  color: #536f42;
+  line-height: 1.8;
+  padding: 0 20px;
+  margin: 6px 0 17px;
+}
+.ck-measurements {
+  display: grid;
+  gap: 12px;
+  margin: 17px 20px 20px;
+  border-top: 1px solid #d0dec1;
+  padding-top: 16px;
+}
+.ck-measurements > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.ck-measurements span {
+  font-size: 10px;
+  color: #516d41;
+  line-height: 1.6;
+}
+.ck-measurements strong {
+  font:
+    14px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  color: #375e32;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ck-controls {
+  padding: 22px;
+  border-top: 1px solid #d2dec5;
+  background: #f6f9ee;
+}
+.ck-control > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 11px;
+  color: #506e3e;
+  line-height: 1.7;
+}
+.ck-control output {
+  font:
+    11px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  color: #3e6535;
+}
+.ck-control input[type='range'] {
+  margin: 20px 0 27px;
+}
+.ck-control select {
+  width: 100%;
+  margin: 10px 0 21px;
+  padding: 10px;
+  background: #fbfdf6;
+  border: 1px solid #bfd0ac;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #4a6c38;
+}
+.ck-presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.ck-presets > button {
+  font-size: 9px;
+  line-height: 1.7;
+  padding: 6px 10px;
+  background: #fafdf3;
+  border: 1px solid #c4d7ae;
+  border-radius: 4px;
+  color: #4b7137;
+}
+.ck-presets > button:hover {
+  background: #e3efcf;
+  border-color: #92af77;
+}
+.ck-domain {
+  font-size: 10px;
+  color: #59734a;
+  line-height: 1.9;
+  margin: 19px 0 0;
+}
+.ck-reasoning {
+  border: 1px solid var(--ck-line);
+  border-radius: 7px;
+  overflow: hidden;
+  background: #fcfdf6;
+  min-width: 0;
+}
+.ck-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #f0f5e6;
+  border-bottom: 1px solid #d4e1c6;
+}
+.ck-stages > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 5px;
+  font-size: 10px;
+  color: #4e6d3d;
+}
+.ck-stages > button > span {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #9bb487;
+  border-radius: 50%;
+  font-size: 8px;
+}
+.ck-stages > button.active {
+  background: #e5efd5;
+  box-shadow: inset 0 -2px #6b8a4f;
+}
+.ck-stages > button.active > span {
+  background: #6b8a4f;
+  color: #fff;
+  border-color: #6b8a4f;
+}
+.ck-stages > button:hover {
+  background: #e8f0da;
+}
+.ck-reasoning-body {
+  padding: 27px 25px;
+}
+.ck-story h3 {
+  font: 26px/1.3 var(--serif);
+  letter-spacing: -0.4px;
+  margin: 0 0 18px;
+}
+.ck-story p,
+.ck-practice p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--ck-text);
+  margin-bottom: 19px;
+}
+.ck-equation {
+  margin: 21px 0;
+  overflow: auto;
+  padding-bottom: 2px;
+  color: #345c38;
+  font-size: 17px;
+}
+.ck-equation > span:first-child:not(.math-display) {
+  display: block;
+  font:
+    9px/1.7 system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.05px;
+  margin-bottom: 12px;
+  color: #536e42;
+}
+.ck-equation .math-display {
+  display: block;
+  overflow: auto;
+}
+.ck-story .ck-insight {
+  border-left: 2px solid #b5cfa0;
+  padding: 4px 0 4px 14px;
+  font-size: 12px;
+  color: #516f3f;
+  margin: 22px 0;
+}
+.ck-step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 13px;
+  border-top: 1px solid #dce6d0;
+  margin-top: 26px;
+  padding-top: 21px;
+}
+.ck-step-actions .button {
+  font-size: 10px;
+  gap: 9px;
+  padding: 10px 12px;
+}
+.ck-step-actions .text-button {
+  font-size: 10px;
+}
+.ck-prediction {
+  margin: 27px 0;
+  padding: 27px;
+  background: #f1f7e6;
+  border: 1px solid #d3e1c5;
+  border-radius: 7px;
+}
+.ck-prediction .eyebrow {
+  font-size: 8px;
+  color: #4e713b;
+}
+.ck-prediction h3,
+.ck-practice h3 {
+  font: 25px/1.5 var(--serif);
+  color: #3b5e2f;
+  margin-bottom: 20px;
+  max-width: 850px;
+}
+.ck-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 800px;
+}
+.ck-options > button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  background: #fcfef6;
+  border: 1px solid #cadcb6;
+  border-radius: 4px;
+  color: #4b6c38;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.ck-options > button > span:first-child {
+  display: grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  font-size: 9px;
+  border: 1px solid #bcd2a6;
+  border-radius: 3px;
+}
+.ck-options > button > svg {
+  margin-left: auto;
+}
+.ck-options > button:hover {
+  background: #e6f1d6;
+  border-color: #94b277;
+}
+.ck-options > button.correct {
+  background: #deedcc;
+  color: #385f25;
+  border-color: #88a96a;
+}
+.ck-options > button.wrong {
+  background: #f5e9dc;
+  color: #7e552c;
+  border-color: #bd9e80;
+}
+.ck-feedback {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #4d6d3a;
+  max-width: 800px;
+  margin: 17px 0 0;
+}
+.ck-practice-details {
+  border: 1px solid #cbddba;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #fafdf2;
+  scroll-margin-top: 25px;
+}
+.ck-practice-details > summary {
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  list-style: none;
+  cursor: pointer;
+}
+.ck-practice-details > summary::-webkit-details-marker {
+  display: none;
+}
+.ck-mini-label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  color: #53713f;
+  line-height: 1.8;
+}
+.ck-practice-details > summary strong {
+  display: block;
+  font: 24px/1.4 var(--serif);
+  margin-top: 11px;
+}
+.ck-practice-details[open] > summary {
+  border-bottom: 1px solid #d5e2c8;
+}
+.ck-practice-details[open] > summary > svg {
+  transform: rotate(90deg);
+}
+.ck-practice {
+  padding: 30px;
+  max-width: 900px;
+}
+.ck-practice .ck-mini-label {
+  margin-bottom: 17px;
+}
+.ck-numeric form {
+  margin: 22px 0;
+}
+.ck-numeric form > label {
+  display: block;
+  color: #4d6f39;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+.ck-numeric form > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.ck-numeric input {
+  border: 1px solid #b8ce9f;
+  background: #fffef8;
+  border-radius: 4px;
+  padding: 11px 12px;
+  min-width: 0;
+  width: 220px;
+  color: #3c6330;
+  font-size: 13px;
+}
+.ck-numeric input::placeholder {
+  color: #647c52;
+}
+.ck-result {
+  border: 1px solid #bed6a6;
+  background: #e5f1d5;
+  border-radius: 5px;
+  padding: 25px;
+  margin-top: 24px;
+  color: #3b6930;
+}
+.ck-result h3 {
+  margin: 12px 0 16px;
+}
+.ck-result .ck-equation {
+  font-size: 20px;
+}
+.ck-completion {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 25px;
+  margin-top: 24px;
+  padding: 0 5px;
+}
+.ck-completion > span {
+  white-space: nowrap;
+  font-size: 10px;
+  color: #4d6e3c;
+}
+.ck-completion > p {
+  font-size: 9px;
+  line-height: 1.9;
+  color: #567246;
+  max-width: 450px;
+  margin: 0;
+}
+@media (max-width: 1180px) {
+  .ck-workbench {
+    gap: 17px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ck-tabs > button {
+    padding: 17px 12px;
+    font-size: 11px;
+    gap: 9px;
+  }
+  .ck-reasoning-body {
+    padding: 23px 20px;
+  }
+  .ck-story h3 {
+    font-size: 24px;
+  }
+  .ck-equation {
+    font-size: 15px;
+  }
+  .ck-controls {
+    padding: 21px 19px;
+  }
+  .ck-measurements {
+    margin-left: 19px;
+    margin-right: 19px;
+  }
+  .ck-measurements strong {
+    font-size: 12px;
+  }
+  .ck-intro h2 {
+    font-size: 28px;
+  }
+}
+@media (max-width: 1000px) {
+  .ck-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ck-lab {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .ck-lab-top {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .ck-function {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .ck-lab > .ck-chart,
+  .ck-lab > .ck-custom-diagram,
+  .ck-lab > .ck-diagram-group {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .ck-measurements {
+    grid-column: 1;
+    grid-row: 4;
+    align-self: end;
+  }
+  .ck-controls {
+    grid-column: 2;
+    grid-row: 1/5;
+    border-top: 0;
+    border-left: 1px solid #d2dec5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 18px;
+  }
+  .ck-measurements > div {
+    gap: 8px;
+  }
+  .ck-measurements span {
+    font-size: 9px;
+  }
+  .ck-measurements strong {
+    font-size: 11px;
+  }
+  .ck-domain {
+    font-size: 9px;
+  }
+  .ck-control > label {
+    font-size: 10px;
+  }
+  .ck-reasoning-body {
+    padding: 28px;
+  }
+  .ck-story h3 {
+    font-size: 28px;
+  }
+  .ck-story p {
+    font-size: 14px;
+  }
+  .ck-equation {
+    font-size: 18px;
+  }
+  .ck-prediction {
+    padding: 28px;
+  }
+  .ck-prediction h3 {
+    font-size: 26px;
+  }
+  .ck-intro h2 {
+    font-size: 29px;
+  }
+}
+@media (max-width: 680px) {
+  .ck-tabs {
+    margin-bottom: 26px;
+  }
+  .ck-tabs > button {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.6;
+    padding: 15px 8px;
+  }
+  .ck-tabs > button > span {
+    height: 14px;
+    font-size: 8px;
+  }
+  .ck-intro h2 {
+    font-size: 27px;
+  }
+  .ck-intro .eyebrow {
+    font-size: 7px;
+    letter-spacing: 1.1px;
+  }
+  .ck-intro > p:last-child {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .ck-lab {
+    display: block;
+  }
+  .ck-function {
+    font-size: 20px;
+    padding: 6px 12px 14px;
+  }
+  .ck-chart .ck-tick {
+    font-size: 15px;
+  }
+  .ck-chart .ck-axis-label {
+    font-size: 13px;
+  }
+  .ck-custom-diagram text {
+    font-size: 18px;
+  }
+  .ck-custom-diagram .small {
+    font-size: 13px;
+  }
+  .ck-measurements {
+    margin: 18px 19px 21px;
+    gap: 13px;
+  }
+  .ck-measurements span {
+    font-size: 10px;
+  }
+  .ck-measurements strong {
+    font-size: 13px;
+  }
+  .ck-controls {
+    display: block;
+    border-left: 0;
+    border-top: 1px solid #d2dec5;
+    padding: 23px 20px;
+  }
+  .ck-control > label {
+    font-size: 11px;
+  }
+  .ck-control select {
+    font-size: 12px;
+  }
+  .ck-presets > button {
+    font-size: 10px;
+    padding: 7px 10px;
+  }
+  .ck-domain {
+    font-size: 10px;
+  }
+  .ck-stages > button {
+    flex-direction: column;
+    gap: 7px;
+    font-size: 9px;
+    padding: 13px 5px;
+  }
+  .ck-reasoning-body {
+    padding: 24px 20px;
+  }
+  .ck-story h3 {
+    font-size: 27px;
+  }
+  .ck-story p {
+    font-size: 13px;
+  }
+  .ck-equation {
+    font-size: 16px;
+  }
+  .ck-story .ck-insight {
+    font-size: 12px;
+  }
+  .ck-step-actions .button {
+    font-size: 10px;
+    padding: 10px;
+  }
+  .ck-prediction {
+    padding: 24px 20px;
+  }
+  .ck-prediction h3 {
+    font-size: 24px;
+  }
+  .ck-options > button {
+    font-size: 12px;
+    min-height: 49px;
+  }
+  .ck-feedback {
+    font-size: 12px;
+  }
+  .ck-practice-details > summary {
+    padding: 23px 19px;
+  }
+  .ck-practice-details > summary strong {
+    font-size: 23px;
+  }
+  .ck-practice {
+    padding: 24px 18px;
+  }
+  .ck-practice h3 {
+    font-size: 25px;
+  }
+  .ck-result {
+    padding: 23px 16px;
+  }
+  .ck-result .ck-equation {
+    font-size: 18px;
+  }
+  .ck-numeric form > div {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ck-numeric input {
+    flex: 1;
+    min-width: 120px;
+  }
+  .ck-numeric .button {
+    font-size: 10px;
+    padding: 11px;
+  }
+  .ck-completion {
+    flex-direction: column;
+    gap: 13px;
+  }
+  .ck-completion > p {
+    font-size: 10px;
+  }
+  .ck-plot-note {
+    font-size: 10px;
+    line-height: 1.9;
+  }
+}
+.ck-overflow-note {
+  display: block;
+  font:
+    9px/1.7 system-ui,
+    sans-serif;
+  color: #5a7449;
+  margin-top: 8px;
+}
+.ck-function .katex-display > .katex {
+  text-align: center !important;
+}
+@media (max-width: 680px) {
+  .ck-function {
+    font-size: 18px;
+  }
+}

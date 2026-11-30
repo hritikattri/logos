@@ -1487,3 +1487,151 @@ dialog .button {
   display: grid;
   gap: 24px;
 }
+.library-catalogue {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 21px;
+}
+.library-catalogue .lesson-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.library-catalogue .card-art {
+  height: 174px;
+  border-right: 0;
+  border-bottom: 1px solid #dcded1;
+  flex-shrink: 0;
+}
+.library-catalogue .lesson-preview {
+  max-height: 160px;
+}
+.library-catalogue .art-label {
+  font-size: 6px;
+  letter-spacing: 1px;
+  left: 16px;
+  top: 14px;
+}
+.library-catalogue .art-caption {
+  font-size: 9px;
+  left: 16px;
+  bottom: 13px;
+  max-width: 80%;
+}
+.library-catalogue .art-arrow {
+  width: 28px;
+  height: 28px;
+  right: 12px;
+  bottom: 9px;
+}
+.library-catalogue .art-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+.library-catalogue .card-copy {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.library-catalogue .card-meta {
+  font-size: 8px;
+  gap: 5px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+.library-catalogue .card-meta .lesson-status {
+  font-size: 7px;
+  margin-left: auto;
+}
+.library-catalogue .card-copy h2 {
+  font-size: 25px;
+  line-height: 1.25;
+  margin-bottom: 13px;
+}
+.library-catalogue .card-description {
+  font-size: 11px;
+  line-height: 1.9;
+  margin-bottom: 17px;
+}
+.library-catalogue .card-details {
+  font-size: 8px;
+  gap: 10px;
+  margin-top: auto;
+  padding-bottom: 20px;
+}
+.library-catalogue .card-divider,
+.library-catalogue .takeaway-label,
+.library-catalogue .takeaway {
+  display: none;
+}
+.library-catalogue .card-copy > .button {
+  font-size: 10px;
+  width: 100%;
+  gap: 10px;
+}
+.prerequisite-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 14px;
+  font-size: 11px;
+  margin: 12px 0 15px;
+}
+.prerequisite-links > a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #416d37;
+}
+@media (max-width: 1250px) {
+  .library-catalogue {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .library-catalogue .card-art {
+    height: 184px;
+  }
+  .library-catalogue .lesson-preview {
+    max-height: 170px;
+  }
+}
+@media (max-width: 680px) {
+  .library-catalogue {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .library-catalogue .card-art {
+    height: 211px;
+  }
+  .library-catalogue .lesson-preview {
+    max-height: 196px;
+  }
+  .library-catalogue .art-label {
+    font-size: 7px;
+  }
+  .library-catalogue .art-caption {
+    font-size: 10px;
+  }
+  .library-catalogue .card-copy {
+    padding: 24px;
+  }
+  .library-catalogue .card-copy h2 {
+    font-size: 29px;
+  }
+  .library-catalogue .card-meta {
+    font-size: 9px;
+  }
+  .library-catalogue .card-meta .lesson-status {
+    font-size: 8px;
+  }
+  .library-catalogue .card-description {
+    font-size: 12px;
+  }
+  .library-catalogue .card-details {
+    font-size: 9px;
+  }
+  .library-catalogue .card-copy > .button {
+    font-size: 11px;
+  }
+  .prerequisite-links {
+    font-size: 11px;
+  }
+}

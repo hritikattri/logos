@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "l-hopitals-rule",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "l-hopitals-rule",
+  "title": "Compare the vanishing rates",
+  "subtitle": "Compare two disappearing quantities while keeping the theorem’s assumptions in view.",
+  "description": "Compare two disappearing quantities while keeping the theorem’s assumptions in view.",
+  "subject": "Mathematics",
+  "topic": "Calculus",
+  "tags": [
+    "l hopitals rule",
+    "calculus",
+    "interactive learning"
+  ],
+  "objectives": [
+    "Relate a vanishing ratio to local responses",
+    "Check indeterminate forms and nonvanishing derivative hypotheses",
+    "Distinguish an inconclusive replacement from a nonexistent original limit"
+  ],
+  "prerequisites": [
+    "limits",
+    "combining-functions"
+  ],
+  "preparation": [
+    "The ideas in the linked prerequisite explorations",
+    "Basic algebra and functions"
+  ],
+  "outline": [
+    {
+      "id": "rates",
+      "title": "First-order and second-order vanishing"
+    },
+    {
+      "id": "conditions",
+      "title": "Cases where the shortcut does not decide"
+    }
+  ],
+  "suggested_minutes": 35,
+  "sources": [
+    {
+      "title": "3Blue1Brown · L hopitals rule",
+      "url": "https://www.3blue1brown.com/lessons/l-hopitals-rule/",
+      "note": "Conceptual reference by Grant Sanderson. The models, diagrams, examples, explanations, and exercises here are original implementations for Logos."
+    }
+  ]
+}

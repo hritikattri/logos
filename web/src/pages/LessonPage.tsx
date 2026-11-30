@@ -17,9 +17,14 @@ export function LessonPage({ catalog }: { catalog: Catalog }) {
         </Link>
       </div>
     );
-  return <LessonWorkspace lesson={lesson} />;
+  return (
+    <LessonWorkspace
+      lesson={lesson}
+      prerequisites={catalog.lessons.filter((l) => lesson.prerequisites.includes(l.id))}
+    />
+  );
 }
-function LessonWorkspace({ lesson }: { lesson: Lesson }) {
+function LessonWorkspace({ lesson, prerequisites }: { lesson: Lesson; prerequisites: Lesson[] }) {
   const session = sessionFor(lesson);
   const saved = useSyncExternalStore(session.subscribe, session.getSnapshot);
   const [params] = useSearchParams();
@@ -108,6 +113,16 @@ function LessonWorkspace({ lesson }: { lesson: Lesson }) {
           <summary>Before you begin</summary>
           <div>
             <p>{lesson.preparation.join(' · ')}</p>
+            {prerequisites.length > 0 && (
+              <div className="prerequisite-links">
+                <span>Builds on:</span>
+                {prerequisites.map((item) => (
+                  <Link key={item.id} to={`/lesson/${item.id}`}>
+                    {item.title} ↗
+                  </Link>
+                ))}
+              </div>
+            )}
             <ul>
               {lesson.objectives.map((objective) => (
                 <li key={objective}>{objective}</li>

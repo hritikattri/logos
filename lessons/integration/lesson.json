@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "integration",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "integration",
+  "title": "Add up a changing rate",
+  "subtitle": "Refine signed rectangles, distinguish displacement from distance, and inspect a moving-endpoint strip.",
+  "description": "Refine signed rectangles, distinguish displacement from distance, and inspect a moving-endpoint strip.",
+  "subject": "Mathematics",
+  "topic": "Calculus",
+  "tags": [
+    "integration",
+    "calculus",
+    "interactive learning"
+  ],
+  "objectives": [
+    "Build a definite integral from rate times interval width",
+    "Distinguish signed displacement from total distance",
+    "Connect a moving-bound integral to its derivative"
+  ],
+  "prerequisites": [
+    "limits",
+    "geometric-derivatives"
+  ],
+  "preparation": [
+    "The ideas in the linked prerequisite explorations",
+    "Basic algebra and functions"
+  ],
+  "outline": [
+    {
+      "id": "accumulate",
+      "title": "Signed velocity accumulation"
+    },
+    {
+      "id": "sliver",
+      "title": "A moving endpoint and its added strip"
+    }
+  ],
+  "suggested_minutes": 35,
+  "sources": [
+    {
+      "title": "3Blue1Brown · Integration",
+      "url": "https://www.3blue1brown.com/lessons/integration/",
+      "note": "Conceptual reference by Grant Sanderson. The models, diagrams, examples, explanations, and exercises here are original implementations for Logos."
+    }
+  ]
+}

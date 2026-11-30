@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "taylor-series",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "taylor-series",
+  "title": "Build a local polynomial",
+  "subtitle": "Match derivative data, inspect an error bound, and find where an infinite series fails.",
+  "description": "Match derivative data, inspect an error bound, and find where an infinite series fails.",
+  "subject": "Mathematics",
+  "topic": "Calculus",
+  "tags": [
+    "taylor series",
+    "calculus",
+    "interactive learning"
+  ],
+  "objectives": [
+    "Construct factorial-scaled Taylor coefficients at a chosen center",
+    "Compare actual errors with a valid remainder bound",
+    "Distinguish a finite polynomial from an infinite series and its convergence domain"
+  ],
+  "prerequisites": [
+    "higher-order-derivatives",
+    "eulers-number"
+  ],
+  "preparation": [
+    "The ideas in the linked prerequisite explorations",
+    "Basic algebra and functions"
+  ],
+  "outline": [
+    {
+      "id": "match",
+      "title": "Derivative-matched cosine polynomials"
+    },
+    {
+      "id": "radius",
+      "title": "A geometric series at and beyond its convergence radius"
+    }
+  ],
+  "suggested_minutes": 35,
+  "sources": [
+    {
+      "title": "3Blue1Brown · Taylor series",
+      "url": "https://www.3blue1brown.com/lessons/taylor-series/",
+      "note": "Conceptual reference by Grant Sanderson. The models, diagrams, examples, explanations, and exercises here are original implementations for Logos."
+    }
+  ]
+}

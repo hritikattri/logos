@@ -35,3 +35,13 @@ Add an explicit lazy import to `web/src/lessons/registry.ts` and its renderer ID
 Run `./scripts/check`, then the browser checks with `./scripts/check --browser`. Rebuild with `./scripts/build`. Use `./logos check` and open the new lesson. Inspect its narrow and wide layouts, keyboard controls, checkpoint restoration, and any claims about domains, signs, or numerical accuracy.
 
 Increment `checkpoint_version` when the stored shape changes incompatibly and `version` when the lesson’s meaning changes enough to invalidate old experiments. The current host offers a restart with reflections retained; write an explicit migration before promising cross-version checkpoint compatibility. Editorial changes that do not invalidate records need not force a restart.
+
+## Optional shared workbench
+
+The ten later calculus lessons use `web/src/lessons/calculus-kit`. It supplies controls, staged explanations, predictions, a choice-and-numerical transfer exercise, and validated checkpoints. A definition owns its controls, presets, measurement functions, diagrams, narratives, and answers. `createLesson(definition)` connects it to the common host. Other subjects can continue to provide an independent renderer.
+
+Use `Control.when` to show only controls relevant to the current case. `valuesFor` constrains restored and preset values to the authored domain. Numerical exercise input accepts finite decimals, scientific notation, and simple fractions; it never evaluates expressions. Completion requires visiting each Account stage, answering each prediction, and completing all transfer questions. Reflections remain separate from lesson state.
+
+`Chart` provides labeled Cartesian axes and clipping; a custom SVG remains appropriate when equal coordinate scales, number-line transformations, or stacked quantities communicate the idea better. Charts are sampled illustrations. Use an analytic certificate or explicit witness for claims about all inputs, a limit, or convergence.
+
+Check every authored TeX expression, diagram at control bounds, and independent mathematical identities. The browser journey exercises all ten definitions with real controls, numerical answers, reloads, accessibility checks, and narrow widths in its isolated workspace.

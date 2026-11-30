@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "higher-order-derivatives",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "higher-order-derivatives",
+  "title": "Watch the rate itself change",
+  "subtitle": "Link position, velocity, acceleration, and jerk, then normalize a difference of differences.",
+  "description": "Link position, velocity, acceleration, and jerk, then normalize a difference of differences.",
+  "subject": "Mathematics",
+  "topic": "Calculus",
+  "tags": [
+    "higher order derivatives",
+    "calculus",
+    "interactive learning"
+  ],
+  "objectives": [
+    "Interpret the signs and units of successive time derivatives",
+    "Distinguish acceleration from speed and position",
+    "Normalize a centered second difference by the square of its input step"
+  ],
+  "prerequisites": [
+    "geometric-derivatives"
+  ],
+  "preparation": [
+    "The ideas in the linked prerequisite explorations",
+    "Basic algebra and functions"
+  ],
+  "outline": [
+    {
+      "id": "motion",
+      "title": "A shared time cursor through four derivatives"
+    },
+    {
+      "id": "difference",
+      "title": "Centered second differences"
+    }
+  ],
+  "suggested_minutes": 35,
+  "sources": [
+    {
+      "title": "3Blue1Brown · Higher order derivatives",
+      "url": "https://www.3blue1brown.com/lessons/higher-order-derivatives/",
+      "note": "Conceptual reference by Grant Sanderson. The models, diagrams, examples, explanations, and exercises here are original implementations for Logos."
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, BookOpen, Clock3, Search, Sprout } from 'lucide-react';
 import { LessonArtwork } from '../components/LessonArtwork';
 import { useRecords } from '../lib/useRecords';
+import { orderLessons } from '../lib/orderLessons';
 import type { Catalog, Lesson, Progress } from '../lib/types';
 export function LibraryPage({ catalog }: { catalog: Catalog }) {
   const [query, setQuery] = useState('');
@@ -28,7 +29,7 @@ export function LibraryPage({ catalog }: { catalog: Catalog }) {
     return () => window.removeEventListener('keydown', handler);
   }, []);
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const filtered = catalog.lessons.filter((lesson) => {
+  const filtered = orderLessons(catalog.lessons).filter((lesson) => {
     const haystack = [
       lesson.title,
       lesson.description,
@@ -149,7 +150,10 @@ export function LibraryPage({ catalog }: { catalog: Catalog }) {
           Your saved practice couldn’t be read. {error}
         </p>
       )}
-      <div className="lesson-grid" aria-live="polite">
+      <div
+        className={`lesson-grid ${catalog.lessons.length > 4 ? 'library-catalogue' : ''}`}
+        aria-live="polite"
+      >
         {filtered.length ? (
           filtered.map((lesson) => (
             <LessonCard
