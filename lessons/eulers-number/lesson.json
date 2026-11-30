@@ -9,23 +9,54 @@
   "description": "Separate a doubling from an instantaneous rate. Follow a finite-step calibration toward e, then use the natural logarithm and chain rule to build growth and decay models.",
   "subject": "Mathematics",
   "topic": "Calculus",
-  "tags": ["Euler's number", "exponential", "natural logarithm", "growth", "decay", "derivatives", "compounding", "chain rule"],
+  "tags": [
+    "Euler's number",
+    "exponential",
+    "natural logarithm",
+    "growth",
+    "decay",
+    "derivatives",
+    "compounding",
+    "chain rule"
+  ],
   "objectives": [
     "Distinguish an exponential's finite growth factor from its instantaneous relative rate",
     "Explain why the unique base with unit relative rate is e, without confusing a finite approximation with the limit",
     "Rewrite a^t as e raised to t ln(a), and differentiate growth and decay using the chain rule"
   ],
-  "prerequisites": ["geometric-derivatives", "combining-functions"],
-  "preparation": ["Exponent laws for positive bases", "Finite rates and limits", "The chain rule"],
+  "prerequisites": [
+    "geometric-derivatives",
+    "combining-functions"
+  ],
+  "preparation": [
+    "Exponent laws for positive bases",
+    "Finite rates and limits",
+    "The chain rule"
+  ],
   "outline": [
-    {"id": "measure", "title": "Measure: a doubling is not a derivative"},
-    {"id": "calibrate", "title": "Calibrate: follow a special base toward e"},
-    {"id": "clock", "title": "Change the clock: logarithms, growth, and decay"}
+    {
+      "id": "measure",
+      "title": "Measure: a doubling is not a derivative"
+    },
+    {
+      "id": "calibrate",
+      "title": "Calibrate: follow a special base toward e"
+    },
+    {
+      "id": "clock",
+      "title": "Change the clock: logarithms, growth, and decay"
+    }
   ],
   "suggested_minutes": 40,
-  "sources": [{
-    "title": "3Blue1Brown · What's so special about Euler's number e?",
-    "url": "https://www.3blue1brown.com/lessons/eulers-number/",
-    "note": "Conceptual reference by Grant Sanderson, with text adaptation by Kurt Bruns. The models, calibration experiment, diagrams, prose, and exercises here are original implementations for Logos."
-  }]
+  "sources": [
+    {
+      "title": "3Blue1Brown · What's so special about Euler's number e?",
+      "url": "https://www.3blue1brown.com/lessons/eulers-number/",
+      "note": "Conceptual reference by Grant Sanderson, with text adaptation by Kurt Bruns. The models, calibration experiment, diagrams, prose, and exercises here are original implementations for Logos."
+    }
+  ],
+  "concepts": [
+    "functions",
+    "derivatives"
+  ]
 }

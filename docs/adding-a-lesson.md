@@ -4,7 +4,9 @@ Start with one insight the learner should be able to reconstruct. Design an acti
 
 ## 1. Describe it
 
-Create `lessons/<stable-id>/lesson.json`. Use the existing manifest as a complete example. IDs are lowercase ASCII letters, digits, and hyphens, beginning with a letter. Nested subject folders are also supported; the ID, not the directory, identifies a lesson.
+Start with `./logos new <stable-id> --title "Title" --subject "Subject" --topic "Topic"`. This creates a validated data lesson package with a manifest, content document, and authoring notes. `./logos preview <stable-id>` reloads data edits live. Add `--interactive` to both commands when scaffolding and previewing custom React interactions. See [platform workflows](platform.md) for collections, migrations, and examples.
+
+The metadata lives in `lessons/<stable-id>/lesson.json`. IDs are lowercase ASCII letters, digits, and hyphens, beginning with a letter. Nested subject folders are also supported; the ID, not the directory, identifies a lesson.
 
 Required metadata includes `schema_version` (currently 1), `id`, `version`, `checkpoint_version`, `renderer`, title, subtitle, description, subject, topic, tags, objectives, prerequisites, preparation, outline, and suggested minutes. Outline entries have unique IDs and titles. Prerequisites reference actual lesson IDs; `logos check` rejects missing IDs and cycles. Put concise, concrete learning outcomes in objectives. Session length is an estimate, not a deadline.
 
@@ -34,11 +36,11 @@ The host owns navigation, save indicators, version mismatch recovery, and reflec
 
 ## 4. Register and validate
 
-Add an explicit lazy import to `web/src/lessons/registry.ts` and its renderer ID to `web/public/renderer-ids.json`. The registry test catches disagreement. Reuse a renderer for another manifest only when its content really is data-driven; the first derivative renderer intentionally owns a single authored sequence. The library artwork registry in `web/src/components/LessonArtwork.tsx` supplies lightweight SVG previews and captions, with a generic subject/topic fallback. Add a distinct preview there when it improves discovery; keep the lesson renderer lazy.
+The build generates explicit lazy imports and the renderer inventory from lesson manifests. Put custom code in `web/src/lessons/<renderer-id>/Lesson.tsx`; do not edit `generated.ts` or `renderer-ids.json` manually. The registry test catches disagreement. Data lessons use the built-in `document` renderer and can install through versioned collections without a rebuild. Reuse a custom renderer for another manifest only when its content really is data-driven; the first derivative renderer intentionally owns a single authored sequence. The artwork registry supplies lightweight SVG previews and captions, with a subject/topic fallback.
 
 Run `./scripts/check`, then the browser checks with `./scripts/check --browser`. Rebuild with `./scripts/build`. Use `./logos check` and open the new lesson. Inspect its narrow and wide layouts, keyboard controls, checkpoint restoration, and any claims about domains, signs, or numerical accuracy.
 
-Increment `checkpoint_version` when the stored shape changes incompatibly and `version` when the lesson’s meaning changes enough to invalidate old experiments. The current host offers a restart with reflections retained; write an explicit migration before promising cross-version checkpoint compatibility. Editorial changes that do not invalidate records need not force a restart.
+Increment `checkpoint_version` when the stored shape changes incompatibly and `version` when the lesson’s meaning changes enough to invalidate old experiments. Supply explicit checkpoint migrations when existing values can be retained. The host offers migration where available, or an explicit restart with reflections retained. Recovery history preserves earlier saved records. Editorial changes that do not invalidate records need not force a restart.
 
 ## Optional shared workbench
 

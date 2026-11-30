@@ -43,5 +43,9 @@
       "url": "https://www.3blue1brown.com/lessons/area-and-slope/",
       "note": "Conceptual reference by Grant Sanderson. The models, diagrams, examples, explanations, and exercises here are original implementations for Logos."
     }
+  ],
+  "concepts": [
+    "integration",
+    "derivatives"
   ]
 }

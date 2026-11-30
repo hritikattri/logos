@@ -8,6 +8,7 @@ rust-version.workspace = true
 logos-core = { path = "../logos-core" }
 anyhow.workspace = true
 serde_json.workspace = true
+serde.workspace = true
 axum = "0.8"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
 include_dir = "0.7"

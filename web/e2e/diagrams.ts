@@ -1,14 +1,12 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { accessibilityReport } from './accessibility';
 
 export async function checkDiagramFramework(page: Page) {
   const saved = () =>
     expect(page.getByRole('status').filter({ hasText: 'Saved on this device' })).toBeVisible();
   const accessible = async () => {
-    const result = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-      .analyze();
+    const result = await accessibilityReport(page);
     expect(
       result.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.failureSummary) })),
     ).toEqual([]);

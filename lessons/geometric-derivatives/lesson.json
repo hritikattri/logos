@@ -57,9 +57,14 @@
   "checkpoint_version": 1,
   "sources": [
     {
-      "title": "3Blue1Brown \u00b7 Derivative formulas through geometry",
+      "title": "3Blue1Brown · Derivative formulas through geometry",
       "url": "https://www.youtube.com/watch?v=S0_qX4VJhMQ",
       "note": "Conceptual inspiration. The interactive models, explanations, and interface here are original implementations."
     }
+  ],
+  "concepts": [
+    "functions",
+    "limits",
+    "derivatives"
   ]
 }

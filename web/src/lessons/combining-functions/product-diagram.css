@@ -26,13 +26,13 @@
   border-radius: 7px;
   background: #fff;
   padding: 11px 7px;
-  font-size: 15px;
+  font-size: var(--text-ui);
   line-height: 1.5;
 }
 .product-reveals button span {
   display: block;
-  color: #55747c;
-  font-size: 13px;
+  color: #4c686f;
+  font-size: var(--text-caption);
   margin-bottom: 3px;
 }
 .product-reveals button[aria-pressed='true'] {
@@ -47,7 +47,7 @@
 }
 .product-direct-actions button {
   padding: 10px 12px;
-  font-size: 16px;
+  font-size: var(--text-ui);
   line-height: 1.6;
   background: white;
   border: 1px solid #c4d4d6;
@@ -84,8 +84,8 @@
   margin-top: 5px;
 }
 .product-placeholder {
-  font-size: 16px;
-  color: #5a7078;
+  font-size: var(--text-ui);
+  color: #556a72;
 }
 .product-piece-explanation {
   min-height: 156px;

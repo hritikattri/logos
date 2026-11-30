@@ -8,19 +8,23 @@ use axum::{
     routing::get,
 };
 use include_dir::{Dir, include_dir};
-use logos_core::{Catalog, ProgressStore, SaveProgress, StoreError};
+use logos_core::{Catalog, ProgressStore, SaveProgress, StoreError, Workspace};
 use std::sync::Arc;
 
 static WEB: Dir<'_> = include_dir!("$CARGO_MANIFEST_DIR/../../web/dist");
+mod knowledge;
+mod recovery;
 
 #[derive(Clone)]
 pub struct AppState {
     pub catalog: Arc<Catalog>,
     pub progress: ProgressStore,
     pub authority: String,
+    pub workspace: Option<Workspace>,
+    pub preview: bool,
 }
 
-struct ApiError(StatusCode, String);
+pub(crate) struct ApiError(StatusCode, String);
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
         (self.0, Json(serde_json::json!({"error": self.1}))).into_response()
@@ -43,10 +47,25 @@ impl From<StoreError> for ApiError {
 pub fn app(state: AppState) -> Router {
     Router::new()
         .route("/api/catalog", get(catalog))
+        .route("/api/content/{id}", get(knowledge::document))
+        .route("/api/search", get(knowledge::search))
+        .route("/api/concepts", get(knowledge::concepts))
+        .route("/api/packs", get(knowledge::packs))
+        .route("/api/backup", get(recovery::backup))
+        .route("/api/restore", axum::routing::post(recovery::restore))
+        .route("/api/progress/{id}/history", get(recovery::history))
+        .route(
+            "/api/progress/{id}/history/{revision}",
+            axum::routing::post(recovery::restore_revision),
+        )
+        .route(
+            "/api/progress/{id}/migration",
+            get(recovery::migration_preview).post(recovery::migrate),
+        )
         .route("/api/progress", get(progress_list))
         .route("/api/progress/{id}", get(progress_get).put(progress_save))
         .fallback(assets)
-        .layer(DefaultBodyLimit::max(100_000))
+        .layer(DefaultBodyLimit::max(64 * 1024 * 1024))
         .layer(middleware::from_fn_with_state(state.clone(), guard))
         .with_state(state)
 }
@@ -88,8 +107,25 @@ async fn guard(State(state): State<AppState>, request: Request, next: Next) -> R
     response
 }
 
-async fn catalog(State(state): State<AppState>) -> Json<Catalog> {
-    Json((*state.catalog).clone())
+async fn current_catalog(state: &AppState) -> Result<Catalog, ApiError> {
+    if let Some(workspace) = state.workspace.clone() {
+        tokio::task::spawn_blocking(move || Catalog::load(&workspace))
+            .await
+            .map_err(|_| {
+                ApiError(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "Catalogue worker failed".into(),
+                )
+            })?
+            .map_err(|e| ApiError(StatusCode::UNPROCESSABLE_ENTITY, e.to_string()))
+    } else {
+        Ok((*state.catalog).clone())
+    }
+}
+async fn catalog(State(state): State<AppState>) -> Result<Json<serde_json::Value>, ApiError> {
+    let mut value = serde_json::to_value(current_catalog(&state).await?).unwrap();
+    value["preview"] = serde_json::json!(state.preview);
+    Ok(Json(value))
 }
 
 async fn blocking<T: Send + 'static>(
@@ -114,7 +150,7 @@ async fn progress_get(
     State(state): State<AppState>,
     Path(id): Path<String>,
 ) -> Result<Json<Option<logos_core::Progress>>, ApiError> {
-    if state.catalog.find(&id).is_none() {
+    if current_catalog(&state).await?.find(&id).is_none() {
         return Err(ApiError(StatusCode::NOT_FOUND, "Unknown lesson".into()));
     }
     Ok(Json(blocking(move || state.progress.get(&id)).await?))
@@ -124,8 +160,8 @@ async fn progress_save(
     Path(id): Path<String>,
     Json(draft): Json<SaveProgress>,
 ) -> Result<Json<logos_core::Progress>, ApiError> {
-    let lesson = state
-        .catalog
+    let catalog = current_catalog(&state).await?;
+    let lesson = catalog
         .find(&id)
         .ok_or_else(|| ApiError(StatusCode::NOT_FOUND, "Unknown lesson".into()))?;
     if draft.lesson_version != lesson.version
@@ -154,6 +190,10 @@ async fn assets(request: Request) -> Response {
         if path.is_empty()
             || path == "practice"
             || path == "research"
+            || path == "search"
+            || path == "concepts"
+            || path == "workspace"
+            || path == "design"
             || path.starts_with("lesson/")
         {
             WEB.get_file("index.html")

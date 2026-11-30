@@ -1,4 +1,8 @@
 export interface Lesson {
+  content_file?: string | null;
+  concepts?: string[];
+  claims?: Claim[];
+  migrations?: { from: number; to: number; operations: unknown[] }[];
   schema_version: number;
   id: string;
   version: number;
@@ -17,7 +21,7 @@ export interface Lesson {
   preparation: string[];
   outline: { id: string; title: string }[];
   suggested_minutes: number;
-  sources: { title: string; url: string; note: string }[];
+  sources: { id?: string; title: string; url: string; note: string }[];
 }
 export interface Progress {
   lesson_id: string;
@@ -33,4 +37,54 @@ export interface Progress {
 export type Draft = Omit<Progress, 'lesson_id' | 'revision' | 'updated_at'>;
 export interface Catalog {
   lessons: Lesson[];
+  concepts?: Concept[];
+  preview?: boolean;
+}
+export interface Concept {
+  id: string;
+  title: string;
+  description: string;
+  aliases: string[];
+  prerequisites: string[];
+  related: string[];
+}
+export interface Claim {
+  id: string;
+  text: string;
+  kind: 'established' | 'model' | 'interpretation' | 'open';
+  part: string;
+  references: { source_id: string; locator: string; note: string }[];
+  assumptions: string[];
+  corrections: string[];
+}
+export interface ContentDocument {
+  schema_version: number;
+  sections: {
+    id: string;
+    title: string;
+    paragraphs: string[];
+    equations: string[];
+    experiment?: import('../lessons/document/VectorExperiment').VectorSpec | null;
+    question?: { prompt: string; choices: string[]; correct: number; explanation: string } | null;
+  }[];
+}
+export interface Revision {
+  id: number;
+  record: Progress;
+  reason: string;
+}
+export interface Backup {
+  schema_version: number;
+  created_at: number;
+  records: Progress[];
+  history: Revision[];
+}
+export interface SearchHit {
+  lesson_id: string;
+  part: string;
+  title: string;
+  text: string;
+  kind: string;
+  excerpt: string;
+  score: number;
 }

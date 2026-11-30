@@ -35,18 +35,18 @@
 .eu-tab-symbol {
   font: italic 37px/1 var(--serif);
   min-width: 33px;
-  color: #5b7a43;
+  color: #516d3b;
   text-align: center;
 }
 .eu-tabs small {
   display: block;
   letter-spacing: 1.2px;
-  font-size: 8px;
+  font-size: var(--text-caption);
   margin-bottom: 7px;
   color: #536e42;
 }
 .eu-tabs strong {
-  font-size: 13px;
+  font-size: var(--text-caption);
   font-weight: 500;
 }
 .eu-tabs > button > svg {
@@ -56,7 +56,7 @@
   margin-bottom: 24px;
 }
 .eu-intro .eyebrow {
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: #546e43;
   margin-bottom: 11px;
 }
@@ -66,8 +66,8 @@
   margin-bottom: 12px;
 }
 .eu-intro > p:last-child {
-  font-size: 12px;
-  color: #5a7149;
+  font-size: var(--text-caption);
+  color: #556b45;
   margin-bottom: 0;
 }
 .eu-workbench {
@@ -93,7 +93,7 @@
   align-items: center;
   gap: 7px;
   color: #526d40;
-  font-size: 8px;
+  font-size: var(--text-caption);
   letter-spacing: 1.1px;
 }
 .eu-lab-top .live-dot {
@@ -102,7 +102,7 @@
   background: #729358;
 }
 .eu-lab-top .icon-button {
-  color: #557747;
+  color: #4c6b3f;
   padding: 6px;
 }
 .eu-function {
@@ -136,7 +136,7 @@
   flex-wrap: wrap;
   gap: 9px 14px;
   padding: 12px 20px 18px;
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #506b40;
 }
 .eu-legend > span {
@@ -173,7 +173,7 @@
   gap: 12px;
 }
 .eu-readout > span {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #536d43;
   line-height: 1.6;
 }
@@ -188,7 +188,7 @@
   white-space: nowrap;
 }
 .eu-readout.accent > strong {
-  color: #14777a;
+  color: #137173;
 }
 .eu-controls {
   border-top: 1px solid #d2dec6;
@@ -199,7 +199,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--text-caption);
   gap: 14px;
   color: #526c40;
 }
@@ -233,7 +233,7 @@
   border: 1px solid #cadbb8;
   border-radius: 3px;
   padding: 5px 8px;
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #4c6c39;
   background: #fbfdf6;
 }
@@ -245,8 +245,8 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 8px;
-  color: #587247;
+  font-size: var(--text-caption);
+  color: #536c43;
 }
 .eu-control-actions {
   display: flex;
@@ -256,16 +256,16 @@
   margin-top: 24px;
 }
 .eu-control-actions .button {
-  font-size: 10px;
+  font-size: var(--text-caption);
   gap: 7px;
   padding: 9px 12px;
 }
 .eu-control-actions .text-button {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #496c38;
 }
 .eu-match-button {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #486d33;
   border: 1px solid #c3d5ae;
   border-radius: 4px;
@@ -280,13 +280,13 @@
   border-color: #95b479;
 }
 .eu-domain {
-  font-size: 10px;
-  color: #59724a;
+  font-size: var(--text-caption);
+  color: #546c46;
   margin: 20px 0 0;
   line-height: 1.85;
 }
 .eu-calibration-note {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #77582d;
   background: #f6efdf;
   border: 1px solid #ddc9a6;
@@ -314,7 +314,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 9px;
+  font-size: var(--text-caption);
   line-height: 1.5;
   color: #516b40;
   padding: 14px 4px;
@@ -327,7 +327,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 8px;
+  font-size: var(--text-caption);
 }
 .eu-stages > button.active {
   background: #e5eed7;
@@ -351,7 +351,7 @@
 }
 .eu-narrative p,
 .eu-practice p {
-  font-size: 13px;
+  font-size: var(--text-caption);
   color: var(--eu-text);
   line-height: 1.9;
   margin-bottom: 18px;
@@ -380,12 +380,12 @@
 .eu-narrative .eu-insight {
   border-left: 2px solid #b8cfa2;
   padding: 4px 0 4px 14px;
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #526d41;
   margin: 22px 0;
 }
 .eu-narrative details {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #496b36;
   margin-top: 20px;
 }
@@ -394,11 +394,11 @@
   line-height: 1.8;
 }
 .eu-narrative details p {
-  font-size: 12px;
+  font-size: var(--text-caption);
   margin-top: 16px;
 }
 .eu-narrative details .eu-equation {
-  font-size: 15px;
+  font-size: var(--text-ui);
 }
 .eu-step-actions {
   border-top: 1px solid #dce5d0;
@@ -411,7 +411,7 @@
 }
 .eu-step-actions .button,
 .eu-step-actions .text-button {
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .eu-step-actions .button {
   padding: 10px 12px;
@@ -419,9 +419,9 @@
 }
 .eu-mini-label {
   display: block;
-  font-size: 9px;
+  font-size: var(--text-caption);
   letter-spacing: 1.2px;
-  color: #577147;
+  color: #526b43;
 }
 .eu-numbers {
   margin-top: 25px;
@@ -444,7 +444,7 @@
   gap: 10px;
 }
 .eu-rate-pair .eu-readout > span {
-  font-size: 9px;
+  font-size: var(--text-caption);
 }
 .eu-rate-pair .eu-readout > strong {
   font-size: 20px;
@@ -457,20 +457,20 @@
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 9px;
+  font-size: var(--text-caption);
   white-space: nowrap;
 }
 .eu-table-scroll caption {
   text-align: left;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #536e41;
   padding-bottom: 11px;
   line-height: 1.7;
 }
 .eu-table-scroll th {
   font-weight: 500;
-  font-size: 8px;
-  color: #567044;
+  font-size: var(--text-caption);
+  color: #516a40;
   border-bottom: 1px solid #d7e2c9;
   padding: 9px 4px;
 }
@@ -485,9 +485,9 @@
   border-bottom: 1px solid #e0e8d4;
 }
 .eu-clock-check {
-  font-size: 11px;
+  font-size: var(--text-caption);
   line-height: 1.9;
-  color: #566f44;
+  color: #516940;
   margin: 16px 0 0;
 }
 .eu-prediction {
@@ -501,7 +501,7 @@
   margin: 27px 0;
 }
 .eu-prediction .eyebrow {
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: #516f3e;
   margin-bottom: 14px;
 }
@@ -521,7 +521,7 @@
   gap: 11px;
   text-align: left;
   line-height: 1.6;
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #4e6b3b;
   background: #fcfef7;
   border: 1px solid #ccddbb;
@@ -529,7 +529,7 @@
   padding: 12px;
 }
 .eu-options > button > span:first-child {
-  font-size: 9px;
+  font-size: var(--text-caption);
   border: 1px solid #bed1a9;
   border-radius: 3px;
   min-width: 23px;
@@ -555,7 +555,7 @@
   border-color: #c1a284;
 }
 .eu-feedback {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #506f3c;
   line-height: 1.8;
   margin: 15px 0 0;
@@ -597,7 +597,7 @@
   max-width: 850px;
 }
 .eu-practice > .eyebrow {
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: #4e6d3b;
 }
 .eu-practice h3 {
@@ -620,8 +620,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
-  color: #567044;
+  font-size: var(--text-caption);
+  color: #516a40;
 }
 .eu-practice-trail > li > span {
   display: grid;
@@ -630,7 +630,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  font-size: 9px;
+  font-size: var(--text-caption);
 }
 .eu-practice-trail > li.current > span {
   background: #69884f;
@@ -673,13 +673,13 @@
 }
 .eu-completion > span {
   white-space: nowrap;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #4b6d3b;
 }
 .eu-completion > p {
-  font-size: 9px;
+  font-size: var(--text-caption);
   line-height: 1.8;
-  color: #586f46;
+  color: #536942;
   max-width: 450px;
   margin: 0;
 }
@@ -693,10 +693,10 @@
     gap: 12px;
   }
   .eu-tabs small {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .eu-tabs strong {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .eu-reasoning-body {
     padding: 23px 20px;
@@ -705,10 +705,10 @@
     font-size: 24px;
   }
   .eu-narrative p {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .eu-equation {
-    font-size: 15px;
+    font-size: var(--text-ui);
   }
   .eu-controls {
     padding: 22px 19px;
@@ -718,23 +718,23 @@
     flex-wrap: wrap;
   }
   .eu-match-button {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .eu-observations {
     margin-left: 19px;
     margin-right: 19px;
   }
   .eu-observations .eu-readout > span {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .eu-rate-pair .eu-readout > strong {
     font-size: 17px;
   }
   .eu-table-scroll td {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .eu-table-scroll th {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .eu-prediction {
     gap: 24px;
@@ -766,7 +766,7 @@
   .eu-legend {
     grid-column: 1;
     grid-row: 4;
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .eu-observations {
     grid-column: 1;
@@ -784,23 +784,23 @@
     justify-content: center;
   }
   .eu-controls > label {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .eu-presets {
     gap: 6px;
   }
   .eu-presets > button {
-    font-size: 8px;
+    font-size: var(--text-caption);
     padding: 5px 6px;
   }
   .eu-range-caption {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .eu-control-actions .button {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .eu-domain {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .eu-reasoning-body {
     padding: 28px;
@@ -809,7 +809,7 @@
     font-size: 28px;
   }
   .eu-narrative p {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
   .eu-equation {
     font-size: 18px;
@@ -817,13 +817,13 @@
   .eu-stages > button {
     flex-direction: row;
     gap: 9px;
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .eu-table-scroll td {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .eu-table-scroll th {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .eu-rate-pair .eu-readout > strong {
     font-size: 22px;
@@ -850,12 +850,12 @@
     min-width: 25px;
   }
   .eu-tabs small {
-    font-size: 6px;
+    font-size: var(--text-caption);
     letter-spacing: 0.8px;
     line-height: 1.7;
   }
   .eu-tabs strong {
-    font-size: 11px;
+    font-size: var(--text-caption);
     line-height: 1.5;
   }
   .eu-tabs > button > svg {
@@ -869,11 +869,11 @@
     font-size: 27px;
   }
   .eu-intro .eyebrow {
-    font-size: 7px;
+    font-size: var(--text-caption);
     letter-spacing: 1.2px;
   }
   .eu-intro > p:last-child {
-    font-size: 12px;
+    font-size: var(--text-caption);
     line-height: 1.9;
   }
   .eu-lab {
@@ -883,7 +883,7 @@
     padding: 12px 15px;
   }
   .eu-lab-top > span {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .eu-function {
     font-size: 23px;
@@ -893,13 +893,13 @@
     margin-top: 15px;
   }
   .eu-plot .eu-tick {
-    font-size: 15px;
+    font-size: var(--text-ui);
   }
   .eu-plot .eu-axis-title {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .eu-legend {
-    font-size: 10px;
+    font-size: var(--text-caption);
     padding: 12px 18px 19px;
     gap: 9px 12px;
   }
@@ -908,10 +908,10 @@
     gap: 12px;
   }
   .eu-observations .eu-readout > span {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .eu-observations .eu-readout > strong {
-    font-size: 16px;
+    font-size: var(--text-ui);
   }
   .eu-controls {
     display: block;
@@ -920,38 +920,38 @@
     padding: 24px 20px;
   }
   .eu-controls > label {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .eu-controls output {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .eu-presets {
     gap: 8px;
   }
   .eu-presets > button {
-    font-size: 10px;
+    font-size: var(--text-caption);
     padding: 6px 9px;
   }
   .eu-range-caption {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .eu-control-actions {
     flex-wrap: nowrap;
     gap: 14px;
   }
   .eu-control-actions .button {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .eu-match-button {
-    font-size: 10px;
+    font-size: var(--text-caption);
     max-width: 170px;
   }
   .eu-domain {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .eu-stages > button {
     flex-direction: column;
-    font-size: 8px;
+    font-size: var(--text-caption);
     gap: 8px;
     padding: 14px 4px;
   }
@@ -962,38 +962,38 @@
     font-size: 27px;
   }
   .eu-narrative p {
-    font-size: 13px;
+    font-size: var(--text-caption);
   }
   .eu-equation {
-    font-size: 16px;
+    font-size: var(--text-ui);
   }
   .eu-narrative details .eu-equation {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
   .eu-narrative .eu-insight {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .eu-rate-pair {
     padding: 15px 12px;
     gap: 11px;
   }
   .eu-rate-pair .eu-readout > span {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .eu-rate-pair .eu-readout > strong {
     font-size: 17px;
   }
   .eu-table-scroll td {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .eu-table-scroll th {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .eu-table-scroll caption {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .eu-step-actions .button {
-    font-size: 10px;
+    font-size: var(--text-caption);
     padding: 10px;
   }
   .eu-prediction {
@@ -1005,11 +1005,11 @@
     font-size: 24px;
   }
   .eu-options > button {
-    font-size: 12px;
+    font-size: var(--text-caption);
     min-height: 49px;
   }
   .eu-feedback {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .eu-practice-details > summary {
     padding: 23px 19px;
@@ -1031,13 +1031,13 @@
     justify-content: space-between;
   }
   .eu-practice-trail > li {
-    font-size: 8px;
+    font-size: var(--text-caption);
     gap: 5px;
   }
   .eu-practice-trail > li > span {
     width: 20px;
     height: 20px;
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .eu-practice-question {
     padding: 23px 14px;
@@ -1046,7 +1046,7 @@
     font-size: 24px;
   }
   .eu-practice-question .eu-options > button {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .eu-practice-solved {
     padding: 23px 16px;
@@ -1059,10 +1059,10 @@
     gap: 13px;
   }
   .eu-completion > p {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .eu-practice .eyebrow {
-    font-size: 7px;
+    font-size: var(--text-caption);
     letter-spacing: 1px;
   }
 }

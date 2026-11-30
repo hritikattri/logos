@@ -48,6 +48,10 @@ See [architecture and design](docs/product-direction.md), [the visualization too
 
 ## Repository map
 
+Search now includes explanations, equations, concepts, sources, and your saved reflections. **Concepts** links ideas across subjects; **Workspace data** downloads and restores private backups. Earlier saved revisions can be recovered from each lesson.
+
+Authors can scaffold a lesson with `./logos new`, preview it with `./logos preview`, and distribute compatible data collections through `./logos pack`. Custom interactions retain the React and diagram framework. See [authoring and platform workflows](docs/platform.md) for commands, versioning, and the installable example collection.
+
 ```text
 Logos/
 ├── crates/            Rust core, local server, and logos CLI

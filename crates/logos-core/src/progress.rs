@@ -38,6 +38,26 @@ pub struct Progress {
     pub notes: String,
     pub updated_at: u64,
 }
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Revision {
+    pub id: i64,
+    pub record: Progress,
+    pub reason: String,
+}
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Backup {
+    pub schema_version: u32,
+    pub created_at: u64,
+    pub records: Vec<Progress>,
+    pub history: Vec<Revision>,
+}
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct RestoreReport {
+    pub restored: usize,
+    pub skipped: usize,
+}
 
 #[derive(Debug, Error)]
 pub enum StoreError {
@@ -67,7 +87,7 @@ impl ProgressStore {
         connection.busy_timeout(Duration::from_secs(5))?;
         connection.pragma_update(None, "journal_mode", "WAL")?;
         let version: i32 = connection.pragma_query_value(None, "user_version", |row| row.get(0))?;
-        if version > 1 {
+        if version > 2 {
             return Err(StoreError::Invalid(
                 "Progress database is newer than this version of logos".into(),
             ));
@@ -78,7 +98,15 @@ impl ProgressStore {
                 lesson_id TEXT PRIMARY KEY, revision INTEGER NOT NULL,
                 payload TEXT NOT NULL, updated_at INTEGER NOT NULL
             );
-            PRAGMA user_version = 1;
+            CREATE TABLE IF NOT EXISTS progress_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, lesson_id TEXT NOT NULL,
+                revision INTEGER NOT NULL, payload TEXT NOT NULL, reason TEXT NOT NULL,
+                UNIQUE(lesson_id, revision, payload)
+            );
+            CREATE INDEX IF NOT EXISTS history_lesson ON progress_history(lesson_id,id);
+            INSERT OR IGNORE INTO progress_history(lesson_id,revision,payload,reason)
+                SELECT lesson_id,revision,payload,'database-upgrade' FROM progress;
+            PRAGMA user_version = 2;
             COMMIT;",
         )?;
         Ok(Self(Arc::new(Mutex::new(connection))))
@@ -113,6 +141,9 @@ impl ProgressStore {
     }
 
     pub fn save(&self, id: &str, draft: SaveProgress) -> Result<Progress, StoreError> {
+        if !crate::catalog::valid_id(id) {
+            return Err(StoreError::Invalid("Invalid lesson ID".into()));
+        }
         if !draft.state.is_object()
             || draft.checkpoint_version == 0
             || draft.lesson_version == 0
@@ -167,9 +198,194 @@ impl ProgressStore {
             serde_json::to_string(&progress).map_err(|e| StoreError::Invalid(e.to_string()))?;
         transaction.execute("INSERT INTO progress (lesson_id,revision,payload,updated_at) VALUES (?1,?2,?3,?4)
             ON CONFLICT(lesson_id) DO UPDATE SET revision=excluded.revision,payload=excluded.payload,updated_at=excluded.updated_at", params![id, revision, payload, updated_at])?;
+        transaction.execute("INSERT OR IGNORE INTO progress_history(lesson_id,revision,payload,reason) VALUES (?1,?2,?3,'save')", params![id,revision,payload])?;
         transaction.commit()?;
         Ok(progress)
     }
+
+    pub fn history(&self, id: &str) -> Result<Vec<Revision>, StoreError> {
+        let conn = self.0.lock().map_err(|_| StoreError::Lock)?;
+        let mut q = conn.prepare("SELECT id,payload,reason FROM progress_history WHERE lesson_id=?1 ORDER BY id DESC LIMIT 100")?;
+        let rows = q.query_map([id], |r| {
+            Ok((
+                r.get::<_, i64>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, String>(2)?,
+            ))
+        })?;
+        rows.map(|r| {
+            let (id, payload, reason) = r?;
+            Ok(Revision {
+                id,
+                record: serde_json::from_str(&payload)
+                    .map_err(|_| StoreError::Invalid("Unreadable history entry".into()))?,
+                reason,
+            })
+        })
+        .collect()
+    }
+    pub fn backup(&self) -> Result<Backup, StoreError> {
+        let mut conn = self.0.lock().map_err(|_| StoreError::Lock)?;
+        let tx = conn.transaction()?;
+        let records = {
+            let mut q = tx.prepare("SELECT payload FROM progress ORDER BY lesson_id")?;
+            let rows = q.query_map([], |r| r.get::<_, String>(0))?;
+            rows.map(|r| {
+                serde_json::from_str(&r?)
+                    .map_err(|_| StoreError::Invalid("Unreadable record".into()))
+            })
+            .collect::<Result<Vec<_>, _>>()?
+        };
+        let history = {
+            let mut q = tx.prepare("SELECT id,payload,reason FROM progress_history ORDER BY id")?;
+            let rows = q.query_map([], |r| {
+                Ok((
+                    r.get::<_, i64>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, String>(2)?,
+                ))
+            })?;
+            rows.map(|r| {
+                let (id, payload, reason) = r?;
+                Ok(Revision {
+                    id,
+                    record: serde_json::from_str(&payload)
+                        .map_err(|_| StoreError::Invalid("Unreadable history".into()))?,
+                    reason,
+                })
+            })
+            .collect::<Result<Vec<_>, StoreError>>()?
+        };
+        tx.commit()?;
+        Ok(Backup {
+            schema_version: 1,
+            created_at: now()?,
+            records,
+            history,
+        })
+    }
+    /// Validate the entire backup before opening the write transaction. Existing records are
+    /// skipped unless replacement was explicitly requested. Every replacement gets a new revision.
+    pub fn restore(
+        &self,
+        backup: Backup,
+        replace: bool,
+        dry_run: bool,
+    ) -> Result<RestoreReport, StoreError> {
+        if backup.schema_version != 1 {
+            return Err(StoreError::Invalid("Unsupported backup version".into()));
+        }
+        let mut ids = std::collections::BTreeSet::new();
+        for record in &backup.records {
+            validate_record(record)?;
+            if !ids.insert(&record.lesson_id) {
+                return Err(StoreError::Invalid("Duplicate record in backup".into()));
+            }
+        }
+        for revision in &backup.history {
+            validate_record(&revision.record)?;
+            if revision.reason.len() > 200 {
+                return Err(StoreError::Invalid("Invalid history reason".into()));
+            }
+        }
+        let mut conn = self.0.lock().map_err(|_| StoreError::Lock)?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        let mut report = RestoreReport::default();
+        for mut record in backup.records {
+            let old: Option<u64> = tx
+                .query_row(
+                    "SELECT revision FROM progress WHERE lesson_id=?1",
+                    [&record.lesson_id],
+                    |r| r.get(0),
+                )
+                .optional()?;
+            if old.is_some() && !replace {
+                report.skipped += 1;
+                continue;
+            }
+            report.restored += 1;
+            if dry_run {
+                continue;
+            }
+            record.revision = old
+                .unwrap_or(0)
+                .checked_add(1)
+                .filter(|v| *v <= i64::MAX as u64)
+                .ok_or_else(|| StoreError::Invalid("Revision overflow".into()))?;
+            record.updated_at = now()?;
+            let payload =
+                serde_json::to_string(&record).map_err(|e| StoreError::Invalid(e.to_string()))?;
+            tx.execute("INSERT INTO progress(lesson_id,revision,payload,updated_at) VALUES(?1,?2,?3,?4) ON CONFLICT(lesson_id) DO UPDATE SET revision=excluded.revision,payload=excluded.payload,updated_at=excluded.updated_at",params![record.lesson_id,record.revision,payload,record.updated_at])?;
+            tx.execute("INSERT OR IGNORE INTO progress_history(lesson_id,revision,payload,reason) VALUES(?1,?2,?3,'backup-restore')",params![record.lesson_id,record.revision,payload])?;
+        }
+        if !dry_run {
+            for revision in backup.history {
+                let payload = serde_json::to_string(&revision.record)
+                    .map_err(|e| StoreError::Invalid(e.to_string()))?;
+                tx.execute("INSERT OR IGNORE INTO progress_history(lesson_id,revision,payload,reason) VALUES(?1,?2,?3,?4)",params![revision.record.lesson_id,revision.record.revision,payload,revision.reason])?;
+            }
+            tx.commit()?;
+        }
+        Ok(report)
+    }
+    pub fn restore_revision(
+        &self,
+        lesson: &str,
+        history_id: i64,
+        expected_revision: u64,
+    ) -> Result<Progress, StoreError> {
+        let record: Progress = {
+            let conn = self.0.lock().map_err(|_| StoreError::Lock)?;
+            let raw: Option<String> = conn
+                .query_row(
+                    "SELECT payload FROM progress_history WHERE id=?1 AND lesson_id=?2",
+                    params![history_id, lesson],
+                    |r| r.get(0),
+                )
+                .optional()?;
+            serde_json::from_str(
+                &raw.ok_or_else(|| StoreError::Invalid("History entry not found".into()))?,
+            )
+            .map_err(|_| StoreError::Invalid("Unreadable history entry".into()))?
+        };
+        self.save(
+            lesson,
+            SaveProgress {
+                expected_revision,
+                lesson_version: record.lesson_version,
+                checkpoint_version: record.checkpoint_version,
+                state: record.state,
+                status: record.status,
+                location: record.location,
+                notes: record.notes,
+            },
+        )
+    }
+}
+fn now() -> Result<u64, StoreError> {
+    Ok(SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|_| StoreError::Invalid("System clock precedes Unix epoch".into()))?
+        .as_millis() as u64)
+}
+fn validate_record(p: &Progress) -> Result<(), StoreError> {
+    if !crate::catalog::valid_id(&p.lesson_id)
+        || p.revision == 0
+        || p.revision > i64::MAX as u64
+        || p.updated_at > i64::MAX as u64
+        || p.lesson_version == 0
+        || p.checkpoint_version == 0
+        || !p.state.is_object()
+        || p.notes.len() > 20_000
+        || p.location.len() > 200
+        || serde_json::to_vec(&p.state)
+            .map_err(|e| StoreError::Invalid(e.to_string()))?
+            .len()
+            > 65_536
+    {
+        return Err(StoreError::Invalid("Invalid record in backup".into()));
+    }
+    Ok(())
 }
 
 #[cfg(test)]

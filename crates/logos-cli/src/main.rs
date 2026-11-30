@@ -24,6 +24,42 @@ struct Cli {
 }
 #[derive(Subcommand)]
 enum Command {
+    /// Create a lesson package. Data lessons run immediately; --interactive also adds React source.
+    New {
+        id: String,
+        #[arg(long)]
+        title: String,
+        #[arg(long)]
+        subject: String,
+        #[arg(long)]
+        topic: String,
+        #[arg(long)]
+        interactive: bool,
+    },
+    /// Preview a lesson; data edits reload live. --interactive starts Vite for React edits.
+    Preview {
+        id: String,
+        #[arg(long)]
+        interactive: bool,
+    },
+    /// Export portable checkpoints, reflections, and recovery history to a new private file.
+    Backup {
+        #[arg(short, long)]
+        output: PathBuf,
+    },
+    /// Restore a backup; existing records are skipped unless --replace is explicit.
+    Restore {
+        file: PathBuf,
+        #[arg(long)]
+        replace: bool,
+        #[arg(long)]
+        dry_run: bool,
+    },
+    /// Build, install, and inspect versioned data lesson collections.
+    Pack {
+        #[command(subcommand)]
+        command: PackCommand,
+    },
     /// Open the lesson library.
     Serve,
     /// List available lessons.
@@ -51,15 +87,47 @@ enum Command {
         output: PathBuf,
     },
 }
+#[derive(Subcommand)]
+enum PackCommand {
+    List,
+    Build {
+        id: String,
+        #[arg(long)]
+        title: String,
+        #[arg(long, default_value_t = 1)]
+        version: u32,
+        #[arg(long, value_delimiter = ',', required = true)]
+        lessons: Vec<String>,
+        #[arg(short, long)]
+        output: PathBuf,
+    },
+    Install {
+        file: PathBuf,
+        #[arg(long)]
+        allow_downgrade: bool,
+    },
+}
 
 #[tokio::main]
 async fn main() -> Result<()> {
     let cli = Cli::parse();
     let workspace = Workspace::discover(cli.root.as_deref())?;
     let catalog = Catalog::load(&workspace)?;
+    let preview = matches!(&cli.command, Some(Command::Preview { .. }));
+    let interactive_preview = matches!(
+        &cli.command,
+        Some(Command::Preview {
+            interactive: true,
+            ..
+        })
+    );
+    let requires_built = matches!(
+        &cli.command,
+        None | Some(Command::Serve | Command::Open { .. } | Command::Resume)
+    );
     let renderers = logos_server::renderer_ids()?;
     for lesson in &catalog.lessons {
-        if !renderers.contains(&lesson.renderer) {
+        if requires_built && !renderers.contains(&lesson.renderer) {
             bail!(
                 "No built renderer '{}' for lesson {}. Rebuild the web app.",
                 lesson.renderer,
@@ -68,6 +136,99 @@ async fn main() -> Result<()> {
         }
     }
     let route = match cli.command {
+        Some(Command::New {
+            id,
+            title,
+            subject,
+            topic,
+            interactive,
+        }) => {
+            let path = logos_core::authoring::create(
+                &workspace,
+                &id,
+                &title,
+                &subject,
+                &topic,
+                interactive,
+            )?;
+            println!(
+                "Created {}\nPreview: logos preview {}{}",
+                path.display(),
+                id,
+                if interactive { " --interactive" } else { "" }
+            );
+            return Ok(());
+        }
+        Some(Command::Backup { output }) => {
+            let database = workspace.progress_path()?;
+            let store = if database.exists() {
+                ProgressStore::open(&database)?
+            } else {
+                ProgressStore::memory()?
+            };
+            logos_core::packs::write_new(&output, &store.backup()?)?;
+            println!("Saved private progress backup to {}", output.display());
+            return Ok(());
+        }
+        Some(Command::Restore {
+            file,
+            replace,
+            dry_run,
+        }) => {
+            let backup: logos_core::progress::Backup =
+                serde_json::from_slice(&std::fs::read(&file)?)?;
+            std::fs::create_dir_all(&workspace.data)?;
+            let store = ProgressStore::open(&workspace.progress_path()?)?;
+            let report = store.restore(backup, replace, dry_run)?;
+            println!(
+                "{}{} record(s); {} existing record(s) skipped",
+                if dry_run {
+                    "Would restore "
+                } else {
+                    "Restored "
+                },
+                report.restored,
+                report.skipped
+            );
+            return Ok(());
+        }
+        Some(Command::Pack { command }) => {
+            match command {
+                PackCommand::List => {
+                    for pack in logos_core::packs::list(&workspace)? {
+                        println!("{} · version {} · {}", pack.id, pack.version, pack.title);
+                    }
+                }
+                PackCommand::Build {
+                    id,
+                    title,
+                    version,
+                    lessons,
+                    output,
+                } => {
+                    let pack =
+                        logos_core::packs::build(&workspace, &id, &title, version, &lessons)?;
+                    logos_core::packs::write_new(&output, &pack)?;
+                    println!("Built {}", output.display());
+                }
+                PackCommand::Install {
+                    file,
+                    allow_downgrade,
+                } => {
+                    let pack = serde_json::from_slice(&std::fs::read(file)?)?;
+                    logos_core::packs::install(&workspace, pack, allow_downgrade)?;
+                    println!("Installed collection. Refresh Logos to load it.");
+                }
+            }
+            return Ok(());
+        }
+        Some(Command::Preview { id, .. }) => {
+            let lesson = catalog.find(&id).context("Unknown lesson ID")?;
+            if lesson.renderer != "document" && !interactive_preview {
+                bail!("Use logos preview {id} --interactive for a coded lesson");
+            }
+            format!("/lesson/{id}?preview=1")
+        }
         Some(Command::List { json }) => {
             if json {
                 println!("{}", serde_json::to_string_pretty(&catalog)?);
@@ -89,6 +250,18 @@ async fn main() -> Result<()> {
             return Ok(());
         }
         Some(Command::Check) => {
+            for lesson in &catalog.lessons {
+                if !renderers.contains(&lesson.renderer)
+                    && !workspace
+                        .root
+                        .join("web/src/lessons")
+                        .join(&lesson.renderer)
+                        .join("Lesson.tsx")
+                        .is_file()
+                {
+                    bail!("Missing renderer {} for {}", lesson.renderer, lesson.id);
+                }
+            }
             println!(
                 "✓ {} lesson(s): manifests, prerequisites, resources, and renderers are valid.",
                 catalog.lessons.len()
@@ -152,11 +325,60 @@ async fn main() -> Result<()> {
         .await
         .context("Could not bind the local port. Try --port 0.")?;
     let authority = listener.local_addr()?.to_string();
-    let url = format!("http://{authority}{route}");
+    let mut vite = None;
+    let url = if interactive_preview {
+        let status = std::process::Command::new("node")
+            .arg(workspace.root.join("web/scripts/catalog.mjs"))
+            .current_dir(&workspace.root)
+            .status()?;
+        if !status.success() {
+            bail!("Could not generate the authoring registry");
+        }
+        let probe = std::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, 0))?;
+        let web_port = probe.local_addr()?.port();
+        drop(probe);
+        let mut child = std::process::Command::new("node")
+            .arg(workspace.root.join("web/node_modules/vite/bin/vite.js"))
+            .args([
+                "--host",
+                "127.0.0.1",
+                "--port",
+                &web_port.to_string(),
+                "--strictPort",
+            ])
+            .env("LOGOS_API_URL", format!("http://{authority}"))
+            .current_dir(workspace.root.join("web"))
+            .spawn()?;
+        let address = std::net::SocketAddr::from((std::net::Ipv4Addr::LOCALHOST, web_port));
+        let mut ready = false;
+        for _ in 0..200 {
+            if std::net::TcpStream::connect_timeout(&address, std::time::Duration::from_millis(50))
+                .is_ok()
+            {
+                ready = true;
+                break;
+            }
+            if child.try_wait()?.is_some() {
+                bail!("The authoring server exited before starting");
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        if !ready {
+            let _ = child.kill();
+            let _ = child.wait();
+            bail!("The authoring server did not start in time");
+        }
+        vite = Some(child);
+        format!("http://127.0.0.1:{web_port}{route}")
+    } else {
+        format!("http://{authority}{route}")
+    };
     let app = logos_server::app(logos_server::AppState {
         catalog: Arc::new(catalog),
         progress: store,
         authority,
+        workspace: Some(workspace.clone()),
+        preview,
     });
     println!(
         "\n  logos · a workbench for understanding\n\n  {url}\n\n  Workspace: {}\n  Progress:  {}\n  Ctrl+C to stop.\n",
@@ -169,8 +391,12 @@ async fn main() -> Result<()> {
         }
     }
     axum::serve(listener, app)
-        .with_graceful_shutdown(async {
+        .with_graceful_shutdown(async move {
             let _ = tokio::signal::ctrl_c().await;
+            if let Some(mut child) = vite {
+                let _ = child.kill();
+                let _ = child.wait();
+            }
         })
         .await?;
     Ok(())

@@ -13,8 +13,8 @@
   display: flex;
   gap: 32px;
   padding: 0 0 20px;
-  font-size: 10px;
-  color: #647754;
+  font-size: var(--text-caption);
+  color: #5a6b4b;
 }
 .cf-orientation > span {
   display: flex;
@@ -22,7 +22,7 @@
   font-variant-numeric: tabular-nums;
 }
 .cf-orientation > span > span {
-  color: #637456;
+  color: #59684c;
 }
 .cf-rule-tabs {
   display: grid;
@@ -57,31 +57,31 @@
   font:
     36px/1 Georgia,
     serif;
-  color: #66824f;
+  color: #566e43;
   min-width: 32px;
   text-align: center;
 }
 .cf-rule-tabs small {
   display: block;
-  font-size: 8px;
+  font-size: var(--text-caption);
   letter-spacing: 1.2px;
-  color: #5a7049;
+  color: #556a45;
   margin-bottom: 6px;
 }
 .cf-rule-tabs strong {
   font-weight: 500;
-  font-size: 14px;
+  font-size: var(--text-ui);
 }
 .cf-rule-tabs > button > svg {
   margin-left: auto;
-  color: #597a40;
+  color: #4f6d39;
 }
 .cf-intro {
   margin-bottom: 24px;
 }
 .cf-intro .eyebrow {
-  color: #5c7448;
-  font-size: 9px;
+  color: #576e44;
+  font-size: var(--text-caption);
   margin-bottom: 10px;
 }
 .cf-intro h2 {
@@ -90,8 +90,8 @@
   margin: 0 0 10px;
 }
 .cf-intro > p:last-child {
-  font-size: 12px;
-  color: #637654;
+  font-size: var(--text-caption);
+  color: #596a4b;
   margin: 0;
 }
 .cf-workbench {
@@ -116,7 +116,7 @@
   display: flex;
   gap: 7px;
   align-items: center;
-  font-size: 8px;
+  font-size: var(--text-caption);
   letter-spacing: 1.1px;
   color: #566d45;
 }
@@ -126,7 +126,7 @@
   height: 5px;
 }
 .cf-lab-top .icon-button {
-  color: #5e784b;
+  color: #546c43;
   padding: 6px;
 }
 .cf-function {
@@ -145,10 +145,10 @@
   background: #fafbf5;
 }
 .cf-view-toggle button {
-  font-size: 10px;
+  font-size: var(--text-caption);
   padding: 6px 11px;
   border-radius: 3px;
-  color: #5a7348;
+  color: #556d44;
 }
 .cf-view-toggle button[aria-pressed='true'] {
   background: #dce8ce;
@@ -168,7 +168,7 @@
     sans-serif;
 }
 .cf-diagram .cf-svg-caption {
-  font-size: 11px;
+  font-size: var(--text-caption);
   letter-spacing: 1.5px;
   fill: #566f45;
 }
@@ -181,7 +181,7 @@
   fill: #3f5d37;
 }
 .cf-diagram .cf-svg-small {
-  font-size: 12px;
+  font-size: var(--text-caption);
   fill: #586d49;
 }
 .cf-legend {
@@ -190,7 +190,7 @@
   gap: 9px 14px;
   padding: 9px 20px 18px;
   color: #546b45;
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .cf-legend span {
   display: flex;
@@ -223,7 +223,7 @@
   align-items: center;
   justify-content: space-between;
   color: #536d43;
-  font-size: 11px;
+  font-size: var(--text-caption);
   gap: 14px;
 }
 .cf-controls > label > span {
@@ -249,8 +249,8 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 8px;
-  color: #60754d;
+  font-size: var(--text-caption);
+  color: #566945;
 }
 .cf-control-actions {
   display: flex;
@@ -260,12 +260,12 @@
   margin-top: 22px;
 }
 .cf-control-actions .button {
-  font-size: 10px;
+  font-size: var(--text-caption);
   gap: 8px;
   padding: 8px 12px;
 }
 .cf-control-actions .text-button {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #496c37;
 }
 .cf-chain-presets {
@@ -275,14 +275,14 @@
   margin-top: 16px;
 }
 .cf-chain-presets button {
-  font-size: 9px;
-  color: #597746;
+  font-size: var(--text-caption);
+  color: #4f6b3e;
   border-bottom: 1px dashed #9aac86;
   padding: 3px 0;
 }
 .cf-domain {
-  font-size: 10px;
-  color: #607651;
+  font-size: var(--text-caption);
+  color: #566a48;
   line-height: 1.8 !important;
   margin: 19px 0 0;
 }
@@ -306,8 +306,8 @@
   flex-direction: column;
   gap: 8px;
   padding: 15px 6px;
-  font-size: 9px;
-  color: #596f49;
+  font-size: var(--text-caption);
+  color: #546945;
   position: relative;
 }
 .cf-stages button > span {
@@ -317,7 +317,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 8px;
+  font-size: var(--text-caption);
 }
 .cf-stages button.active {
   background: #e8f0db;
@@ -341,14 +341,14 @@
   margin: 0 0 18px;
 }
 .cf-explanation p {
-  font-size: 13px;
+  font-size: var(--text-caption);
   color: var(--cf-text);
   margin-bottom: 19px;
 }
 .cf-equation {
   margin: 20px 0;
   color: #31563a;
-  font-size: 16px;
+  font-size: var(--text-ui);
   overflow: auto;
   padding-bottom: 2px;
 }
@@ -359,7 +359,7 @@
     sans-serif;
   text-transform: uppercase;
   letter-spacing: 1.05px;
-  color: #5d744c;
+  color: #536844;
   margin-bottom: 12px;
 }
 .cf-equation .math-display {
@@ -372,14 +372,14 @@
 .cf-insight {
   border-left: 2px solid #bccfa6;
   padding: 4px 0 4px 14px;
-  font-size: 12px !important;
-  color: #587146 !important;
+  font-size: var(--text-caption) !important;
+  color: #536b42 !important;
   margin-top: 22px;
 }
 .cf-explanation details {
   margin-top: 20px;
-  font-size: 11px;
-  color: #52703e;
+  font-size: var(--text-caption);
+  color: #4d6a3a;
 }
 .cf-explanation summary {
   cursor: pointer;
@@ -387,10 +387,10 @@
 }
 .cf-explanation details p {
   margin-top: 14px;
-  font-size: 12px;
+  font-size: var(--text-caption);
 }
 .cf-explanation details .cf-equation {
-  font-size: 14px;
+  font-size: var(--text-ui);
 }
 .cf-step-actions {
   display: flex;
@@ -402,20 +402,20 @@
   padding-top: 21px;
 }
 .cf-step-actions .button {
-  font-size: 10px;
+  font-size: var(--text-caption);
   gap: 10px;
   padding: 10px 12px;
 }
 .cf-step-actions .text-button {
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .cf-live-rates {
   margin-top: 25px;
 }
 .cf-mini-label {
-  font-size: 9px;
+  font-size: var(--text-caption);
   letter-spacing: 1.1px;
-  color: #5b7549;
+  color: #516941;
   display: block;
 }
 .cf-live-rates > .cf-mini-label {
@@ -436,7 +436,7 @@
   gap: 11px;
 }
 .cf-rate-pair span {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #526d41;
 }
 .cf-rate-pair strong {
@@ -457,19 +457,19 @@
   border-collapse: collapse;
   text-align: left;
   white-space: nowrap;
-  font-size: 10px;
+  font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
 }
 .cf-table-scroll caption {
   text-align: left;
   padding: 0 0 11px;
-  color: #5a7347;
-  font-size: 10px;
+  color: #556d43;
+  font-size: var(--text-caption);
 }
 .cf-table-scroll th {
-  font-size: 8px;
+  font-size: var(--text-caption);
   font-weight: 500;
-  color: #586e48;
+  color: #536844;
   padding: 9px 5px;
   border-bottom: 1px solid #d5dfc6;
 }
@@ -480,8 +480,8 @@
   color: #536e41;
 }
 .cf-rounding {
-  font-size: 9px;
-  color: #607750;
+  font-size: var(--text-caption);
+  color: #566b48;
   margin: 12px 0 0;
 }
 .cf-contributions {
@@ -495,7 +495,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 0 2px;
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .cf-contributions b {
   font:
@@ -527,8 +527,8 @@
   gap: 8px;
 }
 .cf-chain-rates small {
-  font-size: 9px;
-  color: #5c734c;
+  font-size: var(--text-caption);
+  color: #576d48;
 }
 .cf-chain-rates strong {
   font:
@@ -543,14 +543,14 @@
   font:
     21px Georgia,
     serif;
-  color: #6c8058;
+  color: #5b6c4a;
 }
 .cf-special {
   padding: 13px;
   background: #f5ecdb;
   border: 1px solid #e3ccab;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #805b31;
   margin: 0 0 16px;
 }
@@ -565,8 +565,8 @@
   padding: 27px;
 }
 .cf-prediction .eyebrow {
-  font-size: 8px;
-  color: #52713d;
+  font-size: var(--text-caption);
+  color: #4d6b39;
   margin-bottom: 13px;
 }
 .cf-prediction h3 {
@@ -589,11 +589,11 @@
   background: #fbfdf6;
   color: #4b6b37;
   text-align: left;
-  font-size: 12px;
+  font-size: var(--text-caption);
   line-height: 1.6;
 }
 .cf-options > button > span:first-child {
-  font-size: 9px;
+  font-size: var(--text-caption);
   border: 1px solid #c4d5b1;
   border-radius: 3px;
   min-width: 23px;
@@ -619,7 +619,7 @@
   color: #865731;
 }
 .cf-feedback {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #536f40;
   margin: 15px 0 0;
 }
@@ -640,7 +640,7 @@
 .cf-takeaway p {
   grid-column: 1/-1;
   font: italic 15px var(--serif);
-  color: #59764a;
+  color: #4f6a42;
   margin: 0;
 }
 .cf-practice-details {
@@ -680,16 +680,16 @@
   max-width: 850px;
 }
 .cf-practice-heading .eyebrow {
-  font-size: 8px;
-  color: #55743e;
+  font-size: var(--text-caption);
+  color: #506e3a;
 }
 .cf-practice h3 {
   font: 29px var(--serif);
   margin-bottom: 13px;
 }
 .cf-practice p {
-  font-size: 12px;
-  color: #5a7347;
+  font-size: var(--text-caption);
+  color: #556d43;
 }
 .cf-practice > .cf-equation {
   font-size: 23px;
@@ -706,8 +706,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
-  color: #5d754a;
+  font-size: var(--text-caption);
+  color: #536942;
 }
 .cf-practice-trail li > span {
   width: 21px;
@@ -716,7 +716,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 8px;
+  font-size: var(--text-caption);
 }
 .cf-practice-trail li.current > span {
   background: #6b8752;
@@ -724,7 +724,7 @@
   border-color: #6b8752;
 }
 .cf-practice-trail li.solved {
-  color: #3c752d;
+  color: #396f2a;
 }
 .cf-practice-question {
   padding: 25px;
@@ -750,7 +750,7 @@
   margin-top: 10px;
 }
 .cf-practice-solved p {
-  font-size: 12px;
+  font-size: var(--text-caption);
 }
 .cf-practice-solved .cf-equation {
   font-size: 18px;
@@ -764,13 +764,13 @@
   padding: 0 5px;
 }
 .cf-completion > span {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #4d7040;
   white-space: nowrap;
 }
 .cf-completion > p {
-  font-size: 9px;
-  color: #596f4c;
+  font-size: var(--text-caption);
+  color: #546948;
   max-width: 460px;
   margin: 0;
 }
@@ -780,10 +780,10 @@
     gap: 12px;
   }
   .cf-rule-tabs small {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .cf-rule-tabs strong {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .cf-workbench {
     gap: 17px;
@@ -793,19 +793,19 @@
     padding: 23px 20px;
   }
   .cf-equation {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
   .cf-explanation h3 {
     font-size: 24px;
   }
   .cf-explanation p {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .cf-control-actions {
     gap: 10px;
   }
   .cf-control-actions .text-button {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .cf-controls {
     padding: 20px;
@@ -817,10 +817,10 @@
     gap: 25px;
   }
   .cf-table-scroll table {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .cf-table-scroll th {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
 }
 @media (max-width: 1000px) {
@@ -850,7 +850,7 @@
   .cf-legend {
     grid-column: 1;
     grid-row: 5;
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .cf-controls {
     grid-column: 2;
@@ -863,7 +863,7 @@
     justify-content: center;
   }
   .cf-controls > label {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .cf-control-actions {
     flex-wrap: wrap;
@@ -871,7 +871,7 @@
   .cf-stages button {
     flex-direction: row;
     gap: 10px;
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .cf-reasoning-body {
     padding: 28px;
@@ -880,19 +880,19 @@
     font-size: 28px;
   }
   .cf-explanation p {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
   .cf-equation {
     font-size: 18px;
   }
   .cf-table-scroll th {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .cf-table-scroll table {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .cf-domain {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .cf-prediction {
     grid-template-columns: 1fr 1fr;
@@ -906,7 +906,7 @@
   }
   .cf-orientation {
     gap: 18px;
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .cf-practice > .cf-equation {
     font-size: 23px;
@@ -916,7 +916,7 @@
   .cf-orientation {
     gap: 13px;
     justify-content: space-between;
-    font-size: 8px;
+    font-size: var(--text-caption);
     padding: 0 0 19px;
   }
   .cf-orientation > span {
@@ -941,13 +941,13 @@
     min-width: 24px;
   }
   .cf-rule-tabs small {
-    font-size: 6px;
+    font-size: var(--text-caption);
     letter-spacing: 0.6px;
     line-height: 1.7;
     margin-bottom: 5px;
   }
   .cf-rule-tabs strong {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .cf-rule-tabs > button > svg {
     position: absolute;
@@ -961,11 +961,11 @@
     line-height: 1.3;
   }
   .cf-intro .eyebrow {
-    font-size: 7px;
+    font-size: var(--text-caption);
     letter-spacing: 1.1px;
   }
   .cf-intro > p:last-child {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .cf-lab {
     display: block;
@@ -977,20 +977,20 @@
     padding: 23px 20px;
   }
   .cf-controls > label {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .cf-lab-top {
     padding: 12px 14px;
   }
   .cf-lab-top > span {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .cf-function {
     font-size: 21px;
     padding-top: 3px;
   }
   .cf-legend {
-    font-size: 10px;
+    font-size: var(--text-caption);
     padding: 9px 18px 19px;
     gap: 9px 13px;
   }
@@ -1001,24 +1001,24 @@
     font-size: 18px;
   }
   .cf-diagram .cf-svg-small {
-    font-size: 13px;
+    font-size: var(--text-caption);
   }
   .cf-control-actions {
     flex-wrap: nowrap;
     margin-top: 23px;
   }
   .cf-control-actions .text-button {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .cf-chain-presets button {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .cf-domain {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .cf-stages button {
     flex-direction: column;
-    font-size: 9px;
+    font-size: var(--text-caption);
     gap: 8px;
     padding: 13px 4px;
   }
@@ -1029,45 +1029,45 @@
     font-size: 26px;
   }
   .cf-explanation p {
-    font-size: 13px;
+    font-size: var(--text-caption);
   }
   .cf-equation {
-    font-size: 16px;
+    font-size: var(--text-ui);
   }
   .cf-explanation details .cf-equation {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
   .cf-step-actions .button,
   .cf-step-actions .text-button {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .cf-rate-pair {
     padding: 14px 12px;
   }
   .cf-rate-pair span {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .cf-rate-pair strong {
     font-size: 19px;
   }
   .cf-table-scroll th {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .cf-table-scroll table {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .cf-rounding {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .cf-chain-rates {
     gap: 10px;
     padding: 0 2px;
   }
   .cf-chain-rates strong {
-    font-size: 16px;
+    font-size: var(--text-ui);
   }
   .cf-chain-rates small {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .cf-prediction {
     grid-template-columns: 1fr;
@@ -1078,11 +1078,11 @@
     font-size: 24px;
   }
   .cf-options > button {
-    font-size: 12px;
+    font-size: var(--text-caption);
     min-height: 49px;
   }
   .cf-feedback {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .cf-takeaway {
     grid-template-columns: 1fr;
@@ -1094,7 +1094,7 @@
     font-size: 20px;
   }
   .cf-takeaway p {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
   .cf-practice-details > summary {
     padding: 22px 18px;
@@ -1122,7 +1122,7 @@
   }
   .cf-practice-trail li {
     gap: 5px;
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .cf-practice-question {
     padding: 21px 14px;
@@ -1131,23 +1131,23 @@
     font-size: 24px;
   }
   .cf-practice .cf-options > button {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .cf-practice-solved {
     padding: 22px 15px;
   }
   .cf-practice-solved .cf-equation {
-    font-size: 16px;
+    font-size: var(--text-ui);
   }
   .cf-completion {
     flex-direction: column;
     gap: 12px;
   }
   .cf-completion > p {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .cf-completion > span {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
 }
 .cf-map-values {
@@ -1166,7 +1166,7 @@
   gap: 12px;
 }
 .cf-map-values dt {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #526c43;
 }
 .cf-map-values dd {
@@ -1180,7 +1180,7 @@
   white-space: nowrap;
 }
 .cf-map-values dd > span {
-  color: #5f7950;
+  color: #556c48;
   padding: 0 6px;
 }
 @media (min-width: 681px) and (max-width: 1000px) {
@@ -1191,10 +1191,10 @@
     margin: 0 17px 18px;
   }
   .cf-map-values dt {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .cf-map-values dd {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .cf-map-values dd > span {
     padding: 0 3px;

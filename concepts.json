@@ -1,0 +1,180 @@
+[
+  {
+    "id": "functions",
+    "title": "Functions",
+    "description": "A function assigns an output to each input in its domain.",
+    "aliases": [
+      "maps",
+      "composition"
+    ],
+    "prerequisites": [],
+    "related": []
+  },
+  {
+    "id": "limits",
+    "title": "Limits",
+    "description": "A limit describes what outputs approach as inputs approach a specified value.",
+    "aliases": [
+      "convergence",
+      "epsilon delta"
+    ],
+    "prerequisites": [
+      "functions"
+    ],
+    "related": []
+  },
+  {
+    "id": "derivatives",
+    "title": "Derivatives",
+    "description": "A derivative is a limit of output change divided by input change.",
+    "aliases": [
+      "slope",
+      "differentiation"
+    ],
+    "prerequisites": [
+      "limits"
+    ],
+    "related": [
+      "integration"
+    ]
+  },
+  {
+    "id": "integration",
+    "title": "Integration",
+    "description": "A definite integral accumulates contributions over an interval.",
+    "aliases": [
+      "area",
+      "accumulation"
+    ],
+    "prerequisites": [
+      "limits"
+    ],
+    "related": [
+      "derivatives"
+    ]
+  },
+  {
+    "id": "series",
+    "title": "Series and approximation",
+    "description": "Series express quantities as sums; convergence determines when those sums describe the intended value.",
+    "aliases": [
+      "Taylor",
+      "power series"
+    ],
+    "prerequisites": [
+      "limits",
+      "derivatives"
+    ],
+    "related": []
+  },
+  {
+    "id": "vectors",
+    "title": "Vectors",
+    "description": "A vector has components that can represent a displacement, velocity, or another quantity in a chosen coordinate system.",
+    "aliases": [
+      "coordinates",
+      "linear algebra"
+    ],
+    "prerequisites": [],
+    "related": [
+      "matrices"
+    ]
+  },
+  {
+    "id": "matrices",
+    "title": "Matrices and transformations",
+    "description": "A matrix can represent a linear transformation. Composing transformations corresponds to multiplying their matrices.",
+    "aliases": [
+      "linear maps",
+      "anticommutation"
+    ],
+    "prerequisites": [
+      "vectors"
+    ],
+    "related": []
+  },
+  {
+    "id": "complex-numbers",
+    "title": "Complex numbers",
+    "description": "A complex number has real and imaginary components. Its geometric representation connects multiplication with scaling and rotation.",
+    "aliases": [
+      "imaginary",
+      "phase"
+    ],
+    "prerequisites": [],
+    "related": [
+      "waves"
+    ]
+  },
+  {
+    "id": "waves",
+    "title": "Waves and superposition",
+    "description": "Waves vary across space and time. Superposition combines waves by adding their amplitudes.",
+    "aliases": [
+      "frequency",
+      "wavelength",
+      "Fourier"
+    ],
+    "prerequisites": [
+      "functions"
+    ],
+    "related": [
+      "complex-numbers"
+    ]
+  },
+  {
+    "id": "energy",
+    "title": "Energy and conservation",
+    "description": "Energy accounting relates changes in a system. A conservation statement depends on the system and assumptions being specified.",
+    "aliases": [
+      "momentum",
+      "conserved quantities"
+    ],
+    "prerequisites": [],
+    "related": [
+      "relativity"
+    ]
+  },
+  {
+    "id": "relativity",
+    "title": "Special relativity",
+    "description": "Special relativity relates measurements of space, time, energy, and momentum in inertial frames.",
+    "aliases": [
+      "spacetime",
+      "rest energy"
+    ],
+    "prerequisites": [
+      "vectors",
+      "energy"
+    ],
+    "related": []
+  },
+  {
+    "id": "quantum-states",
+    "title": "Quantum states",
+    "description": "A quantum state encodes amplitudes used to calculate probabilities for specified measurements.",
+    "aliases": [
+      "wave function",
+      "spinor"
+    ],
+    "prerequisites": [
+      "complex-numbers",
+      "waves"
+    ],
+    "related": [
+      "matrices"
+    ]
+  },
+  {
+    "id": "evidence",
+    "title": "Models and evidence",
+    "description": "A model makes claims under stated assumptions; observations constrain which claims adequately describe the phenomena.",
+    "aliases": [
+      "inference",
+      "research",
+      "uncertainty"
+    ],
+    "prerequisites": [],
+    "related": []
+  }
+]

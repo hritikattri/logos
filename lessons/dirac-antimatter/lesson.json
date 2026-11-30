@@ -88,32 +88,130 @@
     {
       "title": "Primary teaching source · Veritasium: The Man Who Accidentally Discovered Antimatter",
       "url": "https://www.youtube.com/watch?v=Y-W-w8yNiKU",
-      "note": "The video leads the route and level of this exploration. Written by Lily Shepherd, Casper Mebius, and Derek Muller. Timestamp links return to the relevant video chapters. Logos supplies original models, examples, prose, and exercises, rather than reproducing the script or artwork."
+      "note": "The video leads the route and level of this exploration. Written by Lily Shepherd, Casper Mebius, and Derek Muller. Timestamp links return to the relevant video chapters. Logos supplies original models, examples, prose, and exercises, rather than reproducing the script or artwork.",
+      "id": "veritasium-video"
     },
     {
       "title": "Veritasium · Official chapters, credits, and bibliography",
       "url": "https://www.veritasium.com/videos/2025/12/25/the-man-who-accidentally-discovered-antimatter",
-      "note": "Official source metadata and references. Some Logos sections share a chapter timestamp because the official index groups several ideas together."
+      "note": "Official source metadata and references. Some Logos sections share a chapter timestamp because the official index groups several ideas together.",
+      "id": "official-metadata"
     },
     {
       "title": "Readable video transcript · independently hosted",
       "url": "https://youtubetotranscript.com/transcript?current_language_code=en&v=Y-W-w8yNiKU",
-      "note": "A navigation aid for the source video. Equations visible only in the video are reconstructed independently; transcription can lose mathematical notation."
+      "note": "A navigation aid for the source video. Equations visible only in the video are reconstructed independently; transcription can lose mathematical notation.",
+      "id": "transcript"
     },
     {
       "title": "Optional verification · David Tong: The Dirac Equation",
       "url": "https://davidtong.org/pdfs/teaching/quantum-field-theory/qft4.pdf",
-      "note": "Technical background for the matrices, spinor modes, and positive-energy field interpretation. Not required reading for this exploration."
+      "note": "Technical background for the matrices, spinor modes, and positive-energy field interpretation. Not required reading for this exploration.",
+      "id": "tong"
     },
     {
       "title": "Optional evidence · Caltech: 1932 positron cloud-chamber photograph",
       "url": "https://digital.archives.caltech.edu/collections/Images/1.2-7/",
-      "note": "Archival description of the lead-plate inference. The interactive track here is an original schematic, not a reproduction of the photograph."
+      "note": "Archival description of the lead-plate inference. The interactive track here is an original schematic, not a reproduction of the photograph.",
+      "id": "caltech"
     },
     {
       "title": "Optional context · CERN: Antimatter",
       "url": "https://home.cern/science/physics/antimatter",
-      "note": "Particle/antiparticle context and the matter–antimatter asymmetry problem. The population model illustrates accounting, not a cosmological mechanism."
+      "note": "Particle/antiparticle context and the matter–antimatter asymmetry problem. The population model illustrates accounting, not a cosmological mechanism.",
+      "id": "cern"
+    }
+  ],
+  "concepts": [
+    "vectors",
+    "matrices",
+    "waves",
+    "complex-numbers",
+    "energy",
+    "relativity",
+    "quantum-states",
+    "evidence"
+  ],
+  "claims": [
+    {
+      "id": "reflection-cancellation",
+      "text": "These two reflection matrices give opposite results when their order is reversed.",
+      "kind": "model",
+      "part": "reflections",
+      "references": [
+        {
+          "source_id": "veritasium-video",
+          "locator": "11:01 · linearizing the energy equation and introducing matrices",
+          "note": "The vector examples and interpolation are original Logos illustrations."
+        }
+      ],
+      "assumptions": [
+        "The diagonal reflection swaps x and y; the horizontal reflection reverses y.",
+        "Intermediate animation frames are deformations; the completed stops are reflections."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "historical-sea",
+      "text": "A hole in the historical filled-sea picture has the charge change of a positive particle.",
+      "kind": "interpretation",
+      "part": "sea",
+      "references": [
+        {
+          "source_id": "veritasium-video",
+          "locator": "24:21 · the historical negative-energy sea",
+          "note": "Use the video explanation first; the modern vacuum interpretation is discussed separately."
+        }
+      ],
+      "assumptions": [
+        "This is a historical explanatory model, not a literal picture of the modern quantum-field vacuum."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "track-inference",
+      "text": "The lead plate helps infer travel direction, which is needed to infer charge from the curved track.",
+      "kind": "established",
+      "part": "tracks",
+      "references": [
+        {
+          "source_id": "veritasium-video",
+          "locator": "26:35 · the cloud-chamber evidence",
+          "note": "The diagram is a schematic, not the original measurement."
+        },
+        {
+          "source_id": "caltech",
+          "locator": "Archival description of the positron photograph",
+          "note": "Optional original evidence."
+        }
+      ],
+      "assumptions": [
+        "The magnetic-field direction is known.",
+        "The particle loses momentum while traversing the plate."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "cosmic-excess",
+      "text": "Pair-annihilation accounting alone does not explain why the universe contains a matter excess.",
+      "kind": "open",
+      "part": "universe",
+      "references": [
+        {
+          "source_id": "veritasium-video",
+          "locator": "31:24 · matter and antimatter in the universe",
+          "note": "The population slider illustrates accounting, not a mechanism for generating the asymmetry."
+        },
+        {
+          "source_id": "cern",
+          "locator": "Matter–antimatter asymmetry overview",
+          "note": "Optional context."
+        }
+      ],
+      "assumptions": [
+        "The toy population model removes matter and antimatter in pairs."
+      ],
+      "corrections": []
     }
   ]
 }

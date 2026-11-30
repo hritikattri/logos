@@ -2,7 +2,7 @@
 
 Status: working first release. The command is `logos`; the repository launcher is `./logos`.
 
-Logos is a personal workbench for understanding ideas through interaction. The first release has one complete exploration, five geometric derivative experiments, a searchable library, saved checkpoints, and reflections. The architecture supports more subjects without forcing them into the first lesson’s layout.
+Logos is a personal workbench for understanding ideas through interaction. It contains fourteen built-in explorations, Learn and Research shelves, full-content search, a concept map, durable checkpoints and reflections, and independently installable data collections. The architecture supports more subjects without forcing them into one lesson layout. See [platform workflows](platform.md) for authoring, recovery, collections, and compatibility.
 
 ## Boundaries
 
@@ -17,7 +17,7 @@ Logos is a personal workbench for understanding ideas through interaction. The f
 | `web/src/lessons` | Explicit lazy renderer registry; subject-specific models, geometry, narratives, interactions |
 | `lessons/` | Versioned JSON manifests describing the catalogue |
 
-Rust uses clap, axum, Tokio, and bundled SQLite. The interface uses TypeScript, React, Vite, SVG, and KaTeX. Lockfiles pin dependencies. Vite builds the browser application before Rust embeds it. The server build script tracks changes to the built assets. Neither a JavaScript runtime nor network access is needed when using the compiled product.
+Rust uses clap, axum, Tokio, and bundled SQLite. The interface uses TypeScript, React, Vite, MDX, SVG, KaTeX, and lazy MathJax, with optional graph and 3D adapters. Lockfiles pin dependencies. Vite builds the browser application before Rust embeds it. Neither a JavaScript runtime nor network access is needed to run the compiled product or its data collections. React authoring uses Node and Vite.
 
 A manifest and a renderer have different jobs. A manifest supplies identity, subject, objectives, prerequisites, outline, source attribution, and versioning. Its renderer controls the learning experience. Later lessons can use Canvas, audio, data analysis, or different layouts without changing storage or navigation. The registry loads lesson code on demand, and the library discovers subjects from actual metadata.
 
@@ -41,7 +41,7 @@ SQLite stores a versioned generic checkpoint, lesson version, exploration status
 
 The client debounces updates and serializes writes, retaining new edits that arrive during a request. The server compares the expected revision inside an immediate transaction. A second tab receives HTTP 409 instead of silently replacing someone’s work. The UI retains the unsaved draft and lets the learner explicitly discard it and load the saved version. Transport failures retain drafts for retry. Navigation flushes pending changes; closing with unsaved changes invokes the browser’s normal warning.
 
-A checkpoint-version mismatch offers an explicit restart while keeping the reflection. There is no automatic semantic migration yet. SQLite schema version 1 is initialized transactionally; newer database versions are refused. `logos progress --json` provides a portable record of current checkpoints and reflections. There is no history or JSON import command yet; ordinary study notes remain in the repository’s subject and journal folders.
+A checkpoint-version mismatch offers an authored migration where available, or an explicit restart while keeping the reflection. SQLite schema version 2 upgrades the original database transactionally and records recovery revisions. Newer unknown database schemas are refused. `logos backup` and `logos restore` round-trip current records and their retained history; restoration skips existing records unless replacement is explicit. `logos progress --json` remains available for the original current-record export. Ordinary study notes remain in the repository’s subject and journal folders.
 
 “Explored” means that each picture’s prediction has been answered correctly and its limiting argument visited. It does not certify mastery. There are no scores, streaks, or time-based claims of competence.
 
@@ -57,6 +57,6 @@ Run `./scripts/build` to install locked web dependencies and compile the release
 
 For frontend iteration, build once, run `.build/target/debug/logos --no-open --port 43120` after `cargo build` with the project-local Cargo environment, and run `npm --prefix web run dev` in another terminal. Open Vite’s printed loopback URL. Its development proxy forwards API requests to that backend; rebuild Rust when changing server code. Use `./scripts/check` to build the debug binary and run the usual checks first.
 
-The checks include TypeScript, formatting, model identities and limits, checkpoint recovery, overlapping saves, manifest errors, prerequisite cycles, exports, SQLite durability, revision conflicts, and loopback API boundaries. Browser checks exercise actual controls, reload recovery, reflections, responsive widths, reduced motion, open explanation panels, and simultaneous tabs. They use a generated workspace under `outputs/`, never the learner’s records. The original standalone lesson’s 184 finite-change checks remain in place.
+The checks include TypeScript, formatting, model identities and limits, checkpoint recovery and migration, backup restoration, staged pack updates, concept dependencies, revision conflicts, and loopback API boundaries. Browser journeys use independent marked workspaces, databases, and browser processes under `outputs/`. Each calculus lesson has a separate case; common UI has desktop/mobile visual baselines. Personal records are never test fixtures. The original standalone lesson’s 184 finite-change checks remain in place.
 
 The next architectural test should be a genuinely different lesson: for example, force and motion or probabilistic inference. Build that complete experience before inventing a universal exercise framework. Preserve the central cycle: make a prediction, manipulate a model, explain the result, and connect it to a formal account.

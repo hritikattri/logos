@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/catalog.mjs && vite",
     "check": "tsc --noEmit",
-    "build": "node scripts/licenses.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/catalog.mjs && node scripts/licenses.mjs && tsc --noEmit && vite build",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "format": "prettier --write .",

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { accessibilityReport } from './accessibility';
 const ids = [
   'energy',
   'waves',
@@ -150,9 +150,7 @@ export async function checkResearch(page: Page) {
       await expect(
         page.getByRole('status').filter({ hasText: 'Saved on this device' }),
       ).toBeVisible();
-      const access = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-        .analyze();
+      const access = await accessibilityReport(page);
       expect(
         access.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.failureSummary) })),
       ).toEqual([]);

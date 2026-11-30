@@ -5,7 +5,10 @@ import { Loading, ErrorState } from '../components/Feedback';
 import { sessionFor } from '../lib/progress';
 import { renderers } from '../lessons/registry';
 import { collectionOf, collectionPath, formatLabel } from '../lib/catalog';
-import type { Catalog, Lesson, Progress } from '../lib/types';
+import { Evidence } from '../components/research/Evidence';
+import { MigrationNotice, RecoveryHistory } from '../components/Recovery';
+import { ErrorBoundary } from '../components/ErrorBoundary';
+import type { Catalog, Concept, Lesson, Progress } from '../lib/types';
 export function LessonPage({ catalog }: { catalog: Catalog }) {
   const { id } = useParams();
   const lesson = catalog.lessons.find((l) => l.id === id);
@@ -20,12 +23,22 @@ export function LessonPage({ catalog }: { catalog: Catalog }) {
     );
   return (
     <LessonWorkspace
+      key={`${lesson.id}:${lesson.version}:${lesson.checkpoint_version}`}
       lesson={lesson}
+      concepts={catalog.concepts ?? []}
       prerequisites={catalog.lessons.filter((l) => lesson.prerequisites.includes(l.id))}
     />
   );
 }
-function LessonWorkspace({ lesson, prerequisites }: { lesson: Lesson; prerequisites: Lesson[] }) {
+function LessonWorkspace({
+  lesson,
+  prerequisites,
+  concepts,
+}: {
+  lesson: Lesson;
+  prerequisites: Lesson[];
+  concepts: Concept[];
+}) {
   const session = sessionFor(lesson);
   const saved = useSyncExternalStore(session.subscribe, session.getSnapshot);
   const [params] = useSearchParams();
@@ -136,6 +149,18 @@ function LessonWorkspace({ lesson, prerequisites }: { lesson: Lesson; prerequisi
             </ul>
           </div>
         </details>
+        {!!lesson.concepts?.length && (
+          <details className="lesson-connections">
+            <summary>Related concepts · {lesson.concepts.length}</summary>
+            <div className="concept-links" aria-label="Concepts in this lesson">
+              {lesson.concepts.map((id) => (
+                <Link key={id} to={`/concepts?id=${id}`}>
+                  {concepts.find((c) => c.id === id)?.title ?? id.replaceAll('-', ' ')}
+                </Link>
+              ))}
+            </div>
+          </details>
+        )}
       </header>
       {(saved.phase === 'error' || saved.phase === 'conflict') && (
         <div className="save-alert" role="alert">
@@ -176,6 +201,7 @@ function LessonWorkspace({ lesson, prerequisites }: { lesson: Lesson; prerequisi
           <p>
             Your reflection is preserved below. Restart the experiment to use the current version.
           </p>
+          <MigrationNotice lesson={lesson} record={mountRecord!} reload={reload} />
           <button
             className="button"
             onClick={() => {
@@ -195,14 +221,19 @@ function LessonWorkspace({ lesson, prerequisites }: { lesson: Lesson; prerequisi
         </div>
       ) : (
         <Suspense fallback={<Loading />}>
-          <Renderer
-            key={generation}
-            session={session}
-            initial={mountRecord ?? null}
-            requestedPart={params.get('part')}
-          />
+          <div id="lesson-content">
+            <ErrorBoundary local key={`${generation}:${params.get('part') ?? ''}`}>
+              <Renderer
+                key={`${generation}:${params.get('part') ?? ''}`}
+                session={session}
+                initial={mountRecord ?? null}
+                requestedPart={params.get('part')}
+              />
+            </ErrorBoundary>
+          </div>
         </Suspense>
       )}
+      <Evidence lesson={lesson} />
       {lesson.sources.length > 0 && (
         <details className="lesson-sources">
           <summary>Inspiration & sources</summary>
@@ -236,18 +267,33 @@ function LessonWorkspace({ lesson, prerequisites }: { lesson: Lesson; prerequisi
             id="lesson-reflection"
             placeholder="I used to think… Now I can see…"
             maxLength={5000}
+            readOnly={!!incompatible}
             value={saved.progress?.notes ?? ''}
             onChange={(e) => session.update({ notes: e.target.value })}
             onBlur={() => {
               void session.flush();
             }}
           />
+          {incompatible && (
+            <p className="ui-note">
+              Update or restart this lesson before editing its saved reflection.
+            </p>
+          )}
           <div className="reflection-footer">
             <span>Only for you. Saved as you write.</span>
             <span>{saved.progress?.notes.length ?? 0} / 5000</span>
           </div>
         </div>
       </section>
+      {saved.progress && (
+        <RecoveryHistory
+          lesson={lesson}
+          revision={saved.progress.revision}
+          current={saved.progress}
+          pending={saved.phase !== 'saved'}
+          reload={reload}
+        />
+      )}
     </div>
   );
 }

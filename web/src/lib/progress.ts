@@ -135,12 +135,23 @@ export class ProgressSession {
 }
 const sessions = new Map<string, ProgressSession>();
 export function sessionFor(lesson: Lesson) {
-  let session = sessions.get(lesson.id);
+  const key = `${lesson.id}:${lesson.version}:${lesson.checkpoint_version}`;
+  let session = sessions.get(key);
   if (!session) {
     session = new ProgressSession(lesson);
-    sessions.set(lesson.id, session);
+    sessions.set(key, session);
   }
   return session;
+}
+export async function prepareDataOperation() {
+  await flushAll();
+  if ([...sessions.values()].some((session) => session.hasPending()))
+    throw new Error(
+      'Save pending changes or resolve a save conflict before backing up or restoring.',
+    );
+}
+export function clearSavedSessions() {
+  for (const [key, session] of sessions) if (!session.hasPending()) sessions.delete(key);
 }
 export async function flushAll() {
   await Promise.all([...sessions.values()].map((session) => session.flush()));

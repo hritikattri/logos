@@ -12,14 +12,14 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #5a6453;
 }
 .back-link:hover {
   color: #2e6349;
 }
 .save-indicator {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #5e6754;
   display: flex;
   align-items: center;
@@ -44,7 +44,7 @@
 }
 .lesson-title .eyebrow {
   margin-bottom: 12px;
-  font-size: 8px;
+  font-size: var(--text-caption);
 }
 .lesson-title .eyebrow > span {
   color: #606458;
@@ -60,12 +60,12 @@
   color: #516744;
 }
 .lesson-title > p:last-of-type {
-  font-size: 13px;
+  font-size: var(--text-caption);
   color: #5d6454;
   margin-bottom: 13px;
 }
 .preparation {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #5c6752;
   max-width: 620px;
 }
@@ -81,7 +81,7 @@
   background: #edefe4;
   border-left: 2px solid #c6d2b6;
   margin-top: 13px;
-  font-size: 11px;
+  font-size: var(--text-caption);
 }
 .preparation p {
   margin-bottom: 10px;
@@ -133,7 +133,7 @@
   position: absolute;
   top: 11px;
   left: 11px;
-  font-size: 7px;
+  font-size: var(--text-caption);
   color: #5d6452;
   height: 13px;
   display: flex;
@@ -151,7 +151,7 @@
   padding-top: 3px;
 }
 .tab-name {
-  font-size: 9px;
+  font-size: var(--text-caption);
   white-space: nowrap;
 }
 .experiment-heading {
@@ -163,7 +163,7 @@
 }
 .experiment-heading .eyebrow {
   margin-bottom: 7px;
-  font-size: 7px;
+  font-size: var(--text-caption);
   color: #57674c;
 }
 .experiment-heading .eyebrow > span {
@@ -176,12 +176,12 @@
   margin: 0 0 8px;
 }
 .experiment-heading p:last-child {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #606655;
   margin: 0;
 }
 .experiment-heading > .math-inline {
-  font-size: 15px;
+  font-size: var(--text-ui);
   color: #4f6a4b;
   padding-right: 8px;
 }
@@ -205,7 +205,7 @@
   min-height: 39px;
 }
 .canvas-toolbar > span {
-  font-size: 7px;
+  font-size: var(--text-caption);
   letter-spacing: 1.4px;
   color: #5c6751;
   display: flex;
@@ -240,7 +240,7 @@
   fill: #2b4940;
 }
 .geometry text.small {
-  font-size: 10px;
+  font-size: var(--text-caption);
   fill: #6d7f70;
 }
 .geometry-legend {
@@ -248,7 +248,7 @@
   flex-wrap: wrap;
   gap: 9px 15px;
   padding: 4px 21px 8px;
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: #5a6553;
   min-height: 30px;
 }
@@ -281,7 +281,7 @@
   background: #779bbe;
 }
 .geometry-note {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #5d6652;
   line-height: 1.8;
   padding: 0 21px;
@@ -296,7 +296,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #5a694f;
   margin-bottom: 12px;
   gap: 10px;
@@ -353,7 +353,7 @@ input[type='range']::-moz-range-thumb {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 7px;
+  font-size: var(--text-caption);
   color: #5f6454;
   line-height: 1.5;
 }
@@ -365,15 +365,15 @@ input[type='range']::-moz-range-thumb {
   margin-top: 21px;
 }
 .experiment-actions .button {
-  font-size: 9px;
+  font-size: var(--text-caption);
   gap: 8px;
   padding: 8px 11px;
 }
 .experiment-actions .text-button {
-  font-size: 9px;
+  font-size: var(--text-caption);
 }
 .animation-note {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #5d6753;
   margin: 12px 0 0;
   line-height: 1.8;
@@ -393,7 +393,7 @@ input[type='range']::-moz-range-thumb {
 }
 .stage-nav button {
   padding: 14px 5px 13px;
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: #5f6554;
   display: flex;
   flex-direction: column;
@@ -404,7 +404,7 @@ input[type='range']::-moz-range-thumb {
   line-height: 1.4;
 }
 .stage-nav button > span {
-  font-size: 8px;
+  font-size: var(--text-caption);
   border: 1px solid #d4dccc;
   border-radius: 50%;
   width: 18px;
@@ -442,20 +442,20 @@ input[type='range']::-moz-range-thumb {
   margin: 0 0 18px;
 }
 .authored-explanation p {
-  font-size: 11px;
+  font-size: var(--text-caption);
   line-height: 1.95;
   color: #5d6752;
   margin: 0 0 20px;
 }
 .authored-explanation .formula-label {
-  font-size: 7px;
+  font-size: var(--text-caption);
   text-transform: uppercase;
   letter-spacing: 1.1px;
   color: #606556;
   margin-top: 17px;
 }
 .equation {
-  font-size: 14px;
+  font-size: var(--text-ui);
   margin: 10px -2px 20px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -475,12 +475,12 @@ input[type='range']::-moz-range-thumb {
   border-left: 2px solid #cbd7b9;
   padding: 3px 0 3px 13px;
   color: #5c644d;
-  font-size: 10px;
+  font-size: var(--text-caption);
   margin: 22px 0 0;
 }
 .authored-explanation details {
   margin-top: 23px;
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .authored-explanation summary {
   cursor: pointer;
@@ -489,14 +489,14 @@ input[type='range']::-moz-range-thumb {
 }
 .authored-explanation details p {
   margin-top: 15px;
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .authored-explanation details svg {
   width: 100%;
   height: auto;
 }
 .authored-explanation details .equation {
-  font-size: 12px;
+  font-size: var(--text-caption);
 }
 .authored-explanation details text {
   font:
@@ -519,12 +519,12 @@ input[type='range']::-moz-range-thumb {
   gap: 15px;
 }
 .stage-actions .button {
-  font-size: 9px;
+  font-size: var(--text-caption);
   padding: 9px 13px;
   gap: 9px;
 }
 .stage-actions .text-button {
-  font-size: 9px;
+  font-size: var(--text-caption);
 }
 .numeric-study {
   margin-top: 24px;
@@ -544,7 +544,7 @@ input[type='range']::-moz-range-thumb {
   gap: 8px;
 }
 .numeric-values span {
-  font-size: 7px;
+  font-size: var(--text-caption);
   color: #5c6450;
 }
 .numeric-values strong {
@@ -559,7 +559,7 @@ input[type='range']::-moz-range-thumb {
   overflow: auto;
 }
 .numeric-study table {
-  font-size: 8px;
+  font-size: var(--text-caption);
   width: 100%;
   border-collapse: collapse;
   white-space: nowrap;
@@ -571,10 +571,10 @@ input[type='range']::-moz-range-thumb {
   text-align: left;
   padding: 0 0 10px;
   color: #5d6852;
-  font-size: 8px;
+  font-size: var(--text-caption);
 }
 .numeric-study th {
-  font-size: 7px;
+  font-size: var(--text-caption);
   font-weight: 500;
   color: #5e6454;
   border-bottom: 1px solid #dfe6d5;
@@ -587,7 +587,7 @@ input[type='range']::-moz-range-thumb {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 .small-copy {
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: #5e6351;
   line-height: 1.6;
   margin: 12px 0 0;
@@ -609,7 +609,7 @@ input[type='range']::-moz-range-thumb {
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 8px;
+  font-size: var(--text-caption);
   text-transform: uppercase;
   letter-spacing: 1px;
   color: #58664a;
@@ -633,13 +633,13 @@ input[type='range']::-moz-range-thumb {
   background: #fbfcf5;
   border-radius: 4px;
   padding: 11px 12px;
-  font-size: 10px;
+  font-size: var(--text-caption);
   text-align: left;
   color: #5c674d;
   line-height: 1.6;
 }
 .answer > span {
-  font-size: 8px;
+  font-size: var(--text-caption);
   border: 1px solid #d5dec7;
   border-radius: 3px;
   min-width: 21px;
@@ -666,7 +666,7 @@ input[type='range']::-moz-range-thumb {
   color: #7c5a41;
 }
 .answer-feedback {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #586947;
   line-height: 1.85;
   margin: 15px 0 0;
@@ -675,17 +675,17 @@ input[type='range']::-moz-range-thumb {
   padding: 18px 9px 0 10px;
 }
 .domain-note .eyebrow {
-  font-size: 8px;
+  font-size: var(--text-caption);
   margin-bottom: 10px;
   color: #5c6750;
 }
 .domain-note p:not(.eyebrow) {
-  font-size: 10px;
+  font-size: var(--text-caption);
   line-height: 1.95;
   color: #5d6353;
 }
 .domain-note details {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #5f6650;
   border-top: 1px solid #e0e6d5;
   margin-top: 20px;
@@ -707,7 +707,7 @@ input[type='range']::-moz-range-thumb {
 }
 .explored-count {
   padding-top: 24px;
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: #5b674c;
 }
 .progress-track {
@@ -732,7 +732,7 @@ input[type='range']::-moz-range-thumb {
   border-top: 1px solid #dce3ce;
 }
 .reflection-intro .eyebrow {
-  font-size: 8px;
+  font-size: var(--text-caption);
 }
 .reflection-intro h2 {
   font-size: 29px;
@@ -740,14 +740,14 @@ input[type='range']::-moz-range-thumb {
   margin-bottom: 12px;
 }
 .reflection-intro > p:not(.eyebrow) {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #58654d;
   line-height: 1.9;
   max-width: 290px;
   margin-bottom: 17px;
 }
 .reflection-intro > span {
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: #606755;
 }
 .reflection-field textarea {
@@ -772,7 +772,7 @@ input[type='range']::-moz-range-thumb {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 7px;
+  font-size: var(--text-caption);
   color: #5e6651;
   margin-top: 9px;
 }
@@ -782,15 +782,15 @@ input[type='range']::-moz-range-thumb {
   background: #f6eedf;
   border-radius: 5px;
   margin-bottom: 24px;
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #7d5a37;
 }
 .save-alert p {
-  font-size: 11px;
+  font-size: var(--text-caption);
   line-height: 1.8;
 }
 .save-alert .button {
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .save-alert h2 {
   font-size: 23px;
@@ -806,7 +806,7 @@ input[type='range']::-moz-range-thumb {
     font-size: 27px;
   }
   .authored-explanation p {
-    font-size: 13px;
+    font-size: var(--text-caption);
   }
   .reasoning-copy {
     padding: 30px;
@@ -815,19 +815,19 @@ input[type='range']::-moz-range-thumb {
     font-size: 17px;
   }
   .slider-label {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .geometry-legend {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .geometry-note {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .stage-nav button {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .tab-name {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
 }
 @media (max-width: 1180px) {
@@ -843,13 +843,13 @@ input[type='range']::-moz-range-thumb {
     font-size: 21px;
   }
   .equation {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .experiment-heading h2 {
     font-size: 24px;
   }
   .tab-name {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .experiment-tab {
     padding-left: 5px;
@@ -863,24 +863,24 @@ input[type='range']::-moz-range-thumb {
   }
   .geometry-note {
     padding: 0 17px;
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .geometry-legend {
     padding: 0 17px;
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .stage-nav button {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .stage-actions .button {
-    font-size: 8px;
+    font-size: var(--text-caption);
     padding: 9px;
   }
   .reflection {
     gap: 28px;
   }
   .experiment-heading > .math-inline {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .prediction {
     padding: 19px;
@@ -930,45 +930,45 @@ input[type='range']::-moz-range-thumb {
     gap: 5px;
   }
   .range-direction {
-    font-size: 6px;
+    font-size: var(--text-caption);
   }
   .controls input[type='range'] {
     margin-bottom: 24px;
   }
   .geometry text.small {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .reasoning-copy {
     padding: 27px;
   }
   .authored-explanation p {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .authored-explanation h3 {
     font-size: 26px;
   }
   .equation {
-    font-size: 16px;
+    font-size: var(--text-ui);
     max-width: 100%;
   }
   .stage-nav button {
-    font-size: 9px;
+    font-size: var(--text-caption);
     flex-direction: row;
     justify-content: center;
     gap: 8px;
     padding: 16px 6px;
   }
   .numeric-study table {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .numeric-study th {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .numeric-study caption {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .numeric-values span {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .numeric-values strong {
     font-size: 21px;
@@ -977,7 +977,7 @@ input[type='range']::-moz-range-thumb {
     font-size: 22px;
   }
   .answer {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .domain-note {
     padding: 12px 8px;
@@ -986,10 +986,10 @@ input[type='range']::-moz-range-thumb {
     gap: 12px;
   }
   .domain-note .eyebrow {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .domain-note p:not(.eyebrow) {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .reflection {
     grid-template-columns: 0.8fr 1.2fr;
@@ -997,7 +997,7 @@ input[type='range']::-moz-range-thumb {
     padding-top: 30px;
   }
   .tab-name {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .experiment-heading {
     margin-bottom: 19px;
@@ -1006,7 +1006,7 @@ input[type='range']::-moz-range-thumb {
     font-size: 27px;
   }
   .experiment-heading > .math-inline {
-    font-size: 15px;
+    font-size: var(--text-ui);
   }
   .domain-note details {
     margin-top: 14px;
@@ -1015,7 +1015,7 @@ input[type='range']::-moz-range-thumb {
     padding-top: 18px;
   }
   .geometry-legend {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
 }
 @media (max-width: 680px) {
@@ -1027,7 +1027,7 @@ input[type='range']::-moz-range-thumb {
   }
   .back-link,
   .save-indicator {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .lesson-title h1 {
     font-size: 35px;
@@ -1035,7 +1035,7 @@ input[type='range']::-moz-range-thumb {
     max-width: 340px;
   }
   .lesson-title > p:last-of-type {
-    font-size: 11px;
+    font-size: var(--text-caption);
     line-height: 1.9;
     max-width: 340px;
   }
@@ -1043,10 +1043,10 @@ input[type='range']::-moz-range-thumb {
     margin-bottom: 25px;
   }
   .lesson-title .eyebrow {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .preparation {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .experiment-tabs {
     margin-bottom: 27px;
@@ -1058,7 +1058,7 @@ input[type='range']::-moz-range-thumb {
   .tab-number {
     top: 7px;
     left: 8px;
-    font-size: 6px;
+    font-size: var(--text-caption);
   }
   .tab-name {
     font-size: 0;
@@ -1084,10 +1084,10 @@ input[type='range']::-moz-range-thumb {
   .experiment-heading > .math-inline {
     display: block;
     padding: 15px 0 0;
-    font-size: 15px;
+    font-size: var(--text-ui);
   }
   .experiment-heading p:last-child {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .workbench,
   .below-workbench {
@@ -1100,20 +1100,20 @@ input[type='range']::-moz-range-thumb {
     padding: 9px 15px 0;
   }
   .canvas-toolbar > span {
-    font-size: 6px;
+    font-size: var(--text-caption);
   }
   .geometry {
     aspect-ratio: 600/410;
   }
   .geometry-note {
-    font-size: 10px;
+    font-size: var(--text-caption);
     line-height: 1.9;
     margin: 9px 0 17px;
     padding: 0 19px;
   }
   .geometry-legend {
     padding: 3px 19px 4px;
-    font-size: 8px;
+    font-size: var(--text-caption);
     gap: 9px 12px;
   }
   .controls {
@@ -1123,33 +1123,33 @@ input[type='range']::-moz-range-thumb {
     padding: 23px 20px;
   }
   .slider-label {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .slider-label output {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .range-direction {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .experiment-actions {
     flex-wrap: nowrap;
     margin-top: 22px;
   }
   .experiment-actions .button {
-    font-size: 10px;
+    font-size: var(--text-caption);
     padding: 9px 13px;
   }
   .experiment-actions .text-button {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .stage-nav button {
-    font-size: 7px;
+    font-size: var(--text-caption);
     flex-direction: column;
     gap: 7px;
     padding: 13px 4px;
   }
   .stage-nav button > span {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .reasoning-copy {
     padding: 23px 21px;
@@ -1159,50 +1159,50 @@ input[type='range']::-moz-range-thumb {
     line-height: 1.3;
   }
   .authored-explanation p {
-    font-size: 12px;
+    font-size: var(--text-caption);
     line-height: 1.95;
   }
   .equation {
-    font-size: 14px;
+    font-size: var(--text-ui);
     margin-top: 12px;
   }
   .authored-explanation .formula-label {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .authored-explanation .important {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .authored-explanation details .equation {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .numeric-values {
     padding: 14px 12px;
   }
   .numeric-values span {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .numeric-values strong {
     font-size: 19px;
   }
   .numeric-study table {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .numeric-study th {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .numeric-study caption {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .small-copy {
-    font-size: 8px;
+    font-size: var(--text-caption);
     line-height: 1.8;
   }
   .stage-actions .button {
-    font-size: 9px;
+    font-size: var(--text-caption);
     padding: 10px 11px;
   }
   .stage-actions .text-button {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .below-workbench {
     margin-top: 18px;
@@ -1214,26 +1214,26 @@ input[type='range']::-moz-range-thumb {
     font-size: 22px;
   }
   .answer {
-    font-size: 10px;
+    font-size: var(--text-caption);
     padding: 11px;
   }
   .answer-feedback {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .domain-note {
     padding: 13px 5px 0;
   }
   .domain-note p:not(.eyebrow) {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .domain-note .eyebrow {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .domain-note details {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .explored-count {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .reflection {
     grid-template-columns: 1fr;
@@ -1245,18 +1245,18 @@ input[type='range']::-moz-range-thumb {
     font-size: 31px;
   }
   .reflection-intro > p:not(.eyebrow) {
-    font-size: 12px;
+    font-size: var(--text-caption);
     max-width: 100%;
     margin-bottom: 9px;
   }
   .reflection-intro > span {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .reflection-field textarea {
     height: 168px;
   }
   .reflection-footer {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
 }
 .lesson-page {
@@ -1284,7 +1284,7 @@ input[type='range']::-moz-range-thumb {
   max-height: 320px;
 }
 .authored-explanation p {
-  font-size: 13px;
+  font-size: var(--text-caption);
   color: #55674c;
   line-height: 1.9;
 }
@@ -1292,105 +1292,105 @@ input[type='range']::-moz-range-thumb {
   font-size: 25px;
 }
 .authored-explanation .important {
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #56664a;
 }
 .authored-explanation .formula-label {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #5a674d;
 }
 .equation {
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 .tab-name {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #546748;
 }
 .stage-nav button {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #576749;
 }
 .geometry-note {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #5b684e;
 }
 .geometry-legend {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #56694a;
 }
 .slider-label {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #506947;
 }
 .range-direction {
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: #59674d;
 }
 .experiment-actions .button {
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .experiment-actions .text-button {
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .stage-actions .button,
 .stage-actions .text-button {
-  font-size: 11px;
+  font-size: var(--text-caption);
 }
 .numeric-values span {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #586a49;
 }
 .numeric-study table {
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .numeric-study th {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #566646;
 }
 .numeric-study caption {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #596849;
 }
 .small-copy {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #58674d;
 }
 .prediction h3 {
   color: #3f5d36;
 }
 .answer {
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #536945;
 }
 .answer-feedback {
-  font-size: 12px;
+  font-size: var(--text-caption);
 }
 .domain-note p:not(.eyebrow) {
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #5a684b;
 }
 .domain-note summary {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #526b44;
 }
 .domain-note .eyebrow {
   color: #536745;
 }
 .reflection-intro > p:not(.eyebrow) {
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #576947;
 }
 .reflection-intro > span,
 .reflection-footer {
   color: #586749;
-  font-size: 9px;
+  font-size: var(--text-caption);
 }
 .save-indicator,
 .back-link {
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .explored-count {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #546844;
 }
 @media (max-width: 1000px) {
@@ -1398,16 +1398,16 @@ input[type='range']::-moz-range-thumb {
     max-height: none;
   }
   .authored-explanation p {
-    font-size: 13px;
+    font-size: var(--text-caption);
   }
   .equation {
     font-size: 17px;
   }
   .geometry-legend {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .tab-name {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
 }
 @media (max-width: 680px) {
@@ -1422,7 +1422,7 @@ input[type='range']::-moz-range-thumb {
   }
   .save-indicator,
   .back-link {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .tab-name {
     font-size: 0;
@@ -1434,10 +1434,10 @@ input[type='range']::-moz-range-thumb {
     max-height: none;
   }
   .geometry-legend {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .geometry-note {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .experiment-heading h2 {
     font-size: 25px;
@@ -1446,36 +1446,36 @@ input[type='range']::-moz-range-thumb {
     font-size: 25px;
   }
   .authored-explanation p {
-    font-size: 13px;
+    font-size: var(--text-caption);
   }
   .equation {
-    font-size: 16px;
+    font-size: var(--text-ui);
   }
   .stage-nav button {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .answer {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .domain-note p:not(.eyebrow) {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .stage-actions .button,
   .stage-actions .text-button {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .reflection-intro > p:not(.eyebrow) {
-    font-size: 13px;
+    font-size: var(--text-caption);
   }
   .reflection-footer {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
 }
 .lesson-sources {
   margin-top: 30px;
   padding: 20px 0 0;
   border-top: 1px solid #e1e6d8;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #5a684d;
 }
 .lesson-sources summary {
@@ -1484,7 +1484,7 @@ input[type='range']::-moz-range-thumb {
 }
 .lesson-sources p {
   margin: 16px 0 0;
-  font-size: 11px;
+  font-size: var(--text-caption);
   line-height: 1.8;
 }
 .lesson-sources a {
@@ -1495,5 +1495,5 @@ input[type='range']::-moz-range-thumb {
 .lesson-sources span {
   display: block;
   color: #58664d;
-  font-size: 10px;
+  font-size: var(--text-caption);
 }

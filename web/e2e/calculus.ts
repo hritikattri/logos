@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
-const cases = [
+import { accessibilityReport } from './accessibility';
+export const calculusCases = [
   { id: 'implicit-differentiation', predictions: [1, 1], answers: [1, 1], numeric: '-1/2' },
   { id: 'limits', predictions: [1, 1], answers: [1, 2], numeric: '6' },
   { id: 'epsilon-delta', predictions: [1, 1], answers: [1, 0], numeric: '1/50' },
@@ -13,7 +13,7 @@ const cases = [
   { id: 'taylor-series-geometric-view', predictions: [2, 2], answers: [0, 1], numeric: '.02' },
   { id: 'derivatives-and-transforms', predictions: [1, 1], answers: [1, 2], numeric: '-.6' },
 ];
-export async function checkCalculusLessons(page: Page) {
+export async function checkCalculusLessons(page: Page, selectedId?: string) {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const range = async (key: string, value: string) => {
@@ -36,7 +36,7 @@ export async function checkCalculusLessons(page: Page) {
       .nth(index)
       .click();
   };
-  for (const item of cases)
+  for (const item of calculusCases.filter((item) => !selectedId || item.id === selectedId))
     await test.step(item.id, async () => {
       await page.setViewportSize({ width: 1440, height: 1080 });
       await page.goto(`/lesson/${item.id}`);
@@ -205,9 +205,7 @@ export async function checkCalculusLessons(page: Page) {
       await expect(page.getByRole('textbox', { name: 'Your reflection', exact: true })).toHaveValue(
         `A checked reflection for ${item.id}.`,
       );
-      const access = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-        .analyze();
+      const access = await accessibilityReport(page);
       expect(
         access.violations.map((v) => ({
           id: v.id,

@@ -1,3 +1,4 @@
+use crate::content::{Claim, Concept, Document, Migration, validate_concepts};
 use crate::workspace::{Workspace, relative_path};
 use anyhow::{Context, Result, bail};
 use serde::{Deserialize, Serialize};
@@ -21,6 +22,8 @@ pub struct Standalone {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Source {
+    #[serde(default)]
+    pub id: String,
     pub title: String,
     pub url: String,
     pub note: String,
@@ -46,6 +49,14 @@ pub enum Format {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Lesson {
+    #[serde(default)]
+    pub concepts: Vec<String>,
+    #[serde(default)]
+    pub claims: Vec<Claim>,
+    #[serde(default)]
+    pub migrations: Vec<Migration>,
+    #[serde(default)]
+    pub content_file: Option<PathBuf>,
     pub schema_version: u32,
     pub id: String,
     pub version: u32,
@@ -71,9 +82,12 @@ pub struct Lesson {
     pub standalone: Option<Standalone>,
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 pub struct Catalog {
     pub lessons: Vec<Lesson>,
+    pub concepts: Vec<Concept>,
+    #[serde(skip)]
+    pub documents: BTreeMap<String, Document>,
 }
 
 pub fn valid_id(id: &str) -> bool {
@@ -88,12 +102,27 @@ pub fn valid_id(id: &str) -> bool {
 impl Catalog {
     pub fn load(workspace: &Workspace) -> Result<Self> {
         let mut lessons = BTreeMap::new();
+        let mut documents = BTreeMap::new();
         for entry in WalkDir::new(&workspace.lessons).follow_links(false) {
             let entry = entry?;
             if entry.file_type().is_file() && entry.file_name() == "lesson.json" {
                 let lesson: Lesson = serde_json::from_slice(&std::fs::read(entry.path())?)
                     .with_context(|| format!("Invalid manifest: {}", entry.path().display()))?;
                 Self::validate_lesson(&lesson, workspace)?;
+                if let Some(path) = &lesson.content_file {
+                    let resolved = workspace.resolve(path)?;
+                    if !resolved.starts_with(&workspace.lessons) {
+                        bail!("Content documents must stay inside the lesson directory");
+                    }
+                    let document: Document = serde_json::from_slice(&std::fs::read(resolved)?)?;
+                    document.validate()?;
+                    if document.sections.iter().map(|s| &s.id).collect::<Vec<_>>()
+                        != lesson.outline.iter().map(|s| &s.id).collect::<Vec<_>>()
+                    {
+                        bail!("{} content sections must match its outline", lesson.id);
+                    }
+                    documents.insert(lesson.id.clone(), document);
+                }
                 if lessons.insert(lesson.id.clone(), lesson).is_some() {
                     bail!("Duplicate lesson ID in {}", entry.path().display());
                 }
@@ -133,12 +162,57 @@ impl Catalog {
         for id in lessons.keys() {
             visit(id, &lessons, &mut visiting, &mut done)?;
         }
+        let mut concepts: Vec<Concept> = if workspace.root.join("concepts.json").is_file() {
+            serde_json::from_slice(&std::fs::read(
+                workspace.resolve(std::path::Path::new("concepts.json"))?,
+            )?)?
+        } else {
+            vec![]
+        };
+        // Installed packs contribute definitions through an explicit data-only manifest.
+        let packs = workspace.lessons.join("packs");
+        if packs.is_dir() {
+            for entry in std::fs::read_dir(packs)? {
+                let entry = entry?;
+                let path = entry.path().join("pack.json");
+                if path.is_file() {
+                    let relative = path.strip_prefix(&workspace.root)?;
+                    let pack: crate::packs::InstalledPack =
+                        serde_json::from_slice(&std::fs::read(workspace.resolve(relative)?)?)?;
+                    if pack.content_api != crate::packs::CONTENT_API
+                        || !valid_id(&pack.id)
+                        || pack.version == 0
+                    {
+                        bail!("Installed pack is incompatible with this content API");
+                    }
+                    for c in pack.concepts {
+                        if let Some(existing) = concepts.iter().find(|x| x.id == c.id) {
+                            if serde_json::to_value(existing)? != serde_json::to_value(&c)? {
+                                bail!("Conflicting definition for concept {}", c.id);
+                            }
+                        } else {
+                            concepts.push(c);
+                        }
+                    }
+                }
+            }
+        }
+        validate_concepts(&concepts)?;
+        for lesson in lessons.values() {
+            for id in &lesson.concepts {
+                if !concepts.iter().any(|c| &c.id == id) {
+                    bail!("{} references unknown concept {id}", lesson.id);
+                }
+            }
+        }
         Ok(Self {
             lessons: lessons.into_values().collect(),
+            concepts,
+            documents,
         })
     }
 
-    fn validate_lesson(lesson: &Lesson, workspace: &Workspace) -> Result<()> {
+    pub(crate) fn validate_lesson(lesson: &Lesson, workspace: &Workspace) -> Result<()> {
         if lesson.schema_version != 1
             || lesson.version == 0
             || lesson.checkpoint_version == 0
@@ -167,7 +241,11 @@ impl Catalog {
             );
         }
         let mut ids = BTreeSet::new();
+        let mut source_ids = BTreeSet::new();
         for source in &lesson.sources {
+            if !source.id.is_empty() && (!valid_id(&source.id) || !source_ids.insert(&source.id)) {
+                bail!("Invalid or duplicate source ID in {}", lesson.id);
+            }
             if source.title.trim().is_empty() || !source.url.starts_with("https://") {
                 bail!(
                     "{} has an invalid source; use a title and HTTPS URL",
@@ -179,6 +257,36 @@ impl Catalog {
             if !valid_id(&item.id) || item.title.trim().is_empty() || !ids.insert(&item.id) {
                 bail!("Invalid or duplicate outline entry in {}", lesson.id);
             }
+        }
+        let mut claims = BTreeSet::new();
+        for claim in &lesson.claims {
+            if !valid_id(&claim.id)
+                || !claims.insert(&claim.id)
+                || claim.text.trim().is_empty()
+                || !lesson.outline.iter().any(|s| s.id == claim.part)
+                || claim.references.is_empty()
+            {
+                bail!("Invalid claim in {}", lesson.id);
+            }
+            for reference in &claim.references {
+                if !source_ids.contains(&reference.source_id) || reference.locator.trim().is_empty()
+                {
+                    bail!("Claim {} has an invalid source reference", claim.id);
+                }
+            }
+        }
+        let mut from = BTreeSet::new();
+        for migration in &lesson.migrations {
+            if migration.from == 0
+                || migration.from.checked_add(1) != Some(migration.to)
+                || migration.to > lesson.checkpoint_version
+                || !from.insert(migration.from)
+            {
+                bail!("Invalid migration chain in {}", lesson.id);
+            }
+        }
+        if lesson.renderer == "document" && lesson.content_file.is_none() {
+            bail!("Document renderer needs content_file");
         }
         if let Some(export) = &lesson.standalone {
             if !workspace.resolve(&export.entry)?.is_file() {

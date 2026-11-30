@@ -1,0 +1,307 @@
+:root {
+  --text-caption: 0.875rem;
+  --text-ui: 1rem;
+  --text-note: 1rem;
+  --text-body: 1.125rem;
+  --text-title: clamp(1.75rem, 3vw, 2.75rem);
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --radius-control: 7px;
+  --radius-panel: 12px;
+  --ui-surface: #fffefa;
+  --ui-border: #c4d3ca;
+  --ui-accent: #275b4d;
+  --ui-error: #8d303a;
+}
+.lesson-page :is(button, input, select, textarea, label) {
+  font-size: max(var(--text-ui), 1em) !important;
+}
+.lesson-page p:not(.eyebrow) {
+  font-size: var(--text-body) !important;
+  line-height: 1.8;
+}
+.lesson-page :is(input[type='number'], input[type='text'], select, textarea) {
+  min-height: 44px;
+  border-radius: var(--radius-control);
+}
+.ui-button {
+  display: inline-flex;
+  gap: 9px;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 17px;
+  min-height: 46px;
+  font-size: var(--text-ui);
+  line-height: 1.5;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--ui-accent);
+  background: var(--ui-accent);
+  color: #fff;
+}
+.ui-button-secondary {
+  background: var(--ui-surface);
+  color: var(--ink);
+  border-color: var(--ui-border);
+}
+.ui-button-quiet {
+  background: transparent;
+  color: var(--ink);
+  border-color: transparent;
+}
+.ui-button:disabled {
+  opacity: 0.55;
+}
+.ui-panel {
+  padding: var(--space-3);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-panel);
+  background: var(--ui-surface);
+  margin: var(--space-3) 0;
+  min-width: 0;
+}
+.ui-panel h2 {
+  font: 500 28px/1.4 var(--serif);
+  margin: 0 0 15px;
+}
+.ui-panel h3 {
+  font: 500 23px/1.5 var(--serif);
+}
+.ui-panel p,
+.platform-page p {
+  font-size: var(--text-body);
+  line-height: 1.8;
+}
+.ui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--text-ui);
+  margin: 16px 0;
+}
+.ui-field input,
+.platform-page select {
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: var(--ink);
+  font-size: var(--text-ui);
+  min-width: 0;
+  width: 100%;
+}
+.ui-notice {
+  padding: 16px;
+  background: #edf4ea;
+  border: 1px solid #c5d8be;
+  border-radius: 8px;
+  font-size: var(--text-ui);
+  line-height: 1.7;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.ui-notice-error {
+  color: var(--ui-error);
+  background: #fff0ef;
+  border-color: #d9b8b8;
+}
+.ui-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+.platform-page {
+  max-width: 1000px;
+  margin: auto;
+}
+.platform-page h1 {
+  font: 500 var(--text-title)/1.2 var(--serif);
+  margin-bottom: 18px;
+}
+.platform-page h2 {
+  font: 500 27px/1.4 var(--serif);
+}
+.platform-page a:not(.ui-button) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.platform-page code {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.concept-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 15px 0;
+}
+.lesson-connections summary {
+  cursor: pointer;
+  font-size: var(--text-ui);
+  padding: 14px 0;
+}
+.lesson-page :is(table, th, td, caption) {
+  font-size: max(var(--text-ui), 1em);
+}
+.concept-links a {
+  padding: 9px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 20px;
+  font-size: 16px;
+  background: var(--ui-surface);
+}
+.platform-list {
+  display: grid;
+  gap: 18px;
+  margin: 22px 0;
+  list-style: none;
+  padding: 0;
+}
+.platform-list > li {
+  padding: 22px;
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-surface);
+}
+.platform-list h2,
+.platform-list h3 {
+  margin: 7px 0 12px;
+}
+.platform-list .result-kind {
+  font-size: 14px;
+  color: #536b5e;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.document-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+.document-tabs button {
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 7px;
+  font-size: 16px;
+}
+.document-tabs [aria-current] {
+  background: #e4efdf;
+  border-color: #50794e;
+}
+.document-section {
+  max-width: 780px;
+  margin: auto;
+}
+.document-section h2 {
+  font: 500 30px/1.4 var(--serif);
+  margin: 28px 0;
+}
+.document-choices {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+.document-choices button {
+  text-align: left;
+  justify-content: start;
+}
+.research-evidence summary,
+.recovery-history summary {
+  cursor: pointer;
+  padding: 16px 0;
+  font-size: 18px;
+}
+.evidence-kind {
+  font-size: 14px;
+  border-radius: 20px;
+  padding: 6px 10px;
+  background: #e5eee1;
+}
+.evidence-kind[data-kind='open'] {
+  background: #f5e9d3;
+}
+.research-evidence article {
+  padding: 22px 0;
+  border-top: 1px solid var(--ui-border);
+}
+.research-evidence ul {
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.lesson-error {
+  border: 1px solid #d5b6b6;
+  padding: 25px;
+  border-radius: 10px;
+  background: #fff5f3;
+}
+.lesson-error p {
+  overflow-wrap: anywhere;
+}
+.concept-map {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 18px;
+  margin: 30px 0;
+}
+.concept-map > section {
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+  background: var(--ui-surface);
+}
+.concept-map > .concept-selected {
+  border-color: #608773;
+  background: #edf4e9;
+}
+.concept-map a {
+  display: block;
+  margin: 12px 0;
+  line-height: 1.7;
+}
+.recovery-history li {
+  padding: 18px 0;
+  border-top: 1px solid var(--ui-border);
+  list-style: none;
+}
+.recovery-history ul {
+  padding: 0;
+}
+.recovery-history pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  background: #f3f3ee;
+  padding: 16px;
+}
+.preview-status {
+  margin: 12px 0;
+  font-size: 16px;
+}
+@media (max-width: 700px) {
+  .ui-panel {
+    padding: 20px 16px;
+  }
+  .concept-map {
+    grid-template-columns: 1fr;
+  }
+  .platform-list > li {
+    padding: 20px 16px;
+  }
+}
+@media (max-width: 900px) {
+  .sidebar nav {
+    min-width: 0;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+  .sidebar nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}

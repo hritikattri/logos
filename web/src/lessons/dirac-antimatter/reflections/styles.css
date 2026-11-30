@@ -33,7 +33,7 @@
   align-items: end;
 }
 .rs-inputs label {
-  font-size: 16px;
+  font-size: var(--text-ui);
   width: 120px;
 }
 .rs-inputs input {
@@ -54,7 +54,7 @@
   align-items: center;
   padding: 12px;
   margin-left: auto;
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 .rs-pictures {
   display: grid;
@@ -90,8 +90,8 @@
 }
 .rs-picture-title > span:last-child {
   display: block;
-  color: #576d75;
-  font-size: 14px;
+  color: #52676f;
+  font-size: var(--text-ui);
   margin-top: 5px;
 }
 .rs-path {
@@ -137,7 +137,7 @@
   justify-content: space-between;
   gap: 12px;
   flex: 1;
-  font-size: 16px;
+  font-size: var(--text-ui);
   flex-wrap: wrap;
 }
 .rs-play-row output {
@@ -160,7 +160,7 @@
   padding: 11px 14px;
   border: 1px solid #b8cbce;
   border-radius: 7px;
-  font-size: 16px;
+  font-size: var(--text-ui);
   background: white;
 }
 .rs-stops button[aria-pressed='true'] {
@@ -172,7 +172,7 @@
   align-items: start;
   gap: 10px;
   margin-top: 23px;
-  font-size: 16px;
+  font-size: var(--text-ui);
   line-height: 1.7;
 }
 .rs-construction input {
@@ -183,7 +183,7 @@
   accent-color: #267b85;
 }
 .reflection-studio .rs-note {
-  font-size: 16px;
+  font-size: var(--text-ui);
   line-height: 1.7;
   color: #526772;
   margin: 13px 0 0;
@@ -203,7 +203,7 @@
 .rs-calculation-body > label {
   display: block;
   margin: 10px 0;
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 .rs-calculation select {
   width: 100%;
@@ -276,7 +276,7 @@
   flex-wrap: wrap;
 }
 .rs-readings dt {
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 .rs-readings dd {
   margin: 8px 0;
@@ -285,7 +285,7 @@
     monospace;
 }
 .reflection-studio .rs-current {
-  font-size: 16px;
+  font-size: var(--text-ui);
   margin: 0;
   padding: 15px 28px;
   border-top: 1px solid #d5e1e2;
@@ -338,7 +338,7 @@
   border: 1px solid #b7cdd0;
   background: white;
   border-radius: 6px;
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 @media (min-width: 1350px) {
   .reflection-studio {

@@ -9,23 +9,50 @@
   "description": "Add signed changes, grow a rectangle, and pass a nudge through two functions. Build the sum, product, and chain rules from exact changes, then use all three together.",
   "subject": "Mathematics",
   "topic": "Calculus",
-  "tags": ["derivatives", "sum rule", "product rule", "chain rule", "composition", "geometry"],
+  "tags": [
+    "derivatives",
+    "sum rule",
+    "product rule",
+    "chain rule",
+    "composition",
+    "geometry"
+  ],
   "objectives": [
     "See when rates add, when two strips survive, and when local scale factors multiply",
     "Derive the sum, product, and chain rules from finite changes and limits",
     "Choose rules by the structure of an expression and evaluate the outer derivative at the inner value"
   ],
-  "prerequisites": ["geometric-derivatives"],
-  "preparation": ["Derivatives of a square and sine", "Finite change versus a limiting rate"],
+  "prerequisites": [
+    "geometric-derivatives"
+  ],
+  "preparation": [
+    "Derivatives of a square and sine",
+    "Finite change versus a limiting rate"
+  ],
   "outline": [
-    {"id": "sum", "title": "Adding: signed changes combine"},
-    {"id": "product", "title": "Multiplying: two strips and a corner"},
-    {"id": "chain", "title": "Composing: a nudge through two maps"}
+    {
+      "id": "sum",
+      "title": "Adding: signed changes combine"
+    },
+    {
+      "id": "product",
+      "title": "Multiplying: two strips and a corner"
+    },
+    {
+      "id": "chain",
+      "title": "Composing: a nudge through two maps"
+    }
   ],
   "suggested_minutes": 35,
-  "sources": [{
-    "title": "3Blue1Brown · Visualizing the chain rule and product rule",
-    "url": "https://www.3blue1brown.com/lessons/chain-rule-and-product-rule/",
-    "note": "Conceptual reference by Grant Sanderson, with text adaptation by Kurt Bruns. These diagrams, examples, interactions, and explanations are original work for Logos."
-  }]
+  "sources": [
+    {
+      "title": "3Blue1Brown · Visualizing the chain rule and product rule",
+      "url": "https://www.3blue1brown.com/lessons/chain-rule-and-product-rule/",
+      "note": "Conceptual reference by Grant Sanderson, with text adaptation by Kurt Bruns. These diagrams, examples, interactions, and explanations are original work for Logos."
+    }
+  ],
+  "concepts": [
+    "functions",
+    "derivatives"
+  ]
 }

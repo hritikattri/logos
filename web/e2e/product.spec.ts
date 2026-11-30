@@ -1,12 +1,6 @@
-import { expect, test } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from './fixtures';
+import { accessibilityReport } from './accessibility';
 import type { Page } from '@playwright/test';
-import { checkCombiningLesson } from './combining';
-import { checkEulerLesson } from './euler';
-import { checkResearch } from './research';
-import { checkToolkit } from './toolkit';
-import { checkDiagramFramework } from './diagrams';
-import { checkCalculusLessons } from './calculus';
 
 async function saved(page: Page) {
   await expect(page.getByRole('status').filter({ hasText: 'Saved on this device' })).toBeVisible();
@@ -33,12 +27,8 @@ test('library → experiment → reflection → persisted resume, desktop and mo
     if (message.type() === 'error') errors.push(message.text());
   });
   page.on('request', (request) => {
-    if (!request.url().startsWith('http://127.0.0.1:43122/')) external.push(request.url());
+    if (new URL(request.url()).hostname !== '127.0.0.1') external.push(request.url());
   });
-  await test.step('Navigate Learn and Research; rebuild the Dirac explanation', () =>
-    checkResearch(page));
-  await checkDiagramFramework(page);
-  await checkToolkit(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
   await page.screenshot({
@@ -46,9 +36,7 @@ test('library → experiment → reflection → persisted resume, desktop and mo
     fullPage: true,
     animations: 'disabled',
   });
-  const libraryAccess = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-    .analyze();
+  const libraryAccess = await accessibilityReport(page);
   expect(
     libraryAccess.violations.map((v) => ({
       id: v.id,
@@ -72,9 +60,7 @@ test('library → experiment → reflection → persisted resume, desktop and mo
     fullPage: true,
     animations: 'disabled',
   });
-  const lessonAccess = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-    .analyze();
+  const lessonAccess = await accessibilityReport(page);
   expect(
     lessonAccess.violations.map((v) => ({
       id: v.id,
@@ -201,8 +187,4 @@ test('library → experiment → reflection → persisted resume, desktop and mo
     await page.getByRole('button', { name: 'Retry saving' }).click();
     await saved(page);
   });
-  await test.step('Explore the sum, product, and chain rules', () => checkCombiningLesson(page));
-  await test.step('Explore Euler’s number, logarithms, and growth clocks', () =>
-    checkEulerLesson(page));
-  await test.step('Explore the ten new calculus lessons', () => checkCalculusLessons(page));
 });

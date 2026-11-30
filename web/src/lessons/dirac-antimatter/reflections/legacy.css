@@ -21,7 +21,7 @@
   margin-bottom: 18px;
 }
 .reflection-lab > header > button {
-  font-size: 16px;
+  font-size: var(--text-ui);
   gap: 7px;
   flex-shrink: 0;
 }
@@ -33,7 +33,7 @@
   border-bottom: 1px solid #c9d8c2;
 }
 .reflection-inputs label {
-  font-size: 16px;
+  font-size: var(--text-ui);
   line-height: 1.6;
 }
 .reflection-inputs input,
@@ -71,7 +71,7 @@
   line-height: 1.8;
 }
 .reflection-account .reflection-interpolation {
-  font-size: 16px;
+  font-size: var(--text-ui);
   line-height: 1.7;
   border-left: 2px solid #a9bea0;
   padding-left: 13px;
@@ -95,7 +95,7 @@
 }
 .reflection-board .MafsView text {
   font-family: system-ui, sans-serif;
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 .reflection-board .MafsView .MafsView-container {
   touch-action: pan-y;
@@ -107,7 +107,7 @@
   padding: 15px 22px 8px;
 }
 .reflection-legend > span {
-  font-size: 15px;
+  font-size: var(--text-ui);
   line-height: 1.7;
   display: flex;
   gap: 7px;
@@ -133,7 +133,7 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 16px;
+  font-size: var(--text-ui);
   line-height: 1.6;
   padding: 12px 22px;
 }
@@ -161,7 +161,7 @@
   min-width: 108px;
 }
 .reflection-transport label {
-  font-size: 16px;
+  font-size: var(--text-ui);
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
@@ -193,7 +193,7 @@
   border: 1px solid #adbf9f;
   border-radius: 4px;
   background: #fffefa;
-  font-size: 15px;
+  font-size: var(--text-ui);
   line-height: 1.6;
 }
 .reflection-stops button[aria-pressed='true'] {
@@ -201,7 +201,7 @@
   border-color: #688a57;
 }
 .reflection-lab .reflection-motion-note {
-  font-size: 16px;
+  font-size: var(--text-ui);
   padding: 0 22px;
 }
 .linked-equation {
@@ -281,7 +281,7 @@
   align-items: baseline;
 }
 .reflection-readings dt {
-  font-size: 16px;
+  font-size: var(--text-ui);
   line-height: 1.7;
 }
 .reflection-readings dd {
@@ -321,7 +321,7 @@
   border: 1px solid #a7bc9a;
   background: #fffefa;
   border-radius: 4px;
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 .spatial-canvas {
   height: 360px;

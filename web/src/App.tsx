@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
@@ -10,21 +10,39 @@ import {
   Library,
   Telescope,
   X,
+  Search as SearchIcon,
+  Network,
+  Archive,
 } from 'lucide-react';
 import { Mark } from './components/Mark';
 import { Loading, ErrorState } from './components/Feedback';
 import { LibraryPage } from './pages/LibraryPage';
 import { LessonPage } from './pages/LessonPage';
 import { Practice } from './pages/Practice';
+import { KnowledgeSearch } from './pages/KnowledgeSearch';
+import { Concepts } from './pages/Concepts';
+import { WorkspaceData } from './pages/WorkspaceData';
 import { request } from './lib/api';
 import { collectionOf } from './lib/catalog';
 import type { Catalog } from './lib/types';
+const DesignGallery = lazy(() =>
+  import('./pages/DesignGallery').then((module) => ({ default: module.DesignGallery })),
+);
 export default function App() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [error, setError] = useState('');
   const [focus, setFocus] = useState(false);
   const [help, setHelp] = useState(false);
+  const [previewError, setPreviewError] = useState('');
+  const catalogReady = useRef(false);
   const where = useLocation();
+  const pageNames: Record<string, string> = {
+    '/search': 'Search',
+    '/concepts': 'Concepts',
+    '/workspace': 'Workspace data',
+    '/design': 'Interface components',
+  };
+  const pageName = pageNames[where.pathname];
   const lessonPage = where.pathname.startsWith('/lesson/');
   const currentLesson = catalog?.lessons.find(
     (lesson) => where.pathname === `/lesson/${lesson.id}`,
@@ -32,16 +50,39 @@ export default function App() {
   useEffect(() => {
     document.title = currentLesson
       ? `${currentLesson.title} · Logos`
-      : where.pathname === '/practice'
-        ? 'Your practice · Logos'
-        : 'Logos · Make an idea yours';
-  }, [currentLesson, where.pathname]);
+      : pageName
+        ? `${pageName} · Logos`
+        : where.pathname === '/practice'
+          ? 'Your practice · Logos'
+          : 'Logos · Make an idea yours';
+  }, [currentLesson, where.pathname, pageName]);
   const dialog = useRef<HTMLDialogElement>(null);
+  const preview = new URLSearchParams(where.search).get('preview') === '1';
   useEffect(() => {
-    request<Catalog>('/api/catalog')
-      .then(setCatalog)
-      .catch((e) => setError(String(e)));
-  }, []);
+    let live = true;
+    const load = () =>
+      request<Catalog>('/api/catalog')
+        .then((next) => {
+          if (live) {
+            catalogReady.current = true;
+            setCatalog(next);
+            setError('');
+            setPreviewError('');
+          }
+        })
+        .catch((e) => {
+          if (live) {
+            if (catalogReady.current) setPreviewError(String(e));
+            else setError(String(e));
+          }
+        });
+    void load();
+    const timer = preview ? setInterval(() => void load(), 1500) : undefined;
+    return () => {
+      live = false;
+      clearInterval(timer);
+    };
+  }, [preview]);
   useEffect(() => {
     window.scrollTo(0, 0);
     if (!lessonPage) setFocus(false);
@@ -93,6 +134,18 @@ export default function App() {
             <Feather size={19} />
             Your practice
             <ChevronRight className="nav-chevron" size={14} />
+          </NavLink>
+          <NavLink to="/search">
+            <SearchIcon size={19} />
+            Search
+          </NavLink>
+          <NavLink to="/concepts">
+            <Network size={19} />
+            Concepts
+          </NavLink>
+          <NavLink to="/workspace">
+            <Archive size={19} />
+            Workspace data
           </NavLink>
         </nav>
         <div className="sidebar-bottom">
@@ -147,6 +200,11 @@ export default function App() {
           </div>
         </header>
         <main id="main" tabIndex={-1}>
+          {previewError && (
+            <p className="ui-notice ui-notice-error" role="alert">
+              Preview update failed: {previewError}. The last valid lesson is still shown.
+            </p>
+          )}
           {error ? (
             <ErrorState message={error} retry={() => location.reload()} />
           ) : !catalog ? (
@@ -162,6 +220,17 @@ export default function App() {
                 element={<LibraryPage key="research" catalog={catalog} collection="research" />}
               />
               <Route path="/practice" element={<Practice catalog={catalog} />} />
+              <Route path="/search" element={<KnowledgeSearch catalog={catalog} />} />
+              <Route path="/concepts" element={<Concepts catalog={catalog} />} />
+              <Route path="/workspace" element={<WorkspaceData />} />
+              <Route
+                path="/design"
+                element={
+                  <Suspense fallback={<Loading />}>
+                    <DesignGallery />
+                  </Suspense>
+                }
+              />
               <Route
                 path="/lesson/:id"
                 element={<LessonPage key={where.pathname} catalog={catalog} />}

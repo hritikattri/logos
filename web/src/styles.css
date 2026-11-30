@@ -120,7 +120,7 @@ h2 {
   height: 27px;
 }
 .sidebar-caption {
-  font-size: 8px;
+  font-size: var(--text-caption);
   letter-spacing: 1.6px;
   line-height: 1.8;
   color: #9fb0a2;
@@ -137,7 +137,7 @@ h2 {
   align-items: center;
   gap: 13px;
   color: #b8c6b9;
-  font-size: 13px;
+  font-size: var(--text-caption);
   padding: 14px 12px;
   border-radius: 5px;
 }
@@ -183,7 +183,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #b0bfae;
   padding: 14px 9px;
 }
@@ -194,7 +194,7 @@ h2 {
   border-top: 1px solid #426052;
   margin-top: 8px;
   padding: 20px 9px 0;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #9eb29e;
 }
 .live-dot {
@@ -219,7 +219,7 @@ h2 {
   justify-content: space-between;
   align-items: center;
   padding: 0 44px;
-  font-size: 11px;
+  font-size: var(--text-caption);
   gap: 16px;
 }
 .breadcrumbs {
@@ -243,7 +243,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #5a6452;
 }
 .mobile-brand {
@@ -266,7 +266,7 @@ main {
   padding: 52px 44px 58px;
 }
 .eyebrow {
-  font-size: 9px;
+  font-size: var(--text-caption);
   font-weight: 600;
   letter-spacing: 1.6px;
   line-height: 1.7;
@@ -299,7 +299,7 @@ main {
   color: #556947;
 }
 .intro-copy {
-  font-size: 14px;
+  font-size: var(--text-ui);
   color: #5e6559;
   line-height: 1.8;
   margin: 0;
@@ -345,11 +345,11 @@ main {
   letter-spacing: -0.4px;
 }
 .section-index {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #5c6554;
 }
 .count-badge {
-  font-size: 9px;
+  font-size: var(--text-caption);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 3px 6px;
@@ -378,7 +378,7 @@ main {
   outline: none;
   min-width: 0;
   width: 100%;
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: var(--ink);
 }
 .search-box input::placeholder {
@@ -414,7 +414,7 @@ main {
   flex-wrap: wrap;
 }
 .subject-filters button {
-  font-size: 10px;
+  font-size: var(--text-caption);
   padding: 8px 13px;
   color: #5d6458;
   border-radius: 4px;
@@ -430,7 +430,7 @@ main {
 .status-filter select {
   border: 0;
   background: transparent;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #5d6756;
   padding: 7px 5px;
   cursor: pointer;
@@ -458,7 +458,7 @@ main {
   position: absolute;
   top: 23px;
   left: 25px;
-  font-size: 8px;
+  font-size: var(--text-caption);
   letter-spacing: 1.6px;
   color: #5a6450;
   z-index: 1;
@@ -519,7 +519,7 @@ main {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #5d6453;
   margin-bottom: 19px;
 }
@@ -536,7 +536,7 @@ main {
   color: #596644;
   border-radius: 3px;
   padding: 4px 7px;
-  font-size: 8px;
+  font-size: var(--text-caption);
   white-space: nowrap;
 }
 .lesson-status.started {
@@ -556,7 +556,7 @@ main {
   text-underline-offset: 5px;
 }
 .card-description {
-  font-size: 12px;
+  font-size: var(--text-caption);
   line-height: 1.85;
   color: #5c6354;
   max-width: 430px;
@@ -567,7 +567,7 @@ main {
   gap: 22px;
   align-items: center;
   flex-wrap: wrap;
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #5c6654;
 }
 .card-details > span {
@@ -581,13 +581,13 @@ main {
   margin: 21px 0 18px;
 }
 .takeaway-label {
-  font-size: 8px;
+  font-size: var(--text-caption);
   letter-spacing: 1.3px;
   color: #5e6454;
   margin-bottom: 7px;
 }
 .takeaway {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #57684f;
   line-height: 1.8;
   margin-bottom: 22px;
@@ -602,7 +602,7 @@ main {
   border: 1px solid var(--green);
   padding: 11px 17px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: var(--text-caption);
   line-height: 1.5;
   font-weight: 500;
   transition: background 0.15s;
@@ -623,7 +623,7 @@ main {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: var(--text-caption);
   padding: 7px 0;
   color: #50684a;
 }
@@ -648,16 +648,16 @@ main {
   color: #5a664d;
 }
 .library-bottom strong {
-  font-size: 11px;
+  font-size: var(--text-caption);
   font-weight: 500;
 }
 .library-bottom p {
   margin: 5px 0 0;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #5d6355;
 }
 .library-bottom > span {
-  font-size: 8px;
+  font-size: var(--text-caption);
   letter-spacing: 1.3px;
   margin-left: auto;
   white-space: nowrap;
@@ -670,7 +670,7 @@ main {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  font-size: 8px;
+  font-size: var(--text-caption);
   color: #5d6354;
   letter-spacing: 0.3px;
 }
@@ -697,12 +697,12 @@ main {
   color: #536844;
 }
 .continue-strip .eyebrow {
-  font-size: 7px;
+  font-size: var(--text-caption);
   margin: 0 0 4px;
   letter-spacing: 1.3px;
 }
 .continue-strip strong {
-  font-size: 12px;
+  font-size: var(--text-caption);
   font-weight: 500;
 }
 .continue-action {
@@ -710,7 +710,7 @@ main {
   display: flex;
   gap: 14px;
   align-items: center;
-  font-size: 10px;
+  font-size: var(--text-caption);
 }
 .empty {
   grid-column: 1/-1;
@@ -729,7 +729,7 @@ main {
   margin: 20px 0 9px;
 }
 .empty p {
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: var(--muted);
   margin-bottom: 15px;
 }
@@ -742,7 +742,7 @@ main {
   align-items: center;
   gap: 12px;
   min-height: 300px;
-  font-size: 13px;
+  font-size: var(--text-caption);
   color: var(--muted);
 }
 .spinner {
@@ -778,14 +778,14 @@ main {
   font-size: 29px;
 }
 .error-state p {
-  font-size: 13px;
+  font-size: var(--text-caption);
   color: #705f4a;
   overflow-wrap: anywhere;
 }
 .inline-warning {
   padding: 15px;
   background: #f6ebd8;
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #7b5a39;
   border-radius: 4px;
 }
@@ -819,7 +819,7 @@ main {
   letter-spacing: -0.6px;
 }
 .practice-empty p {
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #5c6354;
   margin-bottom: 25px;
 }
@@ -841,14 +841,14 @@ main {
 }
 .practice-card-top .eyebrow {
   margin: 0;
-  font-size: 8px;
+  font-size: var(--text-caption);
 }
 .practice-card h2 {
   font-size: 29px;
   margin-bottom: 9px;
 }
 .practice-location {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #5c6354;
 }
 .practice-card blockquote {
@@ -874,7 +874,7 @@ main {
   gap: 20px;
 }
 .practice-card-footer time {
-  font-size: 9px;
+  font-size: var(--text-caption);
   color: #5d6354;
 }
 .skip-link {
@@ -923,7 +923,7 @@ dialog h2 {
   letter-spacing: -1px;
 }
 dialog p:not(.eyebrow) {
-  font-size: 13px;
+  font-size: var(--text-caption);
   color: #5d6652;
   line-height: 1.9;
 }
@@ -975,11 +975,11 @@ dialog .button {
     font-size: 36px;
   }
   .card-description {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
   .card-details,
   .takeaway {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
 }
 @media (max-width: 1180px) {
@@ -993,14 +993,14 @@ dialog .button {
     width: calc(100% - 188px);
   }
   .sidebar-caption {
-    font-size: 7px;
+    font-size: var(--text-caption);
     letter-spacing: 1.3px;
   }
   .sidebar-quote {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
   .sidebar nav a {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .topbar {
     padding: 0 30px;
@@ -1017,7 +1017,7 @@ dialog .button {
     width: 155px;
   }
   .intro-sketch > span {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .intro-sketch svg {
     width: 125px;
@@ -1029,18 +1029,18 @@ dialog .button {
     font-size: 26px;
   }
   .card-meta {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .card-details {
     gap: 12px;
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .art-label {
-    font-size: 7px;
+    font-size: var(--text-caption);
     left: 18px;
   }
   .art-caption {
-    font-size: 10px;
+    font-size: var(--text-caption);
     left: 18px;
   }
   .library-intro {
@@ -1101,13 +1101,13 @@ dialog .button {
     grid-template-columns: 0.95fr 1.05fr;
   }
   .card-description {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .library-intro h1 {
     font-size: 48px;
   }
   .intro-copy {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .library-intro {
     gap: 10px;
@@ -1122,7 +1122,7 @@ dialog .button {
     gap: 12px;
   }
   .offline-label {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
 }
 @media (max-width: 680px) {
@@ -1158,7 +1158,7 @@ dialog .button {
   }
   .sidebar nav a {
     padding: 10px 11px;
-    font-size: 10px;
+    font-size: var(--text-caption);
     gap: 6px;
   }
   .sidebar nav a svg {
@@ -1176,10 +1176,10 @@ dialog .button {
   .topbar {
     height: 49px;
     padding: 0 21px;
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .offline-label {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .topbar-right {
     gap: 10px;
@@ -1201,14 +1201,14 @@ dialog .button {
     margin-bottom: 16px;
   }
   .eyebrow {
-    font-size: 7px;
+    font-size: var(--text-caption);
     letter-spacing: 1.25px;
   }
   .tiny-line {
     width: 14px;
   }
   .intro-copy {
-    font-size: 12px;
+    font-size: var(--text-caption);
     line-height: 1.85;
   }
   .intro-sketch {
@@ -1221,17 +1221,17 @@ dialog .button {
     gap: 8px;
   }
   .section-title h2 {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
   .section-index {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .search-box {
     width: 160px;
     padding: 8px;
   }
   .search-box input {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .search-box kbd {
     display: none;
@@ -1244,10 +1244,10 @@ dialog .button {
   }
   .subject-filters button {
     padding: 7px 9px;
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .status-filter select {
-    font-size: 9px;
+    font-size: var(--text-caption);
     max-width: 110px;
   }
   .lesson-card {
@@ -1262,13 +1262,13 @@ dialog .button {
     max-height: 265px;
   }
   .art-label {
-    font-size: 7px;
+    font-size: var(--text-caption);
     top: 17px;
     left: 19px;
   }
   .art-caption {
     bottom: 17px;
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .art-arrow {
     width: 30px;
@@ -1287,21 +1287,21 @@ dialog .button {
     letter-spacing: -0.9px;
   }
   .card-meta {
-    font-size: 9px;
+    font-size: var(--text-caption);
     margin-bottom: 16px;
   }
   .card-meta .lesson-status {
     margin-left: auto;
   }
   .card-description {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .card-details {
-    font-size: 9px;
+    font-size: var(--text-caption);
     gap: 20px;
   }
   .takeaway {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .card-copy .button {
     width: 100%;
@@ -1318,7 +1318,7 @@ dialog .button {
   }
   .library-bottom strong,
   .library-bottom p {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .library-bottom p {
     line-height: 1.8;
@@ -1326,7 +1326,7 @@ dialog .button {
   .app-footer {
     margin: 0 21px;
     padding: 19px 0;
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .app-footer > span:last-child {
     display: none;
@@ -1337,7 +1337,7 @@ dialog .button {
     gap: 10px;
   }
   .continue-strip strong {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .continue-action {
     font-size: 0;
@@ -1348,11 +1348,11 @@ dialog .button {
     height: 29px;
   }
   .continue-strip .eyebrow {
-    font-size: 6px;
+    font-size: var(--text-caption);
   }
   .focus-button {
     padding-left: 10px !important;
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .practice-page > h1 {
     font-size: 43px;
@@ -1402,18 +1402,18 @@ dialog .button {
 /* Reading text stays comfortably distinct from secondary navigation. */
 .card-description {
   color: #586550;
-  font-size: 13px;
+  font-size: var(--text-caption);
 }
 .takeaway {
-  font-size: 12px;
+  font-size: var(--text-caption);
   color: #52674a;
 }
 .card-details {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #596850;
 }
 .card-meta {
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #5a6850;
 }
 .library-bottom p {
@@ -1427,39 +1427,39 @@ dialog .button {
   color: #55674a;
 }
 .card-meta .lesson-status {
-  font-size: 9px;
+  font-size: var(--text-caption);
 }
 .subject-filters button {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: #596850;
 }
 .status-filter select {
   color: #576950;
-  font-size: 11px;
+  font-size: var(--text-caption);
 }
 .app-footer {
   color: #59684e;
 }
 .search-box input {
-  font-size: 12px;
+  font-size: var(--text-caption);
 }
 @media (max-width: 680px) {
   .card-description {
-    font-size: 13px;
+    font-size: var(--text-caption);
   }
   .card-details,
   .card-meta {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .subject-filters button,
   .status-filter select {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .search-box input {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .app-footer {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
 }
 .generic-preview {
@@ -1469,10 +1469,10 @@ dialog .button {
   justify-content: center;
   align-items: center;
   gap: 15px;
-  color: #557447;
+  color: #506e43;
 }
 .generic-preview > span {
-  font-size: 10px;
+  font-size: var(--text-caption);
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -1506,13 +1506,13 @@ dialog .button {
   max-height: 160px;
 }
 .library-catalogue .art-label {
-  font-size: 6px;
+  font-size: var(--text-caption);
   letter-spacing: 1px;
   left: 16px;
   top: 14px;
 }
 .library-catalogue .art-caption {
-  font-size: 9px;
+  font-size: var(--text-caption);
   left: 16px;
   bottom: 13px;
   max-width: 80%;
@@ -1534,13 +1534,13 @@ dialog .button {
   flex: 1;
 }
 .library-catalogue .card-meta {
-  font-size: 8px;
+  font-size: var(--text-caption);
   gap: 5px;
   margin-bottom: 15px;
   flex-wrap: wrap;
 }
 .library-catalogue .card-meta .lesson-status {
-  font-size: 7px;
+  font-size: var(--text-caption);
   margin-left: auto;
 }
 .library-catalogue .card-copy h2 {
@@ -1549,12 +1549,12 @@ dialog .button {
   margin-bottom: 13px;
 }
 .library-catalogue .card-description {
-  font-size: 11px;
+  font-size: var(--text-caption);
   line-height: 1.9;
   margin-bottom: 17px;
 }
 .library-catalogue .card-details {
-  font-size: 8px;
+  font-size: var(--text-caption);
   gap: 10px;
   margin-top: auto;
   padding-bottom: 20px;
@@ -1565,7 +1565,7 @@ dialog .button {
   display: none;
 }
 .library-catalogue .card-copy > .button {
-  font-size: 10px;
+  font-size: var(--text-caption);
   width: 100%;
   gap: 10px;
 }
@@ -1574,7 +1574,7 @@ dialog .button {
   flex-wrap: wrap;
   align-items: center;
   gap: 9px 14px;
-  font-size: 11px;
+  font-size: var(--text-caption);
   margin: 12px 0 15px;
 }
 .prerequisite-links > a {
@@ -1605,10 +1605,10 @@ dialog .button {
     max-height: 196px;
   }
   .library-catalogue .art-label {
-    font-size: 7px;
+    font-size: var(--text-caption);
   }
   .library-catalogue .art-caption {
-    font-size: 10px;
+    font-size: var(--text-caption);
   }
   .library-catalogue .card-copy {
     padding: 24px;
@@ -1617,22 +1617,22 @@ dialog .button {
     font-size: 29px;
   }
   .library-catalogue .card-meta {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .library-catalogue .card-meta .lesson-status {
-    font-size: 8px;
+    font-size: var(--text-caption);
   }
   .library-catalogue .card-description {
-    font-size: 12px;
+    font-size: var(--text-caption);
   }
   .library-catalogue .card-details {
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .library-catalogue .card-copy > .button {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
   .prerequisite-links {
-    font-size: 11px;
+    font-size: var(--text-caption);
   }
 }
 
@@ -1675,7 +1675,7 @@ dialog .button {
 }
 .collection-switch small {
   grid-column: 2;
-  font-size: 10px;
+  font-size: var(--text-caption);
   line-height: 1.8;
   color: #536b46;
 }
@@ -1688,7 +1688,7 @@ dialog .button {
   color: #526840;
 }
 .collection-note {
-  font-size: 12px;
+  font-size: var(--text-caption);
   line-height: 1.9;
   max-width: 730px;
   color: #55694b;
@@ -1699,7 +1699,7 @@ dialog .button {
   flex-wrap: wrap;
   align-items: center;
   gap: 11px;
-  font-size: 10px;
+  font-size: var(--text-caption);
   color: #56684b;
   border-top: 1px solid #dce4d4;
   padding: 17px 0 23px;
@@ -1710,7 +1710,7 @@ dialog .button {
 }
 .catalogue-path small {
   margin-left: auto;
-  font-size: 9px;
+  font-size: var(--text-caption);
 }
 .filter-row {
   flex-wrap: wrap;
@@ -1724,7 +1724,7 @@ dialog .button {
   border-radius: 3px;
   padding: 6px 9px;
   color: #516840;
-  font-size: 8px;
+  font-size: var(--text-caption);
   letter-spacing: 0.9px;
   margin: 0 0 20px;
   background: #f0f5e6;
@@ -1765,13 +1765,13 @@ dialog .button {
   }
   .collection-switch small {
     grid-column: 1;
-    font-size: 9px;
+    font-size: var(--text-caption);
   }
   .collection-switch b {
     grid-column: 2;
   }
   .catalogue-path {
-    font-size: 9px;
+    font-size: var(--text-caption);
     gap: 9px;
   }
   .catalogue-path small {
@@ -1792,7 +1792,7 @@ dialog .button {
     padding: 23px;
   }
   .sidebar nav a {
-    font-size: 9px;
+    font-size: var(--text-caption);
     gap: 5px;
   }
   .sidebar nav a svg {
@@ -1808,7 +1808,7 @@ dialog .button {
     gap: 2px;
   }
   .sidebar nav a {
-    font-size: 10px;
+    font-size: var(--text-caption);
     padding: 9px 7px;
   }
   .sidebar nav a svg {
@@ -1825,23 +1825,23 @@ dialog .button {
 
 /* Legible application chrome and library; do not shrink text to fit more cards. */
 .sidebar nav a {
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 .sidebar-caption,
 .sidebar-help,
 .local-label {
-  font-size: 14px;
+  font-size: var(--text-ui);
   letter-spacing: 0;
   line-height: 1.6;
 }
 .sidebar-quote small {
-  font-size: 13px;
+  font-size: var(--text-caption);
   letter-spacing: 0.5px;
 }
 .topbar,
 .breadcrumbs,
 .offline-label {
-  font-size: 14px;
+  font-size: var(--text-ui);
 }
 .library-intro {
   margin-bottom: 28px;
@@ -1861,7 +1861,7 @@ dialog .button {
 }
 .collection-switch small,
 .collection-switch > a > span {
-  font-size: 15px;
+  font-size: var(--text-ui);
 }
 .collection-note {
   font-size: 17px;
@@ -1873,7 +1873,7 @@ dialog .button {
 .search-box input,
 .status-filter select,
 .subject-filters button {
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 .subject-filters {
   flex-wrap: wrap;
@@ -1881,14 +1881,14 @@ dialog .button {
 .catalogue-path,
 .catalogue-path small,
 .count-badge {
-  font-size: 15px;
+  font-size: var(--text-ui);
 }
 .card-meta,
 .lesson-status,
 .art-label,
 .card-details,
 .takeaway-label {
-  font-size: 14px;
+  font-size: var(--text-ui);
   letter-spacing: 0;
   line-height: 1.7;
 }
@@ -1902,7 +1902,7 @@ dialog .button {
   line-height: 1.8;
 }
 .card-copy .button {
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 .library-catalogue .card-copy h2 {
   font-size: 26px;
@@ -1916,16 +1916,16 @@ dialog .button {
 .library-catalogue .card-details,
 .library-catalogue .lesson-status,
 .library-catalogue .art-label {
-  font-size: 14px;
+  font-size: var(--text-ui);
 }
 .library-catalogue .card-copy .button {
-  font-size: 16px;
+  font-size: var(--text-ui);
 }
 .research-shelf .card-copy .card-description {
   font-size: 18px;
 }
 .app-footer {
-  font-size: 14px;
+  font-size: var(--text-ui);
 }
 @media (max-width: 1250px) {
   .library-catalogue {
@@ -1934,11 +1934,11 @@ dialog .button {
 }
 @media (max-width: 900px) {
   .sidebar nav a {
-    font-size: 15px;
+    font-size: var(--text-ui);
   }
   .topbar,
   .breadcrumbs {
-    font-size: 14px;
+    font-size: var(--text-ui);
   }
 }
 @media (max-width: 680px) {
@@ -1956,7 +1956,7 @@ dialog .button {
     gap: 8px;
   }
   .sidebar nav a {
-    font-size: 16px;
+    font-size: var(--text-ui);
     padding: 9px 6px;
     gap: 7px;
   }
@@ -1980,14 +1980,14 @@ dialog .button {
   }
   .breadcrumbs {
     flex-wrap: wrap;
-    font-size: 14px;
+    font-size: var(--text-ui);
     gap: 7px;
   }
   .offline-label {
     display: none;
   }
   .topbar-right {
-    font-size: 15px;
+    font-size: var(--text-ui);
   }
   .library-intro h1 {
     font-size: 36px;
@@ -2003,7 +2003,7 @@ dialog .button {
     gap: 8px;
   }
   .collection-switch small {
-    font-size: 16px;
+    font-size: var(--text-ui);
   }
   .collection-switch b {
     font-size: 17px;
@@ -2013,7 +2013,7 @@ dialog .button {
   }
   .catalogue-path,
   .catalogue-path small {
-    font-size: 15px;
+    font-size: var(--text-ui);
   }
   .filter-row {
     align-items: stretch;
@@ -2027,7 +2027,7 @@ dialog .button {
   }
   .subject-filters button,
   .status-filter select {
-    font-size: 16px;
+    font-size: var(--text-ui);
   }
   .library-catalogue {
     grid-template-columns: minmax(0, 1fr);
@@ -2035,11 +2035,11 @@ dialog .button {
   .card-meta,
   .card-details,
   .lesson-status {
-    font-size: 14px;
+    font-size: var(--text-ui);
     flex-wrap: wrap;
   }
   .app-footer {
-    font-size: 14px;
+    font-size: var(--text-ui);
     line-height: 1.7;
     gap: 15px;
   }

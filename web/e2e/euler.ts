@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { accessibilityReport } from './accessibility';
 
 export async function checkEulerLesson(page: Page) {
   await page.setViewportSize({ width: 1440, height: 1080 });
@@ -9,7 +9,7 @@ export async function checkEulerLesson(page: Page) {
     external: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('request', (request) => {
-    if (!request.url().startsWith('http://127.0.0.1:43122/')) external.push(request.url());
+    if (new URL(request.url()).hostname !== '127.0.0.1') external.push(request.url());
   });
   await page.goto('/');
   await page.getByRole('link', { name: 'Find the natural growth clock', exact: true }).click();
@@ -41,9 +41,7 @@ export async function checkEulerLesson(page: Page) {
     });
   };
   const accessible = async () => {
-    const result = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-      .analyze();
+    const result = await accessibilityReport(page);
     expect(
       result.violations.map((v) => ({
         id: v.id,

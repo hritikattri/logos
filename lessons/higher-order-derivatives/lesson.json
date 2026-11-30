@@ -43,5 +43,8 @@
       "url": "https://www.3blue1brown.com/lessons/higher-order-derivatives/",
       "note": "Conceptual reference by Grant Sanderson. The models, diagrams, examples, explanations, and exercises here are original implementations for Logos."
     }
+  ],
+  "concepts": [
+    "derivatives"
   ]
 }

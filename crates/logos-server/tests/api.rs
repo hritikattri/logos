@@ -17,9 +17,12 @@ fn application() -> axum::Router {
     app(AppState {
         catalog: Arc::new(Catalog {
             lessons: vec![lesson],
+            ..Default::default()
         }),
         progress: ProgressStore::memory().unwrap(),
         authority: "127.0.0.1:43121".into(),
+        workspace: None,
+        preview: false,
     })
 }
 fn req(method: &str, path: &str, value: Value) -> Request<Body> {

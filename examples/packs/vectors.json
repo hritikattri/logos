@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "content_api": 1,
+  "id": "vector-foundations",
+  "version": 1,
+  "title": "Vectors: an installable example",
+  "concepts": [
+    {
+      "id": "vectors",
+      "title": "Vectors",
+      "description": "A vector has components that can represent a displacement, velocity, or another quantity in a chosen coordinate system.",
+      "aliases": [
+        "coordinates",
+        "linear algebra"
+      ],
+      "prerequisites": [],
+      "related": [
+        "matrices"
+      ]
+    },
+    {
+      "id": "matrices",
+      "title": "Matrices and transformations",
+      "description": "A matrix can represent a linear transformation. Composing transformations corresponds to multiplying their matrices.",
+      "aliases": [
+        "linear maps",
+        "anticommutation"
+      ],
+      "prerequisites": [
+        "vectors"
+      ],
+      "related": []
+    }
+  ],
+  "lessons": [
+    {
+      "manifest": {
+        "schema_version": 1,
+        "id": "forces-as-vectors",
+        "version": 1,
+        "checkpoint_version": 1,
+        "renderer": "document",
+        "collection": "learn",
+        "format": "lesson",
+        "title": "Add forces as arrows",
+        "subtitle": "Combine components and follow their head-to-tail geometry.",
+        "description": "A small interactive collection demonstrating data lessons that install without rebuilding Logos.",
+        "subject": "Physics",
+        "topic": "Mechanics",
+        "tags": [
+          "vectors",
+          "forces"
+        ],
+        "objectives": [
+          "Add two force vectors by components and by head-to-tail construction"
+        ],
+        "prerequisites": [],
+        "concepts": [
+          "vectors"
+        ],
+        "preparation": [
+          "A pair of coordinates describes each arrow.",
+          "Treat both forces as acting at the same point; this model does not describe torques."
+        ],
+        "outline": [
+          {
+            "id": "combine",
+            "title": "Two forces, one resultant"
+          }
+        ],
+        "suggested_minutes": 15,
+        "sources": []
+      },
+      "document": {
+        "schema_version": 1,
+        "sections": [
+          {
+            "id": "combine",
+            "title": "Two forces, one resultant",
+            "paragraphs": [
+              "An arrow gives both the magnitude and direction of a force. Its x and y components describe how much it acts along each coordinate axis.",
+              "Drag the first force or the endpoint of the second. To combine the forces, add their x components and add their y components. Geometrically, place the second arrow’s tail at the first arrow’s tip.",
+              "The grey arrow shows the resultant. The equation below describes the starting values; the live readout follows your changes."
+            ],
+            "equations": [
+              "\\binom{1}{0}+\\binom{0}{1}=\\binom{1}{1}"
+            ],
+            "experiment": {
+              "kind": "vector-addition",
+              "a": [
+                1,
+                0
+              ],
+              "b": [
+                0,
+                1
+              ],
+              "first_label": "First force",
+              "second_label": "Second force",
+              "unit": "N"
+            },
+            "question": {
+              "prompt": "For the starting forces (1, 0) N and (0, 1) N, what are the combined components?",
+              "choices": [
+                "(1, 1) N",
+                "(1, 0) N",
+                "(0, 0) N"
+              ],
+              "correct": 0,
+              "explanation": "The corresponding components add: (1 + 0, 0 + 1) = (1, 1) N."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
