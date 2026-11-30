@@ -2,6 +2,8 @@
 
 Keep one main resource per active subject. Add another when it addresses a specific gap. Record section or exercise references in your own notes.
 
+**Current priority: interactive learning.** Start with the [interactive learning shortlist](interactive-learning-shortlist.md): guided tasks, manipulable models, constructive puzzles, and feedback. The earlier surveys are reference material; conventional books alone are not the preferred learning experience.
+
 For the preference for surprising explanations combined with progressive subject depth, start with the newer [creative teaching shortlist](creative-teaching-shortlist.md). It identifies individual authors and structured interactive texts, with specific sample lessons and limits of each recommendation.
 
 The follow-up [physics and scientific thinking shortlist](physics-and-scientific-thinking.md) adds Mahajan's approximation methods, Morin's mechanics problems, Taylor and Wheeler's relativity books, and concrete investigations of entropy and emergence.

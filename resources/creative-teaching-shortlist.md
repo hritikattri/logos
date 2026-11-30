@@ -2,6 +2,8 @@
 
 Reviewed 2026-11-30. This shortlist refines the earlier Internet survey around a clearer preference: explanations that reveal an unfamiliar way of thinking, combined with navigable, progressive study and substantial exercises.
 
+For the clarified emphasis on learning through interaction, use the [interactive learning shortlist](interactive-learning-shortlist.md) first. Conventional books in this document are supporting references, not the main selection priority.
+
 Continue with the [physics and scientific thinking shortlist](physics-and-scientific-thinking.md) for the next research pass, including approximation, mechanics problem solving, relativity, and thermal physics.
 
 ## What changed in the recommendation

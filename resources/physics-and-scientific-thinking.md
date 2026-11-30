@@ -2,6 +2,8 @@
 
 Reviewed 2026-11-30. This continues the [creative teaching shortlist](creative-teaching-shortlist.md), with particular attention to physics, problem-solving judgment, and routes toward relativity and statistical mechanics.
 
+Selection update: this pass overemphasized conventional books relative to the preference for interactive learning. Use the newer [interactive learning shortlist](interactive-learning-shortlist.md) for current priorities. The book recommendations below remain optional supporting references.
+
 The selection favors a clear explanatory idea, a navigable progression, and work the learner can attempt. Descriptions are based on public author pages, sample chapters, course materials, and exercise documentation. Learning outcomes and paid platforms have not been independently tested.
 
 ## Strongest immediate addition: Sanjoy Mahajan
