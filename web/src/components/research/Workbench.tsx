@@ -1,11 +1,73 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, BookOpen, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, ChevronDown } from 'lucide-react';
 import { MathText as M } from '../Math';
 import type { LessonProps } from '../../lessons/registry';
-import type { StudyDefinition, Values } from './types';
+import type { StudyDefinition, StudyStep, Values } from './types';
 import { initialStudy, restoreStudy, studyComplete } from './state';
 import type { StudyState } from './state';
 import './styles.css';
+function Equation({ tex }: { tex: string }) {
+  const ref = useRef<HTMLDivElement>(null),
+    [wide, setWide] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    let active = true;
+    const measure = () => {
+      if (active) setWide(node.scrollWidth > node.clientWidth + 2);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    measure();
+    void document.fonts.ready.then(measure);
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+  }, [tex]);
+  return (
+    <>
+      <div ref={ref} className="research-equation" tabIndex={0} role="region" aria-label="Equation">
+        <M tex={tex} display />
+      </div>
+      {wide && (
+        <p className="research-scroll-hint">Scroll sideways to see the rest of this equation.</p>
+      )}
+    </>
+  );
+}
+function Explanation({ step }: { step: StudyStep }) {
+  return (
+    <section className="research-explanation">
+      <h3>{step.title}</h3>
+      {step.body.map((p) => (
+        <p key={p}>{p}</p>
+      ))}
+      {step.tex && <Equation tex={step.tex} />}
+      {!!step.symbols?.length && (
+        <dl className="research-symbols">
+          {step.symbols.map((s) => (
+            <div key={s.symbol}>
+              <dt>
+                <M tex={s.symbol} />
+              </dt>
+              <dd>{s.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {step.detail && (
+        <details className="research-math-detail">
+          <summary>
+            More mathematical detail <ChevronDown size={18} />
+          </summary>
+          <p>{step.detail.body}</p>
+          <Equation tex={step.detail.tex} />
+        </details>
+      )}
+    </section>
+  );
+}
 export function ResearchWorkbench({
   definition: def,
   session,
@@ -21,25 +83,22 @@ export function ResearchWorkbench({
     latest = useRef(state);
   const index = def.chapters.findIndex((c) => c.id === state.active),
     chapter = def.chapters[index],
-    current = state.chapters[chapter.id],
-    explanation = chapter.steps[current.step];
+    current = state.chapters[chapter.id];
   const completed = def.chapters.filter(
-    (c) => state.chapters[c.id].visited && state.chapters[c.id].answer === c.challenge.correct,
-  ).length;
-  const heading = useRef<HTMLHeadingElement>(null);
+      (c) => state.chapters[c.id].visited && state.chapters[c.id].answer === c.challenge.correct,
+    ).length,
+    heading = useRef<HTMLHeadingElement>(null);
   function commit(next: StudyState) {
     latest.current = next;
     setState(next);
+    const i = def.chapters.findIndex((c) => c.id === next.active);
     session.update({
       state: next as unknown as Record<string, unknown>,
       lesson_version: session.lesson.version,
       checkpoint_version: session.lesson.checkpoint_version,
       status: studyComplete(def, next) ? 'explored' : 'in_progress',
-      location: `${indexOf(next.active) + 1}. ${def.chapters[indexOf(next.active)].title}`,
+      location: `${i + 1}. ${def.chapters[i].title}`,
     });
-  }
-  function indexOf(id: string) {
-    return def.chapters.findIndex((c) => c.id === id);
   }
   function change(patch: Partial<StudyState['chapters'][string]>) {
     const before = latest.current;
@@ -71,329 +130,238 @@ export function ResearchWorkbench({
   return (
     <div className="research-workbench">
       <section className="research-source-card" aria-label="Primary source">
-        <div className="research-source-icon">
-          <Play size={21} />
-        </div>
-        <div>
-          <span className="eyebrow">VIDEO-LED EXPLORATION · {def.sourceCreator.toUpperCase()}</span>
-          <strong>{def.sourceTitle}</strong>
-          <p>
-            Your guide is the video. These original models help you rebuild its central scientific
-            ideas, one question at a time.
-          </p>
-        </div>
-        <a className="text-button" href={def.video} target="_blank" rel="noreferrer">
-          Open the video <ArrowRight size={15} />
-        </a>
+        <p>
+          Based on {def.sourceCreator}’s{' '}
+          <a href={def.video} target="_blank" rel="noreferrer">
+            {def.sourceTitle} <Play size={16} />
+          </a>
+        </p>
       </section>
-      {def.milestones && (
-        <details className="research-timeline">
-          <summary>
-            A little historical orientation <ChevronDown size={14} />
-          </summary>
-          <ol>
-            {def.milestones.map((m) => (
-              <li key={m.year}>
-                <strong>{m.year}</strong>
-                <span>{m.label}</span>
-              </li>
-            ))}
-          </ol>
-          <p>
-            The scientific route below follows the video’s questions. These dates keep the equation,
-            the later interpretation, and the experimental discovery distinct.
-          </p>
-        </details>
-      )}
-      <div className="research-orientation">
-        <span>
-          <BookOpen size={15} /> {def.chapters.length} chapters · take them over several sittings
-        </span>
-        <span>
-          {completed} of {def.chapters.length} checked
-        </span>
-      </div>
-      <div className="research-layout">
-        <aside className={`research-route ${routeOpen ? 'route-open' : 'route-closed'}`}>
-          <button
-            className="research-route-toggle"
-            aria-expanded={routeOpen}
-            aria-controls="research-chapter-list"
-            onClick={() => setRouteOpen(!routeOpen)}
-          >
-            Your route · Chapter {index + 1} of {def.chapters.length}
-            <ChevronDown size={15} />
-          </button>
-          <nav id="research-chapter-list" aria-label="Exploration chapters">
-            {def.chapters.map((c, i) => (
-              <div key={c.id}>
-                {(i === 0 || c.act !== def.chapters[i - 1].act) && <p>{c.act}</p>}
-                <button
-                  aria-current={state.active === c.id ? 'step' : undefined}
-                  onClick={() => navigate(c.id)}
-                >
-                  <span>
-                    {state.chapters[c.id].visited &&
-                    state.chapters[c.id].answer === c.challenge.correct ? (
-                      <Check size={13} />
-                    ) : (
-                      String(i + 1).padStart(2, '0')
-                    )}
-                  </span>
-                  <strong>{c.title}</strong>
-                </button>
-              </div>
-            ))}
-          </nav>
-          <details className="research-glossary">
-            <summary>
-              Keep the language close <ChevronDown size={14} />
-            </summary>
-            <dl>
-              {def.glossary.map((item) => (
-                <div key={item.term}>
-                  <dt>{item.term}</dt>
-                  <dd>{item.meaning}</dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        </aside>
-        <div className="research-chapter" data-chapter={chapter.id}>
-          <header className="research-chapter-intro">
-            <p className="eyebrow">
-              CHAPTER {String(index + 1).padStart(2, '0')} /{' '}
-              {String(def.chapters.length).padStart(2, '0')}{' '}
-              <span>{chapter.act.split(' · ')[1]}</span>
-            </p>
-            <h2 ref={heading} tabIndex={-1}>
-              {chapter.title}
-            </h2>
-            <p className="research-question">{chapter.question}</p>
-            <p>{chapter.introduction}</p>
-            <a
-              href={`${def.video}&t=${chapter.seconds}s`}
-              target="_blank"
-              rel="noreferrer"
-              className="research-timestamp"
+      <div className="research-route">
+        <button
+          className="research-route-toggle"
+          aria-expanded={routeOpen}
+          aria-controls="research-chapter-list"
+          onClick={() => setRouteOpen(!routeOpen)}
+        >
+          Chapters · {index + 1} of {def.chapters.length}
+          <ChevronDown size={20} />
+        </button>
+        <span className="research-progress">{completed} checked</span>
+        <nav hidden={!routeOpen} id="research-chapter-list" aria-label="Exploration chapters">
+          {def.chapters.map((c, i) => (
+            <button
+              key={c.id}
+              aria-current={state.active === c.id ? 'step' : undefined}
+              onClick={() => navigate(c.id)}
             >
-              <Play size={12} />
-              Revisit this part · {Math.floor(chapter.seconds / 60)}:
-              {String(chapter.seconds % 60).padStart(2, '0')} <span>↗</span>
-            </a>
-          </header>
-          <section className="research-experiment" aria-label="Interactive model">
-            <div className="research-experiment-top">
               <span>
-                <i /> TRY THE IDEA
-              </span>
-              <button
-                className="icon-button"
-                aria-label="Reset model controls"
-                onClick={() => values(initialStudy(def).chapters[chapter.id].values)}
-              >
-                <RotateCcw size={15} />
-              </button>
-            </div>
-            <chapter.scene values={current.values} />
-            <p className="research-legend">{chapter.legend}</p>
-            <div className="research-readings" aria-label="Model readings">
-              {chapter.measurements(current.values).map((r) => (
-                <div key={r.label}>
-                  <span>{r.label}</span>
-                  <strong>{r.value}</strong>
-                </div>
-              ))}
-            </div>
-            <div className="research-controls">
-              {chapter.controls.map((c) => (
-                <div className="research-control" key={c.key}>
-                  <label htmlFor={`research-${c.key}`}>
-                    <span>{c.label}</span>
-                    {!c.options && (
-                      <output htmlFor={`research-${c.key}`}>
-                        {Number(current.values[c.key].toFixed(3))}
-                      </output>
-                    )}
-                  </label>
-                  {c.options ? (
-                    <select
-                      id={`research-${c.key}`}
-                      value={current.values[c.key]}
-                      onChange={(e) => values({ [c.key]: Number(e.target.value) })}
-                    >
-                      {c.options.map((o) => (
-                        <option value={o.value} key={o.value}>
-                          {o.label}
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <input
-                      id={`research-${c.key}`}
-                      type="range"
-                      min={c.min}
-                      max={c.max}
-                      step={c.step ?? 'any'}
-                      value={current.values[c.key]}
-                      onChange={(e) => values({ [c.key]: Number(e.target.value) })}
-                    />
-                  )}
-                </div>
-              ))}
-              {chapter.presets && (
-                <div className="research-presets">
-                  {chapter.presets.map((p) => (
-                    <button key={p.label} onClick={() => values(p.values)}>
-                      {p.label}
-                    </button>
-                  ))}
-                </div>
-              )}
-              <span className="research-rounding">
-                Numerical readings are rounded. The diagram is a model; its assumptions are
-                explained below.
-              </span>
-            </div>
-          </section>
-          <section className="research-reasoning" aria-label="Rebuild the reasoning">
-            <div className="research-section-label">
-              <span>FOLLOW THE REASONING</span>
-              <span>
-                {current.step + 1} / {chapter.steps.length}
-              </span>
-            </div>
-            <nav aria-label="Reasoning steps">
-              {chapter.steps.map((s, i) => (
-                <button
-                  key={s.title}
-                  aria-current={current.step === i ? 'step' : undefined}
-                  onClick={() =>
-                    change({ step: i, visited: current.visited || i === chapter.steps.length - 1 })
-                  }
-                >
-                  {i + 1}
-                  <span>{s.title}</span>
-                </button>
-              ))}
-            </nav>
-            <div className="research-explanation">
-              <h3>{explanation.title}</h3>
-              <p>{explanation.body}</p>
-              <div
-                className="research-equation"
-                tabIndex={0}
-                role="region"
-                aria-label="Equation; scroll horizontally if needed"
-              >
-                <M tex={explanation.tex} display />
-              </div>
-              {explanation.note && <p className="research-note">{explanation.note}</p>}
-              <div className="research-reasoning-actions">
-                <button
-                  disabled={current.step === 0}
-                  className="text-button"
-                  onClick={() => change({ step: current.step - 1 })}
-                >
-                  <ArrowLeft size={14} />
-                  Previous step
-                </button>
-                {current.step < chapter.steps.length - 1 ? (
-                  <button
-                    className="text-button"
-                    onClick={() =>
-                      change({
-                        step: current.step + 1,
-                        visited: current.visited || current.step + 1 === chapter.steps.length - 1,
-                      })
-                    }
-                  >
-                    Next step
-                    <ArrowRight size={14} />
-                  </button>
+                {state.chapters[c.id].visited &&
+                state.chapters[c.id].answer === c.challenge.correct ? (
+                  <Check size={16} />
                 ) : (
-                  <span>
-                    <Check size={14} />
-                    The pieces connect
-                  </span>
+                  i + 1
                 )}
-              </div>
-            </div>
-          </section>
-          <p className="research-insight">
-            <span>THE IDEA TO KEEP</span>
-            {chapter.insight}
-          </p>
-          <section className="research-prediction" aria-label="Check your understanding">
-            <p className="eyebrow">PAUSE. USE THE IDEA.</p>
-            <h3>{chapter.challenge.prompt}</h3>
-            <div className="research-choices">
-              {chapter.challenge.choices.map((choice, i) => (
-                <button
-                  key={choice}
-                  aria-pressed={current.answer === i}
-                  className={
-                    current.answer === i
-                      ? i === chapter.challenge.correct
-                        ? 'correct'
-                        : 'wrong'
-                      : ''
-                  }
-                  onClick={() => change({ answer: i })}
-                >
-                  <span>{String.fromCharCode(65 + i)}</span>
-                  {choice}
-                  {current.answer === i && i === chapter.challenge.correct && <Check size={16} />}
-                </button>
-              ))}
-            </div>
-            {current.answer !== null && (
-              <p className="research-feedback" role="status">
-                {current.answer === chapter.challenge.correct
-                  ? chapter.challenge.explanation
-                  : 'Try another explanation. Revisit the model and identify which quantity or assumption changes.'}
-              </p>
-            )}
-          </section>
-          <details className="research-model-limits">
-            <summary>
-              What this model does—and leaves out <ChevronDown size={14} />
-            </summary>
-            <p>{chapter.limits}</p>
-          </details>
-          <div className="research-chapter-navigation">
+              </span>
+              {c.title}
+            </button>
+          ))}
+        </nav>
+      </div>
+      <article className="research-chapter" data-chapter={chapter.id}>
+        <header className="research-chapter-intro">
+          <p className="research-chapter-number">Chapter {index + 1}</p>
+          <h2 ref={heading} tabIndex={-1}>
+            {chapter.title}
+          </h2>
+          <p className="research-question">{chapter.question}</p>
+          {chapter.introduction.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <a
+            className="research-timestamp"
+            href={`${def.video}&t=${chapter.seconds}s`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Play size={16} />
+            Watch this part of the video · {Math.floor(chapter.seconds / 60)}:
+            {String(chapter.seconds % 60).padStart(2, '0')} ↗
+          </a>
+        </header>
+        <Explanation step={chapter.steps[0]} />
+        <section className="research-experiment" aria-label="Interactive model">
+          <header>
+            <h3>Try it</h3>
             <button
               className="text-button"
-              disabled={index === 0}
-              onClick={() => navigate(def.chapters[index - 1].id)}
+              aria-label="Reset model controls"
+              onClick={() => values(initialStudy(def).chapters[chapter.id].values)}
             >
-              <ArrowLeft size={15} />
-              Previous chapter
+              <RotateCcw size={18} />
+              Reset
             </button>
-            {index < def.chapters.length - 1 ? (
-              <button className="button" onClick={() => navigate(def.chapters[index + 1].id)}>
-                Next: {def.chapters[index + 1].title}
-                <ArrowRight size={16} />
-              </button>
-            ) : (
-              <a href="#reflection" className="button">
-                Keep your own understanding
-                <ArrowRight size={16} />
-              </a>
+          </header>
+          <div className="research-setup">
+            {chapter.setup.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <p className="research-action">
+              <strong>Do this: </strong>
+              {chapter.action}
+            </p>
+          </div>
+          <div className="research-controls">
+            {chapter.controls.map((c) => (
+              <div className="research-control" key={c.key}>
+                <label htmlFor={`research-${c.key}`}>
+                  <span>{c.label}</span>
+                  {!c.options && (
+                    <output htmlFor={`research-${c.key}`}>
+                      {Number(current.values[c.key].toFixed(3))}
+                    </output>
+                  )}
+                </label>
+                {c.options ? (
+                  <select
+                    id={`research-${c.key}`}
+                    value={current.values[c.key]}
+                    onChange={(e) => values({ [c.key]: Number(e.target.value) })}
+                  >
+                    {c.options.map((o) => (
+                      <option value={o.value} key={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id={`research-${c.key}`}
+                    type="range"
+                    min={c.min}
+                    max={c.max}
+                    step={c.step ?? 'any'}
+                    value={current.values[c.key]}
+                    onChange={(e) => values({ [c.key]: Number(e.target.value) })}
+                  />
+                )}
+              </div>
+            ))}
+            {chapter.presets && (
+              <div className="research-presets">
+                {chapter.presets.map((p) => (
+                  <button key={p.label} onClick={() => values(p.values)}>
+                    {p.label}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
+          <figure>
+            <chapter.scene values={current.values} />
+            <figcaption className="research-legend">{chapter.legend}</figcaption>
+          </figure>
+          <div className="research-readings" aria-label="Model readings">
+            {chapter.measurements(current.values).map((r) => (
+              <div key={r.label}>
+                <span>{r.label}</span>
+                <strong>{r.value}</strong>
+              </div>
+            ))}
+          </div>
+          <p className="research-observe">
+            <strong>What to notice: </strong>
+            {chapter.observe}
+          </p>
+        </section>
+        <Explanation step={chapter.steps[1]} />
+        <section className="research-worked-example">
+          <h3>{chapter.example.title}</h3>
+          {chapter.example.body.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <Equation tex={chapter.example.tex} />
+        </section>
+        <Explanation step={chapter.steps[2]} />
+        <p className="research-conclusion">{chapter.insight}</p>
+        <section className="research-prediction" aria-label="Check your understanding">
+          <h3>Check your understanding</h3>
+          <p className="research-question-text">{chapter.challenge.prompt}</p>
+          <div className="research-choices">
+            {chapter.challenge.choices.map((choice, i) => (
+              <button
+                key={choice}
+                aria-pressed={current.answer === i}
+                className={
+                  current.answer === i
+                    ? i === chapter.challenge.correct
+                      ? 'correct'
+                      : 'wrong'
+                    : ''
+                }
+                onClick={() => change({ answer: i, visited: true, step: 2 })}
+              >
+                <span>{String.fromCharCode(65 + i)}</span>
+                {choice}
+                {current.answer === i && i === chapter.challenge.correct && <Check size={20} />}
+              </button>
+            ))}
+          </div>
+          {current.answer !== null && (
+            <p className="research-feedback" role="status">
+              {current.answer === chapter.challenge.correct
+                ? chapter.challenge.explanation
+                : chapter.challenge.feedback[current.answer]}
+            </p>
+          )}
+        </section>
+        <details className="research-model-limits">
+          <summary>
+            About this model <ChevronDown size={18} />
+          </summary>
+          <p>{chapter.limits}</p>
+        </details>
+        <div className="research-chapter-navigation">
+          <button
+            className="text-button"
+            disabled={index === 0}
+            onClick={() => navigate(def.chapters[index - 1].id)}
+          >
+            <ArrowLeft size={18} />
+            Previous chapter
+          </button>
+          {index < def.chapters.length - 1 ? (
+            <button className="button" onClick={() => navigate(def.chapters[index + 1].id)}>
+              Next chapter
+              <ArrowRight size={18} />
+            </button>
+          ) : (
+            <a href="#reflection" className="button">
+              Write a reflection
+              <ArrowRight size={18} />
+            </a>
+          )}
         </div>
-      </div>
+      </article>
       {completed === def.chapters.length && (
         <div className="research-finish">
-          <Check size={23} />
-          <h2>You followed the whole thread.</h2>
-          <p>
-            You checked all {def.chapters.length} chapters. {def.completionPrompt} This records
-            exploration, not mastery.
-          </p>
+          <h2>All {def.chapters.length} chapters checked</h2>
+          <p>{def.completionPrompt}</p>
         </div>
       )}
+      <details className="research-glossary">
+        <summary>
+          Definitions used in this lesson <ChevronDown size={18} />
+        </summary>
+        <dl>
+          {def.glossary.map((item) => (
+            <div key={item.term}>
+              <dt>{item.term}</dt>
+              <dd>{item.meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
     </div>
   );
 }

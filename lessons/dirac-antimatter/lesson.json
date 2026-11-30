@@ -7,8 +7,8 @@
   "collection": "research",
   "format": "video",
   "title": "Dirac and the discovery of antimatter",
-  "subtitle": "Rebuild Veritasium’s explanation—from energy and waves to matrices, positrons, and a cosmic mystery.",
-  "description": "A video-led journey through twelve original interactive models. See why a new kind of equation required a new kind of mathematical object—and a new kind of matter.",
+  "subtitle": "Why the electron needed a new equation, how matrices helped, and how the positron was found.",
+  "description": "An explanation of the Veritasium video with definitions, worked calculations and twelve experiments. Start with energy and motion; build up to the electron equation and the positron evidence.",
   "subject": "Physics",
   "topic": "Quantum physics",
   "tags": [
@@ -23,9 +23,9 @@
     "positron"
   ],
   "objectives": [
-    "Follow the conceptual route from relativistic energy to the Dirac equation",
-    "Use transformations and explicit matrices to understand cancellation of cross terms",
-    "Connect the positron hypothesis to evidence and distinguish it from cosmic asymmetry"
+    "Why the electron equation needs matrices",
+    "How spin and antiparticle solutions enter the equation",
+    "How the cloud-chamber evidence identifies the positron"
   ],
   "prerequisites": [],
   "preparation": [
@@ -36,51 +36,51 @@
   "outline": [
     {
       "id": "energy",
-      "title": "One relation, two branches"
+      "title": "Why does the energy equation give two answers?"
     },
     {
       "id": "waves",
-      "title": "Let a wave carry the numbers"
+      "title": "How can an electron be described by a wave?"
     },
     {
       "id": "initial-data",
-      "title": "How much does “now” need to contain?"
+      "title": "Why did Dirac want only one time derivative?"
     },
     {
       "id": "linearize",
-      "title": "Ask for a square root with structure"
+      "title": "Why ordinary numbers cannot do the job"
     },
     {
       "id": "reflections",
-      "title": "Do the same two things in a different order"
+      "title": "See why multiplication order can matter"
     },
     {
       "id": "uncertainty",
-      "title": "A packet cannot be sharp in both languages"
+      "title": "Why a localized wave needs several wavelengths"
     },
     {
       "id": "matrices",
-      "title": "Make every cross term disappear"
+      "title": "Build the four coefficients Dirac needed"
     },
     {
       "id": "spin",
-      "title": "Four components, more than we asked for"
+      "title": "Why does the wave function now have four components?"
     },
     {
       "id": "sea",
-      "title": "A vacancy can behave like a particle"
+      "title": "How can a missing electron look positively charged?"
     },
     {
       "id": "tracks",
-      "title": "Let a track tell you what happened"
+      "title": "How a lead plate helped identify the positron"
     },
     {
       "id": "time",
-      "title": "Turn the arrow, keep the event"
+      "title": "What does “backwards in time” mean here?"
     },
     {
       "id": "universe",
-      "title": "The pair is explained. The excess is not."
+      "title": "Why is any matter left in the universe?"
     }
   ],
   "suggested_minutes": 120,

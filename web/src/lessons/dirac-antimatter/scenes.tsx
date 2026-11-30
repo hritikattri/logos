@@ -108,12 +108,6 @@ function Waves({ values: v }: { values: Values }) {
         <text x="38" y="58">
           A complex number as a turning arrow
         </text>
-        <text x="165" y="305">
-          The arrow turns. Its length |ψ| stays 1.
-        </text>
-        <text x="165" y="333">
-          Its squared length gives |ψ|², not its horizontal coordinate.
-        </text>
       </Frame>
       <div className="study-mini-formula">
         <M tex={String.raw`\psi(x,t)=e^{i(kx-\omega t)},\quad\omega=\frac{k^2}{2m}`} display />
@@ -357,18 +351,12 @@ function Spin({ values: v }: { values: Values }) {
       <text x="440" y="322">
         ↑ spin ↓
       </text>
-      <text x="35" y="328">
-        Weights add to one; the energy branches remain.
-      </text>
     </Frame>
   );
 }
 function Sea({ values: v }: { values: Values }) {
   return (
     <Frame title="Removing one occupied negative energy electron creates a positive charge and positive energy vacancy">
-      <text x="30" y="28">
-        HISTORICAL MODEL · CHANGES FROM A FILLED REFERENCE
-      </text>
       <line x1="70" x2="570" y1="150" y2="150" stroke={ink.muted} strokeDasharray="5 5" />
       <text x="28" y="155">
         E=0
@@ -402,13 +390,10 @@ function Sea({ values: v }: { values: Values }) {
         <>
           <path d="M343 198L343 123" stroke={ink.pink} strokeWidth="2" strokeDasharray="5 4" />
           <text x="357" y="128" fill={ink.pink}>
-            hole: ΔQ = +e, ΔE = +1
+            hole
           </text>
         </>
       )}
-      <text x="85" y="338">
-        Each dot is a distinct state; equal energies can have multiple states.
-      </text>
     </Frame>
   );
 }
@@ -455,9 +440,6 @@ function Tracks({ values: v }: { values: Values }) {
       <text x="430" y="300">
         {v.direction === 1 ? 'upward motion' : 'downward motion'}
       </text>
-      <text x="40" y="345">
-        Gold: before crossing. Teal: after crossing. Equal physical scale on both axes.
-      </text>
     </Frame>
   );
 }
@@ -479,20 +461,15 @@ function Time({ values: v }: { values: Values }) {
       <circle cx={x(v.time)} cy={y(v.time)} r="8" fill={ink.pink} />
       <path d="M303 176l-6 8l-2-10" stroke={ink.gold} strokeWidth="3" fill="none" />
       <text x="335" y="160">
-        fermion-line arrow
+        line arrow
       </text>
       <text x="335" y="184">
-        opposite to +time
+        against +time
       </text>
       <circle cx={x(-2)} cy={y(-2)} r="5" fill={ink.teal} />
       <circle cx={x(2)} cy={y(2)} r="5" fill={ink.teal} />
       <text x="160" y="35">
-        {v.reading === 0
-          ? 'Read upward: a positive-energy positron'
-          : 'Read the orientation: reversed electron line'}
-      </text>
-      <text x="170" y="347">
-        Same segment. Different reading. No signal sent to the past.
+        {v.reading === 0 ? 'Forward-time positron' : 'Reversed electron line'}
       </text>
     </Frame>
   );
@@ -531,9 +508,7 @@ function Universe({ values: v }: { values: Values }) {
           γ
         </text>
         <line x1="30" x2="570" y1="161" y2="161" stroke="#c8d9c3" />
-        <text x="30" y="190">
-          PAIR REMOVAL PRESERVES THE DIFFERENCE
-        </text>
+
         <text x="30" y="226">
           matter
         </text>
@@ -552,10 +527,7 @@ function Universe({ values: v }: { values: Values }) {
           fill={ink.pink}
         />
         <text x="145" y="316">
-          Initial imbalance: {v.excess} per 100 pairs (enlarged for visibility)
-        </text>
-        <text x="145" y="340">
-          The bars do not model the universe’s expansion or reaction rates.
+          Initial excess: {v.excess}
         </text>
       </Frame>
     </>

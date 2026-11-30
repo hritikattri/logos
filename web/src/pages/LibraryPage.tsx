@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowDownRight, ArrowRight, BookOpen, Clock3, Search, Sprout } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, BookOpen, Clock3, Search } from 'lucide-react';
 import { LessonArtwork } from '../components/LessonArtwork';
 import { useRecords } from '../lib/useRecords';
 import { orderLessons } from '../lib/orderLessons';
@@ -78,43 +78,12 @@ export function LibraryPage({ catalog, collection }: { catalog: Catalog; collect
     <div className="library-page page-enter">
       <section className="library-intro">
         <div>
-          <p className="eyebrow">
-            <span className="tiny-line" />
-            {collection === 'research'
-              ? 'FOLLOW A QUESTION. BUILD YOUR OWN UNDERSTANDING.'
-              : 'LESS CONSUMING. MORE UNDERSTANDING.'}
-          </p>
-          <h1>
-            {collection === 'research' ? (
-              <>
-                Follow an idea <em>further.</em>
-              </>
-            ) : (
-              <>
-                Make an idea <em>yours.</em>
-              </>
-            )}
-          </h1>
+          <h1>{collection === 'research' ? 'Research' : 'Learn'}</h1>
           <p className="intro-copy">
-            {collection === 'research' ? (
-              'Guided explorations of remarkable videos and papers. Rebuild the reasoning, test the evidence, and keep the open questions.'
-            ) : (
-              <>
-                A place to pull things apart, see what changes,
-                <br className="desktop-break" /> and put your understanding back together.
-              </>
-            )}
+            {collection === 'research'
+              ? 'Study a video or paper with explanations, worked examples and interactive experiments.'
+              : 'Interactive lessons, organized by subject and topic.'}
           </p>
-        </div>
-        <div className="intro-sketch" aria-hidden="true">
-          <svg viewBox="0 0 160 130">
-            <ellipse cx="80" cy="65" rx="63" ry="25" transform="rotate(-35 80 65)" />
-            <ellipse cx="80" cy="65" rx="63" ry="25" transform="rotate(35 80 65)" />
-            <circle cx="80" cy="65" r="41" />
-            <circle cx="80" cy="65" r="4" className="sketch-center" />
-            <circle cx="42" cy="90" r="5" className="sketch-point" />
-          </svg>
-          <span>A little curiosity goes a long way.</span>
         </div>
       </section>
       <nav className="collection-switch" aria-label="Library collections">
@@ -131,12 +100,6 @@ export function LibraryPage({ catalog, collection }: { catalog: Catalog; collect
           <b>{catalog.lessons.filter((l) => collectionOf(l) === 'research').length}</b>
         </Link>
       </nav>
-      {collection === 'research' && (
-        <p className="collection-note">
-          Begin with an explanation you can follow. Open the mathematics when you’re ready. Each
-          entry names its primary source.
-        </p>
-      )}
       {latest && (
         <Link className="continue-strip" to={`/lesson/${latest.lesson_id}`}>
           <span className="continue-icon">
@@ -264,17 +227,6 @@ export function LibraryPage({ catalog, collection }: { catalog: Catalog; collect
           </div>
         )}
       </div>
-      <div className="library-bottom">
-        <Sprout size={22} />
-        <div>
-          <strong>A small library, built with intention.</strong>
-          <p>
-            Each exploration starts with something you can see and change. Follow a question
-            further.
-          </p>
-        </div>
-        <span>ROOM TO GROW ↗</span>
-      </div>
     </div>
   );
 }
@@ -312,7 +264,7 @@ function LessonCard({ lesson, record }: { lesson: Lesson; record?: Progress }) {
           </span>
         </div>
         <div className="card-divider" />
-        <p className="takeaway-label">YOU’LL LEAVE WITH</p>
+        <p className="takeaway-label">Topics</p>
         <p className="takeaway">{lesson.objectives[0]}</p>
         <Link className="button" to={`/lesson/${lesson.id}`}>
           {record ? 'Continue exploring' : 'Open the exploration'}

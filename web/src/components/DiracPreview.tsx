@@ -15,9 +15,6 @@ export function DiracPreview() {
       <path d="M389 180V111" stroke="#ab864b" strokeDasharray="4 5" />
       <circle cx="389" cy="111" r="6" fill="#ab864b" />
       <circle cx="389" cy="249" r="6" stroke="#b2637d" strokeWidth="2" />
-      <text x="95" y="43" fill="#507144" fontSize="11" letterSpacing="2">
-        A NEW KIND OF POSSIBILITY
-      </text>
       <text x="410" y="83" fill="#2b7770" fontSize="16" fontFamily="Georgia,serif">
         +E
       </text>

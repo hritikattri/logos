@@ -76,7 +76,9 @@ function LessonWorkspace({ lesson, prerequisites }: { lesson: Lesson; prerequisi
     (mountRecord.checkpoint_version !== lesson.checkpoint_version ||
       mountRecord.lesson_version !== lesson.version);
   return (
-    <div className="lesson-page page-enter">
+    <div
+      className={`lesson-page page-enter ${collectionOf(lesson) === 'research' ? 'research-page' : ''}`}
+    >
       <div className="lesson-topline">
         <Link to={collectionPath(lesson)} className="back-link">
           <ArrowLeft size={15} />

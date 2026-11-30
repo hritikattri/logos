@@ -1822,3 +1822,235 @@ dialog .button {
     height: 24px;
   }
 }
+
+/* Legible application chrome and library; do not shrink text to fit more cards. */
+.sidebar nav a {
+  font-size: 16px;
+}
+.sidebar-caption,
+.sidebar-help,
+.local-label {
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+.sidebar-quote small {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+.topbar,
+.breadcrumbs,
+.offline-label {
+  font-size: 14px;
+}
+.library-intro {
+  margin-bottom: 28px;
+}
+.library-intro h1 {
+  font-size: 44px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+.library-intro .intro-copy {
+  font-size: 19px;
+  line-height: 1.7;
+}
+.collection-switch strong {
+  font-size: 25px;
+}
+.collection-switch small,
+.collection-switch > a > span {
+  font-size: 15px;
+}
+.collection-note {
+  font-size: 17px;
+  line-height: 1.75;
+}
+.section-title h2 {
+  font-size: 22px;
+}
+.search-box input,
+.status-filter select,
+.subject-filters button {
+  font-size: 16px;
+}
+.subject-filters {
+  flex-wrap: wrap;
+}
+.catalogue-path,
+.catalogue-path small,
+.count-badge {
+  font-size: 15px;
+}
+.card-meta,
+.lesson-status,
+.art-label,
+.card-details,
+.takeaway-label {
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+.card-copy h2 {
+  font-size: 27px;
+  line-height: 1.35;
+}
+.card-description,
+.takeaway {
+  font-size: 17px;
+  line-height: 1.8;
+}
+.card-copy .button {
+  font-size: 16px;
+}
+.library-catalogue .card-copy h2 {
+  font-size: 26px;
+  line-height: 1.35;
+}
+.library-catalogue .card-description {
+  font-size: 17px;
+  line-height: 1.75;
+}
+.library-catalogue .card-meta,
+.library-catalogue .card-details,
+.library-catalogue .lesson-status,
+.library-catalogue .art-label {
+  font-size: 14px;
+}
+.library-catalogue .card-copy .button {
+  font-size: 16px;
+}
+.research-shelf .card-copy .card-description {
+  font-size: 18px;
+}
+.app-footer {
+  font-size: 14px;
+}
+@media (max-width: 1250px) {
+  .library-catalogue {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .sidebar nav a {
+    font-size: 15px;
+  }
+  .topbar,
+  .breadcrumbs {
+    font-size: 14px;
+  }
+}
+@media (max-width: 680px) {
+  .sidebar {
+    height: auto;
+    min-height: 108px;
+    flex-wrap: wrap;
+    padding: 14px 20px 8px;
+    gap: 12px;
+  }
+  .sidebar nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sidebar nav a {
+    font-size: 16px;
+    padding: 9px 6px;
+    gap: 7px;
+  }
+  .sidebar nav a svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+  }
+  .sidebar .brand > span {
+    font-size: 30px;
+  }
+  .sidebar .brand .logos-mark {
+    width: 25px;
+    height: 25px;
+  }
+  .topbar {
+    min-height: 58px;
+    height: auto;
+    gap: 12px;
+    padding: 13px 20px;
+  }
+  .breadcrumbs {
+    flex-wrap: wrap;
+    font-size: 14px;
+    gap: 7px;
+  }
+  .offline-label {
+    display: none;
+  }
+  .topbar-right {
+    font-size: 15px;
+  }
+  .library-intro h1 {
+    font-size: 36px;
+  }
+  .library-intro .intro-copy {
+    font-size: 18px;
+  }
+  .collection-switch {
+    grid-template-columns: 1fr;
+  }
+  .collection-switch > a {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .collection-switch small {
+    font-size: 16px;
+  }
+  .collection-switch b {
+    font-size: 17px;
+  }
+  .collection-switch > a > span {
+    display: none;
+  }
+  .catalogue-path,
+  .catalogue-path small {
+    font-size: 15px;
+  }
+  .filter-row {
+    align-items: stretch;
+  }
+  .search-box {
+    width: 100%;
+  }
+  .library-tools {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .subject-filters button,
+  .status-filter select {
+    font-size: 16px;
+  }
+  .library-catalogue {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card-meta,
+  .card-details,
+  .lesson-status {
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .app-footer {
+    font-size: 14px;
+    line-height: 1.7;
+    gap: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .sidebar nav a svg {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+}

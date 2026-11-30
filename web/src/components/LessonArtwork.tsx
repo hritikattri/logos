@@ -7,7 +7,7 @@ import { EulerPreview } from './EulerPreview';
 import { CalculusPreview } from './CalculusPreview';
 
 const artwork: Record<string, { View: ComponentType; caption: string }> = {
-  'dirac-antimatter': { View: DiracPreview, caption: 'From an equation to a new kind of matter.' },
+  'dirac-antimatter': { View: DiracPreview, caption: 'Positive and negative energy solutions.' },
   'geometric-derivatives': { View: Preview, caption: 'What does a little change look like?' },
   'combining-functions': { View: CombiningPreview, caption: 'Follow the nudge. Find the rule.' },
   'eulers-number': { View: EulerPreview, caption: 'When the rate is the amount itself.' },

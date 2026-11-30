@@ -8,7 +8,12 @@ import { initialStudy, restoreStudy, studyComplete } from '../../components/rese
 for (const chapter of definition.chapters)
   it(`${chapter.id}: all equations render and all control extremes produce finite models`, () => {
     const initial = initialStudy(definition).chapters[chapter.id].values;
-    for (const step of chapter.steps) expect(math(step.tex, true)).toContain('katex-mathml');
+    for (const step of chapter.steps) {
+      expect(math(step.tex, true)).toContain('katex-mathml');
+      for (const term of step.symbols ?? []) expect(math(term.symbol)).toContain('katex-mathml');
+      if (step.detail) expect(math(step.detail.tex, true)).toContain('katex-mathml');
+    }
+    expect(math(chapter.example.tex, true)).toContain('katex-mathml');
     const cases = [
       initial,
       ...chapter.controls.flatMap((c) =>
@@ -65,7 +70,7 @@ it('bounds corrupted checkpoints and ignores impossible menu values and versions
   raw.chapters.energy.answer = -1;
   const result = restoreStudy(definition, raw);
   expect(result.active).toBe('energy');
-  expect(result.chapters.energy.values.p).toBe(0.6);
+  expect(result.chapters.energy.values.p).toBe(0);
   expect(result.chapters.matrices.values.dimension).toBe(2);
   expect(result.chapters.waves.step).toBe(2);
   expect(result.chapters.energy.answer).toBeNull();

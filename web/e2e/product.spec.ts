@@ -36,7 +36,7 @@ test('library → experiment → reflection → persisted resume, desktop and mo
   await test.step('Navigate Learn and Research; rebuild the Dirac explanation', () =>
     checkResearch(page));
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Make an idea yours.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
   await page.screenshot({
     path: '../outputs/product-library.png',
     fullPage: true,

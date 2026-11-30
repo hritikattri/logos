@@ -26,7 +26,7 @@ export async function checkResearch(page: Page) {
     .getByRole('navigation', { name: 'Main navigation' })
     .getByRole('link', { name: 'Research', exact: true })
     .click();
-  await expect(page.getByRole('heading', { name: 'Follow an idea further.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Research', exact: true })).toBeVisible();
   await page.reload();
   await expect(page.locator('.lesson-card')).toHaveCount(1);
   await expect(page.locator('.art-label')).toHaveText('VIDEO EXPLORATION');
@@ -36,7 +36,7 @@ export async function checkResearch(page: Page) {
     animations: 'disabled',
   });
   await page.getByRole('link', { name: 'Open the exploration', exact: true }).click();
-  await expect(page.getByRole('region', { name: 'Primary source' })).toContainText('VERITASIUM');
+  await expect(page.getByRole('region', { name: 'Primary source' })).toContainText('Veritasium');
   const reading = (name: string) =>
     page
       .locator('.research-readings>div')
@@ -48,6 +48,7 @@ export async function checkResearch(page: Page) {
   };
   for (let i = 0; i < ids.length; i++)
     await test.step(`Research: ${ids[i]}`, async () => {
+      await page.getByRole('button', { name: /Chapters ·/ }).click();
       await page
         .getByRole('navigation', { name: 'Exploration chapters' })
         .getByRole('button')
@@ -75,7 +76,7 @@ export async function checkResearch(page: Page) {
       }
       if (i === 4) {
         await page.locator('#research-order').selectOption('1');
-        await expect(reading('Final vector')).toHaveText('(-1.5, 1)');
+        await expect(reading('Final vector')).toHaveText('(-2, 1)');
       }
       if (i === 5) {
         await range('sigma', '.5');
@@ -121,20 +122,25 @@ export async function checkResearch(page: Page) {
         await range('p', '3');
         await expect(reading('Energy per outgoing photon / mc²')).toHaveText('3.1623');
       }
-      for (let j = 0; j < 3; j++) {
-        await page
-          .getByRole('navigation', { name: 'Reasoning steps' })
-          .getByRole('button')
-          .nth(j)
-          .click();
-        await expect(page.locator('.research-equation .katex-mathml')).toHaveCount(1);
-      }
+      await expect(page.locator('.research-explanation')).toHaveCount(3);
+      expect(
+        await page.locator('.research-equation:visible .katex-mathml').count(),
+      ).toBeGreaterThanOrEqual(2);
+      const prose = await page
+        .locator('.research-explanation>p')
+        .first()
+        .evaluate((el) => ({
+          size: parseFloat(getComputedStyle(el).fontSize),
+          width: el.getBoundingClientRect().width,
+        }));
+      expect(prose.size).toBeGreaterThanOrEqual(18);
+      expect(prose.width).toBeLessThanOrEqual(800);
       const choices = page
         .getByRole('region', { name: 'Check your understanding' })
         .getByRole('button');
       if (i === 0) {
         await choices.nth(0).click();
-        await expect(page.locator('.research-feedback')).toContainText('Try another');
+        await expect(page.locator('.research-feedback')).toContainText('rest energy');
       }
       await choices.nth(correct[i]).click();
       await expect(choices.nth(correct[i])).toHaveClass('correct');
@@ -167,7 +173,7 @@ export async function checkResearch(page: Page) {
       }
       await page.setViewportSize({ width: 1440, height: 1080 });
     });
-  await expect(page.getByRole('heading', { name: 'You followed the whole thread.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'All 12 chapters checked' })).toBeVisible();
   await page
     .getByRole('textbox', { name: 'Your reflection', exact: true })
     .fill(
@@ -180,7 +186,8 @@ export async function checkResearch(page: Page) {
   expect(record.state.chapters.matrices.values.dimension).toBe(4);
   await page.reload();
   await expect(page.locator('.research-chapter')).toHaveAttribute('data-chapter', 'universe');
-  await expect(page.getByRole('heading', { name: 'You followed the whole thread.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'All 12 chapters checked' })).toBeVisible();
+  await page.getByRole('button', { name: /Chapters ·/ }).click();
   await page
     .getByRole('navigation', { name: 'Exploration chapters' })
     .getByRole('button')
@@ -212,7 +219,7 @@ export async function checkResearch(page: Page) {
     true,
   );
   await page.getByRole('link', { name: 'Continue exploring', exact: true }).click();
-  const route = page.getByRole('button', { name: /Your route · Chapter/ });
+  const route = page.getByRole('button', { name: /Chapters ·/ });
   await expect(route).toHaveAttribute('aria-expanded', 'false');
   await route.click();
   await expect(route).toHaveAttribute('aria-expanded', 'true');

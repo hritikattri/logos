@@ -24,18 +24,23 @@ export function Plot({
 }) {
   const id = useId().replace(/:/g, ''),
     W = 600,
-    H = 300,
-    L = 58,
+    H = 360,
+    L = 105,
     R = 24,
-    T = 26,
-    B = 45;
+    T = 48,
+    B = 75;
   const x = (v: number) => L + ((v - xlim[0]) / (xlim[1] - xlim[0])) * (W - L - R),
     y = (v: number) => H - B - ((v - ylim[0]) / (ylim[1] - ylim[0])) * (H - T - B);
   const ticks = (lim: [number, number]) =>
-    Array.from({ length: 5 }, (_, i) => lim[0] + ((lim[1] - lim[0]) * i) / 4);
+    Array.from({ length: 3 }, (_, i) => lim[0] + ((lim[1] - lim[0]) * i) / 2);
   const label = (v: number) => (Math.abs(v) < 1e-10 ? '0' : Number(v.toFixed(2)).toString());
   return (
-    <svg className="study-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}title`}>
+    <svg
+      className="study-svg study-plot"
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-labelledby={`${id}title`}
+    >
       <title id={`${id}title`}>{title}</title>
       <defs>
         <clipPath id={id}>
@@ -53,7 +58,7 @@ export function Plot({
       {ticks(xlim).map((v) => (
         <g key={v}>
           <line x1={x(v)} x2={x(v)} y1={T} y2={H - B} className="study-grid" />
-          <text x={x(v)} y={H - B + 23} textAnchor="middle">
+          <text x={x(v)} y={H - B + 36} textAnchor="middle">
             {label(v)}
           </text>
         </g>
@@ -67,7 +72,7 @@ export function Plot({
       <text x={W - R} y={H - 5} textAnchor="end">
         {xLabel}
       </text>
-      <text x={L} y={16}>
+      <text x={L} y={32}>
         {yLabel}
       </text>
       <g clipPath={`url(#${id})`}>
