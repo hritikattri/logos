@@ -2,6 +2,8 @@
 
 Reviewed 2026-11-30. This shortlist refines the earlier Internet survey around a clearer preference: explanations that reveal an unfamiliar way of thinking, combined with navigable, progressive study and substantial exercises.
 
+Continue with the [physics and scientific thinking shortlist](physics-and-scientific-thinking.md) for the next research pass, including approximation, mechanics problem solving, relativity, and thermal physics.
+
 ## What changed in the recommendation
 
 Math Academy remains a plausible tool for restoring fluency and managing review. It should not set the standard for how illuminating the teaching can be. For the next stage of selection, give particular attention to Active Calculus, Bartosz Ciechanowski, and Allen Downey. Each addresses a different part of the desired experience.

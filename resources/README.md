@@ -4,6 +4,8 @@ Keep one main resource per active subject. Add another when it addresses a speci
 
 For the preference for surprising explanations combined with progressive subject depth, start with the newer [creative teaching shortlist](creative-teaching-shortlist.md). It identifies individual authors and structured interactive texts, with specific sample lessons and limits of each recommendation.
 
+The follow-up [physics and scientific thinking shortlist](physics-and-scientific-thinking.md) adds Mahajan's approximation methods, Morin's mechanics problems, Taylor and Wheeler's relativity books, and concrete investigations of entropy and emergence.
+
 Read the [Internet learning landscape](internet-learning-landscape-2026-11.md) for the researched comparison of courses, visual explanations, labs, astronomy projects, philosophy resources, and paid options. It explains which resources serve which purpose and how to judge their value for your time. The wider survey is a reference; the short table below remains our proposed starting set.
 
 | Resource | Intended use | Status |
