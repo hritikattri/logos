@@ -1,0 +1,119 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+An electron is a small particle with negative electric charge. Electrons are part of every ordinary atom. In 1928, Paul Dirac was looking for an equation that could describe how an electron behaves, including when it moves very fast.
+
+Two theories had to agree. Quantum mechanics describes particles such as electrons. Special relativity describes how space, time, energy and motion fit together, especially at speeds approaching the speed of light. We will begin with an energy equation from relativity.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### What the letters mean
+
+Mass measures how hard it is to change a particle’s motion. Momentum describes its motion: at everyday speeds, momentum is mass × velocity. A heavy trolley and a light trolley moving at the same speed have different momenta. For motion near the speed of light, the momentum formula needs a relativistic correction.
+
+Total energy includes the energy the particle has at rest and the additional energy of motion, called kinetic energy. The equation below connects a free particle’s momentum with that total energy. “Free” means that we are leaving out interactions with other objects. You do not need to derive this relation here; it is our starting point from special relativity.
+
+A superscript 2 means “multiply the quantity by itself.” So both 3 and −3 have the same square, 9. This loss of the sign will matter shortly.
+
+<Equation tex={'E^2=(pc)^2+(mc^2)^2'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'E',
+      meaning: 'The particle’s total energy.',
+    },
+    {
+      symbol: 'p',
+      meaning: 'Its momentum. We are drawing motion in one direction.',
+    },
+    {
+      symbol: 'm',
+      meaning: 'Its rest mass: the mass measured when it is at rest.',
+    },
+    {
+      symbol: 'c',
+      meaning: 'The speed of light. It is a constant in this equation.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### Energy at rest is different from energy of motion
+
+Put the momentum at zero. The particle is at rest, but its positive total energy is still mc². That is its rest energy. Kinetic energy is the additional energy associated with motion, so we calculate it by subtracting the rest energy from the total.
+
+For slow motion, the familiar kinetic-energy formula p²/(2m) is a good approximation. As you increase momentum, the gold approximation separates from the teal relativistic curve. We compare total energies on the graph, so the gold curve includes the same rest-energy offset.
+
+<Equation tex={'K=E-mc^2'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'K',
+      meaning: 'Kinetic energy: the energy above the particle’s rest energy.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+<WorkedExample>
+
+### At rest, the arithmetic is simple
+
+Use units in which the rest energy is 1. With zero momentum, the energy equation becomes E² = 1. Its two mathematical answers are +1 and −1. For the positive answer, kinetic energy is 1 − 1 = 0.
+
+<Equation
+  tex={'\\begin{aligned}p&=0\\\\E^2&=1 \\quad\\Rightarrow\\quad E=\\pm1\\\\K&=1-1=0\\end{aligned}'}
+/>
+
+</WorkedExample>
+
+<Explanation>
+
+### Why there is also a negative answer
+
+The equation specifies E². Taking a square root gives both a positive and a negative answer, just as x² = 9 allows x = 3 and x = −3. The two energy answers trace the two curves in the graph.
+
+For an isolated particle, physicists normally choose the positive answer. Dirac’s later wave equation would make the negative answers harder to ignore. We have not discovered antimatter just by drawing this graph; we have found the mathematical issue that the rest of the lesson must explain.
+
+<Equation tex={'E=\\pm\\sqrt{p^2c^2+m^2c^4}'} />
+
+<Symbols
+  items={[
+    {
+      symbol: '\\pm',
+      meaning: '“Plus or minus”: take one answer with each sign.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+The squared energy equation permits two signs. The next question is what happens when this equation describes a quantum wave.
+
+</Section>

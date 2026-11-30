@@ -26,6 +26,8 @@ Call `session.update({ state, checkpoint_version, lesson_version, location, stat
 
 Use the shared `MathText` component for TeX in React and `lib/math.ts` for trusted authored HTML. Keep static formula markup independent of animated values. Never inject learner text into HTML or SVG strings. Prefer native buttons, sliders, and details; color should reinforce labeled distinctions.
 
+For new long-form readings, use MDX and the components in `components/reading/Reading.tsx`. `Equation` renders responsive display maths with local MathJax SVG and assistive MathML; KaTeX supplies the immediate fallback. `MathText` remains the lightweight choice for inline formulae and existing lessons. See the [toolkit guide](visualization-toolkit.md) before choosing a diagram engine.
+
 The host owns navigation, save indicators, version mismatch recovery, and reflections. Your renderer owns its experiment’s structure and the evidence required for the `explored` status. Do not use that label to imply mastery.
 
 ## 4. Register and validate
@@ -51,3 +53,5 @@ Check every authored TeX expression, diagram at control bounds, and independent 
 Set `collection` to `research` and `format` to `video` or `paper` for a guided research entry. Existing entries default to the Learn shelf and lesson format. Subject and topic filters are generated from the catalog within each collection. Keep content IDs stable when reorganizing shelves so old bookmarks and saved progress continue to work.
 
 The first video-led renderer is `dirac-antimatter`; its reusable workbench and validated checkpoint are in `web/src/components/research/`. Supply source metadata, independent chapter scenes, clearly stated model assumptions, and original explanations in the study definition. Keep technical verification sources optional when a video is the agreed teaching source. See `docs/research-explorations.md` for the collection and compatibility contract.
+
+Supply a `Reading` component and an optional `Experiment` component on each study chapter. The custom experiment receives validated `values` and an `onChange` patch function; the host retains the source links, checks, navigation, and save handling. Keep temporary selection state local. Save deliberate changes and playback stops rather than each animation frame. The reflection chapter shows how to share one pure mathematical model between two rendering adapters.

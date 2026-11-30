@@ -1,0 +1,110 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+Our earlier example used one momentum direction and two coefficients. A particle moving in three-dimensional space has momentum components px, py and pz. Dirac’s expression therefore needs αx, αy and αz, plus a mass coefficient β.
+
+Each coefficient must square to the identity. Every distinct pair must cancel when its two multiplication orders are added. Four coefficients make six distinct pairs to check. The workbench does that arithmetic explicitly.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### What is being tested?
+
+Recall the problem from chapter 4: squaring a sum creates unwanted mixed terms. An αxαy term comes with pxpy. An αxβ term comes with momentum times mass. None belongs in the required energy relation.
+
+To remove a mixed term, we need AB + BA = 0 for the corresponding pair A and B. Here A and B are temporary names for whichever two coefficients you select. A zero matrix has zero in every position; it sends every input column to zero.
+
+<Equation tex={'A^2=B^2=I,\\qquad AB+BA=0'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'A,\\ B',
+      meaning: 'Two selected coefficient matrices.',
+    },
+    {
+      symbol: 'I',
+      meaning: 'The identity matrix, with 1s on its diagonal and 0s elsewhere.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### Why the small attempt fails
+
+The first option uses 2×2 matrices: two rows and two columns. Three of them form the Pauli set. They square to identity and anticommute with one another. We try identity itself as the fourth coefficient.
+
+But multiplying any matrix A by identity leaves A unchanged, in either order. Therefore AI + IA = 2A, not zero. The readout shows only three of the six pairs passing. Passing the square test alone is not enough.
+
+<Equation tex={'AI+IA=A+A=2A\\ne0'} />
+
+</Explanation>
+
+<WorkedExample>
+
+### Count the checks
+
+With four coefficients, choose any two without counting the reverse order again: xy, xz, xβ, yz, yβ and zβ. That is six checks. The “6 / 6” readout means every one of those pairs cancels.
+
+<Equation tex={'\\binom42=\\frac{4\\cdot3}{2}=6'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### The 4×4 set passes all six tests
+
+Switch to four rows and columns. The selected coefficients change, and all six pair checks pass. Open the two products to compare their entries: for a passing pair, every entry of AB is cancelled by the matching entry of BA.
+
+There is a systematic pattern behind this set. Each α matrix contains copies of a Pauli matrix in two off-diagonal 2×2 blocks; β contains a positive identity block and a negative identity block. We do not need to memorize those entries. Their role is to make the squared equation return the correct energy relation.
+
+<Equation
+  tex={'\\begin{aligned}H^2={}&(c^2p_x^2+c^2p_y^2\\\\&+c^2p_z^2+m^2c^4)I_4\\end{aligned}'}
+/>
+
+<Symbols
+  items={[
+    {
+      symbol: 'H',
+      meaning: 'The matrix expression for energy that we are constructing.',
+    },
+    {
+      symbol: 'I_4',
+      meaning: 'The 4×4 identity matrix.',
+    },
+  ]}
+/>
+
+<MoreMath tex={"\\alpha_i=\\begin{pmatrix}0&\\sigma_i\\\\\\sigma_i&0\\end{pmatrix},\\qquad\\beta=\\begin{pmatrix}I_2&0\\\\0&-I_2\\end{pmatrix}"}>
+
+For completeness, the block construction is written below. Each σi is one of the three Pauli matrices; I₂ is 2×2 identity. Each block is a 2×2 table, so the complete matrix has four rows and columns. A full proof that a 2×2 representation cannot satisfy all four coefficient conditions is beyond this example; the workbench verifies that the displayed 4×4 set does satisfy them.
+
+</MoreMath>
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+The 4×4 coefficients give Dirac a first-order expression whose square reproduces the relativistic energy relation.
+
+</Section>

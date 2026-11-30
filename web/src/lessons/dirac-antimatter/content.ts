@@ -1,6 +1,7 @@
-import { teaching } from './teaching';
+import { readings as chapterReadings } from './readings';
 import type { StudyChapter, StudyControl } from '../../components/research/types';
 import { scenes } from './scenes';
+import ReflectionLab from './reflections/Lab';
 import * as m from './models';
 const slider = (
   key: string,
@@ -37,7 +38,7 @@ const readings = (items: Record<string, string | number>) =>
   }));
 const experiments: Pick<
   StudyChapter,
-  'id' | 'act' | 'seconds' | 'scene' | 'controls' | 'presets' | 'measurements'
+  'id' | 'act' | 'seconds' | 'scene' | 'controls' | 'presets' | 'measurements' | 'Experiment'
 >[] = [
   {
     id: 'energy',
@@ -128,6 +129,7 @@ const experiments: Pick<
     act: 'II · A different kind of number',
     seconds: 661,
     scene: scenes.reflections,
+    Experiment: ReflectionLab,
     controls: [
       slider('x', 'Arrow’s horizontal component', -2, 2, 1),
       slider('y', 'Arrow’s vertical component', -2, 2, 2),
@@ -137,7 +139,7 @@ const experiments: Pick<
         ['Diagonal, then horizontal', 'Horizontal, then diagonal'],
         [0, 1],
       ),
-      slider('step', 'Reveal the transformations', 0, 2, 2, 1),
+      slider('step', 'Reveal the transformations', 0, 2, 0),
     ],
     measurements: (v) => {
       const r = m.reflect(v.x, v.y, v.order);
@@ -323,7 +325,7 @@ const experiments: Pick<
 ];
 export const chapters: StudyChapter[] = experiments.map((experiment) => ({
   ...experiment,
-  ...teaching[experiment.id],
+  ...chapterReadings[experiment.id],
 }));
 export const glossary = [
   {

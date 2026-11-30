@@ -1,0 +1,94 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+The negative-energy solutions raised a stability problem. If an electron could keep moving into states with lower and lower energy while releasing the difference, why would ordinary matter remain stable?
+
+Dirac explored a filled reference state: suppose every negative-energy electron state is already occupied. The exclusion principle says identical electrons cannot share the same complete quantum state. Filling the destinations would prevent further falls into them.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### What an occupied state means
+
+Each dot in this diagram represents a possible electron state, not a small container in physical space. A filled dot means the state is occupied. An empty circle means it is available.
+
+The negative rows represent negative energies. There are only a few rows in our sketch, but Dirac’s historical proposal imagined all negative-energy states filled. This was an attempt to interpret his equation; modern quantum field theory does not require a literal material sea.
+
+<Equation tex={'n_s=0\\ \\text{or}\\ 1'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'n_s',
+      meaning: 'The number of electrons occupying a particular complete state s.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### Subtract a negative charge
+
+An electron has charge −e, where e is the positive magnitude of its charge. Removing one electron therefore increases the charge relative to the filled reference by +e.
+
+The vacancy has not gained a new positively charged object inside it. It behaves as a positive change compared with the chosen reference. A vacancy in a filled system can be treated as an excitation in its own right.
+
+<Equation tex={'\\Delta Q=0-(-e)=+e'} />
+
+<Symbols
+  items={[
+    {
+      symbol: '\\Delta Q',
+      meaning: 'The change in charge compared with the filled reference.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+<WorkedExample>
+
+### Removing something negative increases the total
+
+Suppose a sum includes −1. Erasing that term increases the sum by 1. Removing an electron of charge −e uses the same arithmetic. This is the entire sign calculation behind the positive charge of the hole.
+
+<Equation tex={'\\text{new total}-\\text{old total}=0-(-1)=1'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### The energy subtraction works the same way
+
+Take an occupied state with energy −1 in our units. Remove its electron. That contribution changes from −1 to 0, an increase of +1.
+
+The hole therefore has both positive relative charge and positive relative energy. This helped Dirac interpret the new particle, later identified as the positron. Filling the vacancy again reverses both changes. Later field theory provides a description using positive-energy electron and positron excitations without an infinite sea.
+
+<Equation tex={'\\Delta E=0-(-1)=+1'} />
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+A hole in the historical filled reference carries the charge and energy changes expected of a positron.
+
+</Section>

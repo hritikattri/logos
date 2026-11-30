@@ -50,7 +50,7 @@ export function restoreStudy(def: StudyDefinition, raw: unknown): StudyState {
       }
     item.step =
       typeof saved.step === 'number' && Number.isFinite(saved.step)
-        ? Math.round(Math.max(0, Math.min(chapter.steps.length - 1, saved.step)))
+        ? Math.round(Math.max(0, Math.min(2, saved.step)))
         : 0;
     item.answer =
       typeof saved.answer === 'number' &&

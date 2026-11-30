@@ -1,0 +1,131 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+In quantum mechanics, we do not generally describe an electron by one exact position and one exact velocity. Instead we use a wave function. It assigns a number called an amplitude to each position and time. Those amplitudes let us calculate probabilities for measurements.
+
+The numbers are complex numbers. That may be new, so start with the arrow below: a complex number has a horizontal part and a vertical part. Turning the arrow changes both parts while its length can stay the same.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### Read a complex number as an arrow
+
+A number written a + ib has two parts, a and b. Draw the arrow from (0,0) to (a,b). The symbol i is the imaginary unit, defined by i² = −1. Multiplication by i turns this arrow through a quarter-turn.
+
+The wave function is usually called ψ, the Greek letter “psi”. In this example its value is an arrow of length 1. The teal and gold waves show the horizontal and vertical parts of that arrow at different positions.
+
+For probability, we use the squared length, written |ψ|². Squaring and adding the two components makes this nonnegative even when one component is negative. For a continuous position, |ψ|² is a probability density: find the area under its curve over a region to calculate the chance of detecting the particle there.
+
+<Equation tex={'\\psi=a+ib,\\qquad |\\psi|^2=a^2+b^2'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'a,\\ b',
+      meaning: 'The horizontal and vertical components of the amplitude.',
+    },
+    {
+      symbol: '|\\psi|',
+      meaning: 'The length, or magnitude, of the complex amplitude.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### What the spacing and turning rate tell us
+
+Move the spatial-frequency control k. Larger k puts more wave cycles into the same distance, so the wavelength becomes shorter. For a quantum wave, momentum is proportional to k.
+
+Now move the time control. The arrow turns and the wave pattern shifts. Its turning rate is called angular frequency, written ω (“omega”). The wave’s energy is proportional to this rate. The constant ℏ (“h-bar”) converts these wave quantities into momentum and energy. We choose units where its numerical value is 1 in this demonstration.
+
+<Equation tex={'p=\\hbar k,\\qquad E=\\hbar\\omega'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'k',
+      meaning: 'Spatial frequency: how quickly the phase changes with position.',
+    },
+    {
+      symbol: '\\omega',
+      meaning: 'Angular frequency: how quickly the phase changes with time.',
+    },
+    {
+      symbol: '\\hbar',
+      meaning: 'The reduced Planck constant. Its value depends on the units used.',
+    },
+  ]}
+/>
+
+<MoreMath tex={"\\psi=e^{i(kx-\\omega t)},\\quad\\hat p=-i\\hbar\\partial_x,\\quad\\hat E=i\\hbar\\partial_t"}>
+
+The compact expression below describes the turning arrow. Its angle is kx − ωt. Differentiating with respect to position reads its spatial rate; differentiating with respect to time reads its time rate. The hats mean these are operations on a wave function, rather than ordinary numbers.
+
+</MoreMath>
+
+</Explanation>
+
+<WorkedExample>
+
+### Doubling the frequency across space
+
+Take m = 1 and ℏ = 1. At k = 1 the energy is 1²/2 = 0.5. At k = 2 it is 2²/2 = 2. The energy grew by a factor of four, although k only doubled.
+
+<Equation tex={'k=1:\\ E=\\tfrac12,\\qquad k=2:\\ E=2'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### Why this gives a wave equation
+
+For a slow, free particle, kinetic energy is p²/(2m). In this nonrelativistic description we leave out the constant rest-energy contribution. Substitute the wave relationships E = ℏω and p = ℏk: the turning rate must be proportional to k².
+
+An operator is a rule applied to a function, such as differentiating it. For these waves, −iℏ times the spatial derivative returns momentum times the wave; iℏ times the time derivative returns energy times the wave. Applying the energy relation with those rules gives Schrödinger’s free-particle wave equation.
+
+A first time derivative means the rate at which the amplitude changes in time. A second spatial derivative means how the spatial rate itself changes. This is why energy proportional to momentum squared leads to one time derivative and two spatial derivatives.
+
+<Equation tex={'\\omega=\\frac{\\hbar k^2}{2m}'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'm',
+      meaning: 'The particle’s mass, controlled below.',
+    },
+  ]}
+/>
+
+<MoreMath tex={"i\\hbar\\frac{\\partial\\psi}{\\partial t}=-\\frac{\\hbar^2}{2m}\\frac{\\partial^2\\psi}{\\partial x^2}"}>
+
+Here ∂ means a partial derivative: change one input, such as time, while keeping the other input fixed. ∂²/∂x² means taking the spatial derivative twice. The equation connects the wave’s time change with its spatial curvature.
+
+</MoreMath>
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+Schrödinger’s equation uses the slow-motion energy relation. We now need to see what changes when we use the relativistic relation instead.
+
+</Section>

@@ -4,6 +4,7 @@ import type { Page } from '@playwright/test';
 import { checkCombiningLesson } from './combining';
 import { checkEulerLesson } from './euler';
 import { checkResearch } from './research';
+import { checkToolkit } from './toolkit';
 import { checkCalculusLessons } from './calculus';
 
 async function saved(page: Page) {
@@ -35,6 +36,7 @@ test('library → experiment → reflection → persisted resume, desktop and mo
   });
   await test.step('Navigate Learn and Research; rebuild the Dirac explanation', () =>
     checkResearch(page));
+  await checkToolkit(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
   await page.screenshot({

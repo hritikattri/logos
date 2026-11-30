@@ -742,3 +742,10 @@
 .research-route nav[hidden] {
   display: none;
 }
+
+.research-conclusion > p {
+  border-top: 1px solid #ccd8c6;
+  padding-top: 24px;
+  margin: 35px 0;
+  font-size: 19px;
+}

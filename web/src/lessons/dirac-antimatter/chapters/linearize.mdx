@@ -1,0 +1,95 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+We want energy to appear without being squared, so that its wave equation will contain only one time derivative. Dirac tried to write energy as a sum of terms proportional to momentum and mass.
+
+We will first work in one direction and choose units where mass and the speed of light are 1. The target relation is then E² = p² + 1. Can an expression as simple as E = αp + β reproduce it? The Greek letters α (“alpha”) and β (“beta”) are placeholders for coefficients we must find.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### Expand the proposed expression
+
+Start with the familiar rule (a + b)² = a² + ab + ba + b². With ordinary numbers ab = ba, so the middle terms are usually combined into 2ab.
+
+For now, keep those two terms separate. Apply the rule to αp + β. We want the result to equal p² + 1 for every possible momentum p, not merely for one selected value.
+
+<Equation
+  tex={
+    '\\begin{aligned}(\\alpha p+\\beta)^2={}&\\alpha^2p^2\\\\&+(\\alpha\\beta+\\beta\\alpha)p\\\\&+\\beta^2\\end{aligned}'
+  }
+/>
+
+<Symbols
+  items={[
+    {
+      symbol: '\\alpha,\\ \\beta',
+      meaning: 'The coefficients we are trying to choose.',
+    },
+    {
+      symbol: 'p',
+      meaning: 'Momentum, in the simplified units used here.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### Match the three kinds of term
+
+The coefficient of p² must be 1, so α² must be 1. The constant part must also be 1, so β² must be 1. There is no term proportional to p in our target, so its coefficient must be zero.
+
+These requirements force ordinary real α and β to be either +1 or −1. Try the four sign combinations. Each makes the squares work, but none makes the two middle products cancel.
+
+<Equation tex={'\\alpha^2=1,\\qquad\\beta^2=1,\\qquad\\alpha\\beta+\\beta\\alpha=0'} />
+
+</Explanation>
+
+<WorkedExample>
+
+### One attempt, calculated in full
+
+Choose α = 1, β = −1 and p = 1. Our proposal gives (1 − 1)² = 0. The target gives 1² + 1 = 2. The missing cancellation is not a small numerical error.
+
+<Equation tex={'(1\\cdot1-1)^2=0\\ne1^2+1=2'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### Find exactly what has to change
+
+For ordinary numbers, swapping multiplication order makes no difference: αβ = βα. Adding them gives twice the same nonzero number, either +2 or −2.
+
+If we could use objects for which αβ = −βα, the middle terms would cancel. That is what we will look for in the next chapter. We are changing what the coefficients can be, while keeping the energy relation as our target.
+
+<Equation
+  tex={'\\alpha\\beta=-\\beta\\alpha\\quad\\Rightarrow\\quad\\alpha\\beta+\\beta\\alpha=0'}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+The coefficients must multiply differently when their order is reversed. Reflections will give us a concrete example.
+
+</Section>

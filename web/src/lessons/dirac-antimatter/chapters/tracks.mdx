@@ -1,0 +1,97 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+A cloud chamber makes the paths of charged particles visible as tracks of droplets. In a magnetic field, those tracks curve. Carl Anderson observed tracks in 1932 that pointed to a light, positively charged particle: the positron.
+
+But a curved line alone is ambiguous. A positive particle going one way can trace the same sort of bend as a negative particle going the other way. Anderson needed to determine which way the particle travelled. A lead plate supplied an additional clue.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### Why the path curves
+
+A magnetic field exerts a sideways force on a moving charge. Reversing the charge reverses that force; reversing the travel direction does so too. The visible bending sense therefore depends on both signs.
+
+In a uniform field, for motion perpendicular to it, the radius of curvature is momentum divided by charge magnitude and field strength. Higher momentum makes a broader bend. Lower momentum makes a tighter bend.
+
+<Equation tex={'r=\\frac{p}{|q|B}'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'r',
+      meaning: 'The radius of the circular track.',
+    },
+    {
+      symbol: 'p',
+      meaning: 'The particle’s momentum.',
+    },
+    {
+      symbol: '|q|',
+      meaning: 'The magnitude of its electric charge, ignoring the sign.',
+    },
+    {
+      symbol: 'B',
+      meaning: 'Magnetic-field strength.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### Find the outgoing side of the plate
+
+The particle loses momentum while passing through the lead. Its outgoing radius is therefore smaller than its incoming radius. In the schematic, the tighter-curving half identifies the side after the crossing.
+
+Select upward travel: the upper half is after the plate. Select downward travel: the lower half is after the plate. You can now infer the travel direction from the momentum-loss clue, rather than guessing it from the curve.
+
+<Equation
+  tex={'p_{\\rm after}<p_{\\rm before}\\quad\\Rightarrow\\quad r_{\\rm after}<r_{\\rm before}'}
+/>
+
+</Explanation>
+
+<WorkedExample>
+
+### Use a momentum loss to predict the bend
+
+Suppose the momentum falls from 2 to 1.2 in our units while field strength and charge magnitude remain fixed at 1. The radius falls from 2 to 1.2 too. The tighter bend must be after the plate.
+
+<Equation tex={'r_{\\rm before}=2,\\qquad r_{\\rm after}=1.2'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### Use direction and curvature together
+
+Once the direction is known, the known magnetic field and bending sense determine the sign of the charge. That still does not establish the mass.
+
+The historical identification also used how the particle passed through matter to distinguish it from a proton. Its positive charge and electron-like mass were the important combination. The experiment supplied evidence for the antiparticle that the theory had suggested.
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+The lead plate helps establish direction; direction and curvature then establish charge. Additional evidence is needed for mass.
+
+</Section>

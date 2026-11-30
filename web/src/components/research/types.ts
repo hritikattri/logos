@@ -9,21 +9,15 @@ export interface StudyControl {
   step?: number;
   options?: { label: string; value: number }[];
 }
-export interface StudyStep {
-  title: string;
-  body: string[];
-  tex: string;
-  symbols?: { symbol: string; meaning: string }[];
-  detail?: { body: string; tex: string };
-}
 export interface StudyChapter {
   id: string;
   act: string;
   title: string;
   question: string;
   seconds: number;
-  introduction: string[];
+  Reading: ComponentType;
   scene: ComponentType<{ values: Values }>;
+  Experiment?: ComponentType<{ values: Values; onChange: (patch: Values) => void }>;
   controls: StudyControl[];
   presets?: { label: string; values: Values }[];
   measurements: (v: Values) => { label: string; value: string }[];
@@ -31,9 +25,6 @@ export interface StudyChapter {
   action: string;
   observe: string;
   legend: string;
-  steps: StudyStep[];
-  example: { title: string; body: string[]; tex: string };
-  insight: string;
   limits: string;
   challenge: {
     prompt: string;

@@ -1,0 +1,101 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+The repeating wave in chapter 2 had one wavelength and extended everywhere. It gave no particular place to find the electron. To describe an electron concentrated in a region, we combine waves with different wavelengths into a wave packet.
+
+Different wavelengths correspond to different momenta. A packet tightly concentrated in position therefore needs a wider range of momenta. The two plots show this tradeoff for a particularly simple family of packets.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### Read the two bell curves
+
+The left curve is a probability density for position. A tall, narrow curve concentrates the chance of finding the particle near its centre. A broad curve spreads that chance over a wider region.
+
+The right curve gives the corresponding probability density for momentum. These are two ways of describing the same prepared quantum state, not two readings of a particle’s path.
+
+We measure each curve’s spread with a standard deviation. The symbols Δx and Δp mean the position spread and momentum spread. They are widths, not changes in position or momentum during a journey.
+
+<Equation tex={'\\begin{aligned}\\Delta x&=1\\\\\\Delta p&=0.5\\end{aligned}'} />
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### Narrow one distribution and watch the other
+
+The control changes the position spread. The momentum curve is calculated from the matching wave packet, so you cannot adjust its width independently.
+
+For this Gaussian, or bell-shaped, family, the two widths multiply to ℏ/2. We use units with ℏ = 1, so that product is 0.5. Halving one width must double the other. More general quantum states can have a larger product, but not a smaller one when these variances are defined.
+
+<Equation tex={'\\Delta x\\,\\Delta p\\ge\\frac\\hbar2'} />
+
+<Symbols
+  items={[
+    {
+      symbol: '\\Delta',
+      meaning: 'Here this Greek letter labels a statistical spread.',
+    },
+    {
+      symbol: '\\ge',
+      meaning: 'Greater than or equal to.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+<WorkedExample>
+
+### Use the product to find the other spread
+
+If Δx = 0.5, then Δp must be 1 for this family: 0.5 × 1 = 0.5. This is not about the particle being pushed by a measuring device; it is a property of the prepared wave packet.
+
+<Equation tex={'\\Delta x=0.5\\quad\\Rightarrow\\quad\\Delta p=\\frac{0.5}{0.5}=1'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### How this connects with operations
+
+Position and momentum are also represented by operators. One multiplies a wave function by x; the other differentiates it and multiplies by −iℏ. Reversing their order changes the result.
+
+The quantity xp − px is called a commutator. In the formula below the hats remind us that these symbols are operations. The nonzero result is the algebraic relation behind the position–momentum uncertainty bound. The Gaussian plots illustrate the bound; they do not prove it.
+
+<Equation
+  tex={
+    '\\begin{aligned}[\\hat x,\\hat p]&=\\hat x\\hat p-\\hat p\\hat x\\\\&=i\\hbar I\\end{aligned}'
+  }
+/>
+
+<MoreMath tex={"x(-i\\hbar\\psi')-(-i\\hbar(x\\psi)')=i\\hbar\\psi"}>
+
+Apply both orders to a differentiable wave ψ. The product rule gives (xψ)′ = ψ + xψ′. When we subtract the two orders, the xψ′ terms cancel and iℏψ remains. A prime denotes a derivative with respect to x.
+
+</MoreMath>
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+Quantum mechanics already uses operations whose order matters. Matrices were therefore a plausible language for Dirac’s new coefficients.
+
+</Section>

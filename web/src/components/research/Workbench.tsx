@@ -1,73 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Play, RotateCcw, ChevronDown } from 'lucide-react';
-import { MathText as M } from '../Math';
+import { Reading } from '../reading/Reading';
 import type { LessonProps } from '../../lessons/registry';
-import type { StudyDefinition, StudyStep, Values } from './types';
+import type { StudyDefinition, Values } from './types';
 import { initialStudy, restoreStudy, studyComplete } from './state';
 import type { StudyState } from './state';
 import './styles.css';
-function Equation({ tex }: { tex: string }) {
-  const ref = useRef<HTMLDivElement>(null),
-    [wide, setWide] = useState(false);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    let active = true;
-    const measure = () => {
-      if (active) setWide(node.scrollWidth > node.clientWidth + 2);
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(node);
-    measure();
-    void document.fonts.ready.then(measure);
-    return () => {
-      active = false;
-      observer.disconnect();
-    };
-  }, [tex]);
-  return (
-    <>
-      <div ref={ref} className="research-equation" tabIndex={0} role="region" aria-label="Equation">
-        <M tex={tex} display />
-      </div>
-      {wide && (
-        <p className="research-scroll-hint">Scroll sideways to see the rest of this equation.</p>
-      )}
-    </>
-  );
-}
-function Explanation({ step }: { step: StudyStep }) {
-  return (
-    <section className="research-explanation">
-      <h3>{step.title}</h3>
-      {step.body.map((p) => (
-        <p key={p}>{p}</p>
-      ))}
-      {step.tex && <Equation tex={step.tex} />}
-      {!!step.symbols?.length && (
-        <dl className="research-symbols">
-          {step.symbols.map((s) => (
-            <div key={s.symbol}>
-              <dt>
-                <M tex={s.symbol} />
-              </dt>
-              <dd>{s.meaning}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {step.detail && (
-        <details className="research-math-detail">
-          <summary>
-            More mathematical detail <ChevronDown size={18} />
-          </summary>
-          <p>{step.detail.body}</p>
-          <Equation tex={step.detail.tex} />
-        </details>
-      )}
-    </section>
-  );
-}
 export function ResearchWorkbench({
   definition: def,
   session,
@@ -175,9 +113,7 @@ export function ResearchWorkbench({
             {chapter.title}
           </h2>
           <p className="research-question">{chapter.question}</p>
-          {chapter.introduction.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+          <Reading Document={chapter.Reading} part="introduction" />
           <a
             className="research-timestamp"
             href={`${def.video}&t=${chapter.seconds}s`}
@@ -189,101 +125,99 @@ export function ResearchWorkbench({
             {String(chapter.seconds % 60).padStart(2, '0')} ↗
           </a>
         </header>
-        <Explanation step={chapter.steps[0]} />
-        <section className="research-experiment" aria-label="Interactive model">
-          <header>
-            <h3>Try it</h3>
-            <button
-              className="text-button"
-              aria-label="Reset model controls"
-              onClick={() => values(initialStudy(def).chapters[chapter.id].values)}
-            >
-              <RotateCcw size={18} />
-              Reset
-            </button>
-          </header>
-          <div className="research-setup">
-            {chapter.setup.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            <p className="research-action">
-              <strong>Do this: </strong>
-              {chapter.action}
-            </p>
-          </div>
-          <div className="research-controls">
-            {chapter.controls.map((c) => (
-              <div className="research-control" key={c.key}>
-                <label htmlFor={`research-${c.key}`}>
-                  <span>{c.label}</span>
-                  {!c.options && (
-                    <output htmlFor={`research-${c.key}`}>
-                      {Number(current.values[c.key].toFixed(3))}
-                    </output>
+        <Reading Document={chapter.Reading} part="before" />
+        {chapter.Experiment ? (
+          <chapter.Experiment values={current.values} onChange={values} />
+        ) : (
+          <section className="research-experiment" aria-label="Interactive model">
+            <header>
+              <h3>Try it</h3>
+              <button
+                className="text-button"
+                aria-label="Reset model controls"
+                onClick={() => values(initialStudy(def).chapters[chapter.id].values)}
+              >
+                <RotateCcw size={18} />
+                Reset
+              </button>
+            </header>
+            <div className="research-setup">
+              {chapter.setup.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <p className="research-action">
+                <strong>Do this: </strong>
+                {chapter.action}
+              </p>
+            </div>
+            <div className="research-controls">
+              {chapter.controls.map((c) => (
+                <div className="research-control" key={c.key}>
+                  <label htmlFor={`research-${c.key}`}>
+                    <span>{c.label}</span>
+                    {!c.options && (
+                      <output htmlFor={`research-${c.key}`}>
+                        {Number(current.values[c.key].toFixed(3))}
+                      </output>
+                    )}
+                  </label>
+                  {c.options ? (
+                    <select
+                      id={`research-${c.key}`}
+                      value={current.values[c.key]}
+                      onChange={(e) => values({ [c.key]: Number(e.target.value) })}
+                    >
+                      {c.options.map((o) => (
+                        <option value={o.value} key={o.value}>
+                          {o.label}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      id={`research-${c.key}`}
+                      type="range"
+                      min={c.min}
+                      max={c.max}
+                      step={c.step ?? 'any'}
+                      value={current.values[c.key]}
+                      onChange={(e) => values({ [c.key]: Number(e.target.value) })}
+                    />
                   )}
-                </label>
-                {c.options ? (
-                  <select
-                    id={`research-${c.key}`}
-                    value={current.values[c.key]}
-                    onChange={(e) => values({ [c.key]: Number(e.target.value) })}
-                  >
-                    {c.options.map((o) => (
-                      <option value={o.value} key={o.value}>
-                        {o.label}
-                      </option>
-                    ))}
-                  </select>
-                ) : (
-                  <input
-                    id={`research-${c.key}`}
-                    type="range"
-                    min={c.min}
-                    max={c.max}
-                    step={c.step ?? 'any'}
-                    value={current.values[c.key]}
-                    onChange={(e) => values({ [c.key]: Number(e.target.value) })}
-                  />
-                )}
-              </div>
-            ))}
-            {chapter.presets && (
-              <div className="research-presets">
-                {chapter.presets.map((p) => (
-                  <button key={p.label} onClick={() => values(p.values)}>
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          <figure>
-            <chapter.scene values={current.values} />
-            <figcaption className="research-legend">{chapter.legend}</figcaption>
-          </figure>
-          <div className="research-readings" aria-label="Model readings">
-            {chapter.measurements(current.values).map((r) => (
-              <div key={r.label}>
-                <span>{r.label}</span>
-                <strong>{r.value}</strong>
-              </div>
-            ))}
-          </div>
-          <p className="research-observe">
-            <strong>What to notice: </strong>
-            {chapter.observe}
-          </p>
-        </section>
-        <Explanation step={chapter.steps[1]} />
-        <section className="research-worked-example">
-          <h3>{chapter.example.title}</h3>
-          {chapter.example.body.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          <Equation tex={chapter.example.tex} />
-        </section>
-        <Explanation step={chapter.steps[2]} />
-        <p className="research-conclusion">{chapter.insight}</p>
+                </div>
+              ))}
+              {chapter.presets && (
+                <div className="research-presets">
+                  {chapter.presets.map((p) => (
+                    <button key={p.label} onClick={() => values(p.values)}>
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <figure>
+              <chapter.scene values={current.values} />
+              <figcaption className="research-legend">{chapter.legend}</figcaption>
+            </figure>
+            <div className="research-readings" aria-label="Model readings">
+              {chapter.measurements(current.values).map((r) => (
+                <div key={r.label}>
+                  <span>{r.label}</span>
+                  <strong>{r.value}</strong>
+                </div>
+              ))}
+            </div>
+            <p className="research-observe">
+              <strong>What to notice: </strong>
+              {chapter.observe}
+            </p>
+          </section>
+        )}
+        <Reading Document={chapter.Reading} part="after" />
+        <div className="research-conclusion">
+          <Reading Document={chapter.Reading} part="conclusion" />
+        </div>
         <section className="research-prediction" aria-label="Check your understanding">
           <h3>Check your understanding</h3>
           <p className="research-question-text">{chapter.challenge.prompt}</p>

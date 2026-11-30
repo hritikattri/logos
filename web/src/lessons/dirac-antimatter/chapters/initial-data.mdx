@@ -1,0 +1,112 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+Suppose I tell you that a ball is one metre above the floor. You still cannot predict where it will be a moment later. Is it moving up, moving down, or momentarily at rest? You need its initial velocity as well as its position.
+
+This is the issue behind a second-order time equation. “Second order” simply means it contains a second derivative with respect to time. Applying the squared relativistic energy relation to a wave produces just such an equation: the Klein–Gordon equation.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### The same position can lead to different futures
+
+The upper plot shows an oscillator: something moving back and forth, like a mass on a spring. Both curves begin at position 1. The gold oscillator starts with zero velocity. You control the other oscillator’s initial velocity.
+
+A first derivative of position is velocity. A second derivative is acceleration, the rate at which velocity changes. Knowing an acceleration rule and one starting position does not determine a unique motion; the starting velocity is also needed.
+
+The formula below is our oscillator’s exact solution. It is here to connect the graph to the mathematics; you can understand the experiment by watching the two curves separate.
+
+<Equation tex={'y(t)=\\cos t+v_0\\sin t'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 't',
+      meaning: 'Time.',
+    },
+    {
+      symbol: 'y(t)',
+      meaning: 'The oscillator’s position at time t.',
+    },
+    {
+      symbol: 'v_0',
+      meaning: 'Its velocity at the starting time t = 0.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### The relativistic substitution changes the time derivative
+
+In the previous chapter, energy was represented by a rule containing one time derivative. Squaring that energy rule applies it twice. Starting from E² therefore produces two time derivatives.
+
+For the Klein–Gordon equation, specifying ψ at the initial time leaves another initial function to choose: its time derivative. Dirac wanted an electron equation in which the complete wave function at one time would determine its later evolution. This was one reason to seek an equation with only one time derivative.
+
+<Equation tex={'E^2\\quad\\longrightarrow\\quad\\text{two time derivatives}'} />
+
+<MoreMath tex={"\\left(\\frac1{c^2}\\partial_t^2-\\nabla^2+\\frac{m^2c^2}{\\hbar^2}\\right)\\psi=0"}>
+
+This is the Klein–Gordon equation for a free particle. The symbol ∇² means adding the second derivatives in the three spatial directions. It is a valid equation used for scalar fields; the historical difficulty was interpreting it as a single-electron probability wave.
+
+</MoreMath>
+
+</Explanation>
+
+<WorkedExample>
+
+### A value that cannot be a probability
+
+Set b = 1.5. Then b² = 2.25, so 1 − b² = −1.25. The calculation is consistent, but calling its answer a probability would be a mistake. We need a different interpretation.
+
+<Equation tex={'1-(1.5)^2=-1.25'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### The probability interpretation also needs attention
+
+The lower plot introduces a separate problem. Combine one amplitude rotating in one direction with an amplitude rotating the other way. The control b sets the strength of the second contribution.
+
+For this example, the conserved quantity supplied by the Klein–Gordon equation is proportional to 1 − b². “Conserved” means it stays constant as time passes. If b is larger than 1, that quantity is negative. A probability density cannot be negative, so we cannot use this quantity as an ordinary probability density.
+
+This does not make the Klein–Gordon equation worthless. In quantum field theory, its signed conserved quantity has a charge interpretation. Here it helps explain why Dirac was looking for a different description of the electron.
+
+<Equation tex={'\\text{signed quantity}=1-b^2'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'b',
+      meaning: 'The amplitude of the contribution rotating in the opposite direction.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+Dirac wanted a relativistic electron equation with one time derivative and a usable probability interpretation.
+
+</Section>

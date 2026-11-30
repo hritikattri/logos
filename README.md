@@ -44,7 +44,7 @@ The export is the original standalone HTML lesson edition; it excludes your reco
 
 Personal records live in `.logos/progress.sqlite3` and are ignored by Git. Build output and caches live in `.build/`. No telemetry, login, or runtime Internet connection is required. The [standalone lesson](mathematics/calculus/geometric-derivatives/index.html) still opens directly from disk.
 
-See [architecture and design](docs/product-direction.md) and [adding a lesson](docs/adding-a-lesson.md). Run `./scripts/check` for source, model, storage, and API checks; `./scripts/check --browser` also exercises the product in Chromium (install it first with `cd web && npx playwright install chromium`).
+See [architecture and design](docs/product-direction.md), [the visualization toolkit](docs/visualization-toolkit.md), and [adding a lesson](docs/adding-a-lesson.md). Run `./scripts/check` for source, model, storage, and API checks; `./scripts/check --browser` also exercises the product in Chromium (install it first with `cd web && npx playwright install chromium`).
 
 ## Repository map
 

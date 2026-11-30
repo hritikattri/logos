@@ -1,0 +1,89 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+Experiments detect positrons with positive mass and positive energy. So the negative-energy solutions cannot simply mean that a detector sees particles carrying unlimited negative energy.
+
+A later interpretation, associated with Stueckelberg and Feynman, connects a reversed electron line with a forward-moving positron. We will separate three things: a sign in a wave’s phase, an arrow in a diagram, and what a detector measures.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### Draw time as an axis
+
+In this diagram, upward means later time. Sideways means position in space. A line joins events at which the particle is at particular positions and times. Move the time control to highlight different events along that line.
+
+The small line arrow does not automatically show the direction in which the detector’s clock runs. For a positron line, the conventional fermion arrow is opposite to its forward-time motion. That is a notation for orientation in the calculation.
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### See what a sign change does to a wave
+
+Chapter 2 used a turning complex arrow to represent an amplitude. Its time-dependent factor can be written e^(−iEt/ℏ). A negative E reverses the direction of its phase rotation. Reversing the time parameter also reverses that rotation.
+
+The equality below makes this sign comparison explicit. It is a useful hint for the interpretation, not a complete proof that replacing time by −time turns an electron into a positron. The full theory must also account for the spinor and charge.
+
+<Equation tex={'e^{-i(-\\varepsilon)t/\\hbar}=e^{-i\\varepsilon(-t)/\\hbar}'} />
+
+<Symbols
+  items={[
+    {
+      symbol: '\\varepsilon',
+      meaning: 'A positive energy magnitude; the minus sign is shown separately.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+<WorkedExample>
+
+### Two minus signs give the same phase
+
+Set ε = ℏ = 1 and t = 1. The negative-energy time factor has exponent −i×(−1)×1 = +i. A positive energy with reversed parameter −t has the same exponent. This equality concerns a mathematical phase, not a clock reading in a detector.
+
+<Equation tex={'-i(-1)(1)=-i(1)(-1)=+i'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### What is physically detected?
+
+In the modern quantum-field description, both electrons and positrons have positive energy. A field is described throughout space; particles correspond to particular changes in that field. The negative-frequency part of the field has a role in creating antiparticles. That interpretation removes the need for a literal sea of negative-energy material.
+
+Feynman diagrams organize calculations of interaction probabilities. Their arrows help track the oriented particle lines; they are not photographs of particles taking literal journeys into yesterday. The positron arriving in a detector is observed forward in laboratory time.
+
+<Equation tex={'\\begin{aligned}E_{\\rm electron}&>0\\\\E_{\\rm positron}&>0\\end{aligned}'} />
+
+<MoreMath tex={"\\hat\\Psi\\sim\\hat b\\,u\\,e^{-ip\\cdot x/\\hbar}+\\hat d^\\dagger v\\,e^{+ip\\cdot x/\\hbar}"}>
+
+This schematic writes one electron-removal term and one positron-creation term of the Dirac field. b removes an electron, d† creates a positron, and u and v are mode spinors. Momentum integrals and spin sums have been suppressed. It is optional notation for the interpretation described in words above.
+
+</MoreMath>
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+Negative-frequency solutions are part of the description of antiparticles. Observed positrons still have positive energy and progress forward in laboratory time.
+
+</Section>

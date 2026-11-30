@@ -1,0 +1,100 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+An electron and its antiparticle, a positron, can annihilate. The initial particles disappear and their energy and momentum are carried by the products. One important channel produces two photons, the particles of light.
+
+The universe contains much more matter than antimatter. The existence of antiparticles does not explain that imbalance. To see the distinction, first balance one electron–positron event, then count what happens when matched pairs disappear.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### Keep track of energy and momentum
+
+The upper sketch considers an electron and positron with equal and opposite momenta. Their total momentum is zero. After annihilation, two photons can carry equal energies in opposite directions, keeping total momentum zero.
+
+At rest, the pair starts with total energy 2mc², so each photon in this two-photon channel carries mc². For an electron this is about 511 keV, a unit of energy. Adding opposite incoming momenta increases the energy each photon carries.
+
+<Equation tex={'e^-+e^+\\longrightarrow\\gamma+\\gamma'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'e^-,\\ e^+',
+      meaning: 'An electron and a positron. The superscripts show the charge signs.',
+    },
+    {
+      symbol: '\\gamma',
+      meaning: 'A photon, written with the Greek letter gamma.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### Removing matched pairs preserves the difference
+
+Imagine 100 matter particles and 100 antimatter particles, plus one extra matter particle. Remove 100 matched pairs. There is one matter particle left.
+
+Now start with exactly 100 of each and remove the same number of pairs. Nothing is left. Pair removal preserves the original difference because it subtracts the same number from both sides. It cannot generate an excess by itself.
+
+<Equation tex={'(N_m-n)-(N_a-n)=N_m-N_a'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'N_m,\\ N_a',
+      meaning: 'The starting matter and antimatter counts.',
+    },
+    {
+      symbol: 'n',
+      meaning: 'The number of matched pairs removed.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+<WorkedExample>
+
+### Count one survivor
+
+Start with 101 matter particles and 100 antimatter particles. Removing 100 pairs leaves 1 and 0. The difference was 1 at the start and is still 1 at the end.
+
+<Equation tex={'101-100=1,\\qquad100-100=0'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### The slider chooses an imbalance; it does not explain its origin
+
+The lower experiment lets you choose an initial matter excess. It then shows what survives pair removal. This is accounting, not a physical explanation for creating that excess.
+
+The early-universe imbalance is often summarized as roughly one extra matter particle for a billion antiparticles. We enlarge it enormously here so that the surviving bar is visible. Explaining how the cosmic imbalance arose requires additional physics; the free Dirac equation and our counting experiment do not answer that question.
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+The theory explains why positrons belong in our description of nature. It does not by itself explain why the universe contains so much more matter than antimatter.
+
+</Section>

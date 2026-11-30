@@ -1,0 +1,108 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+A 4×4 matrix acts on a column with four entries. Dirac’s wave function therefore needs four complex components rather than the single complex component we used for the simple wave earlier.
+
+The equation also describes electron spin. Spin is intrinsic angular momentum: a property of the electron, not an ordinary ball spinning about an axle. For a chosen measurement direction, its two possible projections are called spin up and spin down.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### Four amplitudes, not four separate particles
+
+Write the components as ψ₁, ψ₂, ψ₃ and ψ₄. Together they form one state. A column like this, with the transformation rules required by relativity, is called a spinor.
+
+The bars in the experiment show the squared magnitudes of these four components for a selected free mode. A mode is a solution with a definite momentum and energy. The bars add to 1 because we have normalized this component column.
+
+<Equation
+  tex={
+    '\\begin{aligned}\\Psi&=\\begin{pmatrix}\\psi_1\\\\\\psi_2\\\\\\psi_3\\\\\\psi_4\\end{pmatrix}\\\\\\sum_{j=1}^4|\\psi_j|^2&=1\\end{aligned}'
+  }
+/>
+
+<Symbols
+  items={[
+    {
+      symbol: '\\Psi',
+      meaning: 'The complete four-component amplitude, written with a capital Greek psi.',
+    },
+    {
+      symbol: '\\sum',
+      meaning: 'Add the listed terms; here, add all four squared magnitudes.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### Look at the particle at rest
+
+At zero momentum, only the mass term in the energy matrix remains. Its diagonal entries are +1, +1, −1 and −1, multiplied by mc². Thus there are two modes at the positive rest energy and two at the negative rest energy.
+
+The two modes at each energy have opposite spin projections. For this free particle, changing spin does not change its energy. An external interaction is needed to distinguish the two spin orientations energetically.
+
+<Equation tex={'\\begin{aligned}E_+&=mc^2\\\\E_-&=-mc^2\\end{aligned}'} />
+
+</Explanation>
+
+<WorkedExample>
+
+### Two spin choices at the same energy
+
+Use m = c = 1 and momentum pz = 2. Both positive-energy spin choices have energy √(1 + 2²) = √5, about 2.2361. Flipping spin does not change that number.
+
+<Equation tex={'E=\\sqrt{1+2^2}=\\sqrt5\\approx2.2361'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### Moving mixes the components
+
+Increase the momentum. More than one component can now have a nonzero weight. This is why it is misleading to label each component permanently as an individual electron or positron.
+
+Dirac’s equation connects these components through first derivatives in time and space. It explains electron spin and its magnetic behaviour. In atoms, the interaction between spin and orbital motion contributes to fine structure: small splittings in spectral energies. Our free-particle bars do not calculate those atomic splittings.
+
+<Equation tex={'E_\\pm=\\pm\\sqrt{m^2c^4+c^2p_z^2}'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'p_z',
+      meaning: 'Momentum along the chosen z direction in this experiment.',
+    },
+  ]}
+/>
+
+<MoreMath tex={"i\\hbar\\partial_t\\Psi=\\left(-i\\hbar c\\boldsymbol\\alpha\\cdot\\nabla+\\beta mc^2\\right)\\Psi"}>
+
+The completed free-electron equation is below. The dot means sum the three spatial directions. The α matrices multiply the spatial derivatives, and β multiplies the mass term. Each term acts on the four-component column Ψ.
+
+</MoreMath>
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+Spin follows from the relativistic equation, but so do the negative-energy modes. We still need to interpret those modes.
+
+</Section>

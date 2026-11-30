@@ -1,0 +1,96 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  MoreMath,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+Take an arrow pointing from the origin to the point (1,2). Reflect it across the diagonal line y = x. Its endpoint becomes (2,1). Now reflect it across the horizontal axis: the endpoint becomes (2,−1).
+
+Reverse those two actions. First the horizontal reflection gives (1,−2). Then the diagonal reflection gives (−2,1). The two final arrows are opposites. That is the sign change we needed in the last chapter.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### Two rules for changing an arrow
+
+Call the diagonal reflection S. It swaps the coordinates: (x,y) becomes (y,x). Call the horizontal reflection Z. It keeps x but reverses y: (x,y) becomes (x,−y).
+
+A matrix is a rectangular array of numbers that can encode such a rule. For a two-component column, multiply each matrix row by the column and add the products. The first row produces the new x; the second produces the new y.
+
+<Equation tex={'S\\binom xy=\\binom yx,\\qquad Z\\binom xy=\\binom x{-y}'} />
+
+<Symbols
+  items={[
+    {
+      symbol: '\\binom xy',
+      meaning: 'The same point (x,y), written as a column.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<Explanation>
+
+### Read the order from right to left
+
+ZS means “apply S, then apply Z”. The operation nearest the starting column acts first. For (1,2), ZS gives (2,−1). SZ gives (−2,1).
+
+These are not just different answers: one is the negative of the other. This works for every starting arrow, including the zero arrow, where both results are zero.
+
+<Equation tex={'ZS\\binom12=\\binom2{-1},\\qquad SZ\\binom12=\\binom{-2}1'} />
+
+</Explanation>
+
+<WorkedExample>
+
+### How one matrix multiplication works
+
+For the diagonal reflection, the first row gives 0×1 + 1×2 = 2. The second gives 1×1 + 0×2 = 1. That is why S changes (1,2) into (2,1).
+
+<Equation
+  tex={'\\begin{aligned}x_{\\rm new}&=0(1)+1(2)=2\\\\y_{\\rm new}&=1(1)+0(2)=1\\end{aligned}'}
+/>
+
+</WorkedExample>
+
+<Explanation>
+
+### Connect the reflections to the algebra
+
+Applying the same reflection twice restores the original arrow. That is why S² and Z² are the identity matrix, I: the rule that leaves an arrow unchanged.
+
+Because the two orders produce opposite arrows, ZS + SZ is the zero transformation. We say the matrices anticommute. This is stronger than merely saying that order matters. We have now found a pair of objects with the properties that ordinary numbers could not supply.
+
+<Equation tex={'S^2=Z^2=I,\\qquad ZS+SZ=0'} />
+
+<Symbols
+  items={[
+    {
+      symbol: 'I',
+      meaning: 'The identity: doing nothing to the input vector.',
+    },
+  ]}
+/>
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+Matrices can make reversed products cancel. We will need this property for all the coefficients in the electron equation.
+
+</Section>

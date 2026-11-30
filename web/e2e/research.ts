@@ -76,7 +76,7 @@ export async function checkResearch(page: Page) {
       }
       if (i === 4) {
         await page.locator('#research-order').selectOption('1');
-        await expect(reading('Final vector')).toHaveText('(-2, 1)');
+        await expect(page.getByTestId('final-vector')).toHaveText('(-2, 1)');
       }
       if (i === 5) {
         await range('sigma', '.5');
@@ -123,9 +123,11 @@ export async function checkResearch(page: Page) {
         await expect(reading('Energy per outgoing photon / mc²')).toHaveText('3.1623');
       }
       await expect(page.locator('.research-explanation')).toHaveCount(3);
-      expect(
-        await page.locator('.research-equation:visible .katex-mathml').count(),
-      ).toBeGreaterThanOrEqual(2);
+      expect(await page.locator('.research-equation:visible').count()).toBeGreaterThanOrEqual(2);
+      await expect(page.locator('.research-equation:visible').first()).toHaveAttribute(
+        'data-typesetter',
+        'mathjax',
+      );
       const prose = await page
         .locator('.research-explanation>p')
         .first()

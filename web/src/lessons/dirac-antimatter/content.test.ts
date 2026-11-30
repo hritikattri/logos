@@ -2,18 +2,40 @@ import { expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 import { math } from '../../lib/math';
+import { Reading } from '../../components/reading/Reading';
+import { renderMathJax } from '../../lib/typesetting/mathjax';
 import { definition } from './Lesson';
 import { initialStudy, restoreStudy, studyComplete } from '../../components/research/state';
 for (const chapter of definition.chapters)
   it(`${chapter.id}: all equations render and all control extremes produce finite models`, () => {
     const initial = initialStudy(definition).chapters[chapter.id].values;
-    for (const step of chapter.steps) {
-      expect(math(step.tex, true)).toContain('katex-mathml');
-      for (const term of step.symbols ?? []) expect(math(term.symbol)).toContain('katex-mathml');
-      if (step.detail) expect(math(step.detail.tex, true)).toContain('katex-mathml');
+    for (const part of ['introduction', 'before', 'after', 'conclusion'] as const) {
+      const html = renderToStaticMarkup(
+        createElement(Reading, { Document: chapter.Reading, part }),
+      );
+      expect(html.length).toBeGreaterThan(50);
+      expect(html).not.toContain('undefined');
     }
-    expect(math(chapter.example.tex, true)).toContain('katex-mathml');
+    const source = readFileSync(new URL(`./chapters/${chapter.id}.mdx`, import.meta.url), 'utf8');
+    const expressions = [...source.matchAll(/tex=\{('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")\}/g)];
+    expect(expressions.length).toBeGreaterThan(0);
+    for (const match of expressions) {
+      const parsed = ts.createSourceFile(
+        'tex.ts',
+        `const tex = ${match[1]};`,
+        ts.ScriptTarget.Latest,
+      );
+      const initializer = (parsed.statements[0] as ts.VariableStatement).declarationList
+        .declarations[0].initializer!;
+      if (!ts.isStringLiteral(initializer)) throw new Error('Expected an authored TeX string');
+      const tex = initializer.text;
+      expect(math(tex, true)).toContain('katex-mathml');
+      const svg = renderMathJax(tex, 320, 22);
+      expect(svg).toContain('<svg');
+      expect(svg).toContain('mjx-assistive-mml');
+    }
     const cases = [
       initial,
       ...chapter.controls.flatMap((c) =>
