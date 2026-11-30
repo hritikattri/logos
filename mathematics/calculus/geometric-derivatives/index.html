@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>See the derivative happen · Logos</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4ee;--ink:#21343b;--muted:#596c71;--line:#dce2df;--teal:#087e8b;--gold:#b66a10;--pink:#b34b70;--blue:#426b9d;--white:#fffefa}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:4px}a{color:var(--teal)}main{max-width:1180px;margin:auto;padding:28px 28px 40px}.eyebrow{font-size:.74rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}header{margin-bottom:25px}h1{font:500 clamp(2rem,5vw,3.3rem)/1.12 Georgia,serif;margin:12px 0}header p{max-width:730px;margin:0;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}.tab{background:transparent;border:1px solid #cbd5d2;border-radius:8px;padding:9px 15px;text-align:left;min-width:140px}.tab b{display:block;font-family:Georgia,serif;font-size:1.22rem;font-weight:500}.tab small{font-size:.72rem;color:var(--muted)}.tab[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.tab[aria-pressed=true] small{color:#c7dcd8}.workspace{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:23px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;overflow:hidden}.panel-head{padding:19px 22px 0}h2{font:500 1.7rem/1.2 Georgia,serif;margin:6px 0 10px}.scene-note{font-size:.84rem;min-height:43px;color:var(--muted);margin:0}.svg-wrap{padding:0 9px}svg{display:block;width:100%;height:auto;aspect-ratio:600/395}svg text{font:14px system-ui,sans-serif;fill:var(--ink)}svg .small{font-size:12px;fill:var(--muted)}svg .math{font:italic 17px Georgia,serif}.legend{display:flex;flex-wrap:wrap;gap:12px;padding:0 22px 14px;font-size:.76rem;color:var(--muted)}.swatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.controls{border-top:1px solid var(--line);padding:18px 22px}.range-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.88rem}.range-row output{font-variant-numeric:tabular-nums;font-weight:600}input[type=range]{width:100%;accent-color:var(--teal);margin:10px 0 14px;cursor:pointer}.small-copy{font-size:.77rem;color:var(--muted);margin:2px 0 12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{background:white;color:var(--ink);border:1px solid #c8d4cf;border-radius:7px;padding:8px 12px;font-size:.85rem}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn:disabled{opacity:.4;cursor:default}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:12px;border-bottom:1px solid var(--line)}.step{border:0;background:transparent;padding:9px 3px;border-radius:6px;font-size:.72rem;color:var(--muted)}.step span{display:block;font-size:1rem}.step[aria-pressed=true]{background:#e7f0eb;color:#145864}.story{padding:21px 25px}.story h3{font:500 1.5rem Georgia,serif;margin:0 0 13px}.story p{margin:0 0 15px;font-size:.93rem}.equation{padding:13px 14px;background:#f3f5f0;border-radius:7px;margin:12px 0;font:1.18rem/1.75 Georgia,serif;overflow-x:auto}.equation strong{font-weight:500;color:var(--teal)}.teal{color:var(--teal)}.pink{color:var(--pink)}.gold{color:var(--gold)}.formula-label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}.important{border-left:3px solid var(--gold);padding:7px 0 7px 13px;font-size:.85rem!important;color:var(--muted)}.values{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.value{background:#f3f5f0;border-radius:7px;padding:10px}.value small{display:block;font-size:.72rem;color:var(--muted)}.value b{font-weight:500;font-size:1.15rem;font-variant-numeric:tabular-nums}.convergence{width:100%;border-collapse:collapse;font-size:.81rem;font-variant-numeric:tabular-nums}.convergence th,.convergence td{text-align:left;padding:7px 5px;border-bottom:1px solid var(--line)}.convergence th{font-weight:500;color:var(--muted)}.story-nav{display:flex;justify-content:space-between;gap:8px;margin-top:22px}.quiz{margin-top:18px;padding:19px 22px}.quiz summary{cursor:pointer;font-size:.9rem;font-weight:600}.quiz p{font-size:.9rem}.answers{display:flex;gap:7px;flex-wrap:wrap}.answer{font-size:.8rem}.answer.chosen{border-color:var(--teal);background:#e8f2ed}.feedback{min-height:1.5em;color:var(--teal);margin-bottom:0!important}.underneath{margin-top:22px;padding:17px 21px;background:#eaf0e9;border-radius:9px;font-size:.86rem}.underneath p{margin:0}.scope{margin-top:15px;color:var(--muted);font-size:.76rem}footer{border-top:1px solid #d4dcd6;margin-top:26px;padding-top:16px;color:var(--muted);font-size:.76rem}footer p{margin:6px 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:800px){main{padding:20px 15px}.workspace{grid-template-columns:1fr}.tabs{gap:6px}.tab{min-width:0;flex:1 1 90px;padding:8px 10px}.tab small{font-size:.65rem}.scene-note{min-height:0}.story{padding:20px}.panel-head{padding:17px 20px 0}.steps{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Logos · An interactive calculus lesson</div>
+<h1>See the derivative happen.</h1>
+<p>Change a shape. Account for every piece. Then shrink the change to discover the formula.</p>
+</header>
+<nav class="tabs" aria-label="Choose a geometric derivation">
+<button class="tab" data-lesson="square" aria-pressed="true"><b>x²</b><small>A growing square</small></button>
+<button class="tab" data-lesson="cube" aria-pressed="false"><b>x³</b><small>A growing cube</small></button>
+<button class="tab" data-lesson="root" aria-pressed="false"><b>√x</b><small>Read the square backwards</small></button>
+<button class="tab" data-lesson="reciprocal" aria-pressed="false"><b>1/x</b><small>A fixed-area rectangle</small></button>
+<button class="tab" data-lesson="sine" aria-pressed="false"><b>sin x</b><small>A moving point on a circle</small></button>
+</nav>
+<div class="workspace">
+<div>
+<section class="panel" aria-label="Geometric experiment">
+<div class="panel-head"><div class="eyebrow" id="scene-kicker"></div><h2 id="scene-title"></h2><p class="scene-note" id="scene-note"></p></div>
+<div class="svg-wrap"><svg id="scene" viewBox="0 0 600 395" role="img" aria-labelledby="diagram-title diagram-desc"></svg></div>
+<div class="legend" id="legend"></div>
+<div class="controls">
+<div class="range-row"><label for="x-range" id="x-label">Starting side length x</label><output id="x-value" for="x-range"></output></div>
+<input id="x-range" type="range" min="0.6" max="3" step="0.01" value="2">
+<div class="range-row"><label for="h-range" id="h-label">Finite input change h</label><output id="h-value" for="h-range"></output></div>
+<input id="h-range" type="range" min="0" max="1000" step="1" value="0" aria-describedby="h-help">
+<p class="small-copy" id="h-help">Move right to shrink h. The scale is logarithmic so small changes stay easy to explore.</p>
+<div class="actions"><button class="btn primary" id="shrink">Animate h → 0</button><button class="btn" id="reset">Reset this example</button><button class="btn" id="explode" hidden>Separate the cube pieces</button></div>
+<p class="small-copy" id="animation-note" aria-live="polite"></p>
+</div>
+</section>
+<details class="panel quiz" id="quiz"><summary>Try a prediction</summary><p id="question"></p><div class="answers" id="answers"></div><p class="feedback" id="feedback" aria-live="polite"></p></details>
+</div>
+<section class="panel" aria-label="Build the derivation">
+<div class="steps" role="group" aria-label="Derivation stages">
+<button class="step" data-stage="0" aria-pressed="true"><span>01</span>See the change</button>
+<button class="step" data-stage="1" aria-pressed="false"><span>02</span>Count the pieces</button>
+<button class="step" data-stage="2" aria-pressed="false"><span>03</span>Divide by h</button>
+<button class="step" data-stage="3" aria-pressed="false"><span>04</span>Take the limit</button>
+</div>
+<div class="story"><div id="story"></div><div class="story-nav"><button class="btn" id="previous">← Previous step</button><button class="btn primary" id="next">Count the pieces →</button></div></div>
+</section>
+</div>
+<div class="underneath"><p><strong>The idea to keep:</strong> the derivative measures output change per unit of input change. The geometry tells us what those changes are made of.</p></div>
+<p class="scope" id="scope"></p>
+<footer>
+<p>We use <strong>h</strong> for an actual, nonzero input change. Nothing is set to zero before dividing. The derivative is the limit of Δf/h as h → 0, often written df/dx.</p>
+<p>Original interactive diagrams and explanations for Logos, inspired by Grant Sanderson’s <a href="https://www.3blue1brown.com/lessons/derivatives-power-rule/" target="_blank" rel="noopener">Derivative formulas through geometry</a>. The square-root example reads the area picture in reverse. No external scripts or network connection are needed.</p>
+</footer>
+</main>
+<script id="lesson-code">
+'use strict';
+const COLORS={old:'#dce5e1',teal:'#36a8ac',pink:'#d889a3',gold:'#dfb15c',ink:'#21343b',muted:'#687e82',blue:'#779bbe'};
+const LESSONS={
+ square:{title:'A side grows. An area responds.',kicker:'Input: side length · Output: area',note:'The two strips and the corner are the entire added area. Change x and h to inspect them.',label:'Starting side length x',min:.6,max:3,x:2,h:.65,scope:'The length picture uses x > 0 and h > 0. Algebra extends the formula to all real x; the same exact expansion also works for negative h.',legend:[['old','Original area x²'],['teal','Two strips xh each'],['pink','Corner h²']],question:'Which pieces account for the new area exactly?',answers:['Two strips and a corner','Only the two strips','Four strips'],correct:0,feedback:'Each old edge contributes one x-by-h strip. Their missing meeting point is an h-by-h corner.'},
+ cube:{title:'Three directions. Three face slabs.',kicker:'Input: side length · Output: volume',note:'The full growth has 3 face slabs, 3 edge prisms, and 1 corner cube. Separate the pieces to inspect them.',label:'Starting side length x',min:.8,max:2.8,x:1.8,h:.65,scope:'The drawing is an axonometric projection of positive lengths. Shown face areas are not volume measurements. The algebraic expansion works for every real x and h.',legend:[['old','Original volume x³'],['teal','3 face slabs x²h'],['gold','3 edge prisms xh²'],['pink','Corner h³']],question:'Which new pieces have volume proportional to h, rather than h² or h³?',answers:['The three face slabs','The three edge prisms','The corner cube'],correct:0,feedback:'Each face slab has a fixed x-by-x footprint and thickness h, giving x²h. The edge prisms have two small dimensions; the corner has three.'},
+ root:{title:'The same square, read backwards.',kicker:'Input: area · Output: side length',note:'This time h is extra AREA. The much thinner side increase is Δs, not h.',label:'Starting area x',min:.4,max:5,x:2,h:.7,scope:'Here x > 0. The square-root derivative is 1/(2√x) there. At x = 0 there is no finite right derivative. Our positive-h illustration approaches the same two-sided derivative for x > 0.',legend:[['old','Original area x'],['teal','Two strips s·Δs'],['pink','Corner (Δs)²']],question:'For the same small added area h, a larger starting square needs…',answers:['A smaller side increase','A larger side increase','Exactly the same side increase'],correct:0,feedback:'A larger square has more edge length. The same extra area can be spread along that longer edge using a thinner strip.'},
+ reciprocal:{title:'Widen the rectangle. Keep its area.',kicker:'Input: width · Output: height',note:'Both rectangles have area 1. The added strip on the right exactly matches the area removed at the top.',label:'Starting width x',min:.65,max:3.2,x:1.4,h:.65,scope:'The area picture uses x > 0. The reciprocal derivative is −1/x² for every x ≠ 0; algebra supplies the negative-x extension. h must not cross the singularity at x = 0.',legend:[['old','Area shared by both'],['pink','Area removed at the top'],['teal','Equal area added at the right']],question:'When width increases but area stays fixed, what sign should the height’s derivative have?',answers:['Negative','Positive','Zero'],correct:0,feedback:'The height must fall as the width grows. That decrease is the geometric reason for the minus sign.'},
+ sine:{title:'A small arc becomes a vertical change.',kicker:'Input: angle in radians · Output: height',note:'P moves to Q on a unit circle. The arc has length h. The blue vertical segment is the exact change in sin x.',label:'Starting angle x (radians)',min:-2.7,max:2.7,x:.65,h:.65,scope:'Angles are in radians: unit-circle arc length then equals the angle change h. The final formula holds for every real x. Near the top of the circle, the vertical change becomes small even while the point keeps moving.',legend:[['gold','Arc: length h'],['teal','Chord: exact displacement'],['blue','Vertical change Δy'],['pink','Tangent displacement: approximation']],question:'Near the very top of the circle, a tiny movement around the arc creates…',answers:['Very little vertical change','A vertical change equal to the arc','The largest vertical change'],correct:0,feedback:'At the top, the tangent is horizontal. Most of the small motion changes the horizontal coordinate, so the vertical rate is near zero.'}
+};
+const state={lesson:'square',stage:0,x:2,slider:0,exploded:false,animation:0,answer:null};
+const el=id=>document.getElementById(id);
+const fmt=(n,d=5)=>{if(Math.abs(n)<1e-10)return '0';return Number(n.toFixed(d)).toString()};
+function hValue(slider=state.slider){return LESSONS[state.lesson].h*Math.pow(10,-3*slider/1000)}
+function model(id,x,h){
+ if(id==='square')return {delta:2*x*h+h*h,rate:2*x+h,limit:2*x};
+ if(id==='cube')return {delta:3*x*x*h+3*x*h*h+h*h*h,rate:3*x*x+3*x*h+h*h,limit:3*x*x};
+ if(id==='root'){const s=Math.sqrt(x),t=Math.sqrt(x+h);return {s,t,k:h/(s+t),delta:h/(s+t),rate:1/(s+t),limit:1/(2*s)}}
+ if(id==='reciprocal')return {y:1/x,z:1/(x+h),delta:-h/(x*(x+h)),rate:-1/(x*(x+h)),limit:-1/(x*x)};
+ if(id==='sine'){const signedChord=2*Math.sin(h/2);return {chord:Math.abs(signedChord),mid:x+h/2,delta:signedChord*Math.cos(x+h/2),rate:(Math.sin(h/2)/(h/2))*Math.cos(x+h/2),limit:Math.cos(x)}}
+ throw Error('Unknown lesson');
+}
+function line(x1,y1,x2,y2,color=COLORS.ink,width=1.5,dash=''){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" ${dash?`stroke-dasharray="${dash}"`:''}/>`}
+function text(x,y,label,cls='',anchor='middle'){return `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${label}</text>`}
+function rect(x,y,w,h,fill){return `<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${fill}" stroke="${COLORS.ink}" stroke-opacity=".3" stroke-width="1"/>`}
+function dim(x1,y1,x2,y2,label,color=COLORS.ink){const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,nx=-dy/len*4,ny=dx/len*4;return line(x1,y1,x2,y2,color)+line(x1-nx,y1-ny,x1+nx,y1+ny,color)+line(x2-nx,y2-ny,x2+nx,y2+ny,color)+text((x1+x2)/2,(y1+y2)/2+19,label,'math')}
+function drawSquare(root,x,h){
+ const m=model(root?'root':'square',x,h),s=root?m.s:x,k=root?m.k:h,total=s+k,scale=265/total,ox=130,by=324,a=s*scale,b=k*scale;
+ let out=rect(ox,by-a,a,a,COLORS.old)+rect(ox+a,by-a,b,a,COLORS.teal)+rect(ox,by-a-b,a,b,COLORS.teal)+rect(ox+a,by-a-b,b,b,COLORS.pink);
+ out+=dim(ox,by+24,ox+a,by+24,root?'s = √x':'x');
+ out+=dim(ox+a,by+24,ox+a+b,by+24,root?'Δs':'h',COLORS.teal);
+ out+=text(ox+a/2,by-a/2,root?'area = x':'area = x²','math');
+ if(b>22){out+=text(ox+a+b/2,by-a/2,root?'s·Δs':'xh','small');out+=text(ox+a/2,by-a-b/2+4,root?'s·Δs':'xh','small')}
+ out+=text(ox+a+b+14,by-a-b/2+4,root?'(Δs)²':'h²','small','start');
+ if(b<22)out+=line(ox+a+b/2,by-a-b/2,ox+a+b+10,by-a-b/2,COLORS.pink);
+ out+=text(300,378,root?`Added area h = ${fmt(h)} · side increase Δs = ${fmt(m.k)}`:`Added area ΔA = ${fmt(m.delta)} · side increase h = ${fmt(h)}`,'small');
+ return out;
+}
+function drawCube(x,h){
+ const total=x+h,scale=95/total,origin=[245,238],gap=state.exploded?.35*total:0;
+ const p=(a,b,c)=>[origin[0]+scale*(a-b)*1.1,origin[1]+scale*(.49*(a+b)-1.55*c)];
+ const polygon=(pts,fill,opacity=1)=>`<polygon points="${pts.map(v=>v.join(',')).join(' ')}" fill="${fill}" fill-opacity="${opacity}" stroke="#21343b" stroke-opacity=".45" stroke-width="1"/>`;
+ const boxes=[];
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++)boxes.push({i,j,k,n:i+j+k});
+ boxes.sort((a,b)=>(a.i+a.j+.65*a.k)-(b.i+b.j+.65*b.k));
+ let out='';
+ for(const q of boxes){const a=q.i?(x+gap):0,b=q.j?(x+gap):0,c=q.k?(x+gap):0,dx=q.i?h:x,dy=q.j?h:x,dz=q.k?h:x,fill=[COLORS.old,COLORS.teal,COLORS.gold,COLORS.pink][q.n];
+  out+=polygon([p(a,b,c+dz),p(a+dx,b,c+dz),p(a+dx,b+dy,c+dz),p(a,b+dy,c+dz)],fill,.96);
+  out+=polygon([p(a,b+dy,c),p(a+dx,b+dy,c),p(a+dx,b+dy,c+dz),p(a,b+dy,c+dz)],fill,.82);
+  out+=polygon([p(a+dx,b,c),p(a+dx,b+dy,c),p(a+dx,b+dy,c+dz),p(a+dx,b,c+dz)],fill,.68);
+ }
+ const categories=[['teal','3 × x²h',3*x*x*h],['gold','3 × xh²',3*x*h*h],['pink','h³',h*h*h]];
+ categories.forEach((v,i)=>{out+=`<rect x="438" y="${139+i*53}" width="9" height="9" fill="${COLORS[v[0]]}"/>`+text(455,148+i*53,v[1],'math','start')+text(455,168+i*53,fmt(v[2]),'small','start')});
+ out+=text(245,385,`Every side: x = ${fmt(x)} → x + h = ${fmt(x+h)}`,'small');
+ if(state.exploded)out+=text(300,19,'Pieces separated; gaps are not part of the volume.','small');
+ return out;
+}
+function drawReciprocal(x,h){
+ const m=model('reciprocal',x,h),scale=Math.min(360/(x+h),230/m.y),ox=115,by=320,w=x*scale,extra=h*scale,old=m.y*scale,now=m.z*scale,drop=old-now;
+ let out=rect(ox,by-now,w,now,COLORS.old)+rect(ox,by-old,w,drop,COLORS.pink)+rect(ox+w,by-now,extra,now,COLORS.teal);
+ out+=`<rect x="${ox}" y="${by-old}" width="${w}" height="${old}" fill="none" stroke="${COLORS.pink}" stroke-width="2" stroke-dasharray="5 4"/>`;
+ out+=`<rect x="${ox}" y="${by-now}" width="${w+extra}" height="${now}" fill="none" stroke="${COLORS.teal}" stroke-width="2"/>`;
+ out+=dim(ox,by+24,ox+w,by+24,'x')+dim(ox+w,by+24,ox+w+extra,by+24,'h',COLORS.teal);
+ out+=text(ox-13,by-old/2,'y = 1/x','small','end');
+ out+=text(ox+w+extra+12,by-now/2,'y + Δy','small','start');
+ out+=text(300,53,`Area removed = area added = ${fmt(h*m.z)}`,'small');
+ out+=text(300,379,`Δy = ${fmt(m.delta)} · the height decreases`,'small');
+ return out;
+}
+function drawSine(x,h){
+ const ox=277,oy=205,r=145,point=t=>[ox+r*Math.cos(t),oy-r*Math.sin(t)],P=point(x),Q=point(x+h),M=point(x+h/2),m=model('sine',x,h);
+ let out=line(65,oy,509,oy,'#b9c9c5')+line(ox,35,ox,369,'#b9c9c5');
+ out+=`<circle cx="${ox}" cy="${oy}" r="${r}" fill="none" stroke="#c1cfca" stroke-width="1.5"/>`;
+ out+=line(ox,oy,...P,COLORS.ink)+line(ox,oy,...Q,'#a3b8b0')+line(ox,oy,...M,'#bdc9c4',1,'4 4');
+ const arc=[];for(let i=0;i<=45;i++)arc.push(point(x+h*i/45));
+ out+=`<polyline points="${arc.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${COLORS.gold}" stroke-width="7" stroke-linecap="round"/>`;
+ out+=line(...P,...Q,COLORS.teal,3);
+ out+=line(P[0],P[1],Q[0],P[1],COLORS.blue,1,'4 3')+line(Q[0],P[1],Q[0],Q[1],COLORS.blue,4);
+ const T=[P[0]-r*h*Math.sin(x),P[1]-r*h*Math.cos(x)];
+ out+=line(...P,...T,COLORS.pink,2,'5 4');
+ out+=`<circle cx="${P[0]}" cy="${P[1]}" r="4" fill="${COLORS.ink}"/><circle cx="${Q[0]}" cy="${Q[1]}" r="4" fill="${COLORS.teal}"/>`;
+ out+=text(P[0]+14,P[1]+17,'P','math')+text(Q[0]+14,Q[1]-12,'Q','math')+text(ox+13,oy+20,'O','math');
+ const label=point(x+h/2);out+=text(label[0]+25*Math.cos(x+h/2),label[1]-25*Math.sin(x+h/2),'arc h','small');
+ if(state.stage>=1&&h>.08){const C=[(P[0]+Q[0])/2,(P[1]+Q[1])/2];out+=`<circle cx="${C[0]}" cy="${C[1]}" r="3" fill="${COLORS.ink}"/>`;out+=text(C[0]-12,C[1]-10,'C','small');const a=x+h/4;out+=text(ox+52*Math.cos(a),oy-52*Math.sin(a),'h/2','small')}
+ out+=text(300,379,`Δy = ${fmt(m.delta)} · arc h = ${fmt(h)} · chord = ${fmt(m.chord)}`,'small');
+ out+=text(83,58,`x = ${fmt(x,3)} rad`,'small','start');
+ return out;
+}
+function equations(lines){return lines.map(([label,body])=>`<div class="formula-label">${label}</div><div class="equation">${body}</div>`).join('')}
+function story(id,stage,x,h){
+ const m=model(id,x,h);let title='',body='',eqs=[],note='';
+ if(id==='square'){
+  const titles=['Start with what x² actually measures.','Two rectangles, and one small square.','Compare area change with side change.','Only the first-order contribution remains.'];title=titles[stage];
+  if(stage===0){body='Let the side of a square grow from <b>x</b> to <b>x + h</b>. Its area grows from x² to (x + h)². The colored border is the actual output change ΔA. Move the sliders before counting it.';eqs=[['Input → output','side x → area x²']]}
+  if(stage===1){body='Each teal strip is x long and h wide, so each has area xh. Their meeting point is a pink square of area h². All three pieces matter for a finite h.';eqs=[['Exact area accounting','ΔA = <span class="teal">xh + xh</span> + <span class="pink">h²</span>'],['The same fact, algebraically','(x + h)² − x² = 2xh + h²']]}
+  if(stage>=2){body=stage===2?'Divide every piece’s area by the side increase h. The two strips contribute x each. The corner contributes h. Notice: h² becomes h after division; it is not yet zero.':'Now let h approach zero. The corner’s contribution to ΔA/h approaches zero, while the two strips contribute 2x. This limit is the derivative.';eqs=[['Exact finite-change rate','ΔA/h = <span class="teal">2x</span> + <span class="pink">h</span>']];if(stage===3)eqs.push(['Take the limit','d(x²)/dx = lim<sub>h→0</sub> (2x + h) = <strong>2x</strong>']);note='We discard no area in the exact equation. The corner disappears from the limiting rate, not from the finite shape.'}
+ }
+ if(id==='cube'){
+  title=['Start with a volume.','Account for seven new pieces.','Divide every volume by h.','Why the exponent 3 becomes a coefficient.'][stage];
+  if(stage===0){body='Increase all three side lengths of a cube from x to x + h. The added material forms a shell around the original cube. Use “Separate the cube pieces” to inspect how it fits together.';eqs=[['Input → output','side x → volume x³']]}
+  if(stage===1){body='There are three face slabs of size x × x × h, three edge prisms of size x × h × h, and one corner cube of size h × h × h. This partition is exact.';eqs=[['Exact volume accounting','ΔV = <span class="teal">3x²h</span> + <span class="gold">3xh²</span> + <span class="pink">h³</span>']]}
+  if(stage>=2){body=stage===2?'After division, the face slabs contribute 3x², the edges contribute 3xh, and the corner contributes h². The table shows the complete finite rate.':'The edge and corner contributions tend to zero after division by h. The three faces supply the surviving coefficient: one x² contribution for each growing dimension.';eqs=[['Exact finite-change rate','ΔV/h = <span class="teal">3x²</span> + <span class="gold">3xh</span> + <span class="pink">h²</span>']];if(stage===3)eqs.push(['Take the limit','d(x³)/dx = lim<sub>h→0</sub> (3x² + 3xh + h²) = <strong>3x²</strong>']);note='A tiny volume by itself proves nothing about a derivative. Check its size after division by h.'}
+ }
+ if(id==='root'){
+  title=['Swap the input and output.','Name the side increase Δs.','Solve for side change per area change.','A longer edge means a smaller response.'][stage];
+  if(stage===0){body='A square has area x, so its side is s = √x. Add area h. The new side is t = √(x + h). We want the side increase per unit of added area. This is the square picture with its roles reversed.';eqs=[['Input → output','area x → side √x'],['Actual side change','Δs = t − s = √(x + h) − √x']]}
+  if(stage===1){body='Two strips contribute s·Δs each. The corner contributes (Δs)². Together they must equal the input area increase h. Because t = s + Δs, we can also factor this area as (s + t)Δs.';eqs=[['Exact area accounting','h = <span class="teal">2s·Δs</span> + <span class="pink">(Δs)²</span>'],['Factor the same pieces','h = (s + t)Δs']]}
+  if(stage>=2){body=stage===2?'Divide by h and solve for the ratio we need. This exact equation avoids having to guess how Δs compares with h.':'As h approaches zero, t approaches s. The denominator therefore approaches 2s = 2√x. The same added area causes less side growth when the square starts larger.';eqs=[['Exact finite-change rate','Δs/h = 1/(s + t)<br>= 1/(√x + √(x + h))']];if(stage===3)eqs.push(['Take the limit','d(√x)/dx = <strong>1/(2√x)</strong>']);note='The input change h has units of area; the output change Δs has units of length. They are different quantities.'}
+ }
+ if(id==='reciprocal'){
+  title=['The area stays equal to one.','Balance the added and removed strips.','The minus sign comes from the falling height.','Follow the exact denominator to its limit.'][stage];
+  if(stage===0){body='Let the width be x and the height y = 1/x. Widen the rectangle to x + h. To preserve its area, the new height must be y + Δy = 1/(x + h). The height change Δy is negative.';eqs=[['Fixed-area condition','xy = 1<br>(x + h)(y + Δy) = 1']]}
+  if(stage===1){body='The lost top strip has width x and positive height −Δy. The added right strip has width h and the new height y + Δy. Their areas are exactly equal.';eqs=[['Exact strip balance','<span class="pink">x(−Δy)</span> = <span class="teal">h(y + Δy)</span>'],['Rearrange','−xΔy = hy + hΔy<br>−(x + h)Δy = hy']]}
+  if(stage>=2){body=stage===2?'Divide the rearranged balance by h(x + h). Substitute y = 1/x. Every step is exact for the two rectangles shown.':'As h approaches zero, x + h approaches x. The derivative is negative because increasing the width requires decreasing the height.';eqs=[['Exact finite-change rate','Δy/h = −y/(x + h)<br>= −1/[x(x + h)]']];if(stage===3)eqs.push(['Take the limit','d(1/x)/dx = <strong>−1/x²</strong>']);note='The equal-area strips explain the equation. The shrinking height explains its sign.'}
+ }
+ if(id==='sine'){
+  title=['Sine is the height of a point.','Use the chord for an exact finite change.','Compare vertical change with angular change.','Arc and chord agree to first order.'][stage];
+  if(stage===0){body='On a unit circle, a point at angle x has height sin x. Increase the angle by h radians. The arc length is exactly h, and the height change is Δy = sin(x + h) − sin x. The dashed pink segment follows the starting tangent; it is only an approximation to the motion.';eqs=[['Input → output','angle x → height sin x']]}
+  if(stage===1){body='Bisect the angle between the two radii. The resulting right triangle gives half the chord as sin(h/2), so the whole chord has length 2 sin(h/2). The chord is perpendicular to the middle radius at angle x + h/2. Its vertical component is its length times cos(x + h/2).';eqs=[['Exact chord geometry','chord length = 2 sin(h/2)'],['Exact vertical projection','Δy = 2 sin(h/2) cos(x + h/2)']]}
+  if(stage>=2){body=stage===2?'Divide the exact vertical displacement by the angle change h. The first factor measures how closely the chord length matches the arc length. The second gives the chord’s vertical direction.':'For a shrinking positive angle u, sin u / u approaches 1: unit-circle area comparisons give cos u ≤ sin u/u ≤ 1 for 0 < u < π/2. Also cos(x + h/2) approaches cos x. Their product therefore approaches cos x.';eqs=[['Exact finite-change rate','Δy/h = [sin(h/2)/(h/2)] · cos(x + h/2)']];if(stage===3)eqs.push(['Take the limit','d(sin x)/dx = 1 · cos x = <strong>cos x</strong>']);note='Radians matter. If the input is in degrees, an additional factor π/180 appears. The tangent picture suggests the answer; the chord equation and limit justify it.'}
+ }
+ let html=`<h3>${title}</h3><p>${body}</p>${equations(eqs)}`;
+ if(note)html+=`<p class="important">${note}</p>`;
+ if(id==='sine'&&stage===3)html+=`<details><summary>See why sin u / u approaches 1</summary><p>For 0 &lt; u &lt; π/2, compare a triangle inside the unit-circle sector with the triangle formed by the tangent at A. In the sketch u is fixed at 0.55 radians so the areas are visible.</p>${squeezeDiagram()}${equations([['Compare the three areas','½ sin u ≤ ½u ≤ ½ tan u'],['Rearrange for positive u','cos u ≤ sin u/u ≤ 1'],['Squeeze as u → 0','cos u → 1, so sin u/u → 1']])}<p>The same quotient is even in u, so this also gives the limit from negative u.</p></details>`;
+ if(stage>=2){html+=`<div class="values"><div class="value"><small>Current finite rate Δf/h</small><b>${fmt(m.rate)}</b></div><div class="value"><small>${stage===3?'Derivative at this x':'Input change h'}</small><b>${fmt(stage===3?m.limit:h)}</b></div></div><table class="convergence"><caption class="sr-only">Finite rates for progressively smaller changes</caption><thead><tr><th>Input change</th><th>Exact finite rate</th>${stage===3?'<th>Distance from limit</th>':''}</tr></thead><tbody>`;
+ for(const factor of [1,.1,.01]){const mh=model(id,x,h*factor);html+=`<tr><td>${fmt(h*factor,7)}</td><td>${fmt(mh.rate,7)}</td>${stage===3?`<td>${fmt(Math.abs(mh.rate-mh.limit),7)}</td>`:''}</tr>`}html+='</tbody></table><p class="small-copy">Decimal readouts are rounded. Every displayed input change is still positive.</p>'}
+ return html;
+}
+function squeezeDiagram(){const u=.55,r=135,ox=75,oy=145,A=[ox+r,oy],B=[ox+r*Math.cos(u),oy-r*Math.sin(u)],T=[ox+r,oy-r*Math.tan(u)];return `<svg viewBox="0 0 360 180" role="img" aria-label="Unit-circle sector between an inner triangle and an outer tangent triangle, showing sin u less than u less than tan u" style="aspect-ratio:2"><polygon points="${ox},${oy} ${A.join(',')} ${T.join(',')}" fill="#f1dfbc"/><path d="M ${ox} ${oy} L ${A.join(' ')} A ${r} ${r} 0 0 0 ${B.join(' ')} Z" fill="#c1e2db"/><polygon points="${ox},${oy} ${A.join(',')} ${B.join(',')}" fill="#79bbc0"/>${line(ox,oy,...A)}${line(ox,oy,...T)}${line(...A,...T,COLORS.pink,2)}${line(...A,...B)}${text(ox-12,oy+3,'O','math')}${text(A[0]+8,A[1]+18,'A','math')}${text(B[0]-14,B[1]-7,'B','math')}${text(T[0]+14,T[1],'T','math')}${text(ox+47,oy-8,'u','math')}${text(289,73,'inner triangle','small')}${text(289,96,'circle sector','small')}${text(289,119,'outer triangle','small')}</svg>`}
+function stopAnimation(){if(state.animation)cancelAnimationFrame(state.animation);state.animation=0;el('shrink').textContent='Animate h → 0'}
+function render(){
+ const c=LESSONS[state.lesson],h=hValue();
+ document.querySelectorAll('[data-lesson]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lesson===state.lesson)));
+ document.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stage===state.stage)));
+ el('scene-kicker').textContent=c.kicker;el('scene-title').textContent=c.title;el('scene-note').textContent=c.note;
+ el('x-label').textContent=c.label;el('x-range').min=c.min;el('x-range').max=c.max;el('x-range').value=state.x;el('x-value').textContent=fmt(state.x,2);el('h-range').value=state.slider;el('h-value').textContent=fmt(h,6)+(state.lesson==='sine'?' rad':'');
+ el('explode').hidden=state.lesson!=='cube';el('explode').textContent=state.exploded?'Reassemble the cube':'Separate the cube pieces';
+ const picture=state.lesson==='square'?drawSquare(false,state.x,h):state.lesson==='root'?drawSquare(true,state.x,h):state.lesson==='cube'?drawCube(state.x,h):state.lesson==='reciprocal'?drawReciprocal(state.x,h):drawSine(state.x,h);
+ el('scene').innerHTML=`<title id="diagram-title">${c.title}</title><desc id="diagram-desc">${c.note} Input x is ${fmt(state.x)} and finite change h is ${fmt(h,6)}. The exact finite rate is ${fmt(model(state.lesson,state.x,h).rate)}.</desc>${picture}`;
+ el('legend').innerHTML=c.legend.map(([color,label])=>`<span><i class="swatch" style="background:${COLORS[color]}"></i>${label}</span>`).join('');
+ el('story').innerHTML=story(state.lesson,state.stage,state.x,h);el('scope').textContent=c.scope;
+ el('previous').disabled=state.stage===0;el('next').textContent=['Count the pieces →','Divide by h →','Take the limit →','Next example →'][state.stage];
+ el('question').textContent=c.question;el('answers').innerHTML=c.answers.map((a,i)=>`<button class="btn answer ${state.answer===i?'chosen':''}" data-answer="${i}">${a}</button>`).join('');
+ el('feedback').textContent=state.answer===null?'':state.answer===c.correct?'Yes. '+c.feedback:'Look again at the geometry. '+c.feedback;
+ document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{state.answer=+b.dataset.answer;render()}));
+}
+function selectLesson(id){stopAnimation();state.lesson=id;state.stage=0;state.x=LESSONS[id].x;state.slider=0;state.exploded=id==='cube';state.answer=null;el('quiz').open=false;el('animation-note').textContent='';render()}
+document.querySelectorAll('[data-lesson]').forEach(b=>b.addEventListener('click',()=>selectLesson(b.dataset.lesson)));
+document.querySelectorAll('[data-stage]').forEach(b=>b.addEventListener('click',()=>{state.stage=+b.dataset.stage;render()}));
+el('x-range').addEventListener('input',e=>{stopAnimation();state.x=+e.target.value;render()});
+el('h-range').addEventListener('input',e=>{stopAnimation();state.slider=+e.target.value;el('animation-note').textContent='';render()});
+el('reset').addEventListener('click',()=>selectLesson(state.lesson));
+el('explode').addEventListener('click',()=>{state.exploded=!state.exploded;render()});
+el('previous').addEventListener('click',()=>{state.stage=Math.max(0,state.stage-1);render()});
+el('next').addEventListener('click',()=>{if(state.stage<3){state.stage++;render()}else{const ids=Object.keys(LESSONS);selectLesson(ids[(ids.indexOf(state.lesson)+1)%ids.length])}});
+el('shrink').addEventListener('click',()=>{
+ if(state.animation){stopAnimation();return}
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){state.slider=1000;el('animation-note').textContent='Smallest displayed h reached. The mathematical limit continues beyond this finite example.';render();return}
+ const start=performance.now();state.slider=0;el('shrink').textContent='Pause shrinking';
+ const frame=now=>{state.slider=Math.min(1000,(now-start)/6500*1000);render();if(state.slider<1000)state.animation=requestAnimationFrame(frame);else{state.animation=0;el('shrink').textContent='Animate h → 0';el('animation-note').textContent='h is still positive. The mathematical limit continues beyond the smallest displayed value.'}};
+ state.animation=requestAnimationFrame(frame);
+});
+if(window.location){const route=new URLSearchParams(window.location.search);if(Object.hasOwn(LESSONS,route.get('lesson')))selectLesson(route.get('lesson'));const requested=Number(route.get('step'));if(Number.isInteger(requested)&&requested>=1&&requested<=4)state.stage=requested-1}
+render();
+</script>
+</body>
+</html>
