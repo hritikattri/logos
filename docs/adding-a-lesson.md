@@ -30,7 +30,7 @@ The host owns navigation, save indicators, version mismatch recovery, and reflec
 
 ## 4. Register and validate
 
-Add an explicit lazy import to `web/src/lessons/registry.ts` and its renderer ID to `web/public/renderer-ids.json`. The registry test catches disagreement. Reuse a renderer for another manifest only when its content really is data-driven; the first derivative renderer intentionally owns a single authored sequence. The library has a derivative-specific illustration and a generic subject/topic preview for new renderers; add a distinct preview when it improves discovery.
+Add an explicit lazy import to `web/src/lessons/registry.ts` and its renderer ID to `web/public/renderer-ids.json`. The registry test catches disagreement. Reuse a renderer for another manifest only when its content really is data-driven; the first derivative renderer intentionally owns a single authored sequence. The library artwork registry in `web/src/components/LessonArtwork.tsx` supplies lightweight SVG previews and captions, with a generic subject/topic fallback. Add a distinct preview there when it improves discovery; keep the lesson renderer lazy.
 
 Run `./scripts/check`, then the browser checks with `./scripts/check --browser`. Rebuild with `./scripts/build`. Use `./logos check` and open the new lesson. Inspect its narrow and wide layouts, keyboard controls, checkpoint restoration, and any claims about domains, signs, or numerical accuracy.
 

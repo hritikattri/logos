@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, BookOpen, Clock3, Search, Sprout } from 'lucide-react';
-import { Preview } from '../components/Preview';
-import { CombiningPreview } from '../components/CombiningPreview';
+import { LessonArtwork } from '../components/LessonArtwork';
 import { useRecords } from '../lib/useRecords';
 import type { Catalog, Lesson, Progress } from '../lib/types';
 export function LibraryPage({ catalog }: { catalog: Catalog }) {
@@ -197,23 +196,7 @@ function LessonCard({ lesson, record }: { lesson: Lesson; record?: Progress }) {
     <article className="lesson-card">
       <Link className="card-art" to={`/lesson/${lesson.id}`} aria-label={`Explore ${lesson.title}`}>
         <span className="art-label">AN INTERACTIVE EXPLORATION</span>
-        {lesson.renderer === 'geometric-derivatives' ? (
-          <Preview />
-        ) : lesson.renderer === 'combining-functions' ? (
-          <CombiningPreview />
-        ) : (
-          <div className="generic-preview">
-            <span>{lesson.subject}</span>
-            <strong>{lesson.topic}</strong>
-          </div>
-        )}
-        <span className="art-caption">
-          {lesson.renderer === 'geometric-derivatives'
-            ? 'What does a little change look like?'
-            : lesson.renderer === 'combining-functions'
-              ? 'Follow the nudge. Find the rule.'
-              : 'An idea to make your own.'}
-        </span>
+        <LessonArtwork lesson={lesson} />
         <span className="art-arrow">
           <ArrowRight size={22} />
         </span>

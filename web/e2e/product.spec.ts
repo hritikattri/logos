@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { checkCombiningLesson } from './combining';
+import { checkEulerLesson } from './euler';
 
 async function saved(page: Page) {
   await expect(page.getByRole('status').filter({ hasText: 'Saved on this device' })).toBeVisible();
@@ -180,4 +181,6 @@ test('library → experiment → reflection → persisted resume, desktop and mo
     await saved(page);
   });
   await test.step('Explore the sum, product, and chain rules', () => checkCombiningLesson(page));
+  await test.step('Explore Euler’s number, logarithms, and growth clocks', () =>
+    checkEulerLesson(page));
 });

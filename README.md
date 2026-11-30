@@ -14,7 +14,7 @@ Open [START_HERE.md](START_HERE.md). It contains the first month's plan and a su
 ./logos
 ```
 
-The Rust CLI opens a local, offline learning app in your browser. Explore five basic derivative rules through geometry, then build the sum, product, and chain rules in **One nudge, three rules**. Both lessons include LaTeX typesetting, predictions, saved experiments, and personal reflections. Search the library, use Focus to widen the workbench, and find saved work in **Your practice**.
+The Rust CLI opens a local, offline learning app in your browser. Explore five basic derivative rules through geometry, then build the sum, product, and chain rules in **One nudge, three rules**. Discover exponential rates, Euler’s number, and logarithms in **Find the natural growth clock**. All explorations include LaTeX typesetting, predictions, saved experiments, and personal reflections. Search the library, use Focus to widen the workbench, and find saved work in **Your practice**.
 
 On a fresh checkout, install Rust 1.85+ and Node.js 22.12+ (Node 24 LTS recommended), then build once:
 
@@ -29,6 +29,7 @@ After building, Node.js is unnecessary for running the app. The executable conta
 ./logos list
 ./logos open geometric-derivatives
 ./logos open combining-functions
+./logos open eulers-number
 ./logos resume
 ./logos check
 ./logos export geometric-derivatives --output outputs/derivatives-share
