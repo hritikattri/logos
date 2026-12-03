@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "id": "space-rocket",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 5,
+    "total": 30
+  },
+  "title": "What makes a rocket work?",
+  "subtitle": "Build the rocket equation from momentum and changing mass.",
+  "description": "Build the rocket equation from momentum and changing mass.",
+  "subject": "Space Exploration",
+  "topic": "I · Foundations",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "rocket"
+  ],
+  "objectives": [
+    "Build the rocket equation from momentum and changing mass.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "Why does the last kilogram of propellant buy a different change in speed?"
+    },
+    {
+      "id": "experiment",
+      "title": "Sum through the burn"
+    },
+    {
+      "id": "conclusion",
+      "title": "Separate engineering quantities"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "rocket",
+      "title": "NASA · Newton and the rocket equation",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/",
+      "note": "Newton’s laws; the rocket equation"
+    },
+    {
+      "id": "basics",
+      "title": "NASA · Basics of Space Flight",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/",
+      "note": "Mission inception, trajectories, operations and spacecraft systems"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "A rocket ejects mass backward. The rest of the isolated system moves forward so total momentum stays constant. The expelled material is part of the momentum balance.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "rocket",
+          "locator": "Newton’s laws; the rocket equation",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "Doubling the mass ratio adds another u ln 2. It does not double the speed increment. Try adding the same amount of propellant to a small and a large starting mass.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "rocket",
+          "locator": "Newton’s laws; the rocket equation",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Thrust is force; specific impulse in seconds is effective exhaust speed divided by standard gravity. The ideal speed increment ignores gravity, drag and staging. It is not a prediction of launch performance.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "rocket",
+          "locator": "Newton’s laws; the rocket equation",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-rocket/content.json",
+  "concepts": [
+    "integration",
+    "energy"
+  ]
+}

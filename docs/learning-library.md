@@ -1,6 +1,6 @@
 # Source-led learning library
 
-The December 2026 expansion adds **35 mathematics lessons and eight video articles**, bringing the catalogue to **57 explorations**. Open Logos, choose **Learn**, and select a topic card. The eight articles appear under **Research**, with subject/topic filters. All content and experiments work offline after building; source links open the original publishers online.
+The December 2026 expansion adds **35 mathematics lessons and eight video articles**, initially bringing the catalogue to **57 explorations**. Open Logos, choose **Learn**, and select a topic card. The eight articles appear under **Research**, with subject/topic filters. All content and experiments work offline after building; source links open the original publishers online.
 
 ## Courses
 
@@ -54,3 +54,5 @@ Manifests can declare `series: { id, title, position, total }`. Course labels an
 Packs requiring the new labs or series metadata declare **content API 2**. Older reading/vector packs continue to use API 1, which remains supported. A new lab falsely labeled API 1 is rejected. The API bump prevents an older application from advertising support for content it cannot render. New mathematical model kinds still require a compatible application build.
 
 Verification covers every new formula, every model at its initial settings and individual control bounds, independent mathematical identities, source coverage, and real browser journeys through all 43 new entries. Numerical limits and approximation caveats are part of the content, not proof that a model describes an unstated physical system.
+
+The visual-learning rollout brings the current total to **61** with local linearity, partial derivatives, pendulum models, and harmonic waves. The previously curated source collections retain their original lesson identities and ordering. New 3D and sketch activities appear within their relevant lessons, and existing reading-section links remain usable.

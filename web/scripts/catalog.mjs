@@ -50,6 +50,46 @@ function authoredLiteral(node) {
     return false;
   return true;
 }
+// Shared teaching text is indexed only at the lesson/part that actually renders it.
+function keyedNarratives(relative, binding) {
+  const source = ts.createSourceFile(
+    relative,
+    readFileSync(join(root, relative), 'utf8'),
+    ts.ScriptTarget.Latest,
+    true,
+  );
+  const declaration = source.statements
+    .filter(ts.isVariableStatement)
+    .flatMap((s) => [...s.declarationList.declarations])
+    .find((d) => d.name.getText(source) === binding);
+  const result = new Map();
+  const extract = (node) => {
+    const values = [];
+    const visit = (child) => {
+      if (ts.isStringLiteral(child) || ts.isNoSubstitutionTemplateLiteral(child))
+        values.push(child.text);
+      ts.forEachChild(child, visit);
+    };
+    visit(node);
+    return values.map(clean).join(' ');
+  };
+  for (const lesson of declaration.initializer.properties) {
+    const key = lesson.name.text;
+    if (ts.isObjectLiteralExpression(lesson.initializer)) {
+      for (const part of lesson.initializer.properties)
+        result.set(key + '/' + part.name.text, extract(part.initializer));
+    } else result.set(key, extract(lesson.initializer));
+  }
+  return result;
+}
+const calculusNarratives = keyedNarratives(
+  'web/src/lessons/calculus-kit/narratives.ts',
+  'narratives',
+);
+const standaloneNarratives = keyedNarratives(
+  'web/src/components/learning/standaloneNarratives.ts',
+  'standaloneNarratives',
+);
 for (const m of manifests) {
   if (m.content_file) continue; // Runtime documents are indexed by the Rust service.
   const directory = join(root, 'web/src/lessons', m.renderer);
@@ -165,7 +205,7 @@ for (const m of manifests) {
           lesson_id: m.id,
           part,
           title: m.outline.find((s) => s.id === part).title,
-          text: body,
+          text: body + ' ' + (calculusNarratives.get(m.id + '/' + part) ?? ''),
           kind: 'explanation',
         });
     }
@@ -178,5 +218,53 @@ for (const m of manifests) {
     });
   }
 }
+// Shared interactive articles belong to their actual lesson/section destinations.
+// Extract authored source text without executing a renderer.
+const learningSources = {
+  derivation: 'Derivation',
+  product: 'ProductArea',
+  cross: 'CrossProduct',
+  inverse: 'Inverse',
+  surface: 'Surface',
+  sketch: 'Sketch',
+  microscope: 'Microscope',
+  counterexamples: 'Assumptions',
+  pendulum: 'Pendulum',
+  harmonics: 'Lenses',
+};
+for (const manifest of manifests)
+  for (const part of [...manifest.outline, ...(manifest.activities ?? [])]) {
+    const component = learningSources[part.id];
+    if (!component) continue;
+    const path = join(root, 'web/src/components/learning', component + '.tsx');
+    const source = ts.createSourceFile(
+        path,
+        readFileSync(path, 'utf8'),
+        ts.ScriptTarget.Latest,
+        true,
+        ts.ScriptKind.TSX,
+      ),
+      snippets = [];
+    const visit = (node) => {
+      if (ts.isJsxText(node) && node.text.trim()) snippets.push(node.text);
+      if (
+        (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) &&
+        authoredLiteral(node) &&
+        (node.text.length > 25 || node.text.includes('\\'))
+      )
+        snippets.push(
+          ts.isNoSubstitutionTemplateLiteral(node) ? (node.rawText ?? node.text) : node.text,
+        );
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+    index.push({
+      lesson_id: manifest.id,
+      part: part.id,
+      title: part.title,
+      text: snippets.map(clean).join(' ') + ' ' + (standaloneNarratives.get(part.id) ?? ''),
+      kind: 'explanation',
+    });
+  }
 writeFileSync(join(root, 'web/public/knowledge-index.json'), JSON.stringify(index, null, 2) + '\n');
 console.log(`Indexed ${index.length} authored sections; generated ${ids.length} lazy renderers.`);

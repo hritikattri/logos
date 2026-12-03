@@ -1,3 +1,4 @@
+import { selectSection, selectFrame } from './lesson-navigation';
 import { expect, test } from './fixtures';
 import { accessibilityReport } from './accessibility';
 import type { Page } from '@playwright/test';
@@ -51,9 +52,10 @@ test('library → experiment → reflection → persisted resume, desktop and mo
   await page.getByRole('button', { name: 'Mathematics', exact: true }).click();
   await page
     .locator('article')
-    .filter({ has: page.getByRole('heading', { name: 'See the derivative happen' }) })
+    .filter({ has: page.getByRole('heading', { name: 'Derivative formulas through geometry' }) })
     .getByRole('link', { name: 'Open the exploration' })
     .click();
+  await selectSection(page, 'activity/reading');
   await expect(page.getByRole('slider', { name: 'Starting side length x' })).toBeVisible();
   await page.screenshot({
     path: '../outputs/product-lesson.png',
@@ -69,7 +71,7 @@ test('library → experiment → reflection → persisted resume, desktop and mo
   ).toEqual([]);
   await setRange(page, '#starting-input', '2.5');
   await setRange(page, '#input-change', '600');
-  await page.getByRole('button', { name: '4 Take the limit', exact: true }).click();
+  await selectFrame(page, 3);
   await expect(
     page.getByRole('columnheader', { name: 'Distance to limit', exact: true }),
   ).toBeVisible();
@@ -83,43 +85,42 @@ test('library → experiment → reflection → persisted resume, desktop and mo
   await expect(page.locator('#starting-input')).toHaveValue('2.5');
   await expect(page.locator('#input-change')).toHaveValue('600');
   await expect(page.getByRole('textbox', { name: 'Your reflection' })).toHaveValue(reflection);
-  await expect(page.getByRole('button', { name: '4 Take the limit', exact: true })).toHaveAttribute(
-    'aria-current',
-    'step',
-  );
-  await page.getByRole('button', { name: /A growing cube/ }).click();
+  await expect(page.getByRole('combobox', { name: 'Explanation', exact: true })).toHaveValue('3');
+  await selectSection(page, 'section/cube');
   await expect(page.getByRole('button', { name: 'Reassemble cube' })).toBeVisible();
   await page.getByRole('button', { name: 'Reassemble cube' }).click();
   await expect(page.getByRole('button', { name: 'Separate pieces' })).toBeVisible();
   await page.getByRole('button', { name: 'Animate h → 0', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
-  await page.getByRole('button', { name: /Around the circle/ }).click();
-  await page.getByRole('button', { name: '4 Take the limit', exact: true }).click();
+  await selectSection(page, 'section/sine');
+  await selectFrame(page, 3);
   const detail = page.locator('.authored-explanation details');
   await detail.locator('summary').click();
   await setRange(page, '#input-change', '450');
   await expect(detail).toHaveAttribute('open', '');
   await expect(page.locator('.katex-mathml math').first()).toBeAttached();
   await saved(page);
+  await page.getByRole('button', { name: 'Show library', exact: true }).click();
   await page.getByRole('button', { name: 'Focus', exact: true }).click();
   await expect(page.locator('.sidebar')).toBeHidden();
   await page.getByRole('button', { name: 'Show library', exact: true }).click();
+  if (await page.getByRole('button', { name: 'Show library', exact: true }).isVisible())
+    await page.getByRole('button', { name: 'Show library', exact: true }).click();
   await page.getByRole('link', { name: 'Your practice' }).click();
   await expect(
     page
       .locator('.practice-card')
-      .filter({ has: page.getByRole('heading', { name: 'See the derivative happen' }) })
+      .filter({ has: page.getByRole('heading', { name: 'Derivative formulas through geometry' }) })
       .getByRole('blockquote'),
   ).toContainText(reflection);
   await page
     .locator('.practice-card')
-    .filter({ has: page.getByRole('heading', { name: 'See the derivative happen' }) })
+    .filter({ has: page.getByRole('heading', { name: 'Derivative formulas through geometry' }) })
     .getByRole('link', { name: 'Return to the experiment' })
     .click();
-  await expect(page.getByRole('button', { name: /Around the circle/ })).toHaveAttribute(
-    'aria-current',
-    'step',
+  await expect(page.getByRole('combobox', { name: 'Lesson section', exact: true })).toHaveValue(
+    'section/sine',
   );
   for (const width of [320, 390, 768, 1024]) {
     await page.setViewportSize({ width, height: 844 });
@@ -174,10 +175,12 @@ test('library → experiment → reflection → persisted resume, desktop and mo
       .getByRole('textbox', { name: 'Your reflection' })
       .fill('Keep this unsaved thought through navigation.');
     await expect(page.getByRole('alert')).toContainText('haven’t been saved');
+    if (await page.getByRole('button', { name: 'Show library', exact: true }).isVisible())
+      await page.getByRole('button', { name: 'Show library', exact: true }).click();
     await page.getByRole('link', { name: 'Your practice' }).click();
     await page
       .locator('.practice-card')
-      .filter({ has: page.getByRole('heading', { name: 'See the derivative happen' }) })
+      .filter({ has: page.getByRole('heading', { name: 'Derivative formulas through geometry' }) })
       .getByRole('link', { name: 'Return to the experiment' })
       .click();
     await expect(page.getByRole('textbox', { name: 'Your reflection' })).toHaveValue(

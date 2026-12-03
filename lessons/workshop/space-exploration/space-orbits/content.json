@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "What keeps a coasting spacecraft at one altitude?",
+      "paragraphs": [
+        "Imagine releasing a probe sideways above a planet and switching its engines off. Can it keep missing the surface? Set the speed ratio to 1 and the angle from the tangent to zero. Follow the solid path around the reference circle.",
+        "A tangent points along the circle at the release point. Without gravity the probe would continue along that straight line. Gravity continually bends the path inward.",
+        "For the probe to stay at the same height, we need to know how sharply gravity turns its path. Here M is the mass of the planet, r is the distance from its centre and G sets the strength of gravity. At twice the radius the denominator r² is four times as large. The same planet gives the probe one quarter of the inward acceleration."
+      ],
+      "equations": [
+        "a=GM/r^2"
+      ],
+      "sequence": [
+        {
+          "title": "Start with a sideways motion",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Write the acceleration",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            0
+          ]
+        }
+      ],
+      "equation_explanations": [
+        "Let r be distance from a spherical central mass M. G is the gravitational constant. The gravitational acceleration has magnitude GM/r² and points inward."
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Balance a circular path",
+      "paragraphs": [
+        "Suppose the probe must keep a camera at a fixed distance from the planet after its engine shuts off. Which sideways speed keeps that distance constant? A turn of radius r at speed v requires inward acceleration v²/r. Gravity provides GM/r². These are two descriptions of the same inward acceleration.",
+        "Set v²/r = GM/r². Multiply both sides by r and take the positive square root. In this diagram GM = 1 and the release radius is 1, so the circular speed is √(1/1) = 1. Try speed 1 and angle 0°, then raise only the speed to 1.2: the path now swings outside the circle.",
+        "Set speed back to 1. Tilt the initial direction by 20°. Part of the velocity now points inward at launch. Compare the path with the zero-angle case: the speed and starting energy are unchanged, yet the shape changes because less velocity points sideways.",
+        "Eccentricity puts a number on the stretched shape. Start at speed 1 and zero tilt: the readout is zero for a circle. Increase speed to 1.2: a value between zero and one describes a bound ellipse. One is the parabolic boundary; above one the ideal path escapes.",
+        "Will the probe return after it leaves the diagram? Add the kinetic and gravitational energy per unit mass. At release the gravitational term is −1. At speed 1.2 the total is 1.2²/2 − 1 = −0.28. A negative total means the probe cannot coast to infinity."
+      ],
+      "equations": [
+        "v_c=\\sqrt{GM/r}",
+        "\\epsilon=\\frac{v^2}{2}-\\frac{GM}{r}"
+      ],
+      "sequence": [
+        {
+          "title": "Balance a circular path",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Add speed or tilt the direction",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        },
+        {
+          "title": "Name the shape parameter",
+          "paragraphs": [
+            3
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use an independent check",
+          "paragraphs": [
+            4
+          ],
+          "equations": [
+            1
+          ]
+        }
+      ],
+      "equation_explanations": [
+        "A circular path needs inward acceleration v²/r at speed v. Equate the two expressions and solve for speed.",
+        "Energy per unit spacecraft mass is the kinetic term minus the gravitational potential term. In these units at the start, it is v²/2−1. At v=1 it equals −1/2."
+      ],
+      "question": {
+        "prompt": "Why does an orbiting object feel weightless?",
+        "choices": [
+          "Gravity vanishes",
+          "Its mass becomes zero",
+          "It and its surroundings are in free fall"
+        ],
+        "correct": 2,
+        "explanation": "Gravity accelerates both together.",
+        "feedback": [
+          "Gravity remains the cause of the orbit.",
+          "Mass does not disappear.",
+          "Gravity accelerates both together."
+        ]
+      },
+      "model": "space.orbit.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Classify the orbit",
+      "paragraphs": [
+        "At zero tilt compare 1.4 and 1.5 on the speed slider. The energy changes from −0.02 to +0.125. Only the second probe can coast away indefinitely in this ideal model. The energy calculation lets you tell even when both curves run beyond the picture."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Classify the orbit",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "At unit radius and GM=1, circular speed is?",
+        "choices": [
+          "2",
+          "1",
+          "0"
+        ],
+        "correct": 1,
+        "explanation": "v²/r=GM/r² gives v=1.",
+        "feedback": [
+          "This exceeds the circular speed.",
+          "v²/r=GM/r² gives v=1.",
+          "Zero speed cannot maintain the circle."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

@@ -9,13 +9,38 @@
         "Assume each experience is an independent success or failure with the same probability p. The binomial distribution describes how many successes appear in a fixed number of trials.",
         "There are two questions to keep distinct: how likely is a particular count for a given p, and what should we believe about p after observing that count? The second question needs Bayesian inference and a prior."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Separate a perfect record from certainty",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "State the repeated-trial model",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Distinguish a count prediction from inference about p",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Choose n and p, then inspect the probability of a selected success count k. Compare distributions with the same p but different n. If k exceeds n, explain the zero probability."
+        "Choose n=4 trials and success probability p=0.5. The horizontal axis is the number K of successes, from zero to four. Each bar gives a count probability, not a probability for a candidate value of p.",
+        "Select k=3. There are four possible positions for the single failure. Each ordered sequence has probability 1/16, so the selected count has total probability 4/16=1/4. Check this against the readout.",
+        "Increase n while keeping p=0.5. The count distribution moves and spreads because more trials are being counted. A selected k>n is impossible. A perfect finite record, however, is possible for many p values below one."
       ],
       "equations": [],
       "lab": {
@@ -49,19 +74,79 @@
             "initial": 5,
             "step": 1
           }
-        ]
-      }
+        ],
+        "context": "n is the number of independent trials, p their common success probability, and k the selected success count. Each bar’s height is the probability of that count. The mean np is an average over repetitions, not a promised result."
+      },
+      "sequence": [
+        {
+          "title": "Read the random quantity on the axis",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Count one selected outcome",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change the sample size",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "One specific sequence with k successes and n−k failures has probability p^k(1−p)^(n−k). The number of distinct orderings of those outcomes is the binomial coefficient n choose k.",
-        "Multiplying gives the probability of the count. Holding the observed k and n fixed while varying p instead gives a likelihood curve; that curve becomes a posterior density only after multiplying by a prior and normalizing."
+        "There are n independent trials, each with common success probability p. One particular ordering containing k successes and n−k failures has probability pᵏ(1−p)ⁿ⁻ᵏ. Independence justifies multiplying; a changing p would describe a different model.",
+        "Choose k of the n positions for successes. The binomial coefficient n choose k equals n!/[k!(n−k)!]. Here n! is the product down to one, with 0!=1; dividing removes reorderings within the success and failure groups.",
+        "Different sequences cannot both be the realized sequence, so add their probabilities. Since each has the same product probability, multiply by their count. Holding p fixed gives a distribution over K; holding an observed k fixed and varying p gives a likelihood instead."
       ],
       "equations": [
-        "P(K=k\\mid p)=\\binom nk p^k(1-p)^{n-k}",
-        "\\binom nk=\\frac{n!}{k!(n-k)!}"
+        "P(\\text{one ordering})=p^k(1-p)^{n-k}",
+        "\\binom nk=\\frac{n!}{k!(n-k)!}",
+        "P(K=k\\mid p)=\\binom nk p^k(1-p)^{n-k}"
+      ],
+      "equation_explanations": [
+        "There are n independent trials, each with common success probability p. One particular ordering containing k successes and n−k failures has probability pᵏ(1−p)ⁿ⁻ᵏ. Independence justifies multiplying; a changing p would describe a different model.",
+        "Choose k of the n positions for successes. The binomial coefficient n choose k equals n!/[k!(n−k)!]. Here n! is the product down to one, with 0!=1; dividing removes reorderings within the success and failure groups.",
+        "Different sequences cannot both be the realized sequence, so add their probabilities. Since each has the same product probability, multiply by their count. Holding p fixed gives a distribution over K; holding an observed k fixed and varying p gives a likelihood instead."
+      ],
+      "sequence": [
+        {
+          "title": "Find one ordered sequence probability",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Count how many orderings share the count",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Add the mutually exclusive orderings",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -73,13 +158,28 @@
       ],
       "equations": [
         "P(K=3\\mid n=4,p=1/2)=4(1/2)^4=1/4"
+      ],
+      "equation_explanations": [
+        "K is the success count. With four fair trials, exactly three successes means one failure, which can occupy four positions. Each ordered sequence has probability (1/2)⁴, so their total probability is 4/16 = 1/4."
+      ],
+      "sequence": [
+        {
+          "title": "Check the arithmetic in a complete example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Before choosing, identify the population, random quantity, or geometric area the question asks about. Check your reasoning against the feedback."
       ],
       "equations": [],
       "question": {
@@ -90,8 +190,22 @@
           "Only if the trials were independent."
         ],
         "correct": 0,
-        "explanation": "The likelihood is maximized at 1, but other p values also make the data possible. A predictive probability requires a specified inferential model."
-      }
+        "explanation": "The likelihood is maximized at 1, but other p values also make the data possible. A predictive probability requires a specified inferential model.",
+        "feedback": [
+          "The likelihood is maximized at 1, but other p values also make the data possible. A predictive probability requires a specified inferential model.",
+          "Even p=0.9 gives probability 0.9¹⁰≈0.349 for ten successes. A possible perfect record therefore does not logically prove p=1.",
+          "Independence is already part of the binomial model. It permits multiplication of trial probabilities but does not turn a finite observation into certainty about p."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -100,7 +214,17 @@
         "A fixed n and a constant p are part of the model. Stopping only after a selected pattern or combining dissimilar populations changes the inference problem.",
         "The next density lesson explains how a continuous range of possible p values can carry probability through area, even when each exact value has probability zero."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Assumptions and limits of the argument",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

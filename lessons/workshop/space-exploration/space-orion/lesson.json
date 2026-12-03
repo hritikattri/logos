@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "space-orion",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 11,
+    "total": 30
+  },
+  "title": "Project Orion",
+  "subtitle": "Investigate a historical nuclear pulse propulsion proposal.",
+  "description": "Investigate a historical nuclear pulse propulsion proposal.",
+  "subject": "Space Exploration",
+  "topic": "II · Propulsion",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "orion"
+  ],
+  "objectives": [
+    "Investigate a historical nuclear pulse propulsion proposal.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-energy"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "How should we judge a historical proposal that never flew?"
+    },
+    {
+      "id": "experiment",
+      "title": "Follow the functional chain"
+    },
+    {
+      "id": "conclusion",
+      "title": "Connect the wider lesson"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "nuclear",
+      "title": "NASA · Space Nuclear Propulsion",
+      "url": "https://www.nasa.gov/space-technology-mission-directorate/tdm/space-nuclear-propulsion/",
+      "note": "Thermal and electric propulsion concepts; historical Rover and NERVA context"
+    },
+    {
+      "id": "basics",
+      "title": "NASA · Basics of Space Flight",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/",
+      "note": "Mission inception, trajectories, operations and spacecraft systems"
+    },
+    {
+      "id": "treaty",
+      "title": "NASA historical documents · 1963 international agreements",
+      "url": "https://www.nasa.gov/wp-content/uploads/2024/01/presrep1963.pdf",
+      "note": "Department of State introduction: ban on nuclear tests in atmosphere, outer space and under water"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "The reason to study Orion is to understand how radically an energy source can change a proposed architecture, and how non-propulsive constraints can end that proposal.",
+      "kind": "open",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "nuclear",
+          "locator": "Thermal and electric propulsion concepts; historical Rover and NERVA context",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "treaty",
+          "locator": "Department of State introduction: ban on nuclear tests in atmosphere, outer space and under water",
+          "note": "Specific supporting historical record or reference datum."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "The project emerged in a period of intense nuclear research and international concern about atmospheric nuclear tests. Political and environmental constraints were among the reasons nuclear explosive propulsion did not become a normal spaceflight technology.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "nuclear",
+          "locator": "Thermal and electric propulsion concepts; historical Rover and NERVA context",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "The reason to study Orion is to understand how radically an energy source can change a proposed architecture, and how non-propulsive constraints can end that proposal.",
+      "kind": "open",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "nuclear",
+          "locator": "Thermal and electric propulsion concepts; historical Rover and NERVA context",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-orion/content.json",
+  "concepts": [
+    "energy",
+    "evidence"
+  ]
+}

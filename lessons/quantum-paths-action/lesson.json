@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Quantum paths and action: how classical motion emerges",
-  "subtitle": "Add phase arrows before squaring, and see why stationary paths survive.",
+  "title": "The Strangest Implication of Quantum Mechanics",
+  "subtitle": "Path amplitudes, interference, and the connection between stationary action and classical motion.",
   "description": "Imagine rescuing someone in water when you can run faster than you can swim. The straight route is shortest in distance, but a longer route with more running can take less time. Changing the crossing point changes the total travel time.",
   "subject": "Physics",
   "topic": "Quantum mechanics",
@@ -22,10 +22,12 @@
   ],
   "prerequisites": [
     "de-eulers-formula-dynamically",
-    "integration"
+    "integration",
+    "partial-derivatives"
   ],
   "preparation": [
-    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+    "Add complex phase arrows before squaring their combined magnitude",
+    "Integrate a rate over a trial path; variations and fixed endpoint conditions are introduced explicitly"
   ],
   "outline": [
     {

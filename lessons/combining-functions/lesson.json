@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "combining-functions",
-  "title": "One nudge, three rules",
-  "subtitle": "Adding, multiplying, composing. See why each combination changes differently.",
+  "title": "Visualizing the chain rule and product rule",
+  "subtitle": "The sum, product, and chain rules, derived from changes in lengths and areas.",
   "description": "Add signed changes, grow a rectangle, and pass a nudge through two functions. Build the sum, product, and chain rules from exact changes, then use all three together.",
   "subject": "Mathematics",
   "topic": "Calculus",
@@ -15,7 +15,8 @@
     "product rule",
     "chain rule",
     "composition",
-    "geometry"
+    "geometry",
+    "two changing sides"
   ],
   "objectives": [
     "See when rates add, when two strips survive, and when local scale factors multiply",
@@ -26,8 +27,8 @@
     "geometric-derivatives"
   ],
   "preparation": [
-    "Derivatives of a square and sine",
-    "Finite change versus a limiting rate"
+    "Distinguish a function value, its finite change, and its derivative",
+    "Add and multiply functions; composition is explained as one output becoming another input"
   ],
   "outline": [
     {

@@ -9,6 +9,7 @@ import {
   Focus,
   Library,
   Telescope,
+  Orbit,
   X,
   Search as SearchIcon,
   Network,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Mark } from './components/Mark';
 import { Loading, ErrorState } from './components/Feedback';
+import { WorkshopPage } from './pages/WorkshopPage';
 import { LibraryPage } from './pages/LibraryPage';
 import { LessonPage } from './pages/LessonPage';
 import { Practice } from './pages/Practice';
@@ -25,21 +27,23 @@ import { WorkspaceData } from './pages/WorkspaceData';
 import { request } from './lib/api';
 import { collectionOf } from './lib/catalog';
 import type { Catalog } from './lib/types';
+const ExperimentPreview = lazy(() => import('./pages/ExperimentPreview'));
 const DesignGallery = lazy(() =>
   import('./pages/DesignGallery').then((module) => ({ default: module.DesignGallery })),
 );
 export default function App() {
+  const where = useLocation();
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [error, setError] = useState('');
-  const [focus, setFocus] = useState(false);
+  const [focus, setFocus] = useState(() => where.pathname.startsWith('/lesson/'));
   const [help, setHelp] = useState(false);
   const [previewError, setPreviewError] = useState('');
   const catalogReady = useRef(false);
-  const where = useLocation();
   const pageNames: Record<string, string> = {
     '/search': 'Search',
     '/concepts': 'Concepts',
     '/workspace': 'Workspace data',
+    '/author/experiments': 'Experiment preview',
     '/design': 'Interface components',
   };
   const pageName = pageNames[where.pathname];
@@ -85,7 +89,7 @@ export default function App() {
   }, [preview]);
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (!lessonPage) setFocus(false);
+    setFocus(lessonPage);
   }, [where.pathname, lessonPage]);
   useEffect(() => {
     if (help) dialog.current?.showModal();
@@ -130,6 +134,16 @@ export default function App() {
             Research
             <ChevronRight className="nav-chevron" size={14} />
           </NavLink>
+          <NavLink
+            to="/workshop"
+            className={({ isActive }) =>
+              isActive || currentLesson?.collection === 'workshop' ? 'active' : undefined
+            }
+          >
+            <Orbit size={19} />
+            Workshop
+            <ChevronRight className="nav-chevron" size={14} />
+          </NavLink>
           <NavLink to="/practice">
             <Feather size={19} />
             Your practice
@@ -165,19 +179,23 @@ export default function App() {
       <div className="main-shell">
         <header className="topbar">
           <div className="breadcrumbs">
-            <Link to="/" className="mobile-brand">
+            <Link to="/" className="mobile-brand" aria-label="Logos home">
               <Mark small />
             </Link>
             <span>
               {lessonPage
                 ? currentLesson && collectionOf(currentLesson) === 'research'
                   ? 'Research exploration'
-                  : 'The learning lab'
-                : where.pathname === '/practice'
-                  ? 'Your practice'
-                  : where.pathname === '/research'
-                    ? 'The research library'
-                    : 'The learning library'}
+                  : currentLesson?.collection === 'workshop'
+                    ? `Workshop / ${currentLesson.series?.title ?? 'Project'}`
+                    : 'The learning lab'
+                : where.pathname.startsWith('/workshop')
+                  ? 'Workshop'
+                  : where.pathname === '/practice'
+                    ? 'Your practice'
+                    : where.pathname === '/research'
+                      ? 'The research library'
+                      : 'The learning library'}
             </span>
             <span className="breadcrumb-slash">/</span>
             <span>{lessonPage ? (currentLesson?.subject ?? 'Lesson') : 'Logos'}</span>
@@ -219,9 +237,19 @@ export default function App() {
                 path="/research"
                 element={<LibraryPage key="research" catalog={catalog} collection="research" />}
               />
+              <Route path="/workshop" element={<WorkshopPage catalog={catalog} />} />
+              <Route path="/workshop/:projectId" element={<WorkshopPage catalog={catalog} />} />
               <Route path="/practice" element={<Practice catalog={catalog} />} />
               <Route path="/search" element={<KnowledgeSearch catalog={catalog} />} />
               <Route path="/concepts" element={<Concepts catalog={catalog} />} />
+              <Route
+                path="/author/experiments"
+                element={
+                  <Suspense fallback={<Loading />}>
+                    <ExperimentPreview />
+                  </Suspense>
+                }
+              />
               <Route path="/workspace" element={<WorkspaceData />} />
               <Route
                 path="/design"

@@ -9,64 +9,188 @@
         "Light refraction has a related stationary-travel-time description. The deeper physics story in the video concerns action: a quantity built from a system’s motion whose stationary variation produces classical equations.",
         "The word stationary matters. The relevant first-order change vanishes around the classical path; a minimum is a common example, not a universal guarantee. The system does not need to know its destination and consciously choose a route."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Distinguish shortest distance from stationary travel time",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Introduce action without pretending nature plans ahead",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "blackbody",
       "title": "Quantization enters through a constant with units of action",
       "paragraphs": [
-        "The video traces quantum ideas through thermal radiation. Classical equipartition applied to infinitely many short-wavelength cavity modes leads to a high-frequency divergence, often called the ultraviolet catastrophe.",
-        "Planck’s radiation formula uses energy quanta proportional to frequency, E=hf. High-frequency excitations then require larger energy packets and are statistically suppressed at a given temperature.",
-        "The historical sequence is subtler than a single failed prediction suddenly forcing a fully formed theory. The source’s references include discussion of that historical nuance. What we need for the later argument is h: a constant with units of energy times time, the units of action."
+        "For light quanta, energy E=hf, where f is frequency and h Planck’s constant. This physical relation is a starting input from quantum theory. The units of h are energy times time, the same as action. ℏ=h/(2π) is a convenient version for angular phase.",
+        "In blackbody radiation, larger frequencies require larger energy packets, suppressing high-frequency excitations at a fixed temperature. That motivates a quantum scale, but does not alone derive the path-integral formulation. We will use ℏ to compare action differences with phase differences.",
+        "Classical equipartition gives each thermal cavity mode the same average energy, but there are ever more modes at shorter wavelengths. Summing that prescription over all frequencies diverges. Planck’s quantized exchanges of energy hf suppress the high-frequency contribution and give a finite spectrum. This is a short account of the physical problem, not a claim that the complete quantum theory appeared in one step."
       ],
       "equations": [
-        "E=hf,\\qquad [h]=\\text{joule}\\cdot\\text{second},\\qquad\\hbar=\\frac h{2\\pi}"
+        "E=hf,\\qquad\\hbar=\\frac h{2\\pi}"
+      ],
+      "equation_explanations": [
+        "For light quanta, energy E=hf, where f is frequency and h Planck’s constant. This physical relation is a starting input from quantum theory. The units of h are energy times time, the same as action. ℏ=h/(2π) is a convenient version for angular phase."
+      ],
+      "sequence": [
+        {
+          "title": "Introduce the action scale used later",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Connect the historical example to this lesson",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Why high frequencies mattered",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
       ]
     },
     {
       "id": "matter",
       "title": "Matter waves bring phase into particle motion",
       "paragraphs": [
-        "Einstein applied the quantum idea to light, and de Broglie proposed a wavelength associated with matter momentum: λ=h/p. A particle description and a wave description can therefore be connected by phase.",
-        "In a two-slit experiment, the probability at a detector depends on adding the amplitudes associated with alternatives and then taking the squared magnitude. Adding the separate probabilities misses the interference term.",
-        "Which-path records change the situation. When the alternatives are correlated with distinguishable environmental states, their local interference is suppressed. The amplitude calculation must include what is actually measured and recorded."
+        "de Broglie’s relation λ=h/p connects wavelength λ to momentum p. Separately, A₁ and A₂ are complex amplitudes for two coherent alternatives. Each has a length and phase; it is not already a positive probability.",
+        "Probability is proportional to |A₁+A₂|². Multiplying that sum by its complex conjugate produces the two separate squared magnitudes plus cross terms, combined as twice a real part. That last contribution can be positive or negative and is the interference missed by adding probabilities first.",
+        "Which-path information can correlate the alternatives with distinguishable environment states and suppress accessible interference. The amplitude sum must describe the actual recorded experiment. It does not imply we observed ordinary particles traveling on every pictured trajectory."
       ],
       "equations": [
-        "\\lambda=\\frac hp,\\qquad P\\propto|A_1+A_2|^2=|A_1|^2+|A_2|^2+2\\operatorname{Re}(A_1A_2^*)"
+        "\\lambda=\\frac hp",
+        "|A_1+A_2|^2=|A_1|^2+|A_2|^2+2\\operatorname{Re}(A_1A_2^*)"
+      ],
+      "equation_explanations": [
+        "de Broglie’s relation λ=h/p connects wavelength λ to momentum p. Separately, A₁ and A₂ are complex amplitudes for two coherent alternatives. Each has a length and phase; it is not already a positive probability.",
+        "Probability is proportional to |A₁+A₂|². Multiplying that sum by its complex conjugate produces the two separate squared magnitudes plus cross terms, combined as twice a real part. That last contribution can be positive or negative and is the interference missed by adding probabilities first."
+      ],
+      "sequence": [
+        {
+          "title": "Distinguish momentum from phase amplitude",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Expand the squared sum rather than adding probabilities",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Keep measurement records in the calculation",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
       ]
     },
     {
       "id": "standing-waves",
       "title": "Standing waves connect quantization to allowed states",
       "paragraphs": [
-        "The source uses the old Bohr–de Broglie picture to connect a matter wavelength with a quantization condition. If a wave is required to fit around a circular orbit, its circumference must contain a whole number of wavelengths. Substituting λ=h/p gives the angular-momentum rule pr=nℏ.",
-        "This is a historical model illustrating phase consistency, not a literal account of modern hydrogen orbitals. Modern bound states come from solving the wave equation with the relevant potential and boundary conditions. The broader idea survives: allowed wave patterns are constrained by how their phases fit together.",
-        "The photoelectric effect supplies a different constraint: a photon needs energy hf at least equal to a material’s work function to eject an electron in the elementary single-photon model. Raising brightness at a frequency below threshold does not replace that energy requirement in this model."
+        "A circular orbit of radius r has circumference 2πr. Requiring n whole wavelengths gives 2πr=nλ. Substituting λ=h/p and multiplying by p/(2π) yields pr=nℏ. This is the historical circular-wave model, not a literal account of modern hydrogen orbitals.",
+        "In the elementary single-photon photoelectric model, an electron needs release energy Φ, the work function. A photon supplies hf. Any remainder becomes at most kinetic energy K_max=hf−Φ; below threshold hf<Φ there is no emission in this model. Raising brightness does not raise each photon’s energy."
       ],
       "equations": [
         "2\\pi r=n\\lambda=n\\frac hp\\quad\\Longrightarrow\\quad pr=n\\hbar",
         "K_{\\max}=hf-\\Phi\\quad\\text{when }hf\\ge\\Phi"
+      ],
+      "equation_explanations": [
+        "A circular orbit of radius r has circumference 2πr. Requiring n whole wavelengths gives 2πr=nλ. Substituting λ=h/p and multiplying by p/(2π) yields pr=nℏ. This is the historical circular-wave model, not a literal account of modern hydrogen orbitals.",
+        "In the elementary single-photon photoelectric model, an electron needs release energy Φ, the work function. A photon supplies hf. Any remainder becomes at most kinetic energy K_max=hf−Φ; below threshold hf<Φ there is no emission in this model. Raising brightness does not raise each photon’s energy."
+      ],
+      "sequence": [
+        {
+          "title": "Fit whole wavelengths in the historical orbit model",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Check a different quantization consequence",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
       "id": "paths",
       "title": "Feynman’s move: sum amplitudes over histories",
       "paragraphs": [
-        "The path-integral formulation replaces a single guessed trajectory with an amplitude sum over possible histories connecting specified endpoints. In the elementary nonrelativistic picture, a path contributes a phase related to its action S.",
-        "For a particle with kinetic energy T and potential energy V, the Lagrangian is L=T−V and the action is its time integral. The phase factor is exp(iS/ℏ), a unit arrow in the complex plane.",
-        "Saying the particle “takes every path” is an evocative description of this mathematical sum. The experimentally supported object is the resulting amplitude prediction. It does not amount to observing a set of simultaneous ordinary hidden trajectories."
+        "For a particle model with kinetic energy T and potential energy V, define L=T−V, the Lagrangian. A path x(t) determines both position and velocity ẋ at every time. Integrating L over the fixed time interval defines action S[x]; square brackets emphasize dependence on the whole function x(t).",
+        "The path-integral formulation assigns a phase factor e^(iS[x]/ℏ) to a history and sums over histories connecting the fixed endpoint events. K names the resulting propagation amplitude; ∫𝒟x denotes this functional sum with its measure. This is an adopted quantum formulation, not derived just by naming an action."
       ],
       "equations": [
         "S[x]=\\int_{t_i}^{t_f}L(x,\\dot x,t)\\,dt,\\qquad L=T-V",
         "K(x_f,t_f;x_i,t_i)=\\int\\mathcal D x\\ e^{iS[x]/\\hbar}"
+      ],
+      "equation_explanations": [
+        "For a particle model with kinetic energy T and potential energy V, define L=T−V, the Lagrangian. A path x(t) determines both position and velocity ẋ at every time. Integrating L over the fixed time interval defines action S[x]; square brackets emphasize dependence on the whole function x(t).",
+        "The path-integral formulation assigns a phase factor e^(iS[x]/ℏ) to a history and sums over histories connecting the fixed endpoint events. K names the resulting propagation amplitude; ∫𝒟x denotes this functional sum with its measure. This is an adopted quantum formulation, not derived just by naming an action."
+      ],
+      "sequence": [
+        {
+          "title": "Assign an action to each whole path",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Use the quantum rule for its phase",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
       "id": "experiment",
       "title": "A bend costs action, and action rotates an arrow",
       "paragraphs": [
-        "Take a unit-mass free particle that starts and ends at x=0 over a time interval of length 1. Explore the family x(t)=a sin(πt). The straight stationary path is a=0.",
-        "Increasing the bend increases the kinetic action. Increasing the action-to-phase scale makes small changes rotate the phase more rapidly. The finite path readout adds a sample of these arrows, illustrating cancellation without pretending to evaluate the full path integral."
+        "The model uses a unit-mass free particle from x=0 back to x=0 in time 1. Trial curves are x(t)=a sin(πt), with a the bend control. The straight path a=0 has zero velocity and zero kinetic action.",
+        "Velocity is aπcos(πt). Kinetic energy is half its square; integrating over time gives S(a)=a²π²/4. Doubling the bend therefore quadruples action. The straight path is stationary because S′(0)=0.",
+        "The scale control converts action into phase angle. At larger scales, a small action difference produces a larger phase difference, so many sampled arrows can cancel. This finite family illustrates interference; its sample sum is not the full continuum propagator."
       ],
       "equations": [],
       "lab": {
@@ -100,19 +224,75 @@
             "initial": 10,
             "step": 1
           }
-        ]
-      }
+        ],
+        "context": "Each trial path has an action S, the time integral of kinetic minus potential energy. It contributes a phase arrow with angle S/ℏ. The finite collection shown illustrates how differently oriented arrows can cancel; it is not the full path integral."
+      },
+      "sequence": [
+        {
+          "title": "Define one trial family, not all quantum paths",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Calculate what a bend costs",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Translate action differences into rotating arrows",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "stationary",
       "title": "Why large-scale motion concentrates around classical paths",
       "paragraphs": [
-        "For most histories, a small change of the path changes S to first order. When those action changes are large compared with ℏ, nearby phase arrows point in many different directions and tend to cancel in the sum.",
-        "At a stationary path, the first variation δS is zero. Nearby paths have more similar phases to first order and can reinforce one another. This is the stationary-phase connection to classical mechanics.",
-        "More than one stationary contribution can matter, and quantum effects can remain important when relevant action differences are comparable with ℏ. This is an approximation regime, not a rule that every nonclassical contribution is exactly zero."
+        "Perturb a path to x(t)+εη(t), where η is a smooth shape that vanishes at the endpoints. ε controls how much it is perturbed. The first-order coefficient δS is the integral of L_xη+L_ẋη̇. Subscripts here mean partial derivatives of L.",
+        "Integration by parts turns the η̇ term into an endpoint term minus an integral containing η. The endpoint term vanishes because η=0 there. If the remaining integral is zero for every such η, its coefficient must be zero: the Euler–Lagrange equation.",
+        "Away from a stationary path, small changes typically shift action to first order. When those shifts are large compared with ℏ, neighboring phase arrows rotate substantially and tend to cancel. Near stationarity the first-order variation vanishes, making reinforcement possible. This is an approximation argument, not a statement that each other path individually has zero amplitude."
       ],
       "equations": [
-        "\\delta S=0\\quad\\Longrightarrow\\quad\\frac{d}{dt}\\frac{\\partial L}{\\partial\\dot x}-\\frac{\\partial L}{\\partial x}=0"
+        "\\delta S=\\int_{t_i}^{t_f}\\left(\\frac{\\partial L}{\\partial x}\\eta+\\frac{\\partial L}{\\partial\\dot x}\\dot\\eta\\right)dt",
+        "\\delta S=0\\quad\\Longrightarrow\\quad\\frac d{dt}\\frac{\\partial L}{\\partial\\dot x}-\\frac{\\partial L}{\\partial x}=0"
+      ],
+      "equation_explanations": [
+        "Perturb a path to x(t)+εη(t), where η is a smooth shape that vanishes at the endpoints. ε controls how much it is perturbed. The first-order coefficient δS is the integral of L_xη+L_ẋη̇. Subscripts here mean partial derivatives of L.",
+        "Integration by parts turns the η̇ term into an endpoint term minus an integral containing η. The endpoint term vanishes because η=0 there. If the remaining integral is zero for every such η, its coefficient must be zero: the Euler–Lagrange equation."
+      ],
+      "sequence": [
+        {
+          "title": "Compare neighboring trial paths",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Move the derivative off the trial perturbation",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Explain why stationarity affects the amplitude sum",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
       ]
     },
     {
@@ -123,7 +303,24 @@
         "A patterned surface changes the amplitude sum by removing selected contributions. Directions that were suppressed by cancellation can then receive detectable light. This is the logic of diffraction and grating design.",
         "Blocking part of the light can therefore increase intensity at a previously dark location, while reducing or redistributing the total transmitted or reflected power. It does not create energy. A full calculation must include wavelength, geometry, aperture, and material response."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Remove a cancelling contribution at one detector",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Keep total energy separate from local intensity",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "worked",
@@ -135,6 +332,30 @@
       "equations": [
         "|1+e^{i\\pi}|^2=0,\\qquad|1|^2=1",
         "S(a)=\\frac12\\int_0^1a^2\\pi^2\\cos^2(\\pi t)\\,dt=\\frac{a^2\\pi^2}{4}"
+      ],
+      "equation_explanations": [
+        "i satisfies i² = −1, and e^(iπ) = −1 is a unit arrow pointing opposite to 1. Adding these two equal, opposite amplitudes gives zero intensity. Removing the second leaves amplitude 1 and squared magnitude 1 at this selected location.",
+        "a is the bend amplitude in x(t) = a sin(πt), for a unit-mass free particle over time 0 to 1. Its velocity is aπ cos(πt); kinetic energy is half its square. Integrating gives S(a) = a²π²/4, smallest and stationary at a = 0."
+      ],
+      "sequence": [
+        {
+          "title": "Calculate the example",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Check its interpretation",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -153,8 +374,23 @@
           "All other paths have exactly zero amplitude individually."
         ],
         "correct": 0,
-        "explanation": "Stationary phase concerns the sum of complex contributions. It does not assign zero amplitude to each alternative or require a conscious optimization."
-      }
+        "explanation": "Stationary phase concerns the sum of complex contributions. It does not assign zero amplitude to each alternative or require a conscious optimization.",
+        "feedback": [
+          "Stationary phase concerns the sum of complex contributions. It does not assign zero amplitude to each alternative or require a conscious optimization.",
+          "Stationary action is not generally shortest distance, and an amplitude calculation does not require a conscious chooser. The relevant quantity is variation of action phase.",
+          "Other paths contribute nonzero phase arrows. Their cancellation happens in a sum and is approximate in the classical regime, rather than each amplitude separately becoming zero."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "A prediction framework still needs a physical model",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

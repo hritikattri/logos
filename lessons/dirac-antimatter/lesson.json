@@ -6,8 +6,8 @@
   "renderer": "dirac-antimatter",
   "collection": "research",
   "format": "video",
-  "title": "Dirac and the discovery of antimatter",
-  "subtitle": "Why the electron needed a new equation, how matrices helped, and how the positron was found.",
+  "title": "The Man Who Accidentally Discovered Antimatter",
+  "subtitle": "Dirac’s equation, matrix coefficients, and the evidence for the positron.",
   "description": "An explanation of the Veritasium video with definitions, worked calculations and twelve experiments. Start with energy and motion; build up to the electron equation and the positron evidence.",
   "subject": "Physics",
   "topic": "Quantum physics",
@@ -29,9 +29,9 @@
   ],
   "prerequisites": [],
   "preparation": [
-    "Follow along with the linked Veritasium video; no original-paper reading required",
-    "Basic algebra; derivatives and matrices are introduced as they appear",
-    "Twelve chapters designed for several sittings, with your place saved"
+    "Basic signed algebra and square roots",
+    "Use the Veritasium video as the teaching reference; derivatives, complex amplitudes, and matrices are introduced in the chapters",
+    "Relativistic energy and quantum evolution are physical starting inputs; this is an explanatory reconstruction, not a derivation of all quantum field theory"
   ],
   "outline": [
     {

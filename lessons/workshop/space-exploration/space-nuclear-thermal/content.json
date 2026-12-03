@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "What would supply the heat, and what would leave the vehicle?",
+      "paragraphs": [
+        "In a nuclear thermal concept, the energy source is nuclear fission. A separate propellant receives thermal energy and leaves the vehicle as exhaust.",
+        "Chemical propulsion obtains hot products from a chemical reaction. Nuclear thermal propulsion proposes using a reactor to heat a flowing working fluid. Both rely on outgoing mass for momentum exchange.",
+        "Select Chemical and then Nuclear thermal. Follow the source of heat and identify the material that carries momentum away."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Separate the source from the fluid",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Read the concept diagram",
+      "paragraphs": [
+        "Select the energy source and follow the conceptual path from energy release to heat and finally exhaust. The diagram describes functional blocks, not a reactor construction or operating procedure.",
+        "An abundant energy reservoir does not prescribe the temperature, effective exhaust speed, engine life, or system mass. Materials, safe operation and heat transfer constrain what can be obtained.",
+        "NASA’s nuclear propulsion history includes Rover and NERVA. Such ground development demonstrates research activity and particular test achievements, not an operational interstellar engine."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Follow the energy into the propellant",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "What the tests established",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What is the role of the working fluid?",
+        "choices": [
+          "Generate all energy by combustion",
+          "Eliminate momentum conservation",
+          "Carry heat and outgoing momentum"
+        ],
+        "correct": 2,
+        "explanation": "The fluid is heated and expelled.",
+        "feedback": [
+          "Nuclear heating is the conceptual distinction.",
+          "Momentum remains conserved.",
+          "The fluid is heated and expelled."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Chemical",
+            "steps": [
+              "Chemical energy",
+              "Hot products",
+              "Exhaust"
+            ],
+            "explanation": "Combustion supplies heat."
+          },
+          {
+            "label": "Nuclear thermal",
+            "steps": [
+              "Fission heat",
+              "Working fluid",
+              "Exhaust"
+            ],
+            "explanation": "Concept separates heat source and working fluid."
+          },
+          {
+            "label": "Electric propulsion",
+            "steps": [
+              "Electricity",
+              "Accelerated ions",
+              "Exhaust"
+            ],
+            "explanation": "Electrical conversion replaces bulk heating."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Ask the mission question",
+      "paragraphs": [
+        "The useful comparison concerns the complete vehicle and mission requirements. A thermal engine proposal needs evidence for reliability, integration, servicing and safe operations.",
+        "Compare those two paths once more. Which part of the diagram could change while the need for propellant stays the same?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Ask the mission question",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What does a successful ground test establish?",
+        "choices": [
+          "Unlimited exhaust speed",
+          "Evidence for tested conditions",
+          "A complete operational interstellar mission"
+        ],
+        "correct": 1,
+        "explanation": "The evidence has a defined test scope.",
+        "feedback": [
+          "Materials still constrain the concept.",
+          "The evidence has a defined test scope.",
+          "A mission requires many further systems."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

@@ -1,29 +1,29 @@
+import { determinant } from '../../science/algebra';
+export { determinant } from '../../science/algebra';
+import { trajectory } from '../../science/trajectory';
+import { integrate } from '../../science/quadrature';
+export { integrate } from '../../science/quadrature';
 import type { LabSpec, LabValues, LabResult, Point } from './types';
 export const teal = '#146d6b',
   plum = '#92436b',
   gold = '#916019',
   blue = '#345f91';
 const fmt = (n: number, digits = 3) =>
-  Number.isFinite(n) ? Number(n.toFixed(digits)).toString() : 'undefined';
+  Number.isFinite(n)
+    ? n !== 0 && Math.abs(n) < 0.5 * 10 ** -digits
+      ? n.toExponential(2)
+      : Number(n.toFixed(digits)).toString()
+    : 'undefined';
 const samples = (f: (x: number) => number, a: number, b: number, n = 200): Point[] =>
   Array.from({ length: n + 1 }, (_, i) => {
     const x = a + ((b - a) * i) / n;
     return [x, f(x)];
   });
-export function determinant(a: number, b: number, c: number, d: number) {
-  return a * d - b * c;
-}
 export function binomial(n: number, k: number, p: number) {
   if (k < 0 || k > n) return 0;
   let choose = 1;
   for (let j = 1; j <= k; j++) choose *= (n - j + 1) / j;
   return choose * p ** k * (1 - p) ** (n - k);
-}
-export function integrate(f: (x: number) => number, a: number, b: number, n = 400) {
-  const h = (b - a) / n;
-  let s = f(a) + f(b);
-  for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h);
-  return (s * h) / 3;
 }
 export function posterior(prior: number, sensitivity: number, falsePositive: number) {
   const evidence = prior * sensitivity + (1 - prior) * falsePositive;
@@ -55,8 +55,16 @@ export function buildModel(spec: LabSpec, raw: LabValues): LabResult {
     readouts: [],
     explanation: '',
   };
-  const read = (label: string, value: number | string) =>
-    result.readouts.push({ label, value: typeof value === 'number' ? fmt(value) : value });
+  const read = (
+    label: string,
+    value: number | string,
+    calculation?: { formula: string; explanation: string },
+  ) =>
+    result.readouts.push({
+      label,
+      value: typeof value === 'number' ? fmt(value) : value,
+      ...(calculation ? { calculation } : {}),
+    });
   const curve = (label: string, points: Point[], color = teal, dash = false) =>
     result.curves.push({ label, points, color, dash });
   const arrow = (label: string, to: Point, color = teal, from: Point = [0, 0]) =>
@@ -116,7 +124,11 @@ export function buildModel(spec: LabSpec, raw: LabValues): LabResult {
       arrow('Mapped vector', p, blue);
     }
     read('A · (x, y)', `(${fmt(a * x + b * y)}, ${fmt(c * x + d * y)})`);
-    read('det A', det);
+    read('det A', det, {
+      formula: `${fmt(a)} × ${fmt(d)} − ${fmt(b)} × ${fmt(c)} ≈ ${fmt(det)}`,
+      explanation:
+        'For the complete 2 × 2 matrix, ad − bc is the signed area multiplier. Zero means the two column directions fail to span a unit area.',
+    });
     if (spec.mode === 'composition') {
       const ab: Point = [a * x + b * y, c * x + d * y];
       const ba: Point = [a * x + b * (x + y), c * x + d * (x + y)];
@@ -221,7 +233,11 @@ export function buildModel(spec: LabSpec, raw: LabValues): LabResult {
     const projection: Point = [(dot / length) * Math.cos(angle), (dot / length) * Math.sin(angle)];
     arrow('Projection', projection, plum);
     curve('Projection guide', [[x, y], projection], plum, true);
-    read('w · v', dot);
+    read('w · v', dot, {
+      formula: `${fmt(w[0])} × ${fmt(x)} + ${fmt(w[1])} × ${fmt(y)} ≈ ${fmt(dot)}`,
+      explanation:
+        'Multiply matching coordinates and add. This is the measuring vector’s length times the signed projection of the input.',
+    });
     read('Signed projection length', dot / length);
     read('Row map', `(${fmt(w[0])}, ${fmt(w[1])}) · (${fmt(x)}, ${fmt(y)})`);
     result.explanation =
@@ -250,7 +266,11 @@ export function buildModel(spec: LabSpec, raw: LabValues): LabResult {
       },
     ];
     read('u × v', `(${cross.map((x) => fmt(x)).join(', ')})`);
-    read('Area', Math.hypot(...cross));
+    read('Area', Math.hypot(...cross), {
+      formula: `√(${cross.map((x) => `(${fmt(x)})²`).join(' + ')}) ≈ ${fmt(Math.hypot(...cross))}`,
+      explanation:
+        'The length of the cross-product vector equals the parallelogram’s area. The square root gives a nonnegative length.',
+    });
     read(
       'Dot with u',
       cross.reduce((s, x, i) => s + x * a[i], 0),
@@ -301,16 +321,16 @@ export function buildModel(spec: LabSpec, raw: LabValues): LabResult {
       result.explanation =
         'A constant proportional growth rate produces a curve whose absolute slope grows with its height. This is an illustrative population model with a fixed rate, not a forecast of any outbreak.';
     } else if (spec.mode === 'pendulum') {
-      let angle = start,
-        speed = 0;
-      const points: Point[] = [];
       const dt = 0.01;
-      for (let i = 0; i <= 1200; i++) {
-        points.push([angle, speed]);
-        const accel = -Math.sin(angle) - rate * speed;
-        speed += accel * dt;
-        angle += speed * dt;
-      }
+      const points = trajectory(
+        { angle: start, speed: 0 },
+        (s) => {
+          const speed = s.speed + (-Math.sin(s.angle) - rate * s.speed) * dt;
+          return { angle: s.angle + speed * dt, speed };
+        },
+        (s) => [s.angle, s.speed] as Point,
+        { steps: 1201 },
+      );
       result.x = [-3.5, 3.5];
       result.y = [-2.5, 2.5];
       result.xLabel = 'angle θ (rad)';
@@ -364,7 +384,11 @@ export function buildModel(spec: LabSpec, raw: LabValues): LabResult {
       samples((x) => heatValue(x, time, k, h), 0, 1),
       teal,
     );
-    read('Fundamental amplitude', Math.exp(-k * Math.PI ** 2 * time));
+    read('Fundamental amplitude', Math.exp(-k * Math.PI ** 2 * time), {
+      formula: `exp(−${fmt(k)} × π² × ${fmt(time)}) ≈ ${fmt(Math.exp(-k * Math.PI ** 2 * time))}`,
+      explanation:
+        'The fundamental sine mode starts with amplitude one. Diffusivity and elapsed time determine its exponential decay.',
+    });
     read(`Mode ${h} amplitude`, 0.4 * Math.exp(-k * (h * Math.PI) ** 2 * time));
     result.explanation =
       'Both rod ends are held at the bath temperature. Each sine mode is an exact solution for this boundary condition; fine-scale modes decay faster because their curvature is greater. Heat can leave through the ends.';
@@ -471,11 +495,27 @@ export function buildModel(spec: LabSpec, raw: LabValues): LabResult {
         color: plum,
       },
     ];
-    read('True positives per 10,000', 10000 * p * s);
-    read('False positives per 10,000', 10000 * (1 - p) * f);
+    read('True positives per 10,000', 10000 * p * s, {
+      formula: `10,000 × ${fmt(p)} × ${fmt(s)} ≈ ${fmt(10000 * p * s)}`,
+      explanation:
+        'Start with the population, keep the fraction with the condition, then keep the fraction of that group that tests positive.',
+    });
+    read('False positives per 10,000', 10000 * (1 - p) * f, {
+      formula: `10,000 × (1 − ${fmt(p)}) × ${fmt(f)} ≈ ${fmt(10000 * (1 - p) * f)}`,
+      explanation:
+        'Start with those without the condition, then apply the false-positive rate to that group.',
+    });
     read(
       'P(condition | positive)',
       post === null ? 'Undefined: no positive results' : `${fmt(100 * post)}%`,
+      {
+        formula:
+          post === null
+            ? 'No positive results to condition on'
+            : `${fmt(p * s)} ÷ (${fmt(p * s)} + ${fmt((1 - p) * f)}) ≈ ${fmt(post)}`,
+        explanation:
+          'Divide true positives by all positives. The result is undefined when both positive groups have zero probability. The formula shows a fraction; the readout expresses it as a percentage.',
+      },
     );
     read('Bayes factor', f > 0 ? fmt(s / f) : 'Infinite if sensitivity > 0');
     result.explanation =
@@ -512,8 +552,16 @@ export function buildModel(spec: LabSpec, raw: LabValues): LabResult {
           samples((x) => Math.exp((-x * x) / 2) / Math.sqrt(2 * Math.PI), -4, 4),
           plum,
         );
-      read('Mean of K', mu);
-      read('Standard deviation of K', sd);
+      read('Mean of K', mu, {
+        formula: `${count} × ${fmt(p)} = ${fmt(mu)}`,
+        explanation:
+          'Each independent Bernoulli trial contributes its success probability to the expected total count.',
+      });
+      read('Standard deviation of K', sd, {
+        formula: `√(${count} × ${fmt(p)} × (1 − ${fmt(p)})) ≈ ${fmt(sd)}`,
+        explanation:
+          'Independent Bernoulli variances add. Taking their square root converts the total variance to a standard deviation.',
+      });
       read(
         'Total probability',
         bars.reduce((s, [, y]) => s + y / (standard ? sd : 1), 0),
@@ -606,7 +654,11 @@ export function buildModel(spec: LabSpec, raw: LabValues): LabResult {
         blue,
       );
       read('Sum mean', mu);
-      read('Sum variance', s1 * s1 + s2 * s2);
+      read('Sum variance', s1 * s1 + s2 * s2, {
+        formula: `${fmt(s1)}² + ${fmt(s2)}² ≈ ${fmt(s1 * s1 + s2 * s2)}`,
+        explanation:
+          'The two input distributions are independent. Their variances add; squaring converts each input standard deviation to a variance.',
+      });
       read('Sum standard deviation', sigma);
       result.explanation =
         'These curves are analytic whole-line Gaussian densities, shown in a finite window. The sum formula assumes independence. Standard deviations combine in quadrature; variances add.';

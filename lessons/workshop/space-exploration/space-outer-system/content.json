@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How far has a working spacecraft actually travelled?",
+      "paragraphs": [
+        "The Sun emits a flow of charged particles, forming a region influenced by that flow. Beyond the heliopause, interstellar plasma dominates the surrounding environment.",
+        "The Kuiper Belt and the hypothesized Oort Cloud concern bodies orbiting the Sun. The heliopause concerns plasma. They are not the same physical boundary.",
+        "Choose the historical Voyager point and then Proxima. Compare their distances in the same unit and keep cruise speed fixed."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "The solar wind has a boundary",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Use the Voyager evidence",
+      "paragraphs": [
+        "NASA reports Voyager 1 crossing the heliopause in 2012 and Voyager 2 in 2018. Their measurements probe the nearby interstellar environment.",
+        "Take 100 AU as a marker beyond the planets. One AU is about 150 million km, so the marker is about 15 billion km from the Sun. Divide by 9.46 trillion km per light-year to get 0.00158 light-years. Proxima is about 4.2 light-years away: 4.2 ÷ 0.00158 ≈ 2,700 times as far.",
+        "A solar gravitational lens concept proposes observing a distant exoplanet using the deflection of light by the Sun. NASA’s concept study considers a focal region beyond about 548 AU."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Place the Voyager measurement on the ruler",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Observe a planet from afar",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What is the heliopause primarily a boundary of?",
+        "choices": [
+          "The atmosphere of Earth",
+          "The solar-wind plasma region",
+          "The nearest star’s surface"
+        ],
+        "correct": 1,
+        "explanation": "It separates solar-wind-dominated and interstellar environments.",
+        "feedback": [
+          "Earth’s atmosphere is local.",
+          "It separates solar-wind-dominated and interstellar environments.",
+          "It lies far closer than another star."
+        ]
+      },
+      "model": "space.distance.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Distinguish visiting and observing",
+      "paragraphs": [
+        "A spacecraft travelling to the solar lens would still remain vastly closer than the target star. It could potentially observe another system remotely, subject to difficult alignment, reconstruction, power and communications requirements.",
+        "Look at the Voyager source and its date. Which part of a proposed journey to another star is measured, and which is extrapolated?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Distinguish visiting and observing",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What is a solar gravitational lens mission intended to do?",
+        "choices": [
+          "Observe a distant object from the focal region",
+          "Land on the observed planet",
+          "Make light faster"
+        ],
+        "correct": 0,
+        "explanation": "The concept uses gravitational light deflection.",
+        "feedback": [
+          "The concept uses gravitational light deflection.",
+          "It does not travel to the target.",
+          "Deflection does not increase local c."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

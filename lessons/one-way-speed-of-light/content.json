@@ -5,12 +5,32 @@
       "id": "measurement",
       "title": "Speed looks simple until the clocks are far apart",
       "paragraphs": [
-        "To measure a speed, divide distance by travel time. For a light pulse traveling from A to B, the departure and arrival occur at different places. Measuring that one-way time requires clocks at both places whose readings can be compared.",
-        "The video’s title is a provocation: the speed of light is extremely well established operationally, and c has an exact SI value of 299,792,458 m/s. The subtle question is how to split a measured outward-and-return travel time into two separate one-way times.",
-        "A single clock at A can time a pulse sent to a mirror at B and reflected back. It does not require synchronizing a distant clock. The two-way measurement is therefore our clean starting point."
+        "Let L be the one-way distance from A to a mirror B. A clock at A records send time and return time. The total distance is 2L, so their difference measures a round-trip speed without any distant synchronization.",
+        "One-way departure occurs at A and arrival at B. Comparing those events needs a relation between two separated clocks. In SI, c has exact defined value 299,792,458 m/s; the issue here is the assignment of a distant clock reading, not a denial of established round-trip light propagation."
       ],
       "equations": [
         "c_{\\rm round\\ trip}=\\frac{2L}{t_{\\rm return}-t_{\\rm send}}"
+      ],
+      "equation_explanations": [
+        "Let L be the one-way distance from A to a mirror B. A clock at A records send time and return time. The total distance is 2L, so their difference measures a round-trip speed without any distant synchronization."
+      ],
+      "sequence": [
+        {
+          "title": "Measure a journey using one clock",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Locate the extra assumption in a one-way time",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        }
       ]
     },
     {
@@ -21,26 +41,68 @@
         "Slow transport is consistent with Einstein synchronization in standard special-relativistic coordinates. It does not give an entirely convention-free comparison if you simultaneously change the distant-time convention and transform the clock description consistently.",
         "The video walks through proposed workarounds because the trap is often hidden in the auxiliary signal. A high-speed camera, reflected pulse, or synchronization message can quietly turn a purported one-way measurement into a round trip."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Find the return path hidden in a workaround",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Transported clocks need a consistent synchronization model",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "einstein",
       "title": "Einstein synchronization assigns the midpoint",
       "paragraphs": [
-        "Let a pulse leave A at local time t₁, reflect at B, and return at t₃. Einstein synchronization assigns the distant reflection the time (t₁+t₃)/2. That sets equal coordinate travel times in the two directions.",
-        "This is a useful, symmetric convention in an inertial frame. Calling it a convention does not weaken the observed round-trip regularity or mean that clocks can be set arbitrarily while every other formula stays unchanged.",
-        "A different consistent assignment changes the coordinate description of simultaneity and associated one-way coordinate speeds. When all quantities are transformed together, the local observations remain the same."
+        "Let t₁ and t₃ be departure and return readings at A. Einstein synchronization assigns reflection at B the midpoint (t₁+t₃)/2, excluding reflection delay. This makes the two coordinate travel intervals equal in the inertial frame.",
+        "Let 0<ε<1 be the assigned outward fraction. Then t_B=t₁+ε(t₃−t₁). Choosing ε=1/2 recovers the midpoint. Changing ε changes coordinate simultaneity; other coordinate descriptions must be transformed consistently to keep local predictions unchanged."
       ],
       "equations": [
-        "t_B=\\frac{t_1+t_3}{2}"
+        "t_B=\\frac{t_1+t_3}{2}",
+        "t_B=t_1+\\varepsilon(t_3-t_1)"
+      ],
+      "equation_explanations": [
+        "Let t₁ and t₃ be departure and return readings at A. Einstein synchronization assigns reflection at B the midpoint (t₁+t₃)/2, excluding reflection delay. This makes the two coordinate travel intervals equal in the inertial frame.",
+        "Let 0<ε<1 be the assigned outward fraction. Then t_B=t₁+ε(t₃−t₁). Choosing ε=1/2 recovers the midpoint. Changing ε changes coordinate simultaneity; other coordinate descriptions must be transformed consistently to keep local predictions unchanged."
+      ],
+      "sequence": [
+        {
+          "title": "Write the symmetric assignment",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Name the general assignment",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
       "id": "experiment",
       "title": "Change the assignment while keeping the return event",
       "paragraphs": [
-        "Write the assigned outward fraction of the round-trip time as ε. The remaining fraction 1−ε belongs to the return leg. The standard midpoint choice is ε=1/2.",
-        "Move ε and watch the reflection event move horizontally in the coordinate diagram while the measured return event stays fixed. You are changing distant timestamps, not sending a physical signal to alter light."
+        "Use ε=1/2. A pulse leaves and returns to the same local clock; the reflection at a distant mirror is assigned the midpoint time. The outward and return coordinate times are equal under this convention.",
+        "Move ε to 1/4. The remote reflection is assigned one quarter of the round-trip interval, leaving three quarters for the return. The return event at the original clock stays at the same measured time.",
+        "The assigned outward coordinate speed now exceeds c, while the return coordinate speed is smaller. This is a coordinated relabeling of distant times. It does not change a local measurement of light speed or send a new physical signal."
       ],
       "equations": [],
       "lab": {
@@ -66,20 +128,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "The distance L and round-trip light speed c are fixed. ε is the fraction of the round-trip time assigned to the outward leg. Changing ε changes distant-clock synchronization and the assigned one-way times, while preserving their sum."
+      },
+      "sequence": [
+        {
+          "title": "Keep the locally measured event pair fixed",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change only the distant-time assignment",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Track the two kinds of statement",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "formula",
       "title": "Two coordinate speeds can share one round-trip result",
       "paragraphs": [
-        "If the one-way distance is L and the measured round trip lasts 2L/c, the assigned outward time is 2εL/c. Dividing distance by that time gives c/(2ε). The return speed similarly becomes c/[2(1−ε)].",
-        "Their reciprocal travel times always add back to 2L/c. At ε=1/4 the assigned speeds are 2c and 2c/3. The first is a coordinate speed, not a locally measured signal outrunning the invariant light cone.",
-        "The video discusses an extreme one-instantaneous-direction description. That is a limiting, unusual coordinate assignment; our controls stay away from ε=0 and 1 to keep both assigned times finite."
+        "The measured round trip is 2L/c. Assign outward duration 2εL/c and return duration 2(1−ε)L/c. Their sum is unchanged for every allowed ε. The assignment has not modified either locally recorded endpoint event.",
+        "Each leg has coordinate length L. Divide by the corresponding assigned time to obtain its coordinate speed. At ε=1/4 these become 2c outward and 2c/3 back. Those values belong to the distant-time convention, not to a local claim that light exceeds its invariant speed.",
+        "Adding inverse-speed travel times gives L/c_to+L/c_back=2L/c. This is a harmonic-time combination, not an arithmetic average of the two speeds. ε=0 or 1 would be a singular limiting convention, which the sliders exclude."
       ],
       "equations": [
+        "t_{\\to}=\\frac{2\\varepsilon L}{c},\\qquad t_{\\leftarrow}=\\frac{2(1-\\varepsilon)L}{c}",
         "c_{\\to}=\\frac c{2\\varepsilon},\\qquad c_{\\leftarrow}=\\frac c{2(1-\\varepsilon)}",
         "\\frac L{c_{\\to}}+\\frac L{c_{\\leftarrow}}=\\frac{2L}{c}"
+      ],
+      "equation_explanations": [
+        "The measured round trip is 2L/c. Assign outward duration 2εL/c and return duration 2(1−ε)L/c. Their sum is unchanged for every allowed ε. The assignment has not modified either locally recorded endpoint event.",
+        "Each leg has coordinate length L. Divide by the corresponding assigned time to obtain its coordinate speed. At ε=1/4 these become 2c outward and 2c/3 back. Those values belong to the distant-time convention, not to a local claim that light exceeds its invariant speed.",
+        "Adding inverse-speed travel times gives L/c_to+L/c_back=2L/c. This is a harmonic-time combination, not an arithmetic average of the two speeds. ε=0 or 1 would be a singular limiting convention, which the sliders exclude."
+      ],
+      "sequence": [
+        {
+          "title": "Split the fixed total time",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Divide distance by each assigned duration",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Reconstruct the observable round trip",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -90,7 +211,24 @@
         "An alternate synchronized coordinate description can assign unequal outbound and inbound times while preserving the same locally measured 20-minute interval. The astronaut’s assigned distant clock reading changes with that description.",
         "This does not establish a hidden preferred direction of nature, a failure of relativity, or an experimental loophole for instant messaging. A genuine physical anisotropy would require an operationally distinct prediction, not merely relabeling distant time."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Assign a remote timestamp to a reply",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Distinguish relabeling from a new observable prediction",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "worked",
@@ -101,6 +239,21 @@
       ],
       "equations": [
         "t_{\\to}=0.5\\,\\mu\\mathrm s,\\quad t_{\\leftarrow}=1.5\\,\\mu\\mathrm s,\\quad t_{\\to}+t_{\\leftarrow}=2\\,\\mu\\mathrm s"
+      ],
+      "equation_explanations": [
+        "Choose one-way distance 300 metres and round-trip speed about 300 million metres per second. The total time is about 2 microseconds, written 2 μs. Assigning ε = 1/4 splits that same total into 0.5 μs outward and 1.5 μs back."
+      ],
+      "sequence": [
+        {
+          "title": "Work through the numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -118,8 +271,22 @@
           "Makes round-trip measurements unreliable."
         ],
         "correct": 0,
-        "explanation": "The same local send-and-return events are retained. The remote time assignment and coordinate one-way speeds change together."
-      }
+        "explanation": "The same local send-and-return events are retained. The remote time assignment and coordinate one-way speeds change together.",
+        "feedback": [
+          "The same local send-and-return events are retained. The remote time assignment and coordinate one-way speeds change together.",
+          "The slider changes the remote timestamp convention. Local send-and-return observations and locally measured light speed are held fixed.",
+          "The unchanged round-trip interval is the model’s measured constraint. Changing its split does not make that local timing unreliable."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "An operational distinction, not a denial of measured c",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

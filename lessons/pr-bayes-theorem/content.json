@@ -9,13 +9,38 @@
         "Some positives come from the condition of interest, and some are false positives. The fraction belonging to the condition depends both on the test behavior and on how common the condition was before testing.",
         "Bayes’ theorem is this change of reference population written mathematically. It connects a prior probability, the likelihood of the evidence, and the posterior probability after observing it."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Change the reference population after a positive test",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Count both kinds of positive result",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Name prior, likelihood, and posterior",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Hold the test rates fixed and decrease the prior. Watch the true-positive area shrink while the false-positive area remains substantial. Use counts per 10,000 to explain the posterior."
+        "Set prior 0.01, sensitivity 0.9, and false-positive rate 0.05. Out of 10,000 hypothetical people, 100 have the condition and 9,900 do not. A positive result can come from either group.",
+        "Sensitivity 0.9 produces 90 true positives; false-positive rate 0.05 produces 495 false positives. Among the 585 positives, only 90 are affected. The posterior is their fraction, about 15.4%.",
+        "Decrease the prior without changing either test rate. The unaffected group becomes even larger, so false positives can dominate the selected population. The test has not become less sensitive; the reference population has changed."
       ],
       "equations": [],
       "lab": {
@@ -49,19 +74,79 @@
             "initial": 0.05,
             "step": 0.001
           }
-        ]
-      }
+        ],
+        "context": "The prior is the condition’s prevalence before testing. Sensitivity is the positive-test fraction among affected people; the false-positive rate is that fraction among unaffected people. The posterior compares affected positives with all positives."
+      },
+      "sequence": [
+        {
+          "title": "Count before computing a formula",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Restrict to the positive results",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change prevalence, keep the test fixed",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Let H be the hypothesis and E the observed evidence. The overlap H and E can be counted from either starting set: P(H)P(E|H)=P(E)P(H|E). Divide by the evidence probability to obtain Bayes’ theorem.",
-        "For two exhaustive hypotheses, expand P(E) into its contributions from H and not-H. This denominator is what ensures the posterior uses the entire evidence-compatible population."
+        "Let H mean the hypothesis holds and E the evidence occurs. The bar | means “given.” First take fraction P(H) of everyone, then fraction P(E|H) of that group. Their product is the probability that both H and E occur.",
+        "Restrict to E first. The fraction also in H is P(H|E), so the identical overlap equals P(E)P(H|E). Equate the two counts and divide by P(E)>0 to get Bayes’ theorem. This division changes the reference population.",
+        "¬H means H is false. Every evidence case is either in H or ¬H, never both. Add those two contributions to obtain the full evidence probability. Counting only true positives in the denominator would make every positive look conclusive."
       ],
       "equations": [
+        "P(H\\cap E)=P(H)P(E\\mid H)",
         "P(H\\mid E)=\\frac{P(E\\mid H)P(H)}{P(E)}",
         "P(E)=P(E\\mid H)P(H)+P(E\\mid\\neg H)P(\\neg H)"
+      ],
+      "equation_explanations": [
+        "Let H mean the hypothesis holds and E the evidence occurs. The bar | means “given.” First take fraction P(H) of everyone, then fraction P(E|H) of that group. Their product is the probability that both H and E occur.",
+        "Restrict to E first. The fraction also in H is P(H|E), so the identical overlap equals P(E)P(H|E). Equate the two counts and divide by P(E)>0 to get Bayes’ theorem. This division changes the reference population.",
+        "¬H means H is false. Every evidence case is either in H or ¬H, never both. Add those two contributions to obtain the full evidence probability. Counting only true positives in the denominator would make every positive look conclusive."
+      ],
+      "sequence": [
+        {
+          "title": "Count the overlap from the hypothesis side",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Count the same overlap from the evidence side",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Build the denominator from all evidence sources",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -73,13 +158,28 @@
       ],
       "equations": [
         "P(H\\mid+) = \\frac{0.9\\cdot0.01}{0.9\\cdot0.01+0.05\\cdot0.99}\\approx0.154"
+      ],
+      "equation_explanations": [
+        "H means having the condition, and + means a positive test. In 10,000 people there are 90 affected positives and 495 unaffected positives. Dividing 90 by all 585 positives gives about 15.4%; the 90% detection rate answers a different conditional question."
+      ],
+      "sequence": [
+        {
+          "title": "Check the arithmetic in a complete example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Before choosing, identify the population, random quantity, or geometric area the question asks about. Check your reasoning against the feedback."
       ],
       "equations": [],
       "question": {
@@ -90,8 +190,22 @@
           "Positive results never provide information."
         ],
         "correct": 0,
-        "explanation": "The relevant denominator contains all positives. When the condition is rare, the unaffected group can dominate despite a modest false-positive rate."
-      }
+        "explanation": "The relevant denominator contains all positives. When the condition is rare, the unaffected group can dominate despite a modest false-positive rate.",
+        "feedback": [
+          "The relevant denominator contains all positives. When the condition is rare, the unaffected group can dominate despite a modest false-positive rate.",
+          "The test is included through its true-positive and false-positive rates. The base rate matters as well because those fractions act on differently sized groups.",
+          "Positive evidence can change a prior without making the hypothesis certain. Information changes relative probabilities; it need not remove all alternatives."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -100,7 +214,17 @@
         "A prior should reflect the actual sampling context. A randomly selected person and a person selected because of symptoms can have different priors.",
         "A posterior is conditional on the model and input rates. It is not automatically an objective certainty about an individual case."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Assumptions and limits of the argument",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

@@ -6,16 +6,41 @@
       "title": "Start with a picture",
       "paragraphs": [
         "The equation Ax=b asks for the coordinates of b in the column basis of A. Cramer’s rule recovers each coordinate by comparing determinants.",
-        "Imagine the usual unit square and a second parallelogram with first side x and second side the vertical unit arrow. Their signed-area ratio is the first coordinate of x.",
+        "Start with an unknown input arrow (x,y). The signed area it forms with the vertical unit arrow (0,1) is x; using (1,0) as the first side and the input as the second gives y. These simple area measurements extract the two input coordinates.",
         "Apply A to both shapes. Both areas pick up the same determinant factor, so the ratio is unchanged. The second shape now has b as one column. That is the geometric reason for replacing a column."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Solve for the column weights",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare two signed areas",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Apply the same map to both areas",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Use a matrix with nonzero determinant. Change input x and y and read the mapped vector b. Predict how replacing the first column by b would change its determinant."
+        "Set the columns to (1,0) and (0,1), then input x=2,y=1. The destination is (2,1). Replacing the first column with this destination makes a parallelogram of signed area 2; replacing the second makes signed area 1.",
+        "Set columns to (2,1) and (1,3), keeping weights (2,1). The destination becomes (5,5). The original column parallelogram has area 5; replacement areas are 10 and 5. Their ratios to 5 still recover weights 2 and 1.",
+        "Set the two columns parallel. Both the original area and the relevant replacement areas can collapse. A ratio 0/0 gives no unique coordinate; the problem is loss of a basis, rather than a missing trick for dividing zero."
       ],
       "equations": [],
       "lab": {
@@ -73,19 +98,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "The columns (a,c) and (b,d) form the matrix A. x,y are input weights, and the reported output is the destination vector called b in the derivation. Cramer’s rule recovers those weights from signed-area ratios when the determinant is nonzero."
+      },
+      "sequence": [
+        {
+          "title": "Check the identity map first",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change the common area scale",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Make the denominator disappear",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Let A have columns a₁ and a₂. Since b=x a₁+y a₂, multilinearity of the determinant gives det[b,a₂]=x det[a₁,a₂]; the term involving two copies of a₂ vanishes.",
-        "Repeat with the other column to obtain y. Division is legitimate only when det A is nonzero."
+        "Let the columns be a₁,a₂ and the required destination b. Unknown scalars x,y must satisfy b=x a₁+y a₂. The determinant measures signed area between its two argument columns. Its additivity lets us split this combination.",
+        "Area with sides b,a₂ is x times area[a₁,a₂] plus y times area[a₂,a₂]. The second piece is zero because repeated directions are parallel. Thus the replacement area is x times the original determinant.",
+        "When det A≠0, divide the last equation to recover x. Replacing the second column similarly leaves y det A. The order of the unchanged and replaced columns matters because determinant signs record orientation."
       ],
       "equations": [
-        "x=\\frac{\\det[\\mathbf b\\ \\mathbf a_2]}{\\det A},\\qquad y=\\frac{\\det[\\mathbf a_1\\ \\mathbf b]}{\\det A}",
-        "\\det[x\\mathbf a_1+y\\mathbf a_2,\\mathbf a_2]=x\\det A"
+        "\\mathbf b=x\\mathbf a_1+y\\mathbf a_2",
+        "\\det[\\mathbf b,\\mathbf a_2]=x\\det[\\mathbf a_1,\\mathbf a_2]+y\\det[\\mathbf a_2,\\mathbf a_2]=x\\det A",
+        "x=\\frac{\\det[\\mathbf b,\\mathbf a_2]}{\\det A},\\qquad y=\\frac{\\det[\\mathbf a_1,\\mathbf b]}{\\det A}"
+      ],
+      "equation_explanations": [
+        "Let the columns be a₁,a₂ and the required destination b. Unknown scalars x,y must satisfy b=x a₁+y a₂. The determinant measures signed area between its two argument columns. Its additivity lets us split this combination.",
+        "Area with sides b,a₂ is x times area[a₁,a₂] plus y times area[a₂,a₂]. The second piece is zero because repeated directions are parallel. Thus the replacement area is x times the original determinant.",
+        "When det A≠0, divide the last equation to recover x. Replacing the second column similarly leaves y det A. The order of the unchanged and replaced columns matters because determinant signs record orientation."
+      ],
+      "sequence": [
+        {
+          "title": "Write the unknown combination",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Replace the first column and expand",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Divide and repeat for the other coordinate",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -97,13 +182,28 @@
       ],
       "equations": [
         "A=\\begin{pmatrix}2&1\\\\1&3\\end{pmatrix},\\quad x=10/5=2,\\quad y=5/5=1"
+      ],
+      "equation_explanations": [
+        "A encodes 2x+y = 5 and x+3y = 5, with destination b = (5,5). Its determinant is 5. Replacing its first column gives determinant 10, so x = 10/5 = 2; replacing its second gives 5, so y = 1."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -114,8 +214,22 @@
           "Its destination must be nonzero."
         ],
         "correct": 0,
-        "explanation": "A zero determinant prevents division and signals loss of uniqueness. Some singular systems still have many solutions."
-      }
+        "explanation": "A zero determinant prevents division and signals loss of uniqueness. Some singular systems still have many solutions.",
+        "feedback": [
+          "A zero determinant prevents division and signals loss of uniqueness. Some singular systems still have many solutions.",
+          "A nonzero matrix can still be singular: rows (1,1),(2,2) give determinant zero. Singularity concerns dependent directions, not every entry vanishing.",
+          "A nonzero destination can have a unique solution for an invertible matrix, or many or none for a singular one. The ratio specifically fails because det A=0."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -124,7 +238,17 @@
         "Cramer’s rule explains coordinates beautifully, but is usually inefficient for large numerical systems compared with factorization methods.",
         "A tiny denominator warns of sensitivity. Rounding a nearly singular system can change its apparent solution dramatically."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

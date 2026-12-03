@@ -1,6 +1,7 @@
+import { reviewedStories } from '../calculus-kit/narratives';
 import { createLesson } from '../calculus-kit/Lesson';
 import { colors, Dot } from '../calculus-kit/Chart';
-import { control, question, readings, story } from '../calculus-kit/authoring';
+import { control, question, readings } from '../calculus-kit/authoring';
 import { circle, ladder } from '../calculus-kit/models';
 import { nudge } from '../calculus-kit/state';
 import type { Definition, Values } from '../calculus-kit/types';
@@ -122,42 +123,7 @@ export const definition: Definition = {
       },
       domain:
         'Pink is the tangent; gold is the radius and finite chord. Both coordinate axes use the same scale. A finite chord is not the tangent.',
-      stories: [
-        story(
-          'Neither coordinate has to be the global input.',
-          [
-            'A circle has two possible y values for most x values. That prevents one global y(x), but nearby branches can still have a slope.',
-            'An allowed motion keeps x² + y² fixed. The two coordinate changes must compensate for each other.',
-          ],
-          [['The constraint', String.raw`F(x,y)=x^2+y^2-4=0`]],
-        ),
-        story(
-          'Differentiate along the constraint.',
-          [
-            'Expanding the exact finite motion leaves two linear terms and two squared changes. In the tangent limit, the quadratic part disappears relative to the size of the step.',
-            'On a differentiable branch y(x), the chain rule supplies the extra y′. This is differentiation of a relationship along a curve, not treating y as an unrelated constant.',
-          ],
-          [
-            [
-              'Exact finite accounting',
-              String.raw`2x\Delta x+2y\Delta y+(\Delta x)^2+(\Delta y)^2=0`,
-            ],
-            [
-              'Tangent relation',
-              String.raw`2x+2y\frac{dy}{dx}=0\quad\Longrightarrow\quad y'=-\frac{x}{y}\ (y\ne0)`,
-            ],
-          ],
-        ),
-        story(
-          'A division failure can reveal geometry.',
-          [
-            'At y = 0, the formula cannot divide by y. The circle still has a tangent: it is vertical. Locally x can be a function of y instead.',
-            'For a general smooth constraint, the gradient is normal to the level curve when it is nonzero. If both partial derivatives vanish, this first-order test can be inconclusive.',
-          ],
-          [['General branch formula', String.raw`F_x+F_y y'=0,\qquad y'=-F_x/F_y\quad(F_y\ne0)`]],
-          'The algebraic slope formula has a domain. An undefined slope is not automatically a missing tangent.',
-        ),
-      ],
+      stories: reviewedStories('implicit-differentiation', 'constraint'),
       prediction: question(
         'At the top of this circle, what is the tangent slope?',
         ['Vertical', '0', '2'],
@@ -187,35 +153,7 @@ export const definition: Definition = {
       },
       domain:
         'The rod has fixed length 3; x and y are positive. Velocity marks use a common display scale of 0.12 time units, not exact future endpoint positions. The model does not specify a physically realizable force or friction law.',
-      stories: [
-        story(
-          'Now time is the common input.',
-          [
-            'The endpoint coordinates are both functions of time. Changing x forces y to change, because the rod cannot stretch.',
-            'Compare two positions with the same horizontal speed. The vertical response is not constant.',
-          ],
-          [['Fixed length', String.raw`x(t)^2+y(t)^2=3^2`]],
-        ),
-        story(
-          'Use the chain rule on both moving coordinates.',
-          [
-            'The derivative of the constant length-squared is zero. Each moving square contributes its coordinate times its coordinate rate.',
-            'Solve for the unknown rate only where its coefficient is nonzero.',
-          ],
-          [
-            ['Differentiate in time', String.raw`2x\dot x+2y\dot y=0`],
-            ['The linked velocity', String.raw`\dot y=-\frac{x}{y}\dot x`],
-          ],
-        ),
-        story(
-          'A slope converts one rate into another.',
-          [
-            'The tangent slope dy/dx multiplies dx/dt to give dy/dt. This is the same local relationship viewed through a time parameter.',
-            'As y becomes small, maintaining a fixed positive horizontal speed would demand a very large downward speed. The formula identifies the constraint, not a promise that a real rod can sustain it.',
-          ],
-          [['Two views of one motion', String.raw`\frac{dy}{dt}=\frac{dy}{dx}\frac{dx}{dt}`]],
-        ),
-      ],
+      stories: reviewedStories('implicit-differentiation', 'rates'),
       prediction: question(
         'With x and y positive, what sign does dy/dt have when dx/dt is positive?',
         ['Positive', 'Negative', 'Always zero'],

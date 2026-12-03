@@ -4,15 +4,16 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "taylor-series",
-  "title": "Build a local polynomial",
-  "subtitle": "Match derivative data, inspect an error bound, and find where an infinite series fails.",
+  "title": "Taylor series",
+  "subtitle": "Approximate a function using its derivatives, and examine error and convergence.",
   "description": "Match derivative data, inspect an error bound, and find where an infinite series fails.",
   "subject": "Mathematics",
   "topic": "Calculus",
   "tags": [
     "taylor series",
     "calculus",
-    "interactive learning"
+    "interactive learning",
+    "a mathematical microscope"
   ],
   "objectives": [
     "Construct factorial-scaled Taylor coefficients at a chosen center",
@@ -24,8 +25,8 @@
     "eulers-number"
   ],
   "preparation": [
-    "The ideas in the linked prerequisite explorations",
-    "Basic algebra and functions"
+    "Differentiate repeatedly at a chosen input",
+    "Use a finite sum and powers; factorial and error bounds are introduced explicitly"
   ],
   "outline": [
     {
@@ -48,5 +49,11 @@
   "concepts": [
     "series",
     "derivatives"
+  ],
+  "activities": [
+    {
+      "id": "microscope",
+      "title": "A mathematical microscope"
+    }
   ]
 }

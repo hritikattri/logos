@@ -16,6 +16,8 @@ An optional `standalone` declares an HTML `entry` and explicit `resources` paths
 
 ## 2. Make the model independently checkable
 
+For a document lesson, first check the available models at `/author/experiments`. Put a stable model ID on the section to reuse its controls, diagram, references and checkpoint handling. For a comparison of alternatives, supply choices and steps directly in the section. See [experiment authoring](experiments.md) for both formats.
+
 Create a module under `web/src/lessons/<renderer-id>/`. Prefer TypeScript for new models and UI. The migrated SVG and prose helpers in the first lesson remain JavaScript modules; they are pure and covered by parity/finite-value checks.
 
 Keep physics or mathematics separate from controls and rendering. Write tests that compare independent identities, invariants, or numerical reference results. State the domain and where an approximation begins. Account for finite changes before taking a limit. Use the first lesson’s tests as an example, not a mandatory structure for every subject.
@@ -46,7 +48,7 @@ Increment `checkpoint_version` when the stored shape changes incompatibly and `v
 
 The ten later calculus lessons use `web/src/lessons/calculus-kit`. It supplies controls, staged explanations, predictions, a choice-and-numerical transfer exercise, and validated checkpoints. A definition owns its controls, presets, measurement functions, diagrams, narratives, and answers. `createLesson(definition)` connects it to the common host. Other subjects can continue to provide an independent renderer.
 
-Use `Control.when` to show only controls relevant to the current case. `valuesFor` constrains restored and preset values to the authored domain. Numerical exercise input accepts finite decimals, scientific notation, and simple fractions; it never evaluates expressions. Completion requires visiting each Account stage, answering each prediction, and completing all transfer questions. Reflections remain separate from lesson state.
+Use `Control.when` to show only controls relevant to the current case. `valuesFor` constrains restored and preset values to the authored domain. Numerical exercise input accepts finite decimals, scientific notation, and simple fractions; it never evaluates expressions. Completion requires reaching each lab’s final explanation, answering each prediction, and completing all transfer questions. Reflections remain separate from lesson state. Author as many purposeful steps as the argument needs; there is no fixed three-step limit. Shared authored calculus arguments live in `calculus-kit/narratives.ts` and are indexed at their actual lesson and lab destinations.
 
 `Chart` provides labeled Cartesian axes and clipping; a custom SVG remains appropriate when equal coordinate scales, number-line transformations, or stacked quantities communicate the idea better. Charts are sampled illustrations. Use an analytic certificate or explicit witness for claims about all inputs, a limit, or convergence.
 
@@ -59,3 +61,12 @@ Set `collection` to `research` and `format` to `video` or `paper` for a guided r
 The first video-led renderer is `dirac-antimatter`; its reusable workbench and validated checkpoint are in `web/src/components/research/`. Supply source metadata, independent chapter scenes, clearly stated model assumptions, and original explanations in the study definition. Keep technical verification sources optional when a video is the agreed teaching source. See `docs/research-explorations.md` for the collection and compatibility contract.
 
 Supply a `Reading` component and an optional `Experiment` component on each study chapter. The custom experiment receives validated `values` and an `onChange` patch function; the host retains the source links, checks, navigation, and save handling. Keep temporary selection state local. Save deliberate changes and playback stops rather than each animation frame. The reflection chapter shows how to share one pure mathematical model between two rendering adapters.
+
+
+## Explain notation where it is used
+
+Follow the teaching-review criteria in `docs/lesson-interface.md`. Data sections can supply `equation_explanations`, an array parallel to `equations`. Each entry belongs to that particular equation: define new notation, identify the quantities in the current example, and explain the operation. Validation rejects a nonempty explanation array with missing entries or blanks. Existing documents without the field remain readable with their full section prose beside equation frames.
+
+New document lessons should also supply `sequence`, an array of `{ title, paragraphs: [indices], equations: [indices] }`. Indices refer to the section’s arrays, starting at zero. Put the explanation and its formula in the same frame. Each frame needs a title and at least one paragraph. Every paragraph and equation must appear somewhere in the sequence; validation prevents accidentally hiding material. Repeat a reference when it is useful to keep context. A question can supply `feedback`, one explanation per choice, to address a specific wrong answer. If omitted, the original general explanation remains the fallback. Do not manufacture a new mode or additional button row for this.
+
+A data lab may supply `context` for essential definitions that should remain visible with the picture. Calculus templates keep their required reading context in `calculus-kit/context.ts`; research chapters can supply `context` too. These are visible prose, not optional reference panels. Keep them specific to the model and its coordinates. Do not use the existence of these fields as evidence that a lesson teaches well: review the entire sequence in order, including its first use of each symbol.

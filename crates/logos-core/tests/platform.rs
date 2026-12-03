@@ -32,6 +32,83 @@ fn lab_document() -> serde_json::Value {
     json!({"schema_version":1,"sections":[{"id":"explore","title":"A flow","paragraphs":["Inspect a complex rotation."],"equations":[],"lab":{"kind":"flow","mode":"rotation","title":"Rotate","instructions":"Change time.","caption":"An analytic solution.","controls":[{"key":"time","label":"Time","min":0,"max":8,"initial":3,"step":0.1}]}}]})
 }
 #[test]
+fn authored_sequences_cannot_drop_content_or_reference_missing_items() {
+    use logos_core::content::Document;
+    let mut value = lab_document();
+    value["sections"][0]["paragraphs"] = json!(["Choose an input.", "Calculate its output."]);
+    value["sections"][0]["equations"] = json!(["y=2x"]);
+    let frames = json!([
+        {"title":"Choose", "paragraphs":[0], "equations":[]},
+        {"title":"Calculate", "paragraphs":[1], "equations":[0]}
+    ]);
+    value["sections"][0]["sequence"] = frames.clone();
+    serde_json::from_value::<Document>(value.clone())
+        .unwrap()
+        .validate()
+        .unwrap();
+    for broken in [
+        json!([{"title":"Choose", "paragraphs":[0], "equations":[0]}]),
+        json!([{"title":"Read", "paragraphs":[0,1], "equations":[]}]),
+        json!([{"title":"Read", "paragraphs":[0,1,2], "equations":[0]}]),
+        json!([{"title":"Read", "paragraphs":[0,1], "equations":[1]}]),
+        json!([{"title":" ", "paragraphs":[0,1], "equations":[0]}]),
+    ] {
+        value["sections"][0]["sequence"] = broken;
+        assert!(
+            serde_json::from_value::<Document>(value.clone())
+                .unwrap()
+                .validate()
+                .is_err()
+        );
+    }
+    value["sections"][0]["sequence"] = frames;
+    value["sections"][0]["question"] = json!({
+        "prompt":"At x=1?", "choices":["2","1"], "correct":0,
+        "explanation":"Twice one is two.", "feedback":["Correct."]
+    });
+    assert!(
+        serde_json::from_value::<Document>(value.clone())
+            .unwrap()
+            .validate()
+            .is_err()
+    );
+    value["sections"][0]["question"]["feedback"] =
+        json!(["Twice one is two.", "The output is twice the input."]);
+    serde_json::from_value::<Document>(value)
+        .unwrap()
+        .validate()
+        .unwrap();
+}
+#[test]
+fn equation_explanations_are_optional_but_must_pair_with_every_equation_when_present() {
+    use logos_core::content::Document;
+    let mut value = lab_document();
+    value["sections"][0]["equations"] = json!(["y=x^2", "y'=2x"]);
+    serde_json::from_value::<Document>(value.clone())
+        .unwrap()
+        .validate()
+        .unwrap();
+    for explanations in [
+        json!(["Only one explanation"]),
+        json!(["", "The derivative"]),
+    ] {
+        value["sections"][0]["equation_explanations"] = explanations;
+        assert!(
+            serde_json::from_value::<Document>(value.clone())
+                .unwrap()
+                .validate()
+                .is_err()
+        );
+    }
+    value["sections"][0]["equation_explanations"] = json!([
+        "x is input and y its squared output.",
+        "The prime denotes the output's rate of change with x."
+    ]);
+    let document = serde_json::from_value::<Document>(value).unwrap();
+    document.validate().unwrap();
+    assert_eq!(document.sections[0].equation_explanations.len(), 2);
+}
+#[test]
 fn data_labs_reject_unsupported_controls_and_unbounded_computation() {
     use logos_core::content::Document;
     let value = lab_document();
@@ -75,7 +152,7 @@ fn new_labs_require_api_two_and_legacy_packs_remain_supported() {
     assert_eq!(pack.content_api, 2);
     assert!(packs::supports_content_api(1));
     assert!(packs::supports_content_api(2));
-    assert!(!packs::supports_content_api(3));
+    assert!(!packs::supports_content_api(5));
     let (_target_temp, target) = workspace();
     let mut mislabeled = pack.clone();
     mislabeled.content_api = 1;
@@ -85,6 +162,47 @@ fn new_labs_require_api_two_and_legacy_packs_remain_supported() {
         Catalog::load(&target).unwrap().documents["a-flow"].sections[0]
             .lab
             .is_some()
+    );
+}
+#[test]
+fn model_bindings_require_a_known_id_and_api_three() {
+    let (_temp, ws) = workspace();
+    authoring::create(&ws, "area", "Area", "Math", "Algebra", false).unwrap();
+    let mut doc = lab_document();
+    let section = doc["sections"][0].as_object_mut().unwrap();
+    section.remove("lab");
+    section.insert("model".into(), json!("algebra.signed-area.v1"));
+    std::fs::write(
+        ws.lessons.join("area/content.json"),
+        serde_json::to_vec(&doc).unwrap(),
+    )
+    .unwrap();
+    let mut pack = packs::build(&ws, "areas", "Areas", 1, &["area".into()]).unwrap();
+    assert_eq!(pack.content_api, 3);
+    let (_target, target) = workspace();
+    pack.content_api = 2;
+    assert!(packs::install(&target, pack.clone(), false).is_err());
+    pack.content_api = 3;
+    packs::install(&target, pack, false).unwrap();
+    doc["shared_activity"] = doc["sections"][0]["id"].clone();
+    serde_json::from_value::<logos_core::content::Document>(doc.clone())
+        .unwrap()
+        .validate()
+        .unwrap();
+    doc["shared_activity"] = json!("missing");
+    assert!(
+        serde_json::from_value::<logos_core::content::Document>(doc.clone())
+            .unwrap()
+            .validate()
+            .is_err()
+    );
+    doc.as_object_mut().unwrap().remove("shared_activity");
+    doc["sections"][0]["model"] = json!("unregistered.v1");
+    assert!(
+        serde_json::from_value::<logos_core::content::Document>(doc)
+            .unwrap()
+            .validate()
+            .is_err()
     );
 }
 #[test]

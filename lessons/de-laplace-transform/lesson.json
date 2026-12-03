@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Laplace transforms: probe a signal with exponentials",
-  "subtitle": "Turn time dependence into a function of growth and frequency.",
+  "title": "But what is a Laplace Transform?",
+  "subtitle": "How the Laplace transform measures growth and oscillation in a signal.",
   "description": "A signal can contain both oscillation and decay. To examine it, weight it by a chosen exponential and add its contributions over time. Varying the weight reveals which kinds of behavior the signal contains.",
   "subject": "Mathematics",
   "topic": "Differential equations",
@@ -27,10 +27,12 @@
     "State the region of convergence"
   ],
   "prerequisites": [
-    "de-complex-exponents"
+    "de-complex-exponents",
+    "integration"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Interpret complex exponentials as growth and rotation",
+    "Understand a definite integral and a limit of its upper endpoint"
   ],
   "outline": [
     {

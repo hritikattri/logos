@@ -118,7 +118,8 @@ export const Narrative = memo(function Narrative({ part, stage }: { part: Part; 
               <h3>Solve the finite calibration exactly.</h3>
               <p>
                 To make the quotient equal 1 for one chosen h, the amount must be multiplied by{' '}
-                <M tex="1+h" /> during that interval. Solve for the required base.
+                <M tex="1+h" /> during that interval. The subscript h in a_h records which finite
+                interval we are matching; it is not another exponent. Solve for that required base.
               </p>
               <Equation
                 label="One finite-step match"

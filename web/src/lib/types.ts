@@ -14,13 +14,14 @@ export interface Lesson {
   description: string;
   subject: string;
   topic: string;
-  collection?: 'learn' | 'research';
+  collection?: 'learn' | 'research' | 'workshop';
   format?: 'lesson' | 'video' | 'paper';
   tags: string[];
   objectives: string[];
   prerequisites: string[];
   preparation: string[];
   outline: { id: string; title: string }[];
+  activities?: { id: string; title: string }[];
   suggested_minutes: number;
   sources: { id?: string; title: string; url: string; note: string }[];
 }
@@ -59,15 +60,29 @@ export interface Claim {
   corrections: string[];
 }
 export interface ContentDocument {
+  shared_activity?: string;
   schema_version: number;
   sections: {
     id: string;
     title: string;
     paragraphs: string[];
     equations: string[];
+    equation_explanations?: string[];
+    sequence?: { title: string; paragraphs: number[]; equations?: number[] }[];
+    model?: string;
+    comparison?: {
+      title: string;
+      choices: { label: string; steps: string[]; explanation: string }[];
+    };
     experiment?: import('../lessons/document/VectorExperiment').VectorSpec | null;
     lab?: import('../components/explorations/types').LabSpec | null;
-    question?: { prompt: string; choices: string[]; correct: number; explanation: string } | null;
+    question?: {
+      prompt: string;
+      choices: string[];
+      correct: number;
+      explanation: string;
+      feedback?: string[];
+    } | null;
   }[];
 }
 export interface Revision {

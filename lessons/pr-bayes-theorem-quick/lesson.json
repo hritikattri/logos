@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "A quick proof of Bayes: count the overlap twice",
-  "subtitle": "The word “and” supplies the whole derivation.",
+  "title": "The quick proof of Bayes' theorem",
+  "subtitle": "Derive Bayes’ theorem by expressing the same joint probability in two ways.",
   "description": "Take two events A and B. The overlap where both occur is the same set whichever event you mention first. Its probability can therefore be decomposed in two ways.",
   "subject": "Mathematics",
   "topic": "Probability",
@@ -30,7 +30,8 @@
     "pr-bayes-theorem"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Read P(B|A) as probability of B given A",
+    "Identify an intersection as the event that both occur"
   ],
   "outline": [
     {

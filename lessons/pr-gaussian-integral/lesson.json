@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Why π appears in a bell curve",
-  "subtitle": "Square an area and discover a circularly symmetric surface.",
+  "title": "Why π is in the normal distribution (beyond integral tricks)",
+  "subtitle": "Evaluate the Gaussian integral using a two-dimensional surface and polar coordinates.",
   "description": "The curve exp(−x²) has a finite area, but its antiderivative is not an elementary function. Trying to integrate it directly hides a useful change of viewpoint.",
   "subject": "Mathematics",
   "topic": "Probability",
@@ -27,11 +27,11 @@
     "Explain the normalizing constant"
   ],
   "prerequisites": [
-    "pr-clt",
     "integration"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Interpret integrals as areas and products as a 2D accumulation",
+    "Use circle radius and circumference; polar area is derived in the lesson"
   ],
   "outline": [
     {

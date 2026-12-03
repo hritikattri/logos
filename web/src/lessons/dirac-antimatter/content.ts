@@ -1,4 +1,5 @@
 import { readings as chapterReadings } from './readings';
+import { chapterContext } from './context';
 import type { StudyChapter, StudyControl } from '../../components/research/types';
 import { scenes } from './scenes';
 import ReflectionLab from './reflections/Lab';
@@ -326,6 +327,7 @@ const experiments: Pick<
 export const chapters: StudyChapter[] = experiments.map((experiment) => ({
   ...experiment,
   ...chapterReadings[experiment.id],
+  context: chapterContext[experiment.id],
 }));
 export const glossary = [
   {

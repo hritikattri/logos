@@ -9,13 +9,38 @@
         "The comparison requires bookkeeping: sums move outward as their mean grows, and spread out as their variance grows. Subtract the mean and divide by the standard deviation to put different sums on the same scale.",
         "The central limit theorem describes the limiting shape after this standardization. It does not say every random quantity is normal, nor that a small number of terms is enough."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Ask about a sum of random inputs",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Put different sums on a comparable scale",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "State a theorem with assumptions",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Change the number of trials and the success probability. Compare the scaled probability bars with the normal curve. Push the probability toward a rare outcome and see why convergence can be slower."
+        "For n Bernoulli trials with success chance p, count K has mean np and standard deviation √(np(1−p)). The plotted horizontal coordinate is z=(K−np)/√(np(1−p)), so zero means the mean, not zero successes.",
+        "Use p=0.5 and increase n. After centering and scaling, compare the bars with the normal curve. Their heights are scaled probability per horizontal unit, so the comparison is with a density, not a claim that every bar equals an exact normal point probability.",
+        "Lower p while holding a modest n. The original count is more skewed, so the normal comparison can be poor. Increasing n helps in this Bernoulli setting; the theorem does not supply a universal number of trials that works for every distribution."
       ],
       "equations": [],
       "lab": {
@@ -41,19 +66,79 @@
             "initial": 0.4,
             "step": 0.05
           }
-        ]
-      }
+        ],
+        "context": "n is the number of independent Bernoulli trials with success probability p. The horizontal coordinate z is the count minus its mean np, divided by its standard deviation √(np(1−p)). The normal curve is a limiting comparison, not the exact finite distribution."
+      },
+      "sequence": [
+        {
+          "title": "Decode the standardized horizontal axis",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Increase trials at a balanced probability",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Try rare successes",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "For independent identically distributed variables with mean μ and finite positive variance σ², the sum has mean nμ and variance nσ². Standardization gives Zₙ=(sum−nμ)/(σ√n).",
-        "The theorem states convergence in distribution to the standard normal. The factor √n is essential: standard deviations of independent sums combine through their squares."
+        "For independent, identically distributed X₁,…,Xₙ with mean μ and finite positive variance σ², means add to nμ. Independence makes cross-covariances zero, so variances add to nσ². Standard deviation is its square root, σ√n.",
+        "Subtract nμ to center the sum, then divide by σ√n to express deviations in units of its standard deviation. Z_n is this standardized sum. Dividing by n instead would produce an average whose spread shrinks, rather than a fixed comparison scale.",
+        "The central limit theorem states that these standardized sums converge in distribution to N(0,1). This is an additional theorem, not something proved merely by matching mean and variance. It concerns interval probabilities at continuity points, not every finite sum already having an exact Gaussian density."
       ],
       "equations": [
-        "Z_n=\\frac{X_1+\\cdots+X_n-n\\mu}{\\sigma\\sqrt n}\\ \\xrightarrow{\\ d\\ }\\ N(0,1)",
-        "\\phi(z)=\\frac1{\\sqrt{2\\pi}}e^{-z^2/2}"
+        "\\mathbb E\\!\\left[\\sum_{i=1}^nX_i\\right]=n\\mu,\\qquad\\operatorname{Var}\\!\\left(\\sum_{i=1}^nX_i\\right)=n\\sigma^2",
+        "Z_n=\\frac{X_1+\\cdots+X_n-n\\mu}{\\sigma\\sqrt n}",
+        "Z_n\\xrightarrow{\\ d\\ }N(0,1),\\qquad\\phi(z)=\\frac1{\\sqrt{2\\pi}}e^{-z^2/2}"
+      ],
+      "equation_explanations": [
+        "For independent, identically distributed X₁,…,Xₙ with mean μ and finite positive variance σ², means add to nμ. Independence makes cross-covariances zero, so variances add to nσ². Standard deviation is its square root, σ√n.",
+        "Subtract nμ to center the sum, then divide by σ√n to express deviations in units of its standard deviation. Z_n is this standardized sum. Dividing by n instead would produce an average whose spread shrinks, rather than a fixed comparison scale.",
+        "The central limit theorem states that these standardized sums converge in distribution to N(0,1). This is an additional theorem, not something proved merely by matching mean and variance. It concerns interval probabilities at continuity points, not every finite sum already having an exact Gaussian density."
+      ],
+      "sequence": [
+        {
+          "title": "Add means and variances, then take a square root",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Build a zero-centered, unit-spread quantity",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Separate the theorem from this scaling calculation",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -65,13 +150,28 @@
       ],
       "equations": [
         "K\\sim\\operatorname{Bin}(100,1/2),\\qquad \\frac{60-50}{5}=2"
+      ],
+      "equation_explanations": [
+        "K ∼ Bin(100,1/2) means K counts heads in 100 independent fair tosses. Its mean is 50 and standard deviation √(100 × 1/2 × 1/2) = 5. A count of 60 is therefore (60−50)/5 = 2 standard deviations above the mean."
+      ],
+      "sequence": [
+        {
+          "title": "Check the arithmetic in a complete example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Before choosing, identify the population, random quantity, or geometric area the question asks about. Check your reasoning against the feedback."
       ],
       "equations": [],
       "question": {
@@ -82,8 +182,22 @@
           "Divide by n without centering."
         ],
         "correct": 0,
-        "explanation": "Means add, variances add, and the standard deviation is the square root of the variance."
-      }
+        "explanation": "Means add, variances add, and the standard deviation is the square root of the variance.",
+        "feedback": [
+          "Means add, variances add, and the standard deviation is the square root of the variance.",
+          "μ and σ belong to one summand. The sum has mean nμ and standard deviation σ√n, not nσ.",
+          "Dividing by n forms an average, but without centering or rescaling its shrinking spread it does not give the standard-normal comparison variable."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -92,7 +206,17 @@
         "Perfect dependence can defeat this conclusion. If every summand is the same random draw, adding more copies does not create independent averaging.",
         "The familiar iid theorem assumes finite variance. Heavy-tailed laws such as the Cauchy distribution are an important counterexample to a universal bell-curve claim."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Assumptions and limits of the argument",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

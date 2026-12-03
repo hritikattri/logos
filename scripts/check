@@ -6,6 +6,7 @@ mkdir -p .build outputs/tmp
 export CARGO_HOME="$logos_root/.build/cargo"
 export CARGO_TARGET_DIR="$logos_root/.build/target"
 export TMPDIR="$logos_root/outputs/tmp"
+python3 simulations/reference.py
 npm --prefix web run format:check
 npm --prefix web run test
 npm --prefix web run build

@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Exponential growth: percentages compound",
-  "subtitle": "Small rate changes become large differences over time.",
+  "title": "Exponential growth and epidemics",
+  "subtitle": "Exponential growth, doubling time, and the assumptions behind epidemic models.",
   "description": "If each member of a population creates new members at a roughly constant rate, more members mean more opportunities for growth. The absolute increase grows because it is proportional to the current population.",
   "subject": "Mathematics",
   "topic": "Differential equations",
@@ -30,7 +30,8 @@
     "eulers-number"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Distinguish a relative growth rate from an absolute increase",
+    "Use ln as the inverse of the exponential"
   ],
   "outline": [
     {

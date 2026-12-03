@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "space-sails",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 14,
+    "total": 30
+  },
+  "title": "Solar sails and external propulsion",
+  "subtitle": "Investigate ways to exchange momentum without carrying a conventional engine energy source.",
+  "description": "Investigate ways to exchange momentum without carrying a conventional engine energy source.",
+  "subject": "Space Exploration",
+  "topic": "II · Propulsion",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "sails"
+  ],
+  "objectives": [
+    "Investigate ways to exchange momentum without carrying a conventional engine energy source.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-rocket"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "How can a sail gain momentum without expelling propellant?"
+    },
+    {
+      "id": "experiment",
+      "title": "Move the energy source away"
+    },
+    {
+      "id": "conclusion",
+      "title": "Separate demonstration and aspiration"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "ep",
+      "title": "NASA · In-space propulsion technology survey",
+      "url": "https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion/",
+      "note": "Electric propulsion and propellantless technologies"
+    },
+    {
+      "id": "sail",
+      "title": "NASA · Extreme solar sailing for exploration",
+      "url": "https://www.nasa.gov/general/extreme-solar-sailing-for-breakthrough-space-exploration/",
+      "note": "Concept study and proposed scientific missions"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "Solar sailing has flight demonstrations. Interstellar beamed sail ideas have major conceptual challenges involving material behavior, energy delivery, navigation, and return of observations. Treat them as research concepts.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "sail",
+          "locator": "Concept study and proposed scientific missions",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "Select a concept in the diagram. Locate the external source, the exchanged momentum, and the spacecraft. The choice changes the physical mechanism but does not remove conservation laws.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "sail",
+          "locator": "Concept study and proposed scientific missions",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Solar sailing has flight demonstrations. Interstellar beamed sail ideas have major conceptual challenges involving material behavior, energy delivery, navigation, and return of observations. Treat them as research concepts.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "sail",
+          "locator": "Concept study and proposed scientific missions",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-sails/content.json",
+  "concepts": [
+    "electromagnetism",
+    "energy"
+  ]
+}

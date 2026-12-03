@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How can a sail gain momentum without expelling propellant?",
+      "paragraphs": [
+        "Light carries energy and momentum. When a sail absorbs or reflects incident light it exchanges momentum with that light. Radiation pressure is a consequence of this exchange.",
+        "A solar sail receives light from the Sun. At growing distance the incident flux decreases. Its acceleration depends on the interaction with the sail and the mass being moved.",
+        "Switch between Solar sail and Beamed sail. Identify who supplies the incoming light. Then inspect Electric sail and identify what it interacts with."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Light carries momentum",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Move the energy source away",
+      "paragraphs": [
+        "External beam-driven sail concepts propose supplying energy from elsewhere instead of carrying the source. Breakthrough Starshot is a prominent conceptual example of this broader family.",
+        "Magnetic and electric sails propose exchanges with charged particles or plasma rather than directly using photon pressure. Their interaction environments differ.",
+        "Select a concept in the diagram. Locate the external source, the exchanged momentum, and the spacecraft. The choice changes the physical mechanism but does not remove conservation laws."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Identify what pushes each sail",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "What changes farther from the Sun?",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What provides a solar sail’s momentum exchange?",
+        "choices": [
+          "Incident sunlight",
+          "A hidden reaction mass tank",
+          "Gravity disappearing"
+        ],
+        "correct": 0,
+        "explanation": "Photons carry momentum.",
+        "feedback": [
+          "Photons carry momentum.",
+          "The sail uses incident light.",
+          "Gravity remains present."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Solar sail",
+            "steps": [
+              "Sunlight",
+              "Sail",
+              "Motion"
+            ],
+            "explanation": "Solar sailing has flight demonstrations."
+          },
+          {
+            "label": "Beamed sail",
+            "steps": [
+              "External energy",
+              "Sail",
+              "Motion"
+            ],
+            "explanation": "Interstellar implementation remains a proposal."
+          },
+          {
+            "label": "Electric sail",
+            "steps": [
+              "Solar wind",
+              "Plasma interaction",
+              "Motion"
+            ],
+            "explanation": "Different interaction, different environment."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Separate demonstration and aspiration",
+      "paragraphs": [
+        "Solar sailing has flight demonstrations. Interstellar beamed sail ideas have major conceptual challenges involving material behavior, energy delivery, navigation, and return of observations. Treat them as research concepts.",
+        "Select a sail and name the external source it depends on. What would happen to its driving force if that source disappeared?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Separate demonstration and aspiration",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Why consider external energy?",
+        "choices": [
+          "Energy is created from nothing",
+          "Communication delay disappears",
+          "The spacecraft need not carry the entire source"
+        ],
+        "correct": 2,
+        "explanation": "The source can be elsewhere.",
+        "feedback": [
+          "Energy conservation still holds.",
+          "Signals remain finite-speed.",
+          "The source can be elsewhere."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

@@ -9,13 +9,38 @@
         "The Laplace transform turns differentiation into multiplication by s plus terms containing the initial state. A differential equation becomes an algebraic equation for the transformed response.",
         "The denominator’s roots are poles. Their positions encode decaying, growing, or oscillating modes. The numerator and initial conditions decide how strongly those modes appear."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Name the forces in a driven oscillator",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Replace time differentiation with algebra",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Read decay and oscillation from denominator roots",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Vary the signal decay and frequency. Match the probing frequency, then change σ. Relate the damping and oscillation to the pair of poles at −damping ± i·frequency."
+        "This experiment analyzes a damped cosine, not a full forced-oscillator response. Signal damping a and frequency b correspond to modes e^((−a±ib)t). Their rates will become the oscillator transform’s characteristic poles.",
+        "Increase signal damping while holding frequency fixed: the oscillation fades faster without completing more cycles per time. Change frequency instead: the turning rate changes without the same change in exponential envelope.",
+        "Match probe frequency to the source and vary σ. The weighted sum illustrates the transform building blocks. The following derivation adds the initial position and velocity that this signal-probing picture alone does not encode."
       ],
       "equations": [],
       "lab": {
@@ -57,19 +82,79 @@
             "initial": 0.3,
             "step": 0.05
           }
-        ]
-      }
+        ],
+        "context": "This experiment probes a damped cosine, not the full forced-oscillator response. Signal damping and frequency set its decay and oscillation; the complex probe s=σ+iω adds weighting and a reverse rotation. The readout integrates a finite window, while a true Laplace transform extends to infinity."
+      },
+      "sequence": [
+        {
+          "title": "Study the exponential ingredients first",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Vary the real and imaginary rates separately",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare the probe with the signal",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Integration by parts gives L{f′}=sF−f(0). Applying it twice gives the second-derivative rule, including both initial position and velocity.",
-        "For x″+2γx′+ω₀²x=u(t), collect X(s) terms. With zero initial data, the transfer function is 1/(s²+2γs+ω₀²). Its poles are −γ±√(γ²−ω₀²)."
+        "Write X(s)=ℒ{x}. Integration by parts moves the derivative from x′ onto e^(−st). The boundary at infinity vanishes in a convergence region, but the boundary at zero contributes −x(0). This is why initial data cannot be discarded.",
+        "The transform of x″ is s times the transform of x′, minus x′(0). Substituting the first rule gives s²X−s x(0)−x′(0). Initial position and initial velocity appear in different terms.",
+        "For x″+2γx′+ω₀²x=u(t), let U be the forcing transform. Substitute the two derivative rules, move the initial terms to the right, and divide by s²+2γs+ω₀². Its roots specify exponential rates; the numerator chooses the contributions for this input and start."
       ],
       "equations": [
-        "\\mathcal L\\{x^{\\prime\\prime}\\}=s^2X(s)-sx(0)-x^{\\prime}(0)",
-        "X(s)=\\frac{U(s)+(s+2\\gamma)x(0)+x^{\\prime}(0)}{s^2+2\\gamma s+\\omega_0^2}"
+        "\\mathcal L\\{x^\\prime\\}=sX(s)-x(0)",
+        "\\mathcal L\\{x^{\\prime\\prime}\\}=s^2X(s)-sx(0)-x^\\prime(0)",
+        "X(s)=\\frac{U(s)+(s+2\\gamma)x(0)+x^\\prime(0)}{s^2+2\\gamma s+\\omega_0^2}"
+      ],
+      "equation_explanations": [
+        "Write X(s)=ℒ{x}. Integration by parts moves the derivative from x′ onto e^(−st). The boundary at infinity vanishes in a convergence region, but the boundary at zero contributes −x(0). This is why initial data cannot be discarded.",
+        "The transform of x″ is s times the transform of x′, minus x′(0). Substituting the first rule gives s²X−s x(0)−x′(0). Initial position and initial velocity appear in different terms.",
+        "For x″+2γx′+ω₀²x=u(t), let U be the forcing transform. Substitute the two derivative rules, move the initial terms to the right, and divide by s²+2γs+ω₀². Its roots specify exponential rates; the numerator chooses the contributions for this input and start."
+      ],
+      "sequence": [
+        {
+          "title": "Transform a first derivative without losing the start",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Apply the rule once more",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Collect the transformed unknown",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -82,13 +167,30 @@
       "equations": [
         "X(s)=\\frac{s+1}{(s+1)^2+1}+\\frac1{(s+1)^2+1}",
         "x(t)=e^{-t}(\\cos t+\\sin t)"
+      ],
+      "equation_explanations": [
+        "For x″ + 2x′ + 2x = 0 with initial position 1 and velocity 0, X(s) = (s+2)/((s+1)²+1). Splitting s+2 into (s+1)+1 separates two familiar transform shapes.",
+        "The first fraction transforms back to e⁻ᵗ cos t and the second to e⁻ᵗ sin t. Their sum gives x(t). At t = 0 its value is 1 and its derivative is 0, checking both initial conditions."
+      ],
+      "sequence": [
+        {
+          "title": "Follow the numerical example from start to finish",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0,
+            1
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the rate law and its geometric meaning to justify your answer. The feedback explains what changes, rather than just naming a correct option."
       ],
       "equations": [],
       "question": {
@@ -99,8 +201,22 @@
           "An unchanging constant"
         ],
         "correct": 0,
-        "explanation": "Its exponential is exp((−2+3i)t)=exp(−2t)(cos 3t+i sin 3t)."
-      }
+        "explanation": "Its exponential is exp((−2+3i)t)=exp(−2t)(cos 3t+i sin 3t).",
+        "feedback": [
+          "Its exponential is exp((−2+3i)t)=exp(−2t)(cos 3t+i sin 3t).",
+          "A pole −2+3i represents the rate in e^((−2+3i)t). Its real part −2 gives decay, and its imaginary part 3 gives angular frequency.",
+          "A constant mode has rate zero. A pole with negative real part and nonzero imaginary part represents a decaying oscillation."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "oscillator",
@@ -112,6 +228,30 @@
       "equations": [
         "X(s)=\\frac1{s(s^2+2s+2)}=\\frac1{2s}-\\frac{s+2}{2(s^2+2s+2)}",
         "x(t)=\\frac12\\left[1-e^{-t}(\\cos t+\\sin t)\\right]"
+      ],
+      "equation_explanations": [
+        "X(s) is the displacement transform for x″ + 2x′ + 2x = 1 starting at rest. The constant input has transform 1/s. Splitting the fraction separates the eventual constant response, from the pole at zero, from the decaying oscillatory transient.",
+        "The inverse transform gives x(t). At t = 0, cosine is 1 and sine 0, so displacement is zero; its derivative is also zero. As t grows, the exponential dies out, leaving displacement 1/2, where the spring term 2x balances the unit force."
+      ],
+      "sequence": [
+        {
+          "title": "Separate steady and transient response",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Check the resulting motion and initial data",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -121,7 +261,17 @@
         "Transform rules depend on conventions, existence, and initial data. Dropping the initial terms solves a different problem.",
         "Poles indicate available modes, but a numerator can cancel a pole in an input-output response. Nonlinear equations do not generally become algebraic this way."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What assumptions the result needs",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

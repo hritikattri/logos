@@ -9,13 +9,38 @@
         "The usual posterior formula expresses the answer as a fraction. Odds offer another representation: compare the probability of the condition directly with the probability of its absence.",
         "In odds form, evidence updates by a simple multiplication. The multiplier is the Bayes factor: how much more likely this result is under the condition than under its alternative."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "See why a good test can yield many false positives",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Represent a probability using odds",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use evidence as an odds multiplier",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Vary the prior and false-positive rate. Read the Bayes factor, then explain how it multiplies the prior odds. Use the counts to check the result without relying on a memorized formula."
+        "Set prior 0.01. Before the test, affected and unaffected probabilities are 0.01 and 0.99. Their ratio is 1/99, written odds 1:99. Odds compare the two groups, while probability compares one group with everyone.",
+        "Use sensitivity 0.9 and false-positive rate 0.1. Positive results retain 90% of affected cases but only 10% of unaffected cases. Their relative ratio grows by 0.9/0.1=9, the positive-result Bayes factor.",
+        "Multiply odds 1:99 by 9 to get 9:99, or 1:11. Among one affected and eleven unaffected positives, the affected fraction is 1/12≈8.33%. Compare with the count readouts to check the conversion."
       ],
       "equations": [],
       "lab": {
@@ -49,19 +74,79 @@
             "initial": 0.05,
             "step": 0.001
           }
-        ]
-      }
+        ],
+        "context": "The prior is prevalence before testing. Sensitivity and false-positive rate compare affected and unaffected positive results. Their ratio is the positive-test Bayes factor: it multiplies prior odds, meaning affected probability divided by unaffected probability. The posterior then conditions on all positives."
+      },
+      "sequence": [
+        {
+          "title": "Convert the starting fraction to odds",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Measure how the evidence changes that ratio",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Convert the updated odds back",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Prior odds are P(H)/P(not H). Divide Bayes’ theorem for H by the corresponding theorem for not-H. The evidence probability cancels.",
-        "For a positive test, the Bayes factor is sensitivity divided by false-positive rate. Convert updated odds o back to probability using o/(1+o). A negative test uses a different likelihood ratio."
+        "For hypothesis probability p, odds o=p/(1−p). Rearrange o(1−p)=p to get o=p(1+o), hence p=o/(1+o). Odds can exceed one because their denominator is only the alternative group.",
+        "Write Bayes’ theorem for H and for ¬H, each conditioned on the same evidence E. Divide the results: the common P(E) cancels. What remains is prior odds times the ratio of evidence likelihoods.",
+        "The likelihood ratio B is the Bayes factor for this evidence. For a positive test B=sensitivity/false-positive rate. A negative test would use the negative-result likelihoods instead. After multiplying the odds, convert back if the question asks for probability."
       ],
       "equations": [
-        "\\frac{P(H\\mid E)}{P(\\neg H\\mid E)}=\\frac{P(H)}{P(\\neg H)}\\,\\frac{P(E\\mid H)}{P(E\\mid\\neg H)}",
-        "o_{\\rm post}=o_{\\rm prior}\\,B,\\qquad p_{\\rm post}=\\frac{o_{\\rm post}}{1+o_{\\rm post}}"
+        "o=\\frac p{1-p},\\qquad p=\\frac o{1+o}",
+        "\\frac{P(H\\mid E)}{P(\\neg H\\mid E)}=\\frac{P(H)}{P(\\neg H)}\\frac{P(E\\mid H)}{P(E\\mid\\neg H)}",
+        "o_{\\rm post}=o_{\\rm prior}B,\\qquad p_{\\rm post}=\\frac{o_{\\rm post}}{1+o_{\\rm post}}"
+      ],
+      "equation_explanations": [
+        "For hypothesis probability p, odds o=p/(1−p). Rearrange o(1−p)=p to get o=p(1+o), hence p=o/(1+o). Odds can exceed one because their denominator is only the alternative group.",
+        "Write Bayes’ theorem for H and for ¬H, each conditioned on the same evidence E. Divide the results: the common P(E) cancels. What remains is prior odds times the ratio of evidence likelihoods.",
+        "The likelihood ratio B is the Bayes factor for this evidence. For a positive test B=sensitivity/false-positive rate. A negative test would use the negative-result likelihoods instead. After multiplying the odds, convert back if the question asks for probability."
+      ],
+      "sequence": [
+        {
+          "title": "Define odds and their inverse conversion",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Divide two Bayes formulas",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Name the multiplier and use it correctly",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -73,13 +158,28 @@
       ],
       "equations": [
         "\\frac1{99}\\times9=\\frac1{11},\\qquad p=\\frac{1/11}{1+1/11}=\\frac1{12}"
+      ],
+      "equation_explanations": [
+        "A prior probability of 1% gives odds 1:99, written 1/99. The test’s positive likelihood ratio is 0.9/0.1 = 9. Multiplication gives odds 1:11; converting those odds back gives probability 1/12, about 8.33%."
+      ],
+      "sequence": [
+        {
+          "title": "Check the arithmetic in a complete example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Before choosing, identify the population, random quantity, or geometric area the question asks about. Check your reasoning against the feedback."
       ],
       "equations": [],
       "question": {
@@ -90,8 +190,22 @@
           "8/5"
         ],
         "correct": 0,
-        "explanation": "Updated odds are (1/4)·8=2, meaning 2:1. The corresponding probability is 2/(2+1)=2/3."
-      }
+        "explanation": "Updated odds are (1/4)·8=2, meaning 2:1. The corresponding probability is 2/(2+1)=2/3.",
+        "feedback": [
+          "Updated odds are (1/4)·8=2, meaning 2:1. The corresponding probability is 2/(2+1)=2/3.",
+          "The value 2 is posterior odds, meaning 2:1, not a probability. Divide by 1+2 to get 2/3.",
+          "8/5 exceeds one, so it cannot be a probability. First update the odds (1/4)×8=2, then convert odds 2:1 to probability 2/3."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -100,7 +214,17 @@
         "A test’s sensitivity is P(positive|condition), while predictive value is P(condition|positive). Reversing the conditioning changes the question.",
         "Odds can exceed 1; probabilities cannot. The representation changes the arithmetic, not the underlying evidence."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Assumptions and limits of the argument",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

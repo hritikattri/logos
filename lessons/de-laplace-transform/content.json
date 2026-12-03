@@ -9,13 +9,38 @@
         "The Laplace transform uses a complex probe s=σ+iω. The real part controls how strongly the future is discounted; the imaginary part tests oscillation. Its output is a complex number for each probe.",
         "The integral may fail to converge. A transform is therefore an expression together with a region where that expression actually represents the integral."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Weight a signal before adding its history",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use separate decay and oscillation probes",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Ask whether the infinite tail converges",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Match the analyzing frequency to the signal frequency. Change the real weight σ. Try a negative enough value that the weighted signal grows, and distinguish a finite-window readout from an infinite transform."
+        "The signal is a damped cosine. Its damping and frequency describe the source. The probe parameters σ and ω instead describe the weight e^(−(σ+iω)t) used to analyze it. Changing the probe does not change the source signal.",
+        "Set the probing frequency ω near the signal frequency. The reverse rotation makes a matching oscillatory component add more consistently. Other frequencies tend to turn against one another in the weighted sum.",
+        "Increase σ and the later signal is damped more strongly. A sufficiently negative σ can make the weighted tail grow. A finite-window numerical integral still has a number then; it does not certify an infinite Laplace integral exists."
       ],
       "equations": [],
       "lab": {
@@ -57,19 +82,79 @@
             "initial": 0.3,
             "step": 0.05
           }
-        ]
-      }
+        ],
+        "context": "The probe is s = σ + iω. σ controls exponential damping of the signal; ω tests an angular frequency. The transform combines all weighted signal values over time, provided that integral converges."
+      },
+      "sequence": [
+        {
+          "title": "Identify signal and probe parameters",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Match the oscillation",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Inspect the far-time weight",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "The one-sided transform integrates f(t)e^(−st) from zero to infinity. For f(t)=e^(at), this becomes the integral of exp(−(s−a)t). It converges when Re(s)>Re(a).",
-        "Integrating that exponential yields 1/(s−a). A pole at s=a marks the boundary and records the original exponential mode. This links a time-domain behavior to geometry in the complex s plane."
+        "Let f(t) be the source, t time, and s=σ+iω the chosen complex probe. Multiply each signal value by e^(−st), then integrate from zero to infinity. This defines F(s), provided the resulting tail converges.",
+        "For f(t)=e^(at), the product is e^(−(s−a)t). Integrate first to a finite time T: the result is [1−e^(−(s−a)T)]/(s−a) for s≠a. Writing this boundary term makes the convergence question visible.",
+        "If Re(s)>Re(a), the boundary exponential tends to zero, leaving 1/(s−a). If not, the infinite integral generally does not converge in the ordinary sense. The divergence at s=a is a pole; an algebraic value outside the convergence region is not the defining integral."
       ],
       "equations": [
         "F(s)=\\mathcal L\\{f\\}(s)=\\int_0^\\infty f(t)e^{-st}\\,dt",
-        "\\mathcal L\\{e^{at}\\}=\\frac1{s-a},\\qquad\\operatorname{Re}s>\\operatorname{Re}a"
+        "\\int_0^T e^{at}e^{-st}\\,dt=\\frac{1-e^{-(s-a)T}}{s-a}",
+        "\\mathcal L\\{e^{at}\\}=\\frac1{s-a},\\qquad\\operatorname{Re}(s)>\\operatorname{Re}(a)"
+      ],
+      "equation_explanations": [
+        "Let f(t) be the source, t time, and s=σ+iω the chosen complex probe. Multiply each signal value by e^(−st), then integrate from zero to infinity. This defines F(s), provided the resulting tail converges.",
+        "For f(t)=e^(at), the product is e^(−(s−a)t). Integrate first to a finite time T: the result is [1−e^(−(s−a)T)]/(s−a) for s≠a. Writing this boundary term makes the convergence question visible.",
+        "If Re(s)>Re(a), the boundary exponential tends to zero, leaving 1/(s−a). If not, the infinite integral generally does not converge in the ordinary sense. The divergence at s=a is a pole; an algebraic value outside the convergence region is not the defining integral."
+      ],
+      "sequence": [
+        {
+          "title": "Define the one-sided transform",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Test one exponential all the way to a finite cutoff",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Take the infinite-time limit only where it exists",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -81,13 +166,28 @@
       ],
       "equations": [
         "F(1)=\\int_0^\\infty e^{-3t}\\,dt=\\frac13,\\qquad\\operatorname{Re}s>-2"
+      ],
+      "equation_explanations": [
+        "For f(t) = e^(−2t), choosing s = 1 multiplies the signal by e⁻ᵗ, giving e⁻³ᵗ. Its total integral is 1/3. Re(s) > −2 specifies which complex probes make this particular defining integral converge."
+      ],
+      "sequence": [
+        {
+          "title": "Follow the numerical example from start to finish",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the rate law and its geometric meaning to justify your answer. The feedback explains what changes, rather than just naming a correct option."
       ],
       "equations": [],
       "question": {
@@ -98,8 +198,22 @@
           "At every s except 3"
         ],
         "correct": 0,
-        "explanation": "The weighting leaves exp((3−s)t), which decays at infinity only when Re(s)>3."
-      }
+        "explanation": "The weighting leaves exp((3−s)t), which decays at infinity only when Re(s)>3.",
+        "feedback": [
+          "The weighting leaves exp((3−s)t), which decays at infinity only when Re(s)>3.",
+          "When Re(s)<3, the weight does not cancel the signal’s e^(3t) growth. The product grows rather than decaying.",
+          "The expression 1/(s−3) has algebraic values on both sides of the pole, but its defining integral only converges where Re(s)>3."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -108,7 +222,17 @@
         "A Laplace transform is not simply a Fourier transform with another label. Its exponential weighting and convergence region matter.",
         "A finite observation window changes the transform. Resolution, truncation, and convergence must be separated when interpreting a plotted numerical result."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What assumptions the result needs",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

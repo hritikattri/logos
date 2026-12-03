@@ -9,13 +9,38 @@
         "A hot bump loses heat to cooler neighbors; a cool dip gains heat from warmer neighbors. A straight temperature ramp has balanced local inflow and outflow. Curvature, rather than slope alone, controls the local temperature change.",
         "Write temperature as T(x,t), a function of both position and time. A partial derivative varies one input while holding the other fixed. This lets us connect spatial curvature to temporal change."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "A temperature profile has many values",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare a bump with a straight ramp",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate changes in space from changes in time",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Set time to zero and inspect the initial profile. Advance time. Increase the fine-scale harmonic and observe that its smaller wiggles disappear much faster than the broad hump."
+        "Set time to zero. The rod’s horizontal coordinate x runs from 0 to 1; curve height is temperature above a surrounding bath. Both endpoints stay at zero. The starting profile combines a broad hump and a finer wiggle.",
+        "Increase time without changing diffusivity or harmonic number. Small wiggles fade faster than the broad hump. Positive bumps tend to cool and negative dips tend to warm toward the bath level.",
+        "Reset time to zero and increase the harmonic number. This packs more bends into the same rod. Advance time again: larger spatial curvature makes that detail decay faster. The shape’s slope alone is not the local heating rate."
       ],
       "equations": [],
       "lab": {
@@ -49,19 +74,75 @@
             "initial": 3,
             "step": 1
           }
-        ]
-      }
+        ],
+        "context": "x is position along a unit-length rod and t is elapsed time. The curve is temperature. Diffusivity κ sets the cooling rate; harmonic number n counts sine half-waves between the fixed cold ends."
+      },
+      "sequence": [
+        {
+          "title": "Read the two curves at time zero",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Advance the same profile",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Add finer detail",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "For equally spaced samples, a point tends toward the average of its two neighbors. The combination T(x+h)−2T(x)+T(x−h) measures how far it sits above or below that local average.",
-        "Divide by h² and take the small-spacing limit to obtain the second spatial derivative. Multiplying by diffusivity κ gives the heat equation. Larger diffusivity means faster smoothing."
+        "At one time, sample temperatures at x−h,x,x+h. The slope to the right is [T(x+h)−T(x)]/h; the slope to the left is [T(x)−T(x−h)]/h. A difference between them signals that heat flowing in and out will not balance.",
+        "Subtract those slopes and divide by the spacing h once more. The result is [T(x+h)−2T(x)+T(x−h)]/h². For a smooth temperature profile, its small-spacing limit is the second derivative T_xx. This explains the two powers of h.",
+        "For a uniform rod with constant positive diffusivity κ, temperature changes at κ times this curvature. ∂T/∂t varies time at fixed position; ∂²T/∂x² varies position at fixed time. At a non-flat smooth maximum, curvature is negative and temperature initially decreases."
       ],
       "equations": [
-        "\\frac{\\partial T}{\\partial t}=\\kappa\\frac{\\partial^2T}{\\partial x^2}",
-        "T_{xx}(x)\\approx\\frac{T(x+h)-2T(x)+T(x-h)}{h^2}"
+        "T_{xx}(x,t)=\\lim_{h\\to0}\\frac{T(x+h,t)-2T(x,t)+T(x-h,t)}{h^2}",
+        "\\frac{\\partial T}{\\partial t}=\\kappa\\frac{\\partial^2T}{\\partial x^2}"
+      ],
+      "equation_explanations": [
+        "Subtract those slopes and divide by the spacing h once more. The result is [T(x+h)−2T(x)+T(x−h)]/h². For a smooth temperature profile, its small-spacing limit is the second derivative T_xx. This explains the two powers of h.",
+        "For a uniform rod with constant positive diffusivity κ, temperature changes at κ times this curvature. ∂T/∂t varies time at fixed position; ∂²T/∂x² varies position at fixed time. At a non-flat smooth maximum, curvature is negative and temperature initially decreases."
+      ],
+      "sequence": [
+        {
+          "title": "Compare the slopes on the two sides",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Turn a slope difference into curvature",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "State the heat-flow model",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -73,25 +154,54 @@
       ],
       "equations": [
         "\\dot T_{\\rm middle}\\approx0.1(0-2\\cdot2+0)=-0.4"
+      ],
+      "equation_explanations": [
+        "A dot over T means its time rate. With neighboring temperatures 0,2,0 spaced one unit apart, the curvature estimate is 0 − 2 × 2 + 0 = −4. Multiplying by diffusivity 0.1 gives cooling at rate −0.4."
+      ],
+      "sequence": [
+        {
+          "title": "Follow the numerical example from start to finish",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the rate law and its geometric meaning to justify your answer. The feedback explains what changes, rather than just naming a correct option."
       ],
       "equations": [],
       "question": {
-        "prompt": "At a smooth local temperature maximum, what does the heat equation predict initially?",
+        "prompt": "At a smooth local temperature maximum with strictly negative curvature, what does the heat equation predict initially?",
         "choices": [
-          "Cooling, because curvature is nonpositive.",
+          "Cooling, because the curvature is negative.",
           "Heating, because temperature is positive.",
           "No change whenever slope is zero."
         ],
         "correct": 0,
-        "explanation": "At a non-flat maximum the second derivative is negative, producing a negative time derivative. Zero slope alone does not imply no change."
-      }
+        "explanation": "At a non-flat maximum the second derivative is negative, producing a negative time derivative. Zero slope alone does not imply no change.",
+        "feedback": [
+          "At a non-flat maximum the second derivative is negative, producing a negative time derivative. Zero slope alone does not imply no change.",
+          "Being hot relative to an arbitrary zero does not determine the change. Heat balance depends on neighboring temperatures, encoded here by curvature.",
+          "Zero slope occurs at both peaks and troughs. Their second derivatives generally differ in sign, so zero slope alone does not give zero heating."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -100,7 +210,17 @@
         "Boundary conditions matter. Fixed-temperature ends can remove heat, while insulated ends conserve the rod’s total heat in this ideal model.",
         "The displayed model uses exact decaying sine modes, avoiding numerical instability. Arbitrary finite-difference solvers need suitable time steps and boundary handling."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What assumptions the result needs",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

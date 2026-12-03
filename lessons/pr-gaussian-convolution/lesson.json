@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Why Gaussian plus Gaussian stays Gaussian",
-  "subtitle": "Rotate a joint bell-shaped surface and inspect its slices.",
+  "title": "A pretty reason why Gaussian + Gaussian = Gaussian",
+  "subtitle": "Use the geometry of a joint distribution to explain sums of independent Gaussians.",
   "description": "Two independent Gaussian quantities add to another Gaussian. This is a special closure property: the family preserves its shape under independent addition, while its center and width change.",
   "subject": "Mathematics",
   "topic": "Probability",
@@ -28,10 +28,12 @@
   ],
   "prerequisites": [
     "pr-convolutions2",
-    "pr-gaussian-integral"
+    "pr-gaussian-integral",
+    "pr-pdfs"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Read a normal density and distinguish standard deviation from variance",
+    "Use independent convolution and complete a square"
   ],
   "outline": [
     {

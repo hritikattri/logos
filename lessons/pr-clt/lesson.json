@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "The central limit theorem: why sums become bell-shaped",
-  "subtitle": "Center and rescale the sum before comparing its shape.",
+  "title": "But what is the Central Limit Theorem?",
+  "subtitle": "Why standardized sums of many independent variables approach a normal distribution.",
   "description": "A single random trial may be highly asymmetric. Add many independent copies, however, and the distribution of their sum often begins to resemble a bell curve.",
   "subject": "Mathematics",
   "topic": "Probability",
@@ -27,10 +27,11 @@
     "State the assumptions behind the normal limit"
   ],
   "prerequisites": [
-    "pr-bayes-theorem"
+    "pr-binomial-distributions"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Understand mean, variance, and standard deviation as center and spread",
+    "Distinguish a random count from its probability distribution"
   ],
   "outline": [
     {

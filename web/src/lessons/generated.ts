@@ -14,8 +14,10 @@ export const renderers: Record<string, LazyExoticComponent<ComponentType<LessonP
   'higher-order-derivatives': lazy(() => import('./higher-order-derivatives/Lesson')),
   'implicit-differentiation': lazy(() => import('./implicit-differentiation/Lesson')),
   integration: lazy(() => import('./integration/Lesson')),
+  interactive: lazy(() => import('./interactive/Lesson')),
   'l-hopitals-rule': lazy(() => import('./l-hopitals-rule/Lesson')),
   limits: lazy(() => import('./limits/Lesson')),
   'taylor-series': lazy(() => import('./taylor-series/Lesson')),
   'taylor-series-geometric-view': lazy(() => import('./taylor-series-geometric-view/Lesson')),
+  'workshop-chapter': lazy(() => import('./workshop-chapter/Lesson')),
 };

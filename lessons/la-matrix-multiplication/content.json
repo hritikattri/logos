@@ -9,13 +9,38 @@
         "For column-vector notation, AB means apply B first, then A. Read the operations from the vector outward: A(Bv). The rightmost action touches the input first.",
         "To build the combined matrix, follow each original unit arrow through both transformations. Those two final arrows are the columns of the product."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Compare two successive actions",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Read the action nearest the vector first",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Follow basis arrows through both maps",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "The fixed map B is a vertical shear: B(x,y)=(x,x+y). Your sliders define A. Compare the gold AB arrow with the plum BA arrow. Make A a horizontal shear to see a clear difference."
+        "B is fixed: it maps (x,y) to (x,x+y). Set A’s columns to (1,0) and (1,1), making A a horizontal shear. Set input (1,0). These maps provide a small example where reversing the order matters.",
+        "B first sends (1,0) to (1,1). A then sends (1,1) to (2,1). The arrow labeled AB should end at (2,1). The letters describe the nesting A(Bv), with B touching v first.",
+        "A first leaves (1,0) fixed, then B sends it to (1,1). BA therefore differs from AB. Nothing about the inputs changed except the action order; this isolates why matrix multiplication generally does not commute."
       ],
       "equations": [],
       "lab": {
@@ -73,19 +98,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "Your entries a,b,c,d define the columns (a,c) and (b,d) of map A. Fixed map B sends (x,y) to (x,x+y). AB applies B first, then A; BA applies those same maps in the reverse order."
+      },
+      "sequence": [
+        {
+          "title": "Choose two different shears",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Follow B, then A",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Reverse the same two actions",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Write B as two column vectors b₁ and b₂. Applying A to each produces the columns Ab₁ and Ab₂. This is the origin of the row-times-column computation.",
-        "Grouping three successive actions does not change their order, so matrix multiplication is associative. Swapping two actions does change the order, so commutativity generally fails."
+        "The first unit arrow e₁ becomes B e₁, which is B’s first column b₁. Apply A to that entire column. The final destination A b₁ must be the first column of AB.",
+        "B’s second column b₂ is the destination of e₂. Applying A gives A b₂. Place these final destinations side by side to form AB. Computing each A b_j by weighted columns is the familiar row-times-column arithmetic.",
+        "For three compatible maps, A(B(Cv)) follows C, then B, then A no matter where we group the calculation. That is associativity, A(BC)=(AB)C. Swapping A and B actually changes the sequence, so AB and BA need not agree."
       ],
       "equations": [
-        "AB=\\begin{pmatrix}|&|\\\\A\\mathbf b_1&A\\mathbf b_2\\\\|&|\\end{pmatrix}",
+        "(AB)\\mathbf e_1=A(B\\mathbf e_1)=A\\mathbf b_1",
+        "AB=\\bigl[A\\mathbf b_1\\quad A\\mathbf b_2\\bigr]",
         "A(BC)=(AB)C,\\qquad AB\\ne BA\\ \\text{in general}"
+      ],
+      "equation_explanations": [
+        "The first unit arrow e₁ becomes B e₁, which is B’s first column b₁. Apply A to that entire column. The final destination A b₁ must be the first column of AB.",
+        "B’s second column b₂ is the destination of e₂. Applying A gives A b₂. Place these final destinations side by side to form AB. Computing each A b_j by weighted columns is the familiar row-times-column arithmetic.",
+        "For three compatible maps, A(B(Cv)) follows C, then B, then A no matter where we group the calculation. That is associativity, A(BC)=(AB)C. Swapping A and B actually changes the sequence, so AB and BA need not agree."
+      ],
+      "sequence": [
+        {
+          "title": "Build the first combined column",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Repeat for every input direction",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Separate grouping from order",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -97,13 +182,28 @@
       ],
       "equations": [
         "A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\ B=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix},\\quad AB=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix},\\ BA=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}"
+      ],
+      "equation_explanations": [
+        "A is a horizontal shear and B a vertical shear. In AB, B acts first. Track (1,0): AB sends it to (2,1), while BA sends it to (1,1). Those different first-column destinations already prove the maps differ."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -114,8 +214,22 @@
           "Both must act simultaneously."
         ],
         "correct": 0,
-        "explanation": "B acts directly on v. A then acts on the result, so the combined matrix is AB."
-      }
+        "explanation": "B acts directly on v. A then acts on the result, so the combined matrix is AB.",
+        "feedback": [
+          "B acts directly on v. A then acts on the result, so the combined matrix is AB.",
+          "A acts on the result of Bv, so B must be evaluated first. Follow the expression outward from v.",
+          "The notation specifies a sequence. First compute Bv, then feed that output into A; simultaneous action would need a different rule."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -124,7 +238,17 @@
         "Composition only works when the output dimension of the first action matches the input dimension of the second.",
         "Some special pairs do commute, such as two scalings by scalar multiples of the identity. One example cannot establish that all pairs commute."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

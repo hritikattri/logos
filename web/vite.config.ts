@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import mdx from '@mdx-js/rollup';
 
 export default defineConfig({
-  plugins: [mdx(), react({ include: /\.(jsx|tsx|mdx)$/ })],
+  plugins: [mdx(), react({ include: /\.(jsx|tsx)$/ })],
   resolve: {
     alias: { '#default-font/svg/default.js': '@mathjax/mathjax-tex-font/js/svg/default.js' },
   },

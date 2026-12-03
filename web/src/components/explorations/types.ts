@@ -28,6 +28,7 @@ export interface LabControl {
   initial: number;
 }
 export interface LabSpec {
+  context?: string;
   kind: LabKind;
   mode: string;
   title: string;
@@ -53,7 +54,11 @@ export interface LabResult {
   arrows?: { from: Point; to: Point; label: string; color?: string }[];
   polygons?: { points: Point[]; label: string; color?: string }[];
   dots?: { point: Point; label: string; color?: string }[];
-  readouts: { label: string; value: string }[];
+  readouts: {
+    label: string;
+    value: string;
+    calculation?: { formula: string; explanation: string };
+  }[];
   explanation: string;
 }
 export function restoreLab(raw: unknown, spec: LabSpec): LabValues {

@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Entropy: why useful differences disappear",
-  "subtitle": "Count possibilities, build a heat engine, and follow Earth’s energy budget.",
+  "title": "The Most Misunderstood Concept in Physics",
+  "subtitle": "Entropy, microstates, heat engines, and the direction of energy transfer.",
   "description": "The video opens with an unexpectedly difficult question: what does Earth get from the Sun? Energy is a useful first answer, but Earth also emits energy into space. In an approximate steady state the outgoing and incoming powers balance.",
   "subject": "Physics",
   "topic": "Thermodynamics",
@@ -24,7 +24,8 @@
     "pr-binomial-distributions"
   ],
   "preparation": [
-    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+    "Count equally likely arrangements and use a logarithm",
+    "Distinguish heat, work, and absolute temperature in kelvin"
   ],
   "outline": [
     {

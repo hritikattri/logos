@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Check, Feather, LoaderCircle } from 'lucide-react';
 import { Loading, ErrorState } from '../components/Feedback';
@@ -8,7 +8,9 @@ import { collectionOf, collectionPath, formatLabel } from '../lib/catalog';
 import { Evidence } from '../components/research/Evidence';
 import { MigrationNotice, RecoveryHistory } from '../components/Recovery';
 import { ErrorBoundary } from '../components/ErrorBoundary';
+import { LessonNavigation, LessonSectionMenu } from '../components/lesson/Navigation';
 import type { Catalog, Concept, Lesson, Progress } from '../lib/types';
+const LessonExperience = lazy(() => import('../components/learning/LessonExperience'));
 export function LessonPage({ catalog }: { catalog: Catalog }) {
   const { id } = useParams();
   const lesson = catalog.lessons.find((l) => l.id === id);
@@ -94,71 +96,179 @@ function LessonWorkspace({
     (mountRecord.checkpoint_version !== lesson.checkpoint_version ||
       mountRecord.lesson_version !== lesson.version);
   return (
-    <div
-      className={`lesson-page page-enter ${collectionOf(lesson) === 'research' ? 'research-page' : ''}`}
-    >
-      <div className="lesson-topline">
-        <Link to={collectionPath(lesson)} className="back-link">
-          <ArrowLeft size={15} />
-          {collectionOf(lesson) === 'research' ? 'Research library' : 'The library'}
-        </Link>
-        <div className={`save-indicator ${saved.phase}`} role="status">
-          {saved.phase === 'saved' ? (
-            <Check size={14} />
-          ) : saved.phase === 'saving' ? (
-            <LoaderCircle className="spinner" size={14} />
-          ) : (
-            <span className="save-dot" />
-          )}
-          {saved.phase === 'saved'
-            ? saved.progress
-              ? 'Saved on this device'
-              : 'Ready when you are'
-            : saved.phase === 'saving'
-              ? 'Saving…'
-              : saved.phase === 'unsaved'
-                ? 'Changes waiting to save'
-                : 'Changes need attention'}
-        </div>
-      </div>
-      <header className="lesson-title">
-        {collectionOf(lesson) === 'research' && (
-          <span className="source-type-badge">RESEARCH / {formatLabel(lesson).toUpperCase()}</span>
-        )}
-        <p className="eyebrow">
-          {lesson.subject.toUpperCase()} <span>/</span> {lesson.topic.toUpperCase()}
-        </p>
-        <h1>
-          {lesson.title}
-          <span className="title-period">.</span>
-        </h1>
-        {lesson.series && (
-          <p className="series-position">
-            {lesson.series.title} · Lesson {lesson.series.position} of {lesson.series.total}
-          </p>
-        )}
-        <p>{lesson.subtitle}</p>
-        <details className="preparation">
-          <summary>Before you begin</summary>
-          <div>
-            <p>{lesson.preparation.join(' · ')}</p>
-            {prerequisites.length > 0 && (
-              <div className="prerequisite-links">
-                <span>Builds on:</span>
-                {prerequisites.map((item) => (
-                  <Link key={item.id} to={`/lesson/${item.id}`}>
-                    {item.title} ↗
-                  </Link>
-                ))}
-              </div>
+    <LessonNavigation session={session}>
+      <div
+        className={`lesson-page page-enter ${collectionOf(lesson) === 'research' ? 'research-page' : ''}`}
+      >
+        <div className="lesson-topline">
+          <Link to={collectionPath(lesson)} className="back-link">
+            <ArrowLeft size={15} />
+            {collectionOf(lesson) === 'workshop'
+              ? (lesson.series?.title ?? 'Workshop')
+              : collectionOf(lesson) === 'research'
+                ? 'Research library'
+                : 'The library'}
+          </Link>
+          <div className={`save-indicator ${saved.phase}`} role="status">
+            {saved.phase === 'saved' ? (
+              <Check size={14} />
+            ) : saved.phase === 'saving' ? (
+              <LoaderCircle className="spinner" size={14} />
+            ) : (
+              <span className="save-dot" />
             )}
-            <ul>
-              {lesson.objectives.map((objective) => (
-                <li key={objective}>{objective}</li>
-              ))}
-            </ul>
+            {saved.phase === 'saved'
+              ? saved.progress
+                ? 'Saved on this device'
+                : 'Ready when you are'
+              : saved.phase === 'saving'
+                ? 'Saving…'
+                : saved.phase === 'unsaved'
+                  ? 'Changes waiting to save'
+                  : 'Changes need attention'}
           </div>
-        </details>
+        </div>
+        <header className="lesson-title">
+          {collectionOf(lesson) === 'research' && (
+            <span className="source-type-badge">
+              RESEARCH / {formatLabel(lesson).toUpperCase()}
+            </span>
+          )}
+          <p className="eyebrow">
+            {lesson.subject.toUpperCase()} <span>/</span> {lesson.topic.toUpperCase()}
+          </p>
+          <h1>{lesson.title}</h1>
+          {lesson.series && (
+            <p className="series-position">
+              {lesson.series.title} · {lesson.collection === 'workshop' ? 'Chapter' : 'Lesson'}{' '}
+              {lesson.series.position} of {lesson.series.total}
+            </p>
+          )}
+          <p>{lesson.subtitle}</p>
+          <details className="preparation">
+            <summary>Before you begin</summary>
+            <div>
+              <p>{lesson.preparation.join(' · ')}</p>
+              {prerequisites.length > 0 && (
+                <div className="prerequisite-links">
+                  <span>Builds on:</span>
+                  {prerequisites.map((item) => (
+                    <Link key={item.id} to={`/lesson/${item.id}`}>
+                      {item.title} ↗
+                    </Link>
+                  ))}
+                </div>
+              )}
+              <ul>
+                {lesson.objectives.map((objective) => (
+                  <li key={objective}>{objective}</li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        </header>
+        {(saved.phase === 'error' || saved.phase === 'conflict') && (
+          <div className="save-alert" role="alert">
+            <strong>
+              {saved.phase === 'conflict'
+                ? 'This lesson was saved in another tab.'
+                : 'Your latest changes haven’t been saved.'}
+            </strong>
+            <p>
+              {saved.error}{' '}
+              {saved.phase === 'conflict' &&
+                'Copy any reflection you want to keep before loading the saved version.'}
+            </p>
+            {saved.phase === 'conflict' ? (
+              <button
+                className="button outline"
+                onClick={() => {
+                  void reload();
+                }}
+              >
+                Discard this tab’s changes & load saved version
+              </button>
+            ) : (
+              <button
+                className="button outline"
+                onClick={() => {
+                  void session.flush();
+                }}
+              >
+                Retry saving
+              </button>
+            )}
+          </div>
+        )}
+        {incompatible ? (
+          <div className="save-alert">
+            <h2>Your checkpoint uses a different lesson version.</h2>
+            <p>
+              Your reflection is preserved below. Restart the experiment to use the current version.
+            </p>
+            <MigrationNotice lesson={lesson} record={mountRecord!} reload={reload} />
+            <button
+              className="button"
+              onClick={() => {
+                session.update({
+                  state: {},
+                  checkpoint_version: lesson.checkpoint_version,
+                  lesson_version: lesson.version,
+                  status: 'in_progress',
+                  location: 'Ready to explore',
+                });
+                setMountRecord(null);
+                setGeneration((g) => g + 1);
+              }}
+            >
+              Restart experiment, keep reflection
+            </button>
+          </div>
+        ) : (
+          <Suspense fallback={<Loading />}>
+            <div id="lesson-content">
+              <LessonSectionMenu />
+              <ErrorBoundary local key={`${generation}:${params.get('part') ?? ''}`}>
+                {lesson.renderer === 'interactive' ? (
+                  <Renderer
+                    key={`${generation}:${params.get('part') ?? ''}`}
+                    session={session}
+                    initial={mountRecord ?? null}
+                    requestedPart={params.get('part')}
+                  />
+                ) : (
+                  <LessonExperience
+                    session={session}
+                    initial={mountRecord ?? null}
+                    requestedPart={params.get('part')}
+                  >
+                    <Renderer
+                      session={session}
+                      initial={session.getSnapshot().progress ?? mountRecord ?? null}
+                      requestedPart={params.get('part')}
+                    />
+                  </LessonExperience>
+                )}
+              </ErrorBoundary>
+            </div>
+          </Suspense>
+        )}
+        {lesson.series && (
+          <nav className="course-steps" aria-label="Continue this course">
+            {[-1, 1].map((direction) => {
+              const adjacent = course.find(
+                (l) => l.series?.position === lesson.series!.position + direction,
+              );
+              return adjacent ? (
+                <Link key={direction} to={`/lesson/${adjacent.id}`}>
+                  <span>{direction < 0 ? 'Previous lesson' : 'Next lesson'}</span>
+                  <strong>{adjacent.title}</strong>
+                </Link>
+              ) : null;
+            })}
+          </nav>
+        )}
+        <Evidence lesson={lesson} />
         {!!lesson.concepts?.length && (
           <details className="lesson-connections">
             <summary>Related concepts · {lesson.concepts.length}</summary>
@@ -171,154 +281,69 @@ function LessonWorkspace({
             </div>
           </details>
         )}
-      </header>
-      {(saved.phase === 'error' || saved.phase === 'conflict') && (
-        <div className="save-alert" role="alert">
-          <strong>
-            {saved.phase === 'conflict'
-              ? 'This lesson was saved in another tab.'
-              : 'Your latest changes haven’t been saved.'}
-          </strong>
-          <p>
-            {saved.error}{' '}
-            {saved.phase === 'conflict' &&
-              'Copy any reflection you want to keep before loading the saved version.'}
-          </p>
-          {saved.phase === 'conflict' ? (
-            <button
-              className="button outline"
-              onClick={() => {
-                void reload();
-              }}
-            >
-              Discard this tab’s changes & load saved version
-            </button>
-          ) : (
-            <button
-              className="button outline"
-              onClick={() => {
+
+        {lesson.sources.length > 0 && (
+          <details className="lesson-sources">
+            <summary>Inspiration & sources</summary>
+            {lesson.sources.map((source) => (
+              <p key={source.url}>
+                <a href={source.url} target="_blank" rel="noreferrer">
+                  {source.title} ↗
+                </a>
+                <span>{source.note}</span>
+              </p>
+            ))}
+          </details>
+        )}
+        <section className="reflection" id="reflection">
+          <div className="reflection-intro">
+            <p className="eyebrow">
+              <Feather size={16} />
+              MAKE IT YOURS
+            </p>
+            <h2>What clicked?</h2>
+            <p>
+              A surprising connection, a question, or a picture you could now explain to someone
+              else.
+            </p>
+            <span>Your reflection stays with this lesson.</span>
+          </div>
+          <div className="reflection-field">
+            <label htmlFor="lesson-reflection" className="sr-only">
+              Your reflection
+            </label>
+            <textarea
+              id="lesson-reflection"
+              placeholder="I used to think… Now I can see…"
+              maxLength={5000}
+              readOnly={!!incompatible}
+              value={saved.progress?.notes ?? ''}
+              onChange={(e) => session.update({ notes: e.target.value })}
+              onBlur={() => {
                 void session.flush();
               }}
-            >
-              Retry saving
-            </button>
-          )}
-        </div>
-      )}
-      {incompatible ? (
-        <div className="save-alert">
-          <h2>Your checkpoint uses a different lesson version.</h2>
-          <p>
-            Your reflection is preserved below. Restart the experiment to use the current version.
-          </p>
-          <MigrationNotice lesson={lesson} record={mountRecord!} reload={reload} />
-          <button
-            className="button"
-            onClick={() => {
-              session.update({
-                state: {},
-                checkpoint_version: lesson.checkpoint_version,
-                lesson_version: lesson.version,
-                status: 'in_progress',
-                location: 'Ready to explore',
-              });
-              setMountRecord(null);
-              setGeneration((g) => g + 1);
-            }}
-          >
-            Restart experiment, keep reflection
-          </button>
-        </div>
-      ) : (
-        <Suspense fallback={<Loading />}>
-          <div id="lesson-content">
-            <ErrorBoundary local key={`${generation}:${params.get('part') ?? ''}`}>
-              <Renderer
-                key={`${generation}:${params.get('part') ?? ''}`}
-                session={session}
-                initial={mountRecord ?? null}
-                requestedPart={params.get('part')}
-              />
-            </ErrorBoundary>
+            />
+            {incompatible && (
+              <p className="ui-note">
+                Update or restart this lesson before editing its saved reflection.
+              </p>
+            )}
+            <div className="reflection-footer">
+              <span>Only for you. Saved as you write.</span>
+              <span>{saved.progress?.notes.length ?? 0} / 5000</span>
+            </div>
           </div>
-        </Suspense>
-      )}
-      {lesson.series && (
-        <nav className="course-steps" aria-label="Continue this course">
-          {[-1, 1].map((direction) => {
-            const adjacent = course.find(
-              (l) => l.series?.position === lesson.series!.position + direction,
-            );
-            return adjacent ? (
-              <Link key={direction} to={`/lesson/${adjacent.id}`}>
-                <span>{direction < 0 ? 'Previous lesson' : 'Next lesson'}</span>
-                <strong>{adjacent.title}</strong>
-              </Link>
-            ) : null;
-          })}
-        </nav>
-      )}
-      <Evidence lesson={lesson} />
-      {lesson.sources.length > 0 && (
-        <details className="lesson-sources">
-          <summary>Inspiration & sources</summary>
-          {lesson.sources.map((source) => (
-            <p key={source.url}>
-              <a href={source.url} target="_blank" rel="noreferrer">
-                {source.title} ↗
-              </a>
-              <span>{source.note}</span>
-            </p>
-          ))}
-        </details>
-      )}
-      <section className="reflection" id="reflection">
-        <div className="reflection-intro">
-          <p className="eyebrow">
-            <Feather size={16} />
-            MAKE IT YOURS
-          </p>
-          <h2>What clicked?</h2>
-          <p>
-            A surprising connection, a question, or a picture you could now explain to someone else.
-          </p>
-          <span>Your reflection stays with this lesson.</span>
-        </div>
-        <div className="reflection-field">
-          <label htmlFor="lesson-reflection" className="sr-only">
-            Your reflection
-          </label>
-          <textarea
-            id="lesson-reflection"
-            placeholder="I used to think… Now I can see…"
-            maxLength={5000}
-            readOnly={!!incompatible}
-            value={saved.progress?.notes ?? ''}
-            onChange={(e) => session.update({ notes: e.target.value })}
-            onBlur={() => {
-              void session.flush();
-            }}
+        </section>
+        {saved.progress && (
+          <RecoveryHistory
+            lesson={lesson}
+            revision={saved.progress.revision}
+            current={saved.progress}
+            pending={saved.phase !== 'saved'}
+            reload={reload}
           />
-          {incompatible && (
-            <p className="ui-note">
-              Update or restart this lesson before editing its saved reflection.
-            </p>
-          )}
-          <div className="reflection-footer">
-            <span>Only for you. Saved as you write.</span>
-            <span>{saved.progress?.notes.length ?? 0} / 5000</span>
-          </div>
-        </div>
-      </section>
-      {saved.progress && (
-        <RecoveryHistory
-          lesson={lesson}
-          revision={saved.progress.revision}
-          current={saved.progress}
-          pending={saved.phase !== 'saved'}
-          reload={reload}
-        />
-      )}
-    </div>
+        )}
+      </div>
+    </LessonNavigation>
   );
 }

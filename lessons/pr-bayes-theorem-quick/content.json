@@ -9,13 +9,38 @@
         "First restrict to A, then take the fraction of A that also lies in B. Or first restrict to B, then take the fraction of B that also lies in A. These routes must produce the same overlap probability.",
         "This symmetry derives Bayes’ theorem immediately and also shows why multiplying unconditional probabilities is usually incorrect when the events depend on each other."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "One overlap has two descriptions",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Conditioning changes the denominator",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Derive the rule without assuming independence",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Treat the condition as A and a positive test as B. Compare the true-positive count with the total-positive count and the condition count. Explain the two different conditional fractions."
+        "Treat having the condition as A and a positive test as B. Set prior 0.01, sensitivity 0.9, and false-positive rate 0.05. There are 100 condition cases, 585 positive results, and 90 cases in their overlap.",
+        "90/100=0.9 is P(B|A), the positive fraction among affected people. 90/585≈0.154 is P(A|B), the affected fraction among positives. The same numerator does not make those conditional probabilities equal.",
+        "Multiply the population fraction in A by P(B|A), or the population fraction in B by P(A|B). Both give 90/10,000. This shared overlap is the entire reason Bayes’ rearrangement works."
       ],
       "equations": [],
       "lab": {
@@ -49,19 +74,79 @@
             "initial": 0.05,
             "step": 0.001
           }
-        ]
-      }
+        ],
+        "context": "A means having the condition; B means a positive test. Prior P(A) is the affected fraction before testing. Sensitivity P(B|A) is the positive fraction among affected people; the false-positive rate P(B|not A) is that fraction among unaffected people. The bar means “given.” The posterior P(A|B) instead asks what fraction of all positive tests came from affected people."
+      },
+      "sequence": [
+        {
+          "title": "Use one set of counts",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Divide the overlap by different groups",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Recover the overlap either way",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "The multiplication rule is P(A∩B)=P(A)P(B|A). Writing the same overlap from B gives P(B)P(A|B). Equate the two and divide by P(B), assuming it is positive.",
-        "Independence is the special case P(B|A)=P(B). It is an extra property of the distribution, not a general law allowing conditional probabilities to be discarded."
+        "For an event A of positive probability, P(B|A) is the fraction of A also in B. Thus P(B|A)=P(A∩B)/P(A). Multiplying back by P(A) reconstructs the overlap.",
+        "Counting B first gives P(B)P(A|B). Neither expression assumes independence; each uses the appropriate conditional fraction. The intersection symbol ∩ means both events occur.",
+        "If P(B)>0, divide by it to obtain P(A|B). Only if A and B are independent may P(B|A) be replaced by the unconditional P(B). Having equal probabilities, or being able to occur together, does not establish independence."
       ],
       "equations": [
-        "P(A\\cap B)=P(A)P(B\\mid A)=P(B)P(A\\mid B)",
-        "P(A\\mid B)=\\frac{P(A)P(B\\mid A)}{P(B)}\\quad(P(B)>0)"
+        "P(A\\cap B)=P(A)P(B\\mid A)",
+        "P(A)P(B\\mid A)=P(B)P(A\\mid B)",
+        "P(A\\mid B)=\\frac{P(A)P(B\\mid A)}{P(B)}"
+      ],
+      "equation_explanations": [
+        "For an event A of positive probability, P(B|A) is the fraction of A also in B. Thus P(B|A)=P(A∩B)/P(A). Multiplying back by P(A) reconstructs the overlap.",
+        "Counting B first gives P(B)P(A|B). Neither expression assumes independence; each uses the appropriate conditional fraction. The intersection symbol ∩ means both events occur.",
+        "If P(B)>0, divide by it to obtain P(A|B). Only if A and B are independent may P(B|A) be replaced by the unconditional P(B). Having equal probabilities, or being able to occur together, does not establish independence."
+      ],
+      "sequence": [
+        {
+          "title": "Define the conditional fraction",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Reverse the order of the same count",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Solve for the probability you want",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -73,13 +158,28 @@
       ],
       "equations": [
         "P(R_1\\cap R_2)=P(R_1)P(R_2\\mid R_1)=\\frac35\\frac24=\\frac3{10}"
+      ],
+      "equation_explanations": [
+        "R₁ and R₂ mean red on the first and second draws. Given a first red, two reds remain among four balls. Multiply the first-draw probability 3/5 by the conditional second-draw probability 2/4, giving 3/10."
+      ],
+      "sequence": [
+        {
+          "title": "Check the arithmetic in a complete example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Before choosing, identify the population, random quantity, or geometric area the question asks about. Check your reasoning against the feedback."
       ],
       "equations": [],
       "question": {
@@ -90,8 +190,22 @@
           "Whenever their probabilities are equal."
         ],
         "correct": 0,
-        "explanation": "The general product rule has a conditional probability. Independence is precisely what allows replacing it with the marginal probability."
-      }
+        "explanation": "The general product rule has a conditional probability. Independence is precisely what allows replacing it with the marginal probability.",
+        "feedback": [
+          "The general product rule has a conditional probability. Independence is precisely what allows replacing it with the marginal probability.",
+          "Events that can occur together still may influence each other’s conditional probabilities. The general multiplication rule needs P(B|A).",
+          "Equal marginal probabilities do not imply independence. A and B could be the same event, for which observing A completely determines B."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -100,7 +214,17 @@
         "Conditioning on a probability-zero event needs additional definitions in continuous models. The elementary ratio above assumes P(B)>0.",
         "Dependence does not necessarily mean causation. Bayes’ theorem reorganizes joint probabilities without identifying a causal mechanism."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Assumptions and limits of the argument",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

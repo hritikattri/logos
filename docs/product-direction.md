@@ -2,7 +2,7 @@
 
 Status: working first release. The command is `logos`; the repository launcher is `./logos`.
 
-Logos is a personal workbench for understanding ideas through interaction. It contains 57 built-in explorations, Learn and Research shelves, full-content search, a concept map, durable checkpoints and reflections, and independently installable data collections. The architecture supports more subjects without forcing them into one lesson layout. See [platform workflows](platform.md) for authoring, recovery, collections, and compatibility, and [the learning library](learning-library.md) for the audited source collections.
+Logos is a personal workbench for understanding ideas through interaction. It contains 61 built-in explorations, Learn and Research shelves, full-content search, a concept map, durable checkpoints and reflections, and independently installable data collections. The architecture supports more subjects without forcing them into one lesson layout. See [platform workflows](platform.md) for authoring, recovery, collections, and compatibility, and [the learning library](learning-library.md) for the audited source collections.
 
 ## Boundaries
 
@@ -60,3 +60,13 @@ For frontend iteration, build once, run `.build/target/debug/logos --no-open --p
 The checks include TypeScript, formatting, model identities and limits, checkpoint recovery and migration, backup restoration, staged pack updates, concept dependencies, revision conflicts, and loopback API boundaries. Browser journeys use independent marked workspaces, databases, and browser processes under `outputs/`. Each calculus lesson has a separate case; common UI has desktop/mobile visual baselines. Personal records are never test fixtures. The original standalone lesson’s 184 finite-change checks remain in place.
 
 The next architectural test should be a genuinely different lesson: for example, force and motion or probabilistic inference. Build that complete experience before inventing a universal exercise framework. Preserve the central cycle: make a prediction, manipulate a model, explain the result, and connect it to a formal account.
+
+## Shipped visual learning components
+
+`web/src/components/learning/` contains the shared workbenches and their pure numerical models. Components load lazily at ordinary lesson routes, selected by the explicit `catalogue.ts` mapping. New `interactive` manifests use the same lesson host, sources, prerequisite graph, search, reflections, and backup/recovery APIs as earlier lessons. Shared components do not import the prototype directory.
+
+Checkpoint version 1 adds an optional `learning` namespace with a versioned set of known activity inputs, an active activity, and optional answers. Restore functions validate enums, finite ranges, vectors, and bounded arrays. Each activity saves through the existing serialized `ProgressSession`; original renderers replacing their own state preserve this namespace. New activities preserve the original renderer state and reflection. Existing checkpoint versions and lesson IDs retain their meaning.
+
+Normal lessons open in the wide reading layout with a library toggle. Data-driven readings pair prose and equations with their working model. Responsive SVG typography measures the displayed width rather than shrinking mathematical labels with a fixed viewBox. The full 3D dependency loads only for a spatial activity.
+
+The directed narration system, branching notebook, and authoring studio are not shipped. The production build eliminates the development-only Design Lab import. Previously shared review URLs redirect to their corresponding lessons; excluded study URLs return to the library.

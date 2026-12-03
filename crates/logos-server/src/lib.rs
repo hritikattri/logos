@@ -98,12 +98,23 @@ async fn guard(State(state): State<AppState>, request: Request, next: Next) -> R
         )
         .into_response();
     }
+    let path = request.uri().path();
+    let compute_worker =
+        path.starts_with("/assets/") && path.contains(".worker-") && path.ends_with(".js");
     let mut response = next.run(request).await;
     let h = response.headers_mut();
     h.insert(header::CACHE_CONTROL, "no-store".parse().unwrap());
     h.insert(header::X_CONTENT_TYPE_OPTIONS, "nosniff".parse().unwrap());
     h.insert(header::REFERRER_POLICY, "no-referrer".parse().unwrap());
     h.insert(header::CONTENT_SECURITY_POLICY, "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'".parse().unwrap());
+    if compute_worker {
+        h.insert(
+            header::CONTENT_SECURITY_POLICY,
+            "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'"
+                .parse()
+                .unwrap(),
+        );
+    }
     response
 }
 
@@ -190,10 +201,15 @@ async fn assets(request: Request) -> Response {
         if path.is_empty()
             || path == "practice"
             || path == "research"
+            || path == "workshop"
+            || path.starts_with("workshop/")
             || path == "search"
             || path == "concepts"
             || path == "workspace"
+            || path == "author/experiments"
             || path == "design"
+            || path == "design-lab"
+            || path == "explanation-lab"
             || path.starts_with("lesson/")
         {
             WEB.get_file("index.html")

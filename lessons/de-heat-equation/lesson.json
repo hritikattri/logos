@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Solve heat flow one shape at a time",
-  "subtitle": "Sine waves keep their shape while their amplitude decays.",
+  "title": "Solving the heat equation",
+  "subtitle": "Solve the heat equation using sine waves and exponential decay.",
   "description": "Some temperature profiles have an unusually simple future. A sine-shaped hump on a rod with cold ends stays sine-shaped as it cools. Only its amplitude changes.",
   "subject": "Mathematics",
   "topic": "Differential equations",
@@ -27,10 +27,12 @@
     "Use superposition and compare mode decay"
   ],
   "prerequisites": [
-    "de-pdes"
+    "de-pdes",
+    "eulers-number"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Read T_t=κT_xx and its fixed-temperature boundary condition",
+    "Differentiate sine twice and recognize exponential decay"
   ],
   "outline": [
     {

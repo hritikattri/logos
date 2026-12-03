@@ -1,3 +1,4 @@
+import { useSvgTypography } from '../diagram/useSvgTypography';
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 export const ink = { teal: '#207e7c', gold: '#a5742d', pink: '#aa4d6b', muted: '#91a795' };
@@ -22,6 +23,7 @@ export function Plot({
   xLabel?: string;
   yLabel?: string;
 }) {
+  const typography = useSvgTypography(600);
   const id = useId().replace(/:/g, ''),
     W = 600,
     H = 360,
@@ -36,7 +38,8 @@ export function Plot({
   const label = (v: number) => (Math.abs(v) < 1e-10 ? '0' : Number(v.toFixed(2)).toString());
   return (
     <svg
-      className="study-svg study-plot"
+      {...typography}
+      className="study-svg study-plot responsive-plot"
       viewBox={`0 0 ${W} ${H}`}
       role="img"
       aria-labelledby={`${id}title`}
@@ -77,11 +80,17 @@ export function Plot({
       </text>
       <g clipPath={`url(#${id})`}>
         {curves.map((c, i) => {
-          let path = '';
+          let path = '',
+            drawing = false;
           for (let n = 0; n <= 240; n++) {
             const a = xlim[0] + ((xlim[1] - xlim[0]) * n) / 240,
               b = c.fn(a);
-            path += Number.isFinite(b) ? `${n === 0 ? 'M' : 'L'}${x(a)},${y(b)} ` : '';
+            if (!Number.isFinite(b)) {
+              drawing = false;
+              continue;
+            }
+            path += `${drawing ? 'L' : 'M'}${x(a)},${y(b)} `;
+            drawing = true;
           }
           return (
             <path

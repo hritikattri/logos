@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "Could the same solar-powered instrument operate farther from the Sun?",
+      "paragraphs": [
+        "A source radiating a fixed amount per second distributes that energy over a sphere whose area grows with the square of radius. That is why solar flux decreases like 1/r².",
+        "Call P₁ the array’s output at 1 AU and r its distance in AU. Keeping orientation and conversion efficiency fixed gives:",
+        "A watt measures one joule per second. An energy store rated in watt-hours can supply a certain power for a limited duration. Even if the average daily generation matches demand, the spacecraft must manage peaks and times with no sunlight.",
+        "Set the distance to 1 AU and then 2 AU. Keep the instrument schedule fixed and compare available power with mean load."
+      ],
+      "equations": [
+        "P=P_1/r^2",
+        "E=P\\,t"
+      ],
+      "sequence": [
+        {
+          "title": "Spread sunlight across a sphere",
+          "paragraphs": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "equations": [
+            0,
+            1
+          ]
+        }
+      ],
+      "equation_explanations": [
+        "Call P₁ the array’s output at 1 AU and r its distance in AU. Keeping orientation and conversion efficiency fixed gives:",
+        "A watt measures one joule per second. An energy store rated in watt-hours can supply a certain power for a limited duration. Even if the average daily generation matches demand, the spacecraft must manage peaks and times with no sunlight."
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Add the electrical loads",
+      "paragraphs": [
+        "Housekeeping runs continuously. An instrument drawing I watts during a fraction f of a day adds average load fI. Check available supply against their sum.",
+        "With 700 W at 1 AU, 2 AU leaves 175 W. A 100 W bus plus a 300 W instrument running half the time needs 250 W. The average deficit is 75 W.",
+        "In an ideal cold environment an emitting surface of area A and absolute temperature T radiates εσAT⁴, where ε describes surface emissivity and σ is the Stefan–Boltzmann constant. Solve for area using the modeled heat load."
+      ],
+      "equations": [
+        "P_{\\rm load}=P_{\\rm base}+fI",
+        "A=Q/(\\epsilon\\sigma T^4)"
+      ],
+      "sequence": [
+        {
+          "title": "Will the power supply cover the load?",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "How large a radiator would the heat require?",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            1
+          ]
+        }
+      ],
+      "equation_explanations": [
+        "Housekeeping runs continuously. An instrument drawing I watts during a fraction f of a day adds average load fI. Check available supply against their sum.",
+        "In an ideal cold environment an emitting surface of area A and absolute temperature T radiates εσAT⁴, where ε describes surface emissivity and σ is the Stefan–Boltzmann constant. Solve for area using the modeled heat load."
+      ],
+      "question": {
+        "prompt": "At twice the solar distance, identical array output becomes?",
+        "choices": [
+          "One quarter",
+          "One half",
+          "Twice"
+        ],
+        "correct": 0,
+        "explanation": "Inverse square gives 1/4.",
+        "feedback": [
+          "Inverse square gives 1/4.",
+          "That would be inverse-linear.",
+          "Flux decreases."
+        ]
+      },
+      "model": "space.power.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Respect model limitations",
+      "paragraphs": [
+        "Many actual loads turn into heat, but a full thermal calculation also includes external heating, conduction, geometry and intermittent operation. The tool gives an illustrative steady balance, not an engineered radiator.",
+        "Find a distance with a negative power margin. Try reducing instrument duty cycle. Does the spacecraft itself still have enough power?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Respect model limitations",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Why use Kelvin for the radiation law?",
+        "choices": [
+          "Celsius and Kelvin are identical",
+          "Temperature does not matter",
+          "The fourth power uses absolute temperature"
+        ],
+        "correct": 2,
+        "explanation": "The law requires absolute temperature.",
+        "feedback": [
+          "Their zero points differ.",
+          "Radiated power depends strongly on T.",
+          "The law requires absolute temperature."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

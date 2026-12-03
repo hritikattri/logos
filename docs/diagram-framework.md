@@ -49,3 +49,13 @@ Diagram selections and construction previews are local. Existing saved experimen
 Unit checks cover projection round trips, equal scales, label bounds and common collision cases, plus the existing area identities and reflection invariants. The browser journey checks shared input, drag and keyboard controls, progressive revelation, row-to-coordinate selection, head-to-tail cancellation, zero vectors, reduced motion, saved resume, shape-to-term selection, magnification, fixed-height behavior, and screen widths from 320 to 1440px. Screenshots are written under `outputs/diagram-*.png`.
 
 The responsive checks verify the SVG’s screen transform as well as page overflow: a diagram that fits by shrinking its text does not pass. Automated accessibility checks supplement keyboard testing; they do not replace human assistive-technology testing.
+
+## Promoted workbenches
+
+The approved visual studies now live in `web/src/components/learning/` and run as regular lesson activities. `Spatial` supplies the demand-rendered Three.js/Fiber scene, lighting, anchored HTML labels, orbit controls, camera presets, and perspective/parallel projection. Cross-product selection shares object identity with equation terms and all three planar projections. The inverse exercise uses the same spatial scene. The surface article connects its moving cut to an analytic slice and tangent.
+
+`ProductArea` uses the existing screen-coordinate `Scene`; its finite areas and equation terms share selection. `Derivation` moves the same pieces through subtraction, division, and a limit without making animation progress a prerequisite. The separate corner view states its scale. `Microscope` changes mathematical coordinates, not just pixel magnification. `Sketch` supports pointer drawing and keyboard sample placement, with deterministic slope feedback.
+
+The catalogue also includes complete pendulum and harmonic-wave lessons. Pendulum observations are bounded so their CSV and analysis state fit ordinary checkpoints. The model is an undamped point mass constrained by a rigid, massless rod. The harmonic spectrum displays constructed amplitudes, not estimated power.
+
+`useSvgTypography` preserves screen-size labels on fixed-coordinate graphs in the calculus and research readers. Layout checks should inspect computed screen sizes and page overflow, as well as the geometry.

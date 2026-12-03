@@ -1,3 +1,4 @@
+import { selectSection } from './lesson-navigation';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { accessibilityReport } from './accessibility';
@@ -65,6 +66,7 @@ export async function checkDiagramFramework(page: Page) {
     await point.focus();
     await page.keyboard.press('ArrowLeft');
     await expect(page.locator('#research-x')).toHaveValue('0.9');
+    await point.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const box = await point.boundingBox();
     await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
     await page.mouse.down();
@@ -120,7 +122,8 @@ export async function checkDiagramFramework(page: Page) {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
   });
   await test.step('Build the product rule and select matching areas and terms', async () => {
-    await page.goto('/lesson/combining-functions?part=product');
+    await page.goto('/lesson/combining-functions?part=reading');
+    await selectSection(page, 'section/product');
     await page.getByRole('button', { name: 'Reset current rule experiment' }).click();
     const story = page.getByRole('region', { name: 'Build the product rule from areas' });
     await expect(story.locator('.diagram-object')).toHaveCount(1);
@@ -166,10 +169,7 @@ export async function checkDiagramFramework(page: Page) {
     ).toBe(true);
     await saved();
     await page.getByRole('button', { name: 'Reset current rule experiment' }).click();
-    await page
-      .getByRole('navigation', { name: 'Ways to combine functions' })
-      .getByRole('button', { name: /Adding/ })
-      .click();
+    await selectSection(page, 'section/sum');
     await saved();
   });
 }

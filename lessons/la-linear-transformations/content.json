@@ -9,13 +9,38 @@
         "That preservation is powerful: once you know where the unit arrows go, you know where every vector goes. You can decompose a vector into its unit-arrow pieces, transform the pieces, and add them again.",
         "A matrix records those destination arrows as columns. The grid of numbers becomes a compact description of a global action on space. The experiment lets you change that action directly."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Move all points with one rule",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Preserve addition and scaling",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Record the two basis destinations",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Change one matrix column at a time. Predict where (1,0), (0,1), and (1,1) will land before looking at the output. Find a shear that preserves area but changes angles."
+        "Set columns to (2,0) and (1,1). Input (1,0) uses one first column and no second column. Its output is (2,0), so you can read the first column directly from this experiment.",
+        "Input (0,1) lands at (1,1). Now use input (1,1): it must land at (3,1), the sum of those destinations. Linearity means transforming a sum gives the sum of the separately transformed pieces.",
+        "Before setting (3,2), calculate 3(2,0)+2(1,1)=(8,2). Then check the mapped arrow. This calculation works for every input because every arrow decomposes into the same two unit directions."
       ],
       "equations": [],
       "lab": {
@@ -73,18 +98,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "The input is the arrow with coordinates (x,y). Matrix entries a,b,c,d form columns (a,c) and (b,d): the destinations of the two unit arrows. The output adds x copies of the first column to y copies of the second."
+      },
+      "sequence": [
+        {
+          "title": "Track the first unit arrow",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Track the second, then their sum",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Predict an arbitrary input",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Suppose e₁ lands at (a,c) and e₂ lands at (b,d). Since (x,y)=x e₁+y e₂, linearity forces its image to be x(a,c)+y(b,d). Expanding the two components produces matrix-vector multiplication.",
-        "The first column is therefore the image of the first basis vector, not a recipe for a separate row operation. Rows and columns are two views of the same computation."
+        "A names the map. Linearity is the promise A(u+v)=Au+Av and A(cu)=cAu, for arrows u,v and number c. It lets us transform the simple pieces of an input separately and then combine their destinations.",
+        "If e₁ lands at (a,c) and e₂ at (b,d), put those destinations into columns of A. The weighted-column expression now follows from linearity, rather than being a separate multiplication rule to memorize.",
+        "Add the horizontal entries ax and by to get ax+by; add the vertical entries cx and dy to get cx+dy. Rows compute individual output coordinates, while columns describe where whole input directions land."
       ],
       "equations": [
-        "A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix},\\qquad A\\begin{pmatrix}x\\\\y\\end{pmatrix}=x\\begin{pmatrix}a\\\\c\\end{pmatrix}+y\\begin{pmatrix}b\\\\d\\end{pmatrix}"
+        "A(x\\mathbf e_1+y\\mathbf e_2)=xA\\mathbf e_1+yA\\mathbf e_2",
+        "A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix},\\qquad A\\binom xy=x\\binom ac+y\\binom bd",
+        "A\\binom xy=\\binom{ax+by}{cx+dy}"
+      ],
+      "equation_explanations": [
+        "A names the map. Linearity is the promise A(u+v)=Au+Av and A(cu)=cAu, for arrows u,v and number c. It lets us transform the simple pieces of an input separately and then combine their destinations.",
+        "If e₁ lands at (a,c) and e₂ at (b,d), put those destinations into columns of A. The weighted-column expression now follows from linearity, rather than being a separate multiplication rule to memorize.",
+        "Add the horizontal entries ax and by to get ax+by; add the vertical entries cx and dy to get cx+dy. Rows compute individual output coordinates, while columns describe where whole input directions land."
+      ],
+      "sequence": [
+        {
+          "title": "State what makes the map linear",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Replace the basis arrows by their destinations",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Read the output coordinates",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -96,13 +182,28 @@
       ],
       "equations": [
         "\\begin{pmatrix}2&1\\\\0&1\\end{pmatrix}\\begin{pmatrix}3\\\\2\\end{pmatrix}=\\begin{pmatrix}8\\\\2\\end{pmatrix}"
+      ],
+      "equation_explanations": [
+        "The input asks for three copies of the first column (2,0) and two of the second column (1,1). Adding (6,0) and (2,2) gives (8,2)."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -113,8 +214,22 @@
           "(3,2)"
         ],
         "correct": 0,
-        "explanation": "The input (1,1) asks for one copy of each column: (2,1)+(−1,3)=(1,4)."
-      }
+        "explanation": "The input (1,1) asks for one copy of each column: (2,1)+(−1,3)=(1,4).",
+        "feedback": [
+          "The input (1,1) asks for one copy of each column: (2,1)+(−1,3)=(1,4).",
+          "This takes entries from different columns without adding their contributions. Input (1,1) asks for one complete copy of each column.",
+          "Track both coordinates: 2+(−1)=1 horizontally and 1+3=4 vertically. The output is (1,4)."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -123,7 +238,17 @@
         "Straight, evenly spaced grid lines and a fixed origin are useful visual clues. The actual definition is preservation of sums and scalar multiples.",
         "A deformation can preserve straight lines without being linear: translating the plane moves the origin. Test the algebraic properties when the picture is ambiguous."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

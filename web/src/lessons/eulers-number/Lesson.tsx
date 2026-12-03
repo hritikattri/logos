@@ -1,5 +1,10 @@
+import {
+  SectionPicker,
+  FramePicker,
+  useLessonNavigation,
+} from '../../components/lesson/Navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Lightbulb, Pause, Play, RotateCcw } from 'lucide-react';
+import { Check, Lightbulb, Pause, Play, RotateCcw } from 'lucide-react';
 import type { LessonProps } from '../registry';
 import { MathText as M } from '../../components/Math';
 import { Narrative } from './Narrative';
@@ -131,31 +136,34 @@ export default function EulerLesson({ session, initial, requestedPart }: LessonP
     frame.current = requestAnimationFrame(tick);
   }
   const nextPart = parts[parts.indexOf(active) + 1];
+  useLessonNavigation(
+    {
+      index: e.stage,
+      total: stages.length,
+      title: stages[e.stage],
+      back: e.stage > 0 ? () => setStage(e.stage - 1) : undefined,
+      next: () => {
+        if (e.stage < stages.length - 1) setStage(e.stage + 1);
+        else if (nextPart) select(nextPart);
+        else {
+          commit({ ...latest.current, practiceOpen: true });
+          requestAnimationFrame(() =>
+            document.getElementById('eu-practice')?.scrollIntoView({ block: 'start' }),
+          );
+        }
+      },
+      nextLabel: e.stage === stages.length - 1 ? (nextPart ? 'Next section' : 'Try it') : 'Next',
+    },
+    2,
+  );
   return (
     <div className="eu-lesson">
-      <nav className="eu-tabs" aria-label="Exponential experiments">
-        {parts.map((part, i) => (
-          <button
-            key={part}
-            onClick={() => select(part)}
-            className={active === part ? 'active' : ''}
-            aria-current={active === part ? 'step' : undefined}
-          >
-            <span className="eu-tab-symbol" aria-hidden="true">
-              {['Δ', 'e', '↦'][i]}
-            </span>
-            <span>
-              <small>
-                0{i + 1} / {['MEASURE', 'CALIBRATE', 'RESCALE'][i]}
-              </small>
-              <strong>{names[part]}</strong>
-            </span>
-            {state.experiments[part].solved && state.experiments[part].visitedLimit && (
-              <Check size={14} aria-label="Explored" />
-            )}
-          </button>
-        ))}
-      </nav>
+      <SectionPicker
+        label="Lesson section"
+        value={active}
+        options={parts.map((id) => ({ id, title: names[id] }))}
+        onChange={(id) => select(id as Part)}
+      />
       <header className="eu-intro">
         <p className="eyebrow">{copy.tag}</p>
         <h2>{copy.title}</h2>
@@ -168,6 +176,124 @@ export default function EulerLesson({ session, initial, requestedPart }: LessonP
         </p>
       </header>
       <div className="eu-workbench">
+        <section className="eu-reasoning" aria-label="Exponential derivation">
+          <FramePicker titles={stages} index={e.stage} onChange={setStage} />
+          <p className="lesson-essential-context">
+            {active === 'clock'
+              ? 'N(t) is the amount at time t, N₀ its starting amount, and k the constant relative rate. The exponential e^(kt) gives the growth factor. N′ is the time derivative, so N′/N measures rate per current amount.'
+              : 'N(t)=aᵗ is the amount at time t; a>0 is its full-unit multiplication factor. h is a small time increase. c_h(a)=(aʰ−1)/h is the finite relative-rate coefficient; c(a) is its limit as h approaches zero. A prime means a time derivative.'}
+          </p>
+          <div className="eu-reasoning-body">
+            <Narrative part={active} stage={e.stage} />
+            {e.stage >= 2 && (
+              <div className="eu-numbers">
+                <p className="eu-mini-label">CHECK THE NUMBERS</p>
+                {active === 'clock' ? (
+                  <>
+                    <div className="eu-rate-pair">
+                      <Readout label="Relative rate k" value={fmt(e.rate)} />
+                      <Readout label="Full-unit factor exp(k)" value={fmt(clock.base)} accent />
+                    </div>
+                    <p className="eu-clock-check">
+                      At this time, N′ / N = {fmt(clock.derivative / clock.value)}. Changing N₀ or t
+                      preserves that relative rate.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <div className="eu-rate-pair">
+                      <Readout
+                        label="Finite coefficient cₕ(a)"
+                        value={fmt(measured.coefficient, 8)}
+                      />
+                      <Readout
+                        label="Reference limit c(a)"
+                        value={fmt(measured.relativeRate, 8)}
+                        accent
+                      />
+                    </div>
+                    <div className="eu-table-scroll">
+                      {active === 'measure' ? (
+                        <table>
+                          <caption>Same base. Same h. Different starting times.</caption>
+                          <thead>
+                            <tr>
+                              <th>t</th>
+                              <th>Amount</th>
+                              <th>Finite rate / amount</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {[-0.5, 0, 1, 2].map((t) => {
+                              const m = exponential(e.base, t, h);
+                              return (
+                                <tr key={t}>
+                                  <td>{t}</td>
+                                  <td>{fmt(m.value)}</td>
+                                  <td>{fmt(m.coefficient, 8)}</td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      ) : (
+                        <table>
+                          <caption>Match each finite h, then approach e.</caption>
+                          <thead>
+                            <tr>
+                              <th>h</th>
+                              <th>Matching base aₕ</th>
+                              <th>Distance to e</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {[1, 0.1, 0.01].map((factor) => {
+                              const step = h * factor,
+                                base = matchingBase(step);
+                              return (
+                                <tr key={factor}>
+                                  <td>{fmt(step, 9)}</td>
+                                  <td>{fmt(base, 9)}</td>
+                                  <td>{fmt(Math.E - base, 9)}</td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      )}
+                    </div>
+                  </>
+                )}
+                {active === 'measure' && (
+                  <div className="eu-table-scroll">
+                    <table>
+                      <caption>Keep the base and time fixed. Shrink only h.</caption>
+                      <thead>
+                        <tr>
+                          <th>h</th>
+                          <th>Finite rate</th>
+                          <th>Distance to derivative</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {[1, 0.1, 0.01].map((factor) => {
+                          const m = exponential(e.base, e.time, h * factor);
+                          return (
+                            <tr key={factor}>
+                              <td>{fmt(h * factor, 8)}</td>
+                              <td>{fmt(m.finite, 8)}</td>
+                              <td>{fmt(Math.abs(m.finite - m.derivative), 8)}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
         <section className="eu-lab" aria-label={`${names[active]} experiment`}>
           <div className="eu-lab-top">
             <span>
@@ -411,213 +537,10 @@ export default function EulerLesson({ session, initial, requestedPart }: LessonP
             </p>
           </div>
         </section>
-        <section className="eu-reasoning" aria-label="Exponential derivation">
-          <nav className="eu-stages" aria-label="Build the exponential rule">
-            {stages.map((name, i) => (
-              <button
-                key={name}
-                className={e.stage === i ? 'active' : ''}
-                aria-current={e.stage === i ? 'step' : undefined}
-                onClick={() => setStage(i)}
-              >
-                <span>{i + 1}</span>
-                {name}
-              </button>
-            ))}
-          </nav>
-          <div className="eu-reasoning-body">
-            <Narrative part={active} stage={e.stage} />
-            {e.stage >= 2 && (
-              <div className="eu-numbers">
-                <p className="eu-mini-label">CHECK THE NUMBERS</p>
-                {active === 'clock' ? (
-                  <>
-                    <div className="eu-rate-pair">
-                      <Readout label="Relative rate k" value={fmt(e.rate)} />
-                      <Readout label="Full-unit factor exp(k)" value={fmt(clock.base)} accent />
-                    </div>
-                    <p className="eu-clock-check">
-                      At this time, N′ / N = {fmt(clock.derivative / clock.value)}. Changing N₀ or t
-                      preserves that relative rate.
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <div className="eu-rate-pair">
-                      <Readout
-                        label="Finite coefficient cₕ(a)"
-                        value={fmt(measured.coefficient, 8)}
-                      />
-                      <Readout
-                        label="Reference limit c(a)"
-                        value={fmt(measured.relativeRate, 8)}
-                        accent
-                      />
-                    </div>
-                    <div className="eu-table-scroll">
-                      {active === 'measure' ? (
-                        <table>
-                          <caption>Same base. Same h. Different starting times.</caption>
-                          <thead>
-                            <tr>
-                              <th>t</th>
-                              <th>Amount</th>
-                              <th>Finite rate / amount</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {[-0.5, 0, 1, 2].map((t) => {
-                              const m = exponential(e.base, t, h);
-                              return (
-                                <tr key={t}>
-                                  <td>{t}</td>
-                                  <td>{fmt(m.value)}</td>
-                                  <td>{fmt(m.coefficient, 8)}</td>
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                      ) : (
-                        <table>
-                          <caption>Match each finite h, then approach e.</caption>
-                          <thead>
-                            <tr>
-                              <th>h</th>
-                              <th>Matching base aₕ</th>
-                              <th>Distance to e</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {[1, 0.1, 0.01].map((factor) => {
-                              const step = h * factor,
-                                base = matchingBase(step);
-                              return (
-                                <tr key={factor}>
-                                  <td>{fmt(step, 9)}</td>
-                                  <td>{fmt(base, 9)}</td>
-                                  <td>{fmt(Math.E - base, 9)}</td>
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                      )}
-                    </div>
-                  </>
-                )}
-                {active === 'measure' && (
-                  <div className="eu-table-scroll">
-                    <table>
-                      <caption>Keep the base and time fixed. Shrink only h.</caption>
-                      <thead>
-                        <tr>
-                          <th>h</th>
-                          <th>Finite rate</th>
-                          <th>Distance to derivative</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {[1, 0.1, 0.01].map((factor) => {
-                          const m = exponential(e.base, e.time, h * factor);
-                          return (
-                            <tr key={factor}>
-                              <td>{fmt(h * factor, 8)}</td>
-                              <td>{fmt(m.finite, 8)}</td>
-                              <td>{fmt(Math.abs(m.finite - m.derivative), 8)}</td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </div>
-            )}
-            <div className="eu-step-actions">
-              <button
-                className="text-button"
-                disabled={e.stage === 0}
-                onClick={() => setStage(e.stage - 1)}
-              >
-                <ArrowLeft size={14} />
-                Back
-              </button>
-              {e.stage < 3 ? (
-                <button className="button" onClick={() => setStage(e.stage + 1)}>
-                  Next: {stages[e.stage + 1].toLowerCase()}
-                  <ArrowRight size={14} />
-                </button>
-              ) : nextPart ? (
-                <button className="button" onClick={() => select(nextPart)}>
-                  {names[nextPart]}
-                  <ArrowRight size={14} />
-                </button>
-              ) : (
-                <a
-                  className="button"
-                  href="#eu-practice"
-                  onClick={() => commit({ ...latest.current, practiceOpen: true })}
-                >
-                  Try the exercise
-                  <ArrowRight size={14} />
-                </a>
-              )}
-            </div>
-          </div>
-        </section>
       </div>
-      <section className="eu-prediction" aria-label="Exponential prediction">
-        <div>
-          <p className="eyebrow">
-            <Lightbulb size={16} />
-            PAUSE & PREDICT
-          </p>
-          <h3>
-            {active === 'clock' ? (
-              <>
-                If <M tex="N(t)=4e^{-0.5t}" />, what is its derivative?
-              </>
-            ) : (
-              copy.question
-            )}
-          </h3>
-        </div>
-        <div>
-          <div className="eu-options">
-            {copy.options.map((option, i) => (
-              <button
-                key={option}
-                aria-label={`${String.fromCharCode(65 + i)} ${option}`}
-                aria-pressed={e.answer === i}
-                className={
-                  e.answer === i ? (i === correctAnswers[active] ? 'correct' : 'wrong') : ''
-                }
-                onClick={() =>
-                  update({ answer: i, solved: e.solved || i === correctAnswers[active] })
-                }
-              >
-                <span>{String.fromCharCode(65 + i)}</span>
-                {active === 'clock' ? (
-                  <M tex={['4e^{-0.5t}', '-2e^{-0.5t}', '-0.5e^{-0.5t}'][i]} />
-                ) : (
-                  option
-                )}
-                {e.answer === i && i === correctAnswers[active] && <Check size={15} />}
-              </button>
-            ))}
-          </div>
-          {e.answer !== null && (
-            <p className="eu-feedback" role="status">
-              {e.answer === correctAnswers[active]
-                ? copy.feedback
-                : 'Try again. Keep a finite interval, a limiting rate, and an initial multiplier separate.'}
-            </p>
-          )}
-        </div>
-      </section>
+
       <details
-        className="eu-practice-details"
+        className="lesson-practice"
         id="eu-practice"
         open={state.practiceOpen}
         onToggle={(event) => {
@@ -626,13 +549,56 @@ export default function EulerLesson({ session, initial, requestedPart }: LessonP
             commit({ ...latest.current, practiceOpen: open });
         }}
       >
-        <summary>
-          <span>
-            <span className="eu-mini-label">MAKE THE CONNECTION</span>
-            <strong>An unfamiliar base. A familiar chain rule.</strong>
-          </span>
-          <ArrowRight size={18} />
-        </summary>
+        <summary>Try it yourself</summary>
+        <section className="eu-prediction" aria-label="Exponential prediction">
+          <div>
+            <p className="eyebrow">
+              <Lightbulb size={16} />
+              PAUSE & PREDICT
+            </p>
+            <h3>
+              {active === 'clock' ? (
+                <>
+                  If <M tex="N(t)=4e^{-0.5t}" />, what is its derivative?
+                </>
+              ) : (
+                copy.question
+              )}
+            </h3>
+          </div>
+          <div>
+            <div className="eu-options">
+              {copy.options.map((option, i) => (
+                <button
+                  key={option}
+                  aria-label={`${String.fromCharCode(65 + i)} ${option}`}
+                  aria-pressed={e.answer === i}
+                  className={
+                    e.answer === i ? (i === correctAnswers[active] ? 'correct' : 'wrong') : ''
+                  }
+                  onClick={() =>
+                    update({ answer: i, solved: e.solved || i === correctAnswers[active] })
+                  }
+                >
+                  <span>{String.fromCharCode(65 + i)}</span>
+                  {active === 'clock' ? (
+                    <M tex={['4e^{-0.5t}', '-2e^{-0.5t}', '-0.5e^{-0.5t}'][i]} />
+                  ) : (
+                    option
+                  )}
+                  {e.answer === i && i === correctAnswers[active] && <Check size={15} />}
+                </button>
+              ))}
+            </div>
+            {e.answer !== null && (
+              <p className="eu-feedback" role="status">
+                {e.answer === correctAnswers[active]
+                  ? copy.feedback
+                  : 'Try again. Keep a finite interval, a limiting rate, and an initial multiplier separate.'}
+              </p>
+            )}
+          </div>
+        </section>
         <Practice
           answers={state.practice}
           onAnswer={(index, answer) => {

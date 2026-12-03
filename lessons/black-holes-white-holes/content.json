@@ -9,39 +9,124 @@
         "This is the opening puzzle of the video. A distant coordinate description appears to freeze the astronaut at the horizon, while the astronaut can cross it in finite proper time. Proper time means the time measured by a clock traveling with the object.",
         "The fading image is not a permanently visible museum of everything that fell in. Signals become redder, fainter, and more delayed; a realistic finite signal can cease to be detectable. We need to distinguish what a distant observer receives from what happens along the falling worldline."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Separate received signals from the falling clock",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Distinguish a delayed image from a frozen event",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "geometry",
       "title": "Gravity changes the geometry of possible motion",
       "paragraphs": [
-        "Newton describes gravity as a force between masses. General relativity describes a spacetime geometry related to matter and energy. Free-falling objects follow locally straight paths in that geometry, called geodesics.",
-        "To reason about causality, draw one space direction horizontally and time vertically. A flash of light defines the boundary between events you could influence and events you cannot. These boundaries are light cones. The paths of massive objects remain inside their future cones.",
-        "A coordinate map is a labeling system for events. Like a map of Earth, it can have misleading distortions or a failure at a location where the physical surface is regular. A divergent coordinate coefficient must therefore be investigated, rather than immediately treated as a physical catastrophe."
+        "A spacetime event is a place and a time, not an object’s whole history. In a flat diagram with one spatial direction, dx and dt are small coordinate separations, c is light speed, and ds² is the signed spacetime interval. We use this relation from special relativity as a starting law, rather than deriving gravity from it.",
+        "For light, ds²=0, so dx²=c²dt² and dx/dt=±c. These two slopes bound the future light cone. Massive objects follow paths inside the cone. A new coordinate map can change the drawn slopes while preserving which events can causally influence which others."
       ],
       "equations": [
-        "ds^2=-c^2dt^2+dx^2\\quad\\text{(flat spacetime in one spatial dimension)}"
+        "ds^2=-c^2dt^2+dx^2",
+        "ds^2=0\\quad\\Longrightarrow\\quad\\frac{dx}{dt}=\\pm c"
+      ],
+      "equation_explanations": [
+        "A spacetime event is a place and a time, not an object’s whole history. In a flat diagram with one spatial direction, dx and dt are small coordinate separations, c is light speed, and ds² is the signed spacetime interval. We use this relation from special relativity as a starting law, rather than deriving gravity from it.",
+        "For light, ds²=0, so dx²=c²dt² and dx/dt=±c. These two slopes bound the future light cone. Massive objects follow paths inside the cone. A new coordinate map can change the drawn slopes while preserving which events can causally influence which others."
+      ],
+      "sequence": [
+        {
+          "title": "Separate event coordinates from clock readings",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Locate light paths in the diagram",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
       "id": "schwarzschild",
       "title": "A spherical solution and two very different singularities",
       "paragraphs": [
-        "Schwarzschild found the exterior geometry of an ideal spherical, nonrotating mass. Its horizon radius is rₛ=2GM/c². In Schwarzschild coordinates a coefficient diverges at that radius.",
-        "Coordinates that cross the horizon smoothly remove that divergence. For a sufficiently large black hole, the horizon need not involve extreme local tidal effects. The central singularity at r=0 is different: curvature invariants diverge in this classical solution.",
-        "The history in the video matters because intuition initially resisted the possibility of collapse. Electron degeneracy can support white dwarfs only within a mass range; neutron pressure also has limits. Those support mechanisms do not establish that every collapsing star must stop outside its horizon."
+        "Use the Schwarzschild solution: an ideal spherical, nonrotating vacuum exterior with mass M. Its horizon radius is r_s=2GM/c², where G is the gravitational constant. This solution is an input from general relativity; the lesson investigates its implications rather than deriving Einstein’s field equations.",
+        "r is radial position and t the Schwarzschild time coordinate. dΩ² denotes the angular separation on a unit sphere. The metric specifies how those separations combine into ds². At r=r_s these coordinates fail: one coefficient vanishes and another diverges. Other coordinates remove that horizon failure; the curvature singularity at r=0 is a different problem.",
+        "The experiment uses a different, horizon-crossing time coordinate. Its radial interval can be written −c²dt²+(dr+v dt)² with inward-flow parameter v=c√(r_s/r). For a light ray set the interval to zero: dr/dt=−v±c. Choosing the outward sign gives exactly the normalized curve shown in the model. “Flow” here is a coordinate description.",
+        "A compact star need not immediately become a black hole. Electron degeneracy pressure can support white dwarfs within a limited mass range; neutron-rich matter can also provide support within limits. These are different physical questions from the coordinate singularity. The Schwarzschild exterior alone does not prove that every collapsing star must form a horizon."
       ],
       "equations": [
         "r_s=\\frac{2GM}{c^2}",
-        "ds^2=-\\left(1-\\frac{r_s}{r}\\right)c^2dt^2+\\left(1-\\frac{r_s}{r}\\right)^{-1}dr^2+r^2d\\Omega^2"
+        "ds^2=-\\left(1-\\frac{r_s}{r}\\right)c^2dt^2+\\left(1-\\frac{r_s}{r}\\right)^{-1}dr^2+r^2d\\Omega^2",
+        "0=-c^2+\\left(\\frac{dr}{dt}+v\\right)^2\\quad\\Longrightarrow\\quad\\left(\\frac{dr}{dt}\\right)_{\\rm out}=c\\left(1-\\sqrt{\\frac{r_s}{r}}\\right)"
+      ],
+      "equation_explanations": [
+        "Use the Schwarzschild solution: an ideal spherical, nonrotating vacuum exterior with mass M. Its horizon radius is r_s=2GM/c², where G is the gravitational constant. This solution is an input from general relativity; the lesson investigates its implications rather than deriving Einstein’s field equations.",
+        "r is radial position and t the Schwarzschild time coordinate. dΩ² denotes the angular separation on a unit sphere. The metric specifies how those separations combine into ds². At r=r_s these coordinates fail: one coefficient vanishes and another diverges. Other coordinates remove that horizon failure; the curvature singularity at r=0 is a different problem.",
+        "The experiment uses a different, horizon-crossing time coordinate. Its radial interval can be written −c²dt²+(dr+v dt)² with inward-flow parameter v=c√(r_s/r). For a light ray set the interval to zero: dr/dt=−v±c. Choosing the outward sign gives exactly the normalized curve shown in the model. “Flow” here is a coordinate description."
+      ],
+      "sequence": [
+        {
+          "title": "State the idealization and horizon scale",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Read the metric as a rule for intervals",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Derive the outgoing speed in the displayed coordinates",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        },
+        {
+          "title": "What can oppose collapse?",
+          "paragraphs": [
+            3
+          ],
+          "equations": []
+        }
       ]
     },
     {
       "id": "experiment",
       "title": "A horizon is a causal boundary",
       "paragraphs": [
-        "A useful horizon-crossing coordinate system describes space as flowing inward. Outgoing light still moves locally at c, but its radial coordinate speed can decrease to zero at the horizon and become negative inside.",
-        "Move the selected radius across r/rₛ=1. Explain the sign change without saying that light locally slows below c. A coordinate speed and a speed measured by a nearby freely falling observer answer different questions."
+        "The horizontal control is radius measured in horizon radii, r/r_s; the vertical graph is outgoing radial coordinate speed divided by c. At r/r_s=4 the plotted value is 1−1/√4=1/2. This is a coordinate speed, not a local light-speed measurement.",
+        "Move radius to 1, then below 1. The outgoing coordinate speed becomes zero, then negative: even the outward-directed light ray moves toward smaller r inside. This identifies a causal boundary in the chosen horizon-crossing coordinates.",
+        "Double the mass. The physical horizon radius in kilometres doubles, but the normalized curve stays fixed. A marker at r/r_s=2 now represents twice the physical radius as before. Keep a dimensionless coordinate separate from a distance."
       ],
       "equations": [],
       "lab": {
@@ -67,8 +152,32 @@
             "initial": 10,
             "step": 1
           }
-        ]
-      }
+        ],
+        "context": "The horizontal axis is radius r divided by the horizon radius r_s. The vertical axis is outgoing light’s radial coordinate speed divided by c, using river coordinates. Zero occurs at the horizon. Local measurements still give light speed c; these plotted coordinate speeds are not local measurements."
+      },
+      "sequence": [
+        {
+          "title": "Read the coordinate-speed graph",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Cross the horizon in the model",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change mass without changing normalization",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "extensions",
@@ -78,7 +187,24 @@
         "The maximal eternal solution contains an exterior region like ours, a black-hole interior, a second exterior, and a white-hole region. A white hole is the time-reversed causal behavior: future-directed paths can emerge from its interior but cannot enter it from outside.",
         "These regions belong to a particular complete mathematical solution. A black hole formed by a collapsing star has a different global history; it does not automatically include the eternal solution’s second exterior and past white hole. Solving the equations is only part of choosing a physical model."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Read the eternal extension as one particular history",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare an eternal solution with stellar collapse",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "bridges",
@@ -88,7 +214,24 @@
         "Following the causal diagram shows that the Schwarzschild bridge is not traversable from one exterior to the other. Inside the black-hole region, the future leads toward the singularity, not out into the second exterior.",
         "The video then explores ideal rotating, or Kerr, extensions. Their extra horizons and mathematical regions are more elaborate, but inner-horizon instability makes the naive travel interpretation physically precarious. A vacuum exact solution can be unstable to small realistic disturbances."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Test a bridge with future-directed paths",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Ask whether the ideal extension survives disturbances",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "worked",
@@ -99,6 +242,21 @@
       ],
       "equations": [
         "r_s(10M_\\odot)\\approx29.5\\text{ km},\\qquad \\frac{d\\tau}{dt}=\\sqrt{1-\\frac{r_s}{r}}\\quad(r>r_s)"
+      ],
+      "equation_explanations": [
+        "M_☉ means one solar mass. Ten solar masses give horizon radius about 29.5 km. τ (“tau”) is time measured by a clock held at fixed radius r, while t is time relative to a distant static clock. Their rate ratio only describes such static observers outside the horizon."
+      ],
+      "sequence": [
+        {
+          "title": "Work through the numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -116,8 +274,22 @@
           "Every astrophysical black hole contains a traversable exit."
         ],
         "correct": 0,
-        "explanation": "The extension contains a white-hole region. That does not establish its formation or observation in our universe."
-      }
+        "explanation": "The extension contains a white-hole region. That does not establish its formation or observation in our universe.",
+        "feedback": [
+          "The extension contains a white-hole region. That does not establish its formation or observation in our universe.",
+          "The eternal extension is a mathematical spacetime, not an observation of a white hole in a collapsing star. Collapse has a different past history.",
+          "The Schwarzschild bridge is not traversable between the two exteriors. A connected spatial slice is not enough to give a future-directed escape path."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Separate a coordinate failure from a physical claim",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "status",
@@ -127,7 +299,24 @@
         "The video ends by weighing reasons for skepticism: eternal idealizations, instability, and the conditions needed for traversability. Exotic stress-energy constructions and quantum-gravity proposals are questions for further research, not consequences demonstrated by our slider.",
         "The transferable skill is to read a spacetime diagram as a map of possible causal paths, while checking the model’s global history. The word “solution” is the beginning of the interpretation, not its completion."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Separate established evidence from extra regions",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "State what the diagram alone cannot establish",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

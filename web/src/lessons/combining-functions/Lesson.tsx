@@ -1,5 +1,10 @@
+import {
+  SectionPicker,
+  FramePicker,
+  useLessonNavigation,
+} from '../../components/lesson/Navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Lightbulb, Pause, Play, RotateCcw } from 'lucide-react';
+import { Check, Lightbulb, Pause, Play, RotateCcw } from 'lucide-react';
 import type { LessonProps } from '../registry';
 import { MathText as M } from '../../components/Math';
 import { Diagram } from './Diagrams';
@@ -147,6 +152,26 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
   const chain = active === 'chain' ? chainModel(e.x, h) : null;
   const product = active === 'product' ? productModel(e.x, h, e.frozen) : null;
   const nextRule = rules[rules.indexOf(active) + 1];
+  useLessonNavigation(
+    {
+      index: e.stage,
+      total: stages.length,
+      title: stages[e.stage],
+      back: e.stage > 0 ? () => setStage(e.stage - 1) : undefined,
+      next: () => {
+        if (e.stage < stages.length - 1) setStage(e.stage + 1);
+        else if (nextRule) select(nextRule);
+        else {
+          commit({ ...latest.current, practiceOpen: true });
+          requestAnimationFrame(() =>
+            document.getElementById('cf-practice')?.scrollIntoView({ block: 'start' }),
+          );
+        }
+      },
+      nextLabel: e.stage === stages.length - 1 ? (nextRule ? 'Next section' : 'Try it') : 'Next',
+    },
+    2,
+  );
   return (
     <div className="cf-lesson">
       <div className="cf-orientation">
@@ -160,36 +185,107 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
           03 <span>Try them together.</span>
         </span>
       </div>
-      <nav className="cf-rule-tabs" aria-label="Ways to combine functions">
-        {rules.map((rule, i) => (
-          <button
-            key={rule}
-            aria-current={active === rule ? 'step' : undefined}
-            onClick={() => select(rule)}
-            className={active === rule ? 'active' : ''}
-          >
-            <span className="cf-tab-symbol" aria-hidden="true">
-              {info[rule].symbol}
-            </span>
-            <span>
-              <small>
-                0{i + 1} /{' '}
-                {rule === 'sum' ? 'SUM RULE' : rule === 'product' ? 'PRODUCT RULE' : 'CHAIN RULE'}
-              </small>
-              <strong>{names[rule]}</strong>
-            </span>
-            {checkpoint.experiments[rule].visitedLimit && checkpoint.experiments[rule].solved && (
-              <Check size={15} aria-label="Explored" />
-            )}
-          </button>
-        ))}
-      </nav>
+      <SectionPicker
+        label="Lesson section"
+        value={active}
+        options={rules.map((id) => ({ id, title: names[id] }))}
+        onChange={(id) => select(id as Rule)}
+      />
       <header className="cf-intro">
         <p className="eyebrow">{copy.tag}</p>
         <h2>{copy.title}</h2>
         <p>{copy.description}</p>
       </header>
       <div className="cf-workbench">
+        <section className="cf-reasoning" aria-label={`${names[active]} derivation`}>
+          <FramePicker titles={stages} index={e.stage} onChange={setStage} />
+          <p className="lesson-essential-context">
+            {active === 'sum'
+              ? 'x is the shared input; p=x² and q=kx are its two outputs. k is the line’s fixed slope. h is an input increase. Δ means “change in”: Δp=p(x+h)−p(x), and similarly for Δq and the total y. A prime means derivative with respect to x.'
+              : active === 'product'
+                ? 'This reading uses a second example: p=x²+1 is width and q=2x+1 is height; y=pq is area. h changes the shared input x. Δp and Δq are added lengths; Δy is added area. In “Freeze height,” q stays at 3 instead. A prime marks a side’s rate of change with x.'
+                : 'The inner function turns x into u=x². The outer function turns u into y=sin u. h is the change in x; Δu and Δy are the resulting changes in the intermediate and final outputs. dy/dx is the final rate per input change.'}
+          </p>
+          <div className="cf-reasoning-body">
+            <Explanation rule={active} stage={e.stage} frozen={e.frozen} />
+            {e.stage >= 2 && (
+              <div className="cf-live-rates">
+                <p className="cf-mini-label">AT YOUR CURRENT INPUT</p>
+                {product && (
+                  <div className="cf-contributions">
+                    <span className="teal">
+                      q Δp / h <b>{fmt(product.widthTerm / h)}</b>
+                    </span>
+                    <span className="gold">
+                      p Δq / h <b>{fmt(product.heightTerm / h)}</b>
+                    </span>
+                    <span className="coral">
+                      corner / h <b>{fmt(product.corner / h)}</b>
+                    </span>
+                  </div>
+                )}
+                {chain && (
+                  <div className="cf-chain-rates">
+                    <div>
+                      <small>Inner: Δu / h</small>
+                      <strong>{fmt(chain.innerRate)}</strong>
+                    </div>
+                    <span>×</span>
+                    <div>
+                      <small>Outer: Δy / Δu</small>
+                      <strong>
+                        {chain.outerRate === null ? 'undefined' : fmt(chain.outerRate)}
+                      </strong>
+                    </div>
+                  </div>
+                )}
+                {chain?.outerRate === null && (
+                  <p className="cf-special" role="status">
+                    The middle change is zero. The split outer ratio is 0/0, so we do not multiply
+                    these readouts. The actual total change and total finite rate are both zero.
+                  </p>
+                )}
+                <div className="cf-rate-pair">
+                  <div>
+                    <span>Exact finite rate Δy / h</span>
+                    <strong>{fmt(result.rate)}</strong>
+                  </div>
+                  <div>
+                    <span>Derivative at x</span>
+                    <strong>{fmt(result.derivative)}</strong>
+                  </div>
+                </div>
+                <div className="cf-table-scroll">
+                  <table>
+                    <caption>Keep x fixed. Make only h smaller.</caption>
+                    <thead>
+                      <tr>
+                        <th>h</th>
+                        <th>Finite rate</th>
+                        <th>Distance to derivative</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[1, 0.1, 0.01].map((factor) => {
+                        const m = evaluate(active, e, h * factor);
+                        return (
+                          <tr key={factor}>
+                            <td>{fmt(h * factor, 7)}</td>
+                            <td>{fmt(m.rate, 7)}</td>
+                            <td>{fmt(Math.abs(m.rate - m.derivative), 7)}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="cf-rounding">
+                  Readouts are rounded. The equations above are exact where stated.
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
         <section className="cf-lab" aria-label={`${names[active]} experiment`}>
           <div className="cf-lab-top">
             <span>
@@ -388,167 +484,8 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
             </p>
           </div>
         </section>
-        <section className="cf-reasoning" aria-label={`${names[active]} derivation`}>
-          <nav className="cf-stages" aria-label="Build this rule">
-            {stages.map((name, i) => (
-              <button
-                key={name}
-                className={e.stage === i ? 'active' : ''}
-                aria-current={e.stage === i ? 'step' : undefined}
-                onClick={() => setStage(i)}
-              >
-                <span>{i + 1}</span>
-                {name}
-              </button>
-            ))}
-          </nav>
-          <div className="cf-reasoning-body">
-            <Explanation rule={active} stage={e.stage} frozen={e.frozen} />
-            {e.stage >= 2 && (
-              <div className="cf-live-rates">
-                <p className="cf-mini-label">AT YOUR CURRENT INPUT</p>
-                {product && (
-                  <div className="cf-contributions">
-                    <span className="teal">
-                      q Δp / h <b>{fmt(product.widthTerm / h)}</b>
-                    </span>
-                    <span className="gold">
-                      p Δq / h <b>{fmt(product.heightTerm / h)}</b>
-                    </span>
-                    <span className="coral">
-                      corner / h <b>{fmt(product.corner / h)}</b>
-                    </span>
-                  </div>
-                )}
-                {chain && (
-                  <div className="cf-chain-rates">
-                    <div>
-                      <small>Inner: Δu / h</small>
-                      <strong>{fmt(chain.innerRate)}</strong>
-                    </div>
-                    <span>×</span>
-                    <div>
-                      <small>Outer: Δy / Δu</small>
-                      <strong>
-                        {chain.outerRate === null ? 'undefined' : fmt(chain.outerRate)}
-                      </strong>
-                    </div>
-                  </div>
-                )}
-                {chain?.outerRate === null && (
-                  <p className="cf-special" role="status">
-                    The middle change is zero. The split outer ratio is 0/0, so we do not multiply
-                    these readouts. The actual total change and total finite rate are both zero.
-                  </p>
-                )}
-                <div className="cf-rate-pair">
-                  <div>
-                    <span>Exact finite rate Δy / h</span>
-                    <strong>{fmt(result.rate)}</strong>
-                  </div>
-                  <div>
-                    <span>Derivative at x</span>
-                    <strong>{fmt(result.derivative)}</strong>
-                  </div>
-                </div>
-                <div className="cf-table-scroll">
-                  <table>
-                    <caption>Keep x fixed. Make only h smaller.</caption>
-                    <thead>
-                      <tr>
-                        <th>h</th>
-                        <th>Finite rate</th>
-                        <th>Distance to derivative</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[1, 0.1, 0.01].map((factor) => {
-                        const m = evaluate(active, e, h * factor);
-                        return (
-                          <tr key={factor}>
-                            <td>{fmt(h * factor, 7)}</td>
-                            <td>{fmt(m.rate, 7)}</td>
-                            <td>{fmt(Math.abs(m.rate - m.derivative), 7)}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="cf-rounding">
-                  Readouts are rounded. The equations above are exact where stated.
-                </p>
-              </div>
-            )}
-            <div className="cf-step-actions">
-              <button
-                className="text-button"
-                disabled={e.stage === 0}
-                onClick={() => setStage(e.stage - 1)}
-              >
-                <ArrowLeft size={14} />
-                Back
-              </button>
-              {e.stage < 3 ? (
-                <button className="button" onClick={() => setStage(e.stage + 1)}>
-                  Next: {stages[e.stage + 1].toLowerCase()}
-                  <ArrowRight size={14} />
-                </button>
-              ) : nextRule ? (
-                <button className="button" onClick={() => select(nextRule)}>
-                  Try {names[nextRule].toLowerCase()}
-                  <ArrowRight size={14} />
-                </button>
-              ) : (
-                <a
-                  className="button"
-                  href="#cf-practice"
-                  onClick={() => commit({ ...latest.current, practiceOpen: true })}
-                >
-                  Put them together
-                  <ArrowRight size={14} />
-                </a>
-              )}
-            </div>
-          </div>
-        </section>
       </div>
-      <section className="cf-prediction" aria-label="Check your intuition">
-        <div>
-          <p className="eyebrow">
-            <Lightbulb size={16} />
-            PAUSE & PREDICT
-          </p>
-          <h3>{copy.question}</h3>
-        </div>
-        <div>
-          <div className="cf-options">
-            {copy.answers.map((answer, i) => (
-              <button
-                key={answer}
-                aria-pressed={e.answer === i}
-                className={
-                  e.answer === i ? (i === correctAnswers[active] ? 'correct' : 'wrong') : ''
-                }
-                onClick={() =>
-                  update({ answer: i, solved: e.solved || i === correctAnswers[active] })
-                }
-              >
-                <span>{String.fromCharCode(65 + i)}</span>
-                {answer}
-                {e.answer === i && i === correctAnswers[active] && <Check size={15} />}
-              </button>
-            ))}
-          </div>
-          {e.answer !== null && (
-            <p className="cf-feedback" role="status">
-              {e.answer === correctAnswers[active]
-                ? copy.feedback
-                : 'Try again. Trace which quantities change, and what each rate measures.'}
-            </p>
-          )}
-        </div>
-      </section>
+
       <div className="cf-takeaway">
         <span className="cf-mini-label">THE RULE TO KEEP</span>
         <Equation tex={copy.general} />
@@ -561,7 +498,7 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
         </p>
       </div>
       <details
-        className="cf-practice-details"
+        className="lesson-practice"
         id="cf-practice"
         open={checkpoint.practiceOpen}
         onToggle={(event) => {
@@ -570,13 +507,43 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
             commit({ ...latest.current, practiceOpen: open });
         }}
       >
-        <summary>
-          <span>
-            <span className="cf-mini-label">PUT THEM TOGETHER</span>
-            <strong>A sum, a product, and a chain walk into one expression.</strong>
-          </span>
-          <ArrowRight size={19} />
-        </summary>
+        <summary>Try it yourself</summary>
+        <section className="cf-prediction" aria-label="Check your intuition">
+          <div>
+            <p className="eyebrow">
+              <Lightbulb size={16} />
+              PAUSE & PREDICT
+            </p>
+            <h3>{copy.question}</h3>
+          </div>
+          <div>
+            <div className="cf-options">
+              {copy.answers.map((answer, i) => (
+                <button
+                  key={answer}
+                  aria-pressed={e.answer === i}
+                  className={
+                    e.answer === i ? (i === correctAnswers[active] ? 'correct' : 'wrong') : ''
+                  }
+                  onClick={() =>
+                    update({ answer: i, solved: e.solved || i === correctAnswers[active] })
+                  }
+                >
+                  <span>{String.fromCharCode(65 + i)}</span>
+                  {answer}
+                  {e.answer === i && i === correctAnswers[active] && <Check size={15} />}
+                </button>
+              ))}
+            </div>
+            {e.answer !== null && (
+              <p className="cf-feedback" role="status">
+                {e.answer === correctAnswers[active]
+                  ? copy.feedback
+                  : 'Try again. Trace which quantities change, and what each rate measures.'}
+              </p>
+            )}
+          </div>
+        </section>
         <Practice
           answers={checkpoint.practice}
           onAnswer={(question, answer) => {

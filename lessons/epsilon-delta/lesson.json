@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "epsilon-delta",
-  "title": "Make the tolerance promise",
-  "subtitle": "Choose an input radius that certifies every nearby output, then challenge a jump with a witness.",
+  "title": "Epsilon–delta definition of a limit",
+  "subtitle": "The precise definition of a limit, with adjustable input and output tolerances.",
   "description": "Choose an input radius that certifies every nearby output, then challenge a jump with a witness.",
   "subject": "Mathematics",
   "topic": "Calculus",
@@ -23,8 +23,8 @@
     "limits"
   ],
   "preparation": [
-    "The ideas in the linked prerequisite explorations",
-    "Basic algebra and functions"
+    "Read absolute value as distance",
+    "Distinguish “every nearby input” from a few sampled values; the quantifier symbols are explained here"
   ],
   "outline": [
     {

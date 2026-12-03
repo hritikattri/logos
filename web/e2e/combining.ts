@@ -1,3 +1,4 @@
+import { selectSection, selectFrame, openPractice } from './lesson-navigation';
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { accessibilityReport } from './accessibility';
@@ -9,10 +10,11 @@ export async function checkCombiningLesson(page: Page) {
   page.on('pageerror', (error) => errors.push(error.message));
   // The first journey intentionally interrupts this endpoint; this lesson has its own record.
   await page.goto('/');
-  await page.getByRole('link', { name: 'One nudge, three rules', exact: true }).click();
+  await page
+    .getByRole('link', { name: 'Visualizing the chain rule and product rule', exact: true })
+    .click();
+  await selectSection(page, 'activity/reading');
   await expect(page.getByRole('heading', { name: 'One input. Two contributions.' })).toBeVisible();
-  const tabs = page.getByRole('navigation', { name: 'Ways to combine functions' });
-  const steps = page.getByRole('navigation', { name: 'Build this rule' });
   const intuition = page.getByRole('region', { name: 'Check your intuition' });
   const capture = async (name: string) => {
     await page.evaluate(() => {
@@ -44,26 +46,28 @@ export async function checkCombiningLesson(page: Page) {
     ).toEqual([]);
   };
   await page.getByRole('button', { name: 'Try cancellation' }).click();
-  await steps.getByRole('button', { name: '4 Limit', exact: true }).click();
+  await selectFrame(page, 3);
   await expect(page.locator('.cf-rate-pair>div').nth(1).locator('strong')).toHaveText('0');
   await expect(page.locator('.cf-rate-pair>div').first().locator('strong')).toHaveText('0.4');
+  await openPractice(page);
   await intuition.getByRole('button', { name: 'B 0', exact: true }).click();
   await range('#cf-nudge', '600');
   await capture('sum');
   await accessible();
-  await tabs.getByRole('button', { name: /Multiplying/ }).click();
-  await steps.getByRole('button', { name: '4 Limit', exact: true }).click();
+  await selectSection(page, 'section/product');
+  await selectFrame(page, 3);
   await expect(page.locator('.cf-contributions .coral b')).not.toHaveText('0');
   await page.getByRole('button', { name: 'Freeze height at 3' }).click();
   await expect(page.locator('.cf-contributions .gold b')).toHaveText('0');
   await expect(page.locator('.cf-contributions .coral b')).toHaveText('0');
   await expect(page.locator('.cf-rate-pair>div').nth(1).locator('strong')).toHaveText('6');
+  await openPractice(page);
   await intuition.getByRole('button', { name: 'B 3p′', exact: true }).click();
   await page.getByRole('button', { name: 'Let both sides change' }).click();
   await capture('product');
   await accessible();
-  await tabs.getByRole('button', { name: /Composing/ }).click();
-  await steps.getByRole('button', { name: '4 Limit', exact: true }).click();
+  await selectSection(page, 'section/chain');
+  await selectFrame(page, 3);
   await page.getByRole('button', { name: 'Reverse the response' }).click();
   await expect(page.locator('.cf-map-values')).toContainText('2.56');
   const rates = page.locator('.cf-chain-rates strong');
@@ -78,6 +82,7 @@ export async function checkCombiningLesson(page: Page) {
   expect(
     Number(await page.locator('.cf-rate-pair>div').first().locator('strong').textContent()),
   ).toBeGreaterThan(0);
+  await openPractice(page);
   await intuition.getByRole('button', { name: 'A x²', exact: true }).click();
   await page.getByRole('button', { name: 'Reverse the response' }).click();
   await page.locator('.cf-explanation details summary').click();
@@ -85,7 +90,7 @@ export async function checkCombiningLesson(page: Page) {
   await expect(page.locator('.cf-explanation details')).toHaveAttribute('open', '');
   await capture('chain');
   await accessible();
-  await page.locator('.cf-practice-details>summary').click();
+  await openPractice(page);
   const practice = page.getByRole('region', { name: 'Combine all three rules' });
   await practice.getByRole('button', { name: 'A Multiplication' }).click();
   await expect(practice.getByRole('status')).toContainText('last operation');
@@ -106,9 +111,8 @@ export async function checkCombiningLesson(page: Page) {
   expect(record.status).toBe('explored');
   expect(record.state.experiments.chain.slider).toBe(450);
   await page.reload();
-  await expect(tabs.getByRole('button', { name: /Composing/ })).toHaveAttribute(
-    'aria-current',
-    'step',
+  await expect(page.getByRole('combobox', { name: 'Lesson section', exact: true })).toHaveValue(
+    'section/chain',
   );
   await expect(page.locator('#cf-nudge')).toHaveValue('450');
   await expect(

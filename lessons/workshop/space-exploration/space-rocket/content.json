@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "Why does the last kilogram of propellant buy a different change in speed?",
+      "paragraphs": [
+        "A rocket ejects mass backward. The rest of the isolated system moves forward so total momentum stays constant. The expelled material is part of the momentum balance.",
+        "Let m be current vehicle mass, dm its signed change (negative), u the positive effective exhaust speed, and dv the increase in forward velocity. To first order momentum conservation yields:",
+        "In the instantaneous rest frame before ejection, total momentum is zero. Let δm be positive expelled mass; the remaining body gains a small speed δv. To first order the forward momentum mδv balances the backward momentum δm u. The signed vehicle mass change dm equals −δm.",
+        "Hold dry mass and exhaust speed fixed. Compare adding the first 300 kg of propellant with adding another 300 kg."
+      ],
+      "equations": [
+        "m\\,dv=-u\\,dm",
+        "m\\,\\delta v\\approx u\\,\\delta m"
+      ],
+      "sequence": [
+        {
+          "title": "Exchange momentum",
+          "paragraphs": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "equations": [
+            0,
+            1
+          ]
+        }
+      ],
+      "equation_explanations": [
+        "Let m be current vehicle mass, dm its signed change (negative), u the positive effective exhaust speed, and dv the increase in forward velocity. To first order momentum conservation yields:",
+        "In the instantaneous rest frame before ejection, total momentum is zero. Let δm be positive expelled mass; the remaining body gains a small speed δv. To first order the forward momentum mδv balances the backward momentum δm u. The signed vehicle mass change dm equals −δm."
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Sum through the burn",
+      "paragraphs": [
+        "Divide by current mass and integrate from initial mass m₀ to final mass m₁. The force-free ideal equation for constant u is:",
+        "Dry mass is everything left after the modeled propellant is removed. Start with 300 kg dry and 300 kg propellant. Mass ratio is 600/300=2; at u=3 km/s the ideal increment is 3 ln 2≈2.08 km/s.",
+        "Doubling the mass ratio adds another u ln 2. It does not double the speed increment. Try adding the same amount of propellant to a small and a large starting mass.",
+        "The integral of 1/m with respect to m is ln m. With u fixed, evaluating the negative integral from m₀ down to m₁ gives −u(ln m₁−ln m₀). That is u times the logarithm of a dimensionless ratio."
+      ],
+      "equations": [
+        "\\Delta v=u\\ln(m_0/m_1)",
+        "-u\\int_{m_0}^{m_1}\\frac{dm}{m}=u\\ln\\frac{m_0}{m_1}"
+      ],
+      "sequence": [
+        {
+          "title": "Why each kilogram gives a different speed change",
+          "paragraphs": [
+            0,
+            3
+          ],
+          "equations": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Compare two propellant loads",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "equation_explanations": [
+        "Divide by current mass and integrate from initial mass m₀ to final mass m₁. The force-free ideal equation for constant u is:",
+        "The integral of 1/m with respect to m is ln m. With u fixed, evaluating the negative integral from m₀ down to m₁ gives −u(ln m₁−ln m₀). That is u times the logarithm of a dimensionless ratio."
+      ],
+      "question": {
+        "prompt": "Why does the changing current mass enter the equation?",
+        "choices": [
+          "Later ejection accelerates less remaining mass",
+          "Mass is conserved within the vehicle",
+          "Exhaust has no momentum"
+        ],
+        "correct": 0,
+        "explanation": "Each increment acts on the remaining vehicle.",
+        "feedback": [
+          "Each increment acts on the remaining vehicle.",
+          "Vehicle mass decreases as propellant leaves.",
+          "Exhaust carries momentum."
+        ]
+      },
+      "model": "space.mass.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Separate engineering quantities",
+      "paragraphs": [
+        "Thrust is force; specific impulse in seconds is effective exhaust speed divided by standard gravity. The ideal speed increment ignores gravity, drag and staging. It is not a prediction of launch performance.",
+        "Read the mass ratio in both cases. Which quantity would have to double to repeat the same gain in speed?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Separate engineering quantities",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "If no propellant is removed, what is the ideal increment?",
+        "choices": [
+          "u",
+          "Infinite",
+          "Zero"
+        ],
+        "correct": 2,
+        "explanation": "The mass ratio is one and ln 1=0.",
+        "feedback": [
+          "u is exhaust speed, not the vehicle increment.",
+          "The logarithm remains finite.",
+          "The mass ratio is one and ln 1=0."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

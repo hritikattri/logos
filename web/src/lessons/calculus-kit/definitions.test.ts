@@ -1,3 +1,5 @@
+import { calculusObservation } from './observation';
+import { calculusContext } from './context';
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -46,6 +48,15 @@ describe('authored calculus experiences', () => {
         );
       expect(manifest.outline.map((o: { id: string }) => o.id)).toEqual(def.labs.map((l) => l.id));
       for (const lab of def.labs) {
+        const values = Object.fromEntries(lab.controls.map((c) => [c.key, c.initial]));
+        for (const c of lab.controls)
+          for (const edge of [c.min, c.max]) {
+            const next = { ...values, [c.key]: edge },
+              observation = calculusObservation(def.id, lab.id, next, lab.measurements(next));
+            expect(observation.length).toBeGreaterThan(30);
+            expect(observation).not.toMatch(/\[missing:|NaN|undefined/);
+          }
+        expect(calculusContext(def.id, lab.id), `${def.id}/${lab.id}`).not.toBe('');
         expect(math(lab.formula, true)).toContain('katex-mathml');
         for (const story of lab.stories)
           expect(renderToStaticMarkup(createElement(StoryView, { story }))).toContain(
@@ -101,6 +112,34 @@ describe('authored calculus experiences', () => {
     expect(parseNumber('1e-3')).toBe(0.001);
     for (const raw of ['', '1/0', 'Infinity', '2+2', 'alert(1)', '1/2/3'])
       expect(parseNumber(raw)).toBeNull();
+  });
+  it('maps earlier three-stage reading positions without losing experiments or answers', () => {
+    for (const def of definitions) {
+      const state = initialState(def);
+      const legacy = JSON.parse(JSON.stringify(state));
+      delete legacy.teaching_version;
+      legacy.numeric = '3/4';
+      legacy.numericSubmitted = true;
+      legacy.answers[0] = def.questions[0].correct;
+      for (const lab of def.labs) {
+        legacy.labs[lab.id].stage = 1;
+        legacy.labs[lab.id].visited = true;
+        legacy.labs[lab.id].answer = lab.prediction.correct;
+      }
+      const restored = restoreState(def, legacy);
+      expect(restored.numeric).toBe('3/4');
+      expect(restored.answers).toEqual(legacy.answers);
+      for (const lab of def.labs) {
+        expect(restored.labs[lab.id].stage).toBe(2);
+        expect(restored.labs[lab.id].values).toEqual(legacy.labs[lab.id].values);
+        expect(restored.labs[lab.id].answer).toBe(lab.prediction.correct);
+        expect(restored.labs[lab.id].visited).toBe(true);
+        legacy.labs[lab.id].stage = 2;
+      }
+      const last = restoreState(def, legacy);
+      for (const lab of def.labs) expect(last.labs[lab.id].stage).toBe(lab.stories.length - 1);
+      expect(restoreState(def, last)).toEqual(last);
+    }
   });
   it('bounds malformed checkpoints and merges partial controls without dropping others', () => {
     const def = taylor;

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "Why is remote operation different on the Moon and Mars?",
+      "paragraphs": [
+        "The Moon is nearby on astronomical scales. Its surface lacks a substantial atmosphere, so landing, surface protection and ascent need their own arrangements.",
+        "Mars is farther from Earth by a changing separation and has a thin atmosphere. Long flights and distant surface operations create different constraints on autonomy and supply.",
+        "Select the Moon signal distance, then 1 AU, while holding the data rate fixed. Distinguish the wait for a reply from the time needed to transmit the reply itself."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Begin with the Moon",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Track the stages",
+      "paragraphs": [
+        "A round trip includes departure, travel, arrival, surface operations, departure from the destination, and Earth arrival. Returning requires its own resources and compatible trajectory.",
+        "Use the mean Earth–Moon distance of 384,400 km. Radio waves cover about 300,000 km each second, so 384,400 ÷ 300,000 ≈ 1.28 seconds. For a hypothetical Earth–Mars gap of one AU (about 150 million km), the same division gives 500 seconds, or 8.3 minutes. The actual gap changes as both planets orbit.",
+        "Change distance and the assumed contact duration. A delayed message is a different problem from limited data capacity; both motivate local operations planning."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Where does waiting for Earth matter?",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare delay with contact capacity",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Why does Mars communication delay change?",
+        "choices": [
+          "c varies with season",
+          "Mars changes its mass dramatically",
+          "Earth and Mars move around the Sun"
+        ],
+        "correct": 2,
+        "explanation": "The separation changes.",
+        "feedback": [
+          "Light speed in vacuum is fixed.",
+          "Mass changes are not the reason.",
+          "The separation changes."
+        ]
+      },
+      "model": "space.comm.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "State the architecture difference",
+      "paragraphs": [
+        "A lunar campaign can offer relatively close access and resupply. Mars requires greater independence. The model is a communication comparison and does not predict launch windows or human flight safety.",
+        "Increase contact hours. Which communication problem improves, and which wait still depends on distance?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "State the architecture difference",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What must be included for a return expedition?",
+        "choices": [
+          "Only data transmission",
+          "Departure from target and Earth arrival",
+          "Only outward travel"
+        ],
+        "correct": 1,
+        "explanation": "A round trip has a return leg and arrival conditions.",
+        "feedback": [
+          "A crew cannot be transmitted by radio.",
+          "A round trip has a return leg and arrival conditions.",
+          "That omits return."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

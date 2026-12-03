@@ -39,6 +39,9 @@ enum Command {
     /// Preview a lesson; data edits reload live. --interactive starts Vite for React edits.
     Preview {
         id: String,
+        /// Open a registered model on its own, without saving lesson progress.
+        #[arg(long)]
+        model: bool,
         #[arg(long)]
         interactive: bool,
     },
@@ -221,6 +224,12 @@ async fn main() -> Result<()> {
                 }
             }
             return Ok(());
+        }
+        Some(Command::Preview {
+            id, model: true, ..
+        }) => {
+            logos_core::content::registered_model(&id).context("Unknown experiment ID")?;
+            format!("/author/experiments?model={id}")
         }
         Some(Command::Preview { id, .. }) => {
             let lesson = catalog.find(&id).context("Unknown lesson ID")?;

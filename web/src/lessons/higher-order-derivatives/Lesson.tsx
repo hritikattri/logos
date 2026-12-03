@@ -1,6 +1,7 @@
+import { reviewedStories } from '../calculus-kit/narratives';
 import { createLesson } from '../calculus-kit/Lesson';
 import { Chart, colors, Dot } from '../calculus-kit/Chart';
-import { control, question, readings, story } from '../calculus-kit/authoring';
+import { control, question, readings } from '../calculus-kit/authoring';
 import { motion, secondDifference } from '../calculus-kit/models';
 import { nudge } from '../calculus-kit/state';
 import type { Definition, Values } from '../calculus-kit/types';
@@ -114,42 +115,7 @@ export const definition: Definition = {
       },
       domain:
         'Each row has a different vertical scale and units: length, length/time, length/time², and length/time³. Compare signs and rates, not raw pixel heights across rows.',
-      stories: [
-        story(
-          'Position and speed are not interchangeable.',
-          [
-            'A position can be positive while its velocity is negative. Acceleration describes how velocity changes, not where the object is.',
-            'Follow the shared cursor. The velocity graph supplies slopes of the position graph; the acceleration graph supplies slopes of velocity.',
-          ],
-          [['First two changes', String.raw`v=s',\qquad a=v'=s''`]],
-        ),
-        story(
-          'Differentiate the rate again.',
-          [
-            'For this polynomial, each derivative is another explicit function of time. A nonzero jerk means acceleration itself is changing.',
-            'At t = 1.5, velocity is negative and acceleration is positive. The object is moving in the negative direction while its speed decreases, at that instant.',
-          ],
-          [
-            [
-              'The derivative chain',
-              String.raw`\begin{aligned}v(t)&=3t^2-6t+2\\a(t)&=6t-6\\j(t)&=6\end{aligned}`,
-            ],
-          ],
-        ),
-        story(
-          'Signs require a question.',
-          [
-            'Positive acceleration does not always mean increasing speed. Speed increases when velocity and acceleration have the same sign, and decreases when their signs oppose.',
-            'At an instant with zero velocity, use nearby behavior rather than dividing by velocity or assigning a direction from acceleration alone.',
-          ],
-          [
-            [
-              'Different notation, different operation',
-              String.raw`\frac{d^2s}{dt^2}\ne\left(\frac{ds}{dt}\right)^2`,
-            ],
-          ],
-        ),
-      ],
+      stories: reviewedStories('higher-order-derivatives', 'motion'),
       prediction: question(
         'Velocity is negative and acceleration is positive. What happens to speed at that instant?',
         ['It increases', 'It decreases', 'It must be zero'],
@@ -179,38 +145,7 @@ export const definition: Definition = {
       },
       domain:
         'Both steps have the same width h and straddle x. Stable trigonometric identities preserve small differences. A finite second difference approximates, rather than equals, f″ in general.',
-      stories: [
-        story(
-          'Subtract one first change from the next.',
-          [
-            'Take one step from x−h to x, then an equal step from x to x+h. If the slope is changing, those output changes differ.',
-            'A concave-down portion of cosine has a negative second difference.',
-          ],
-          [['The difference of two changes', String.raw`[f(x+h)-f(x)]-[f(x)-f(x-h)]`]],
-        ),
-        story(
-          'Two input scales appear.',
-          [
-            'Each output change is roughly a first derivative times h. The first derivative changes by roughly a second derivative times another h.',
-            'The change of changes is therefore of order h². Divide by h² before taking the limit.',
-          ],
-          [
-            [
-              'Centered second derivative',
-              String.raw`f''(x)=\lim_{h\to0}\frac{f(x+h)-2f(x)+f(x-h)}{h^2}`,
-            ],
-            ['For cosine', String.raw`f''(x)=-\cos x`],
-          ],
-        ),
-        story(
-          'A tiny numerator by itself says little.',
-          [
-            'The unscaled difference goes to zero even when the second derivative is not zero. Its normalized ratio carries the curvature information.',
-            'For a quadratic the centered expression is exact at any nonzero h. For a general smooth function it is an approximation whose error depends on h.',
-          ],
-          [['Quadratic check', String.raw`\frac{(x+h)^2-2x^2+(x-h)^2}{h^2}=2`]],
-        ),
-      ],
+      stories: reviewedStories('higher-order-derivatives', 'difference'),
       prediction: question(
         'What denominator normalizes a second difference over two equal steps?',
         [

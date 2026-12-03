@@ -14,9 +14,9 @@ Open [START_HERE.md](START_HERE.md). It contains the first month's plan and a su
 ./logos
 ```
 
-The Rust CLI opens a local, offline learning app in your browser. Explore five basic derivative rules through geometry, then build the sum, product, and chain rules in **One nudge, three rules**. Discover exponential rates, Euler’s number, and logarithms in **Find the natural growth clock**. All explorations include LaTeX typesetting, predictions, saved experiments, and personal reflections. Search the library, use Focus to widen the workbench, and find saved work in **Your practice**.
+The Rust CLI opens a local, offline learning app in your browser. Explore five basic derivative rules through geometry, then build the sum, product, and chain rules in **Visualizing the chain rule and product rule**. Discover exponential rates, Euler’s number, and logarithms in **What's so special about Euler's number e?**. All explorations include LaTeX typesetting, predictions, saved experiments, and personal reflections. Search the library, use Focus to widen the workbench, and find saved work in **Your practice**.
 
-The library contains **57 explorations**: thirteen calculus lessons, three ordered 3Blue1Brown courses (16 linear algebra, 10 differential equations, and 9 probability lessons), and nine video-led research explorations. Choose a topic card to browse a course; **Before you begin** links to its foundations. See the [calculus collection](docs/calculus-collection.md) and [source-led learning library](docs/learning-library.md) for coverage, source references, and experiment descriptions.
+The library contains **61 explorations**: thirteen calculus lessons, three ordered 3Blue1Brown courses (16 linear algebra, 10 differential equations, and 9 probability lessons), and nine video-led research explorations. The rollout adds local linearity, partial derivatives, pendulum models, and harmonic waves. Choose a topic card to browse a course; **Before you begin** links to its foundations. See the [calculus collection](docs/calculus-collection.md) and [source-led learning library](docs/learning-library.md) for coverage, source references, and experiment descriptions.
 
 On a fresh checkout, install Rust 1.85+ and Node.js 22.12+ (Node 24 LTS recommended), then build once:
 
@@ -91,3 +91,11 @@ Plain Markdown and ordinary source files are the default. Add tools when a real 
 This repository begins locally. Add an off-device backup and decide whether any future remote should be private before pushing personal reflections.
 
 The library now has separate **Learn** and **Research** shelves, with subjects and topics generated from the catalog. Research begins with a twelve-chapter, video-led exploration of **Dirac and the discovery of antimatter**: `./logos open dirac-antimatter`. See [Research explorations](docs/research-explorations.md) for its scope and the collection model.
+
+### Visual learning rollout
+
+Open lessons through the normal library. Geometric derivatives now includes a scrubbed area derivation and optional derivative sketching. Combining functions opens with linked area/equation terms; its adding and composing experiments remain available. The cross-product lessons include orbitable 3D, parallel and perspective cameras, linked projections, and an inverse construction exercise. Limits and Taylor lessons link their original explanations to the new counterexamples and microscope.
+
+The four new lessons are **Local linearity**, **Partial derivatives**, **Pendulums**, and **Harmonic waves**. Controls, camera presets, sketches, answers, and small CSV observations save in normal lesson checkpoints. Existing checkpoints and reflections remain available. The standard reading layout places mathematical models beside their explanations and keeps graph labels readable on phones.
+
+Build with `./scripts/build` and launch `./logos`. The release application contains the learning features; developer prototype pages remain development-only.

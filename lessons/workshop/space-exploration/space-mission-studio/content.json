@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "Which assumption changes the mission comparison?",
+      "paragraphs": [
+        "A useful comparison holds most conditions fixed and changes a selected assumption. Begin with power, travel time, orbit shape, mass, water logistics or data capacity.",
+        "Use the same units, model assumptions and scientific objective in scenarios A and B. If one scenario needs a different definition of success, explain that distinction before comparing results.",
+        "Choose one tool for A and B. Match the inputs first, then change one input on side B and trace the difference in the output."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Choose one question",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Conduct a controlled comparison",
+      "paragraphs": [
+        "Choose the power tool. Keep the array rating fixed and compare two solar distances. Doubling the distance quarters available power; increasing instrument demand changes a different variable.",
+        "Hold scenario A fixed while varying the first control. The sweep helps distinguish a linear response from a nonlinear one. The exact relation and the model limitations stay visible beside the measurements.",
+        "Save a named comparison when the question and assumptions are clear. JSON stores the inputs and results; CSV provides the corresponding table for independent inspection. Return later to revise your view."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Conduct a controlled comparison",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Inspect a sweep",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Save and export",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What makes a controlled comparison informative?",
+        "choices": [
+          "Changing everything at once",
+          "Hiding units",
+          "Common assumptions with a deliberate changed input"
+        ],
+        "correct": 2,
+        "explanation": "The effect of the changed quantity can be isolated.",
+        "feedback": [
+          "Many simultaneous changes hide causes.",
+          "Units are essential.",
+          "The effect of the changed quantity can be isolated."
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Make a conclusion",
+      "paragraphs": [
+        "Use the appropriate evidence: measured spacecraft performance, physical laws, explicitly modeled results and open proposals. No single numerical score ranks all interstellar concepts. Record which missing evidence would change your conclusion.",
+        "Save a pair of scenarios. State which input you changed, which result responded and which real-world condition the calculation holds fixed."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Make a conclusion",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "How should a proposed engine be compared with a demonstrated one?",
+        "choices": [
+          "Select the largest theoretical energy only",
+          "Keep the evidence categories explicit",
+          "Treat both as flown"
+        ],
+        "correct": 1,
+        "explanation": "A proposal and flight result have different levels of support.",
+        "feedback": [
+          "Energy density does not decide entire missions.",
+          "A proposal and flight result have different levels of support.",
+          "Proposals are not flights."
+        ]
+      }
+    }
+  ]
+}

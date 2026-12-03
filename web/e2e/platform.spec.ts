@@ -1,3 +1,4 @@
+import { openPractice } from './lesson-navigation';
 import { test, expect, binary, repository } from './fixtures';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, renameSync, cpSync, symlinkSync } from 'node:fs';
@@ -272,6 +273,7 @@ test('private backups, earlier revisions, and checkpoint migrations retain perso
   expect(migrated.checkpoint_version).toBe(2);
   expect(migrated.state.renamedControl).toBe(7);
   expect(migrated.state.legacyControl).toBeUndefined();
+  await openPractice(page);
   await page.getByRole('button', { name: '(1, 1)', exact: true }).click();
   await saved(page);
   const afterInteraction = await (await page.request.get('/api/progress/recovery-lab')).json();
@@ -308,15 +310,18 @@ test('knowledge search, concept links, research claims, and failed-lesson isolat
   await expect(
     page.locator('.concept-map').getByRole('link', { name: 'Vectors →', exact: true }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'Dirac and the discovery of antimatter', exact: true }),
-  ).toBeVisible();
+  await expect(page.locator('a[href="/lesson/dirac-antimatter"]').first()).toBeVisible();
   const contentFile = create(workspace.root, 'broken-lesson');
   const content = document();
   content.sections[0].equations = ['\\notARealTeXCommand'];
   writeFileSync(contentFile, JSON.stringify(content));
   await page.goto('/lesson/broken-lesson');
+  const frames = page.getByRole('combobox', { name: 'Explanation', exact: true });
+  await expect(frames).toBeVisible();
+  await frames.selectOption({ index: (await frames.locator('option').count()) - 1 });
   await expect(page.locator('.lesson-error')).toBeVisible();
+  if (await page.getByRole('button', { name: 'Show library', exact: true }).isVisible())
+    await page.getByRole('button', { name: 'Show library', exact: true }).click();
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
   await page
     .getByRole('textbox', { name: 'Your reflection', exact: true })

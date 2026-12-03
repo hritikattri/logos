@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "Could rotation provide a familiar sensation of weight?",
+      "paragraphs": [
+        "A generation ship would need long-lasting systems, social institutions, maintenance, education, and provisions for future inhabitants. A stock of consumables is not a self-sustaining society.",
+        "A rotating habitat proposes providing inward acceleration through circular motion. A person standing at radius r moves with angular speed ω, measured in radians per second.",
+        "Keep the ring radius fixed and double its rotation rate. Compare radial acceleration with the original reading."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Think beyond initial supplies",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Calculate radial acceleration",
+      "paragraphs": [
+        "For constant angular speed, tangential speed is ωr. Substituting into v²/r gives:",
+        "Choose 2 revolutions per minute and a radius of 50 m. Each turn covers 2π radians, so angular speed is 2 × 2π ÷ 60 ≈ 0.2094 radians per second. The floor turns your velocity inward at 50 × 0.2094² ≈ 2.19 m/s². Divide by standard Earth gravity, about 9.81 m/s², to get 0.22 g.",
+        "Try radius and rotation separately. The same radial acceleration can occur at different angular speeds. Human comfort and motion within the rotating environment need separate evidence."
+      ],
+      "equations": [
+        "a=\\omega^2r"
+      ],
+      "sequence": [
+        {
+          "title": "Calculate the acceleration at the rim",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Which settlement questions remain?",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "equation_explanations": [
+        "For constant angular speed, tangential speed is ωr. Substituting into v²/r gives:"
+      ],
+      "question": {
+        "prompt": "At fixed angular speed, doubling radius does what?",
+        "choices": [
+          "Leaves it fixed",
+          "Doubles radial acceleration",
+          "Halves it"
+        ],
+        "correct": 1,
+        "explanation": "a=ω²r.",
+        "feedback": [
+          "Radius is a factor.",
+          "a=ω²r.",
+          "That reverses radius dependence."
+        ]
+      },
+      "model": "space.spin.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Extend to settlement",
+      "paragraphs": [
+        "Obtaining resources locally, repairing machinery, sustaining an environment and managing long-term population uncertainty are unresolved system questions. No simple ring or recycling calculation proves settlement feasibility.",
+        "Hold rotation rate fixed and change the radius. Which result describes the pull a floor must exert, and which human questions are still unanswered?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Extend to settlement",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Does matching Earth gravity guarantee a successful generation ship?",
+        "choices": [
+          "No, many independent systems must persist",
+          "Yes",
+          "Only if the ring is colored blue"
+        ],
+        "correct": 0,
+        "explanation": "Habitation is far broader than radial acceleration.",
+        "feedback": [
+          "Habitation is far broader than radial acceleration.",
+          "The condition is insufficient.",
+          "Color does not solve system reliability."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

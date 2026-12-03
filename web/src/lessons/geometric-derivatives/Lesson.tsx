@@ -1,14 +1,10 @@
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ChevronDown,
-  Lightbulb,
-  Pause,
-  Play,
-  RotateCcw,
-} from 'lucide-react';
+  SectionPicker,
+  FramePicker,
+  useLessonNavigation,
+} from '../../components/lesson/Navigation';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { Check, ChevronDown, Lightbulb, Pause, Play, RotateCcw } from 'lucide-react';
 import type { LessonProps } from '../registry';
 import { MathText } from '../../components/Math';
 import { experiments } from './experiments';
@@ -129,28 +125,29 @@ export default function Derivatives({ session, initial, requestedPart }: LessonP
   ];
   const order = orders[variants.indexOf(active)];
 
+  useLessonNavigation(
+    {
+      index: part.stage,
+      total: stages.length,
+      title: stages[part.stage],
+      back: part.stage > 0 ? () => stage(part.stage - 1) : undefined,
+      next: () => {
+        if (part.stage < stages.length - 1) stage(part.stage + 1);
+        else if (nextId) select(nextId);
+        else document.getElementById('reflection')?.scrollIntoView({ block: 'start' });
+      },
+      nextLabel: part.stage === stages.length - 1 ? (nextId ? 'Next section' : 'Try it') : 'Next',
+    },
+    2,
+  );
   return (
     <>
-      <nav className="experiment-tabs" aria-label="Five geometric experiments">
-        {variants.map((id, i) => (
-          <button
-            key={id}
-            className={active === id ? 'experiment-tab active' : 'experiment-tab'}
-            aria-current={active === id ? 'step' : undefined}
-            onClick={() => select(id)}
-          >
-            <span className="tab-number">
-              {checkpoint.parts[id].correct && checkpoint.parts[id].viewedLimit ? (
-                <Check size={13} aria-label="Explored" />
-              ) : (
-                String(i + 1).padStart(2, '0')
-              )}
-            </span>
-            <MathText tex={formulas[id]} />
-            <span className="tab-name">{titles[id]}</span>
-          </button>
-        ))}
-      </nav>
+      <SectionPicker
+        label="Lesson section"
+        value={active}
+        options={variants.map((id) => ({ id, title: titles[id] }))}
+        onChange={(id) => select(id as Variant)}
+      />
       <div className="experiment-heading">
         <div>
           <p className="eyebrow">
@@ -162,6 +159,66 @@ export default function Derivatives({ session, initial, requestedPart }: LessonP
         <MathText tex={`\\frac{d}{dx}\\!\\left(${formulas[active]}\\right)=${limits[active]}`} />
       </div>
       <div className="workbench">
+        <section className="reasoning-panel" aria-label="Geometric derivation">
+          <FramePicker titles={stages} index={part.stage} onChange={stage} />
+          <p className="lesson-essential-context">
+            {
+              {
+                square:
+                  'x is the original side length, h its added length, and A=x² the area. ΔA means new area minus original area. ΔA/h is an average area-change rate; its limit as h approaches zero is the derivative.',
+                cube: 'x is the original cube side and h the increase in every side. V=x³ is volume; ΔV means added volume. Dividing by h measures volume change per unit of side increase.',
+                root: 'Here x is area and h is added area. s=√x is the old side, t=√(x+h) the new side, and Δs=t−s their difference. h and Δs measure different kinds of quantity.',
+                reciprocal:
+                  'x is width, y=1/x is height, and their area stays 1. h is the added width; Δy is the resulting height change, which is negative when the width grows. Δy/h compares those two changes.',
+                sine: 'x is the starting angle and h its increase, both in radians. P and Q are the old and new unit-circle points. sin x is P’s vertical coordinate; Δy=sin(x+h)−sin x is its change. cos x is its horizontal coordinate.',
+              }[active]
+            }
+          </p>
+          <div className="reasoning-copy">
+            <Explanation id={active} stage={part.stage} />
+            {part.stage >= 2 && (
+              <div className="numeric-study">
+                <div className="numeric-values">
+                  <div>
+                    <span>Finite rate Δf / h</span>
+                    <strong>{fmt(result.rate)}</strong>
+                  </div>
+                  <div>
+                    <span>{part.stage === 3 ? 'Derivative at this x' : 'Input change h'}</span>
+                    <strong>{fmt(part.stage === 3 ? result.limit : h)}</strong>
+                  </div>
+                </div>
+                <div className="table-scroll">
+                  <table>
+                    <caption>Watch the finite rate converge</caption>
+                    <thead>
+                      <tr>
+                        <th>Input change</th>
+                        <th>Finite rate</th>
+                        {part.stage === 3 && <th>Distance to limit</th>}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[1, 0.1, 0.01].map((factor) => {
+                        const m = model(active, part.x, h * factor);
+                        return (
+                          <tr key={factor}>
+                            <td>{fmt(h * factor, 7)}</td>
+                            <td>{fmt(m.rate, 7)}</td>
+                            {part.stage === 3 && <td>{fmt(Math.abs(m.rate - m.limit), 7)}</td>}
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="small-copy">
+                  Rounded decimal readouts. Every shown h is still positive.
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
         <section className="experiment-panel" aria-label="Interactive geometry">
           <div className="canvas-toolbar">
             <span>
@@ -257,91 +314,6 @@ export default function Derivatives({ session, initial, requestedPart }: LessonP
                 {animationNote}
               </p>
             )}
-          </div>
-        </section>
-        <section className="reasoning-panel" aria-label="Geometric derivation">
-          <nav className="stage-nav" aria-label="Derivation steps">
-            {stages.map((name, i) => (
-              <button
-                key={name}
-                className={part.stage === i ? 'active' : ''}
-                aria-current={part.stage === i ? 'step' : undefined}
-                onClick={() => stage(i)}
-              >
-                <span>{i + 1}</span>
-                {name}
-              </button>
-            ))}
-          </nav>
-          <div className="reasoning-copy">
-            <Explanation id={active} stage={part.stage} />
-            {part.stage >= 2 && (
-              <div className="numeric-study">
-                <div className="numeric-values">
-                  <div>
-                    <span>Finite rate Δf / h</span>
-                    <strong>{fmt(result.rate)}</strong>
-                  </div>
-                  <div>
-                    <span>{part.stage === 3 ? 'Derivative at this x' : 'Input change h'}</span>
-                    <strong>{fmt(part.stage === 3 ? result.limit : h)}</strong>
-                  </div>
-                </div>
-                <div className="table-scroll">
-                  <table>
-                    <caption>Watch the finite rate converge</caption>
-                    <thead>
-                      <tr>
-                        <th>Input change</th>
-                        <th>Finite rate</th>
-                        {part.stage === 3 && <th>Distance to limit</th>}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[1, 0.1, 0.01].map((factor) => {
-                        const m = model(active, part.x, h * factor);
-                        return (
-                          <tr key={factor}>
-                            <td>{fmt(h * factor, 7)}</td>
-                            <td>{fmt(m.rate, 7)}</td>
-                            {part.stage === 3 && <td>{fmt(Math.abs(m.rate - m.limit), 7)}</td>}
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="small-copy">
-                  Rounded decimal readouts. Every shown h is still positive.
-                </p>
-              </div>
-            )}
-            <div className="stage-actions">
-              <button
-                className="text-button"
-                disabled={part.stage === 0}
-                onClick={() => stage(part.stage - 1)}
-              >
-                <ArrowLeft size={15} />
-                Back
-              </button>
-              {part.stage < 3 ? (
-                <button className="button" onClick={() => stage(part.stage + 1)}>
-                  {stages[part.stage + 1]}
-                  <ArrowRight size={15} />
-                </button>
-              ) : nextId ? (
-                <button className="button" onClick={() => select(nextId)}>
-                  Next experiment
-                  <ArrowRight size={15} />
-                </button>
-              ) : (
-                <a className="button" href="#reflection">
-                  Reflect on this lesson
-                  <ArrowRight size={15} />
-                </a>
-              )}
-            </div>
           </div>
         </section>
       </div>

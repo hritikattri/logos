@@ -48,6 +48,8 @@ pub struct Claim {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Document {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shared_activity: Option<String>,
     pub schema_version: u32,
     pub sections: Vec<Section>,
 }
@@ -59,12 +61,41 @@ pub struct Section {
     pub paragraphs: Vec<String>,
     #[serde(default)]
     pub equations: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub equation_explanations: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub sequence: Vec<ReadingFrame>,
     #[serde(default)]
     pub question: Option<Question>,
     #[serde(default)]
     pub experiment: Option<VectorExperiment>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lab: Option<ExplorationLab>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub comparison: Option<Comparison>,
+}
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Comparison {
+    pub title: String,
+    pub choices: Vec<ComparisonChoice>,
+}
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ComparisonChoice {
+    pub label: String,
+    pub steps: Vec<String>,
+    pub explanation: String,
+}
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ReadingFrame {
+    pub title: String,
+    pub paragraphs: Vec<usize>,
+    #[serde(default)]
+    pub equations: Vec<usize>,
 }
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -75,6 +106,8 @@ pub struct ExplorationLab {
     pub title: String,
     pub instructions: String,
     pub caption: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub context: Option<String>,
     pub controls: Vec<LabControl>,
 }
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -105,14 +138,96 @@ pub struct Question {
     pub choices: Vec<String>,
     pub correct: usize,
     pub explanation: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub feedback: Vec<String>,
+}
+#[derive(Deserialize)]
+pub struct RegisteredModel {
+    pub title: String,
+    pub sources: Vec<ModelSource>,
+}
+#[derive(Deserialize)]
+pub struct ModelSource {
+    pub title: String,
+    pub note: String,
+    pub url: String,
+}
+pub fn registered_model(id: &str) -> Option<&'static RegisteredModel> {
+    static MODELS: std::sync::LazyLock<BTreeMap<String, RegisteredModel>> =
+        std::sync::LazyLock::new(|| {
+            serde_json::from_str(include_str!("../../../web/src/experiments/catalog.json"))
+                .expect("bundled experiment registry")
+        });
+    MODELS.get(id)
 }
 impl Document {
     pub fn validate(&self) -> Result<()> {
         if self.schema_version != 1 || self.sections.is_empty() || self.sections.len() > 200 {
             bail!("A content document needs schema version 1 and 1–200 sections");
         }
+        if self.shared_activity.as_ref().is_some_and(|id| {
+            !self.sections.iter().any(|s| {
+                &s.id == id
+                    && (s.model.is_some()
+                        || s.comparison.is_some()
+                        || s.lab.is_some()
+                        || s.experiment.is_some())
+            })
+        }) {
+            bail!("Shared activity must reference a section with an experiment");
+        }
         let mut ids = BTreeSet::new();
         for s in &self.sections {
+            if let Some(comparison) = &s.comparison {
+                let mut labels = BTreeSet::new();
+                if comparison.title.trim().is_empty()
+                    || !(2..=16).contains(&comparison.choices.len())
+                    || comparison.choices.iter().any(|c| {
+                        c.label.trim().is_empty()
+                            || !labels.insert(c.label.trim())
+                            || c.explanation.trim().is_empty()
+                            || !(1..=12).contains(&c.steps.len())
+                            || c.steps.iter().any(|step| step.trim().is_empty())
+                    })
+                    || s.model.is_some()
+                    || s.lab.is_some()
+                    || s.experiment.is_some()
+                {
+                    bail!("Invalid or conflicting comparison in {}", s.id);
+                }
+            }
+            if let Some(model) = &s.model {
+                if registered_model(model).is_none() || s.lab.is_some() || s.experiment.is_some() {
+                    bail!("Invalid or conflicting model {model} in {}", s.id);
+                }
+            }
+            if !s.sequence.is_empty() {
+                let mut paragraphs = BTreeSet::new();
+                let mut equations = BTreeSet::new();
+                for frame in &s.sequence {
+                    if frame.title.trim().is_empty()
+                        || frame.paragraphs.is_empty()
+                        || frame.paragraphs.iter().any(|&i| i >= s.paragraphs.len())
+                        || frame.equations.iter().any(|&i| i >= s.equations.len())
+                    {
+                        bail!("Invalid authored reading frame in {}", s.id);
+                    }
+                    paragraphs.extend(frame.paragraphs.iter().copied());
+                    equations.extend(frame.equations.iter().copied());
+                }
+                if paragraphs.len() != s.paragraphs.len() || equations.len() != s.equations.len() {
+                    bail!("Authored sequence omits content in {}", s.id);
+                }
+            }
+            if !s.equation_explanations.is_empty()
+                && (s.equation_explanations.len() != s.equations.len()
+                    || s.equation_explanations.iter().any(|p| p.trim().is_empty()))
+            {
+                bail!(
+                    "Every equation needs its corresponding explanation in {}",
+                    s.id
+                );
+            }
             if let Some(lab) = &s.lab {
                 let kinds = [
                     "linear",
@@ -141,6 +256,7 @@ impl Document {
                     || lab.title.trim().is_empty()
                     || lab.instructions.trim().is_empty()
                     || lab.caption.trim().is_empty()
+                    || lab.context.as_ref().is_some_and(|p| p.trim().is_empty())
                     || lab.mode.len() > 60
                     || lab.controls.is_empty()
                     || lab.controls.len() > 8
@@ -193,6 +309,9 @@ impl Document {
                     || q.correct >= q.choices.len()
                     || q.explanation.trim().is_empty()
                     || q.choices.iter().any(|c| c.trim().is_empty())
+                    || (!q.feedback.is_empty()
+                        && (q.feedback.len() != q.choices.len()
+                            || q.feedback.iter().any(|p| p.trim().is_empty())))
                 {
                     bail!("Invalid check in section {}", s.id);
                 }

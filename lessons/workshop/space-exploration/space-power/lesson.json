@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "space-power",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 17,
+    "total": 30
+  },
+  "title": "Power and heat",
+  "subtitle": "Investigate how distance and electrical loads constrain a solar spacecraft.",
+  "description": "Investigate how distance and electrical loads constrain a solar spacecraft.",
+  "subject": "Space Exploration",
+  "topic": "III · Spacecraft systems",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "power"
+  ],
+  "objectives": [
+    "Investigate how distance and electrical loads constrain a solar spacecraft.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-spacecraft"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "Could the same solar-powered instrument operate farther from the Sun?"
+    },
+    {
+      "id": "experiment",
+      "title": "Add the electrical loads"
+    },
+    {
+      "id": "conclusion",
+      "title": "Respect model limitations"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "power",
+      "title": "NASA · Onboard power systems",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-3/",
+      "note": "Solar power and spacecraft power subsystems"
+    },
+    {
+      "id": "heat",
+      "title": "NASA · Small spacecraft thermal systems survey",
+      "url": "https://www.nasa.gov/wp-content/uploads/2025/02/7-soa-thermal-2024.pdf",
+      "note": "Energy balance and radiative heat rejection, p. 4"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "A source radiating a fixed amount per second distributes that energy over a sphere whose area grows with the square of radius. That is why solar flux decreases like 1/r².",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "power",
+          "locator": "Solar power and spacecraft power subsystems",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "heat",
+          "locator": "Energy balance and radiative heat rejection, p. 4",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "In an ideal cold environment an emitting surface of area A and absolute temperature T radiates εσAT⁴, where ε describes surface emissivity and σ is the Stefan–Boltzmann constant. Solve for area using the modeled heat load.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "power",
+          "locator": "Solar power and spacecraft power subsystems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "heat",
+          "locator": "Energy balance and radiative heat rejection, p. 4",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Many actual loads turn into heat, but a full thermal calculation also includes external heating, conduction, geometry and intermittent operation. The tool gives an illustrative steady balance, not an engineered radiator.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "power",
+          "locator": "Solar power and spacecraft power subsystems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "heat",
+          "locator": "Energy balance and radiative heat rejection, p. 4",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-power/content.json",
+  "concepts": [
+    "energy",
+    "functions"
+  ]
+}

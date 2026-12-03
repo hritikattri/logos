@@ -12,6 +12,8 @@ export function math(source: string, display = false): string {
       trust: false,
       output: 'htmlAndMathml',
     });
+    // Live substitutions change on every slider movement. Bound retained markup.
+    if (cache.size >= 512) cache.delete(cache.keys().next().value!);
     cache.set(key, rendered);
   }
   return rendered;

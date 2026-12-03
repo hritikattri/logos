@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "local-linearity",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "interactive",
+  "title": "Local linearity",
+  "subtitle": "Compare the behavior of a smooth curve and a corner as you zoom in.",
+  "description": "Watch a smooth curve become locally linear, and compare a corner that survives every zoom.",
+  "subject": "Mathematics",
+  "topic": "Calculus",
+  "collection": "learn",
+  "format": "lesson",
+  "tags": [
+    "microscope",
+    "counterexamples",
+    "interactive learning"
+  ],
+  "objectives": [
+    "Understand the rescaled difference quotient",
+    "Distinguish smooth local behavior from a persistent corner"
+  ],
+  "prerequisites": [
+    "geometric-derivatives"
+  ],
+  "preparation": [
+    "Read a slope from a function graph",
+    "Use absolute value; rescaled coordinates are explained before the microscope equation"
+  ],
+  "outline": [
+    {
+      "id": "microscope",
+      "title": "A mathematical microscope"
+    },
+    {
+      "id": "counterexamples",
+      "title": "Continuity is not enough"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [],
+  "concepts": [
+    "derivatives",
+    "limits"
+  ]
+}

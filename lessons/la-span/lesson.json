@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Span: which destinations can you reach?",
-  "subtitle": "Two arrows can unlock a plane—or leave you on a line.",
+  "title": "Linear combinations, span, and basis vectors",
+  "subtitle": "Linear combinations, the space they span, and the role of a basis.",
   "description": "Imagine two conveyor belts pointing in different directions. You may move any positive or negative distance along either belt. Which points can you reach by combining their moves? That reachable set is their span.",
   "subject": "Mathematics",
   "topic": "Linear algebra",
@@ -30,7 +30,8 @@
     "la-vectors"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Add arrows head to tail and scale by positive or negative numbers",
+    "Distinguish an endpoint from the directions used to reach it"
   ],
   "outline": [
     {

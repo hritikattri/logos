@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "id": "space-scale",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 2,
+    "total": 30
+  },
+  "title": "The scale of space",
+  "subtitle": "Read distances and travel time without confusing their units.",
+  "description": "Read distances and travel time without confusing their units.",
+  "subject": "Space Exploration",
+  "topic": "I · Foundations",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "scale"
+  ],
+  "objectives": [
+    "Read distances and travel time without confusing their units.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "How far away is the Moon in signal time?"
+    },
+    {
+      "id": "experiment",
+      "title": "Read the ladder"
+    },
+    {
+      "id": "conclusion",
+      "title": "Check what distance measures"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "solar",
+      "title": "NASA · Solar System Facts",
+      "url": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "note": "Size and distance; heliosphere and outer regions"
+    },
+    {
+      "id": "planets",
+      "title": "NASA · Planet Sizes and Locations",
+      "url": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/",
+      "note": "Table of average distance from Sun"
+    },
+    {
+      "id": "constants",
+      "title": "NIST · 2022 CODATA constants",
+      "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+      "note": "Table XXXV: eV, atomic mass unit, c and electron rest energy"
+    },
+    {
+      "id": "moon",
+      "title": "NASA Moon Facts",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "note": "Size and distance"
+    },
+    {
+      "id": "portrait",
+      "title": "NASA Voyager family portrait",
+      "url": "https://science.nasa.gov/resource/first-ever-solar-system-family-portrait-1990/",
+      "note": "The family portrait, 1990-02-14 distance from the Sun"
+    },
+    {
+      "id": "iau-au",
+      "title": "International Astronomical Union · Measuring the Universe",
+      "url": "https://iauarchive.eso.org/public/themes/measuring/",
+      "note": "How observations set the scale of Earth’s orbit and why the AU is now an exact length."
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "The Moon is about 384,400 km from Earth on average. Light travels about 300,000 km each second, so a signal crosses this distance in about 1.28 seconds.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "solar",
+          "locator": "Size and distance; heliosphere and outer regions",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "planets",
+          "locator": "Table of average distance from Sun",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "moon",
+          "locator": "Size and distance",
+          "note": "Specific supporting historical record or reference datum."
+        },
+        {
+          "source_id": "portrait",
+          "locator": "The family portrait, 1990-02-14 distance from the Sun",
+          "note": "Specific supporting historical record or reference datum."
+        },
+        {
+          "source_id": "iau-au",
+          "locator": "The astronomical unit",
+          "note": "Earth–Sun scale and the 2012 definition."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "For a separation of 4.2 light-years and a prescribed speed of one tenth of light speed, the cruise takes 42 years in the stationary frame. This excludes acceleration and braking.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "solar",
+          "locator": "Size and distance; heliosphere and outer regions",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "planets",
+          "locator": "Table of average distance from Sun",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Distances from the Sun to planets are orbital radii, not distances between Earth and the planet at a particular instant. Real travel requires evolving trajectories; the ladder compares scales only.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "solar",
+          "locator": "Size and distance; heliosphere and outer regions",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "planets",
+          "locator": "Table of average distance from Sun",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-scale/content.json",
+  "concepts": [
+    "functions",
+    "relativity"
+  ]
+}

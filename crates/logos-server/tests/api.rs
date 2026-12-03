@@ -124,12 +124,20 @@ async fn unknown_lessons_versions_and_state_are_not_saved() {
 #[tokio::test]
 async fn serves_the_spa_and_bundled_assets_but_never_workspace_files() {
     let app = application();
-    let research = app
-        .clone()
-        .oneshot(req("GET", "/research", Value::Null))
-        .await
-        .unwrap();
-    assert_eq!(research.status(), StatusCode::OK);
+    for path in [
+        "/research",
+        "/workshop",
+        "/workshop/space-exploration",
+        "/design-lab?study=spatial",
+        "/explanation-lab?study=context",
+    ] {
+        let response = app
+            .clone()
+            .oneshot(req("GET", path, Value::Null))
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+    }
     let response = app
         .clone()
         .oneshot(req("GET", "/lesson/geometric-derivatives", Value::Null))

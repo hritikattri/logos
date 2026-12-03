@@ -108,7 +108,17 @@ export const test = base.extend<{ workspace: Workspace }>({
             '--disable-crashpad-for-testing',
             '--disable-dev-shm-usage',
           ]
-        : [],
+        : process.env.LOGOS_CHROMIUM
+          ? [
+              '--no-sandbox',
+              '--no-zygote',
+              '--use-angle=swiftshader',
+              '--enable-unsafe-swiftshader',
+              '--disable-dev-shm-usage',
+              '--no-proxy-server',
+              '--disable-crash-reporter',
+            ]
+          : [],
     });
     const context = await browser.newContext({
       baseURL: workspace.url,

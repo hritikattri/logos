@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "eulers-number",
-  "title": "Find the natural growth clock",
-  "subtitle": "Measure an exponential, tune its base, and discover what e removes from the derivative.",
+  "title": "What's so special about Euler's number e?",
+  "subtitle": "Why the derivative of eˣ is eˣ, and how this relates to continuous compounding.",
   "description": "Separate a doubling from an instantaneous rate. Follow a finite-step calibration toward e, then use the natural logarithm and chain rule to build growth and decay models.",
   "subject": "Mathematics",
   "topic": "Calculus",
@@ -29,9 +29,8 @@
     "combining-functions"
   ],
   "preparation": [
-    "Exponent laws for positive bases",
-    "Finite rates and limits",
-    "The chain rule"
+    "Use positive-base exponent laws such as a^(t+h)=a^t a^h",
+    "Understand a finite rate and its limit; the relative-rate coefficient is introduced here"
   ],
   "outline": [
     {

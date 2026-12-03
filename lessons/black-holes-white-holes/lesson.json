@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Black holes, white holes, and the maps between them",
-  "subtitle": "Follow the light cones, then ask which parts of the mathematics describe our universe.",
+  "title": "White holes and wormholes are probably real. Here's why.",
+  "subtitle": "Light cones, spacetime diagrams, and the distinction between mathematical solutions and observed objects.",
   "description": "Imagine an astronaut falling toward a black hole while sending a light pulse every second. Far away, you receive the pulses increasingly slowly and redshifted. The astronaut’s own clock continues to tick normally along their fall.",
   "subject": "Physics",
   "topic": "General relativity",
@@ -20,11 +20,10 @@
     "Distinguish proper time, coordinate time, and received signals",
     "Read horizons causally and separate ideal extensions from observed objects"
   ],
-  "prerequisites": [
-    "de-pdes"
-  ],
+  "prerequisites": [],
   "preparation": [
-    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+    "Read a spacetime diagram with a spatial and a time axis",
+    "Use algebra and square roots; the spacetime metrics are introduced as physical starting relations, not derived from Einstein’s equations"
   ],
   "outline": [
     {

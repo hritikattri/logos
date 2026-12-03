@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "id": "space-relativity",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 15,
+    "total": 30
+  },
+  "title": "Acceleration, braking, and relativity",
+  "subtitle": "Compare cruise duration with a clock carried aboard the spacecraft.",
+  "description": "Compare cruise duration with a clock carried aboard the spacecraft.",
+  "subject": "Space Exploration",
+  "topic": "III · Spacecraft systems",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "relativity"
+  ],
+  "objectives": [
+    "Compare cruise duration with a clock carried aboard the spacecraft.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-scale"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "Would the crew and the people at home agree on the trip duration?"
+    },
+    {
+      "id": "experiment",
+      "title": "Use the same speed on both paths"
+    },
+    {
+      "id": "conclusion",
+      "title": "Identify the omitted stages"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "constants",
+      "title": "NIST · 2022 CODATA constants",
+      "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+      "note": "Table XXXV: eV, atomic mass unit, c and electron rest energy"
+    },
+    {
+      "id": "basics",
+      "title": "NASA · Basics of Space Flight",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/",
+      "note": "Mission inception, trajectories, operations and spacecraft systems"
+    },
+    {
+      "id": "relativity",
+      "title": "NASA · Universe glossary",
+      "url": "https://science.nasa.gov/universe/glossary/",
+      "note": "Special relativity and invariant light speed"
+    },
+    {
+      "id": "relativity-text",
+      "title": "OpenStax · Consequences of special relativity",
+      "url": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+      "note": "Time dilation and mass-energy equivalence"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "Imagine two stations at rest relative to one another. Their separation is d in that frame. A traveler crossing it at constant speed v takes time d/v measured with synchronized station clocks.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "relativity",
+          "locator": "Special relativity and invariant light speed",
+          "note": "Specific supporting historical record or reference datum."
+        },
+        {
+          "source_id": "relativity-text",
+          "locator": "Time dilation and mass-energy equivalence",
+          "note": "Supports the specific example in the reading."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "Use the distance model to compare prescribed cruises. The light-time reading is fixed by distance; the traveler cannot make a message propagate faster by moving faster.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "The supplied duration has no acceleration or braking legs. A shorter onboard time does not establish that any engine can achieve the assumed speed, or that a spacecraft can withstand a real journey.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-relativity/content.json",
+  "concepts": [
+    "relativity"
+  ]
+}

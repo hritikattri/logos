@@ -1,6 +1,7 @@
+import { reviewedStories } from '../calculus-kit/narratives';
 import { createLesson } from '../calculus-kit/Lesson';
 import { Area, Chart, colors } from '../calculus-kit/Chart';
-import { control, menu, question, readings, story } from '../calculus-kit/authoring';
+import { control, menu, question, readings } from '../calculus-kit/authoring';
 import { displacement, riemann, sliver, totalDistance, velocity } from '../calculus-kit/models';
 import { nudge } from '../calculus-kit/state';
 import type { Definition, Values } from '../calculus-kit/types';
@@ -94,39 +95,7 @@ export const definition: Definition = {
         }),
       domain:
         'Pink rectangles count negative velocity. Equal widths are used. Midpoint sampling is exact for a linear velocity, but not generally for a nonlinear one. Units multiply: velocity × time = displacement.',
-      stories: [
-        story(
-          'A rate becomes a small change after multiplication by time.',
-          [
-            'Each rectangle represents an interval of time over which velocity is approximated as constant. Its signed area estimates a displacement.',
-            'Increase the number of intervals. A curved velocity profile reveals why a finite approximation and an integral are different.',
-          ],
-          [['Finite accumulation', String.raw`\Delta s_i\approx v(t_i^*)\Delta t`]],
-        ),
-        story(
-          'Refine the approximation into an integral.',
-          [
-            'For these continuous functions, Riemann sums approach the same integral as the largest subinterval width tends to zero. Different sampling rules can have different finite errors.',
-            'A negative rate subtracts from net displacement. It still contributes positively to distance traveled.',
-          ],
-          [
-            [
-              'Two different quantities',
-              String.raw`\Delta s=\int_0^T v(t)\,dt,\qquad D=\int_0^T|v(t)|\,dt`,
-            ],
-            ['Linear example', String.raw`\int_0^T(t-1)\,dt=\frac{T^2}{2}-T`],
-          ],
-          'Integrating signed velocity gives displacement, not total distance unless velocity keeps one sign.',
-        ),
-        story(
-          'Recover a total from a rate.',
-          [
-            'An antiderivative S has S′ = v. The definite integral is S(T) − S(0), so adding a constant to S does not change the result.',
-            'Knowing a rate alone cannot determine the initial position. You need an initial condition to locate the whole trajectory.',
-          ],
-          [['The evaluation theorem', String.raw`\int_a^b v(t)\,dt=S(b)-S(a)`]],
-        ),
-      ],
+      stories: reviewedStories('integration', 'accumulate'),
       prediction: question(
         'A velocity changes sign. Which integral gives total distance traveled?',
         [
@@ -161,40 +130,7 @@ export const definition: Definition = {
       },
       domain:
         'The current rate is continuous. Teal is existing area, gold the added strip, pink the endpoint rectangle. h remains positive; the fundamental theorem also admits signed endpoint changes.',
-      stories: [
-        story(
-          'The output is an accumulated area.',
-          [
-            'Moving T adds a strip to A. That output change has a curved top, so its area is not exactly the endpoint height times h.',
-            'Watch the discrepancy shrink faster than the strip width.',
-          ],
-          [['Exact area function', String.raw`A(T)=T+\frac{T^3}{3}`]],
-        ),
-        story(
-          'Divide the entire strip by its width.',
-          [
-            'For this polynomial the extra area can be expanded exactly. Its leading term is f(T)h; the remaining terms become small after division by h.',
-            'Continuity is the general ingredient: nearby heights become close to f(T), so the strip’s average height approaches it.',
-          ],
-          [
-            ['Exact finite rate', String.raw`\frac{A(T+h)-A(T)}h=1+T^2+Th+\frac{h^2}{3}`],
-            ['Take the limit', String.raw`A'(T)=1+T^2=f(T)`],
-          ],
-        ),
-        story(
-          'Area and slope are two views of the same local change.',
-          [
-            'The graph of f supplies the local rate of the accumulated quantity A. Its integral supplies the total change in A.',
-            'The first part of the fundamental theorem needs continuity at the point for this simple pointwise conclusion. Integrability alone does not give A′ = f at every point.',
-          ],
-          [
-            [
-              'The local-to-total connection',
-              String.raw`A(x)=\int_a^x f(t)dt\quad\Longrightarrow\quad A'(x)=f(x)`,
-            ],
-          ],
-        ),
-      ],
+      stories: reviewedStories('integration', 'sliver'),
       prediction: question(
         'As h tends to zero, what does the added strip’s area divided by h approach?',
         ['Zero', 'The current height f(T)', 'The entire area A(T)'],

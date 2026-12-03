@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Change of basis: one arrow, two descriptions",
-  "subtitle": "Change the coordinate language while keeping the vector fixed.",
+  "title": "Change of basis",
+  "subtitle": "Describe the same vector and transformation in different coordinate systems.",
   "description": "Two observers can describe the same arrow with different coordinates. One measures horizontal and vertical steps; the other uses two tilted basis arrows. The physical arrow stays put.",
   "subject": "Mathematics",
   "topic": "Linear algebra",
@@ -27,10 +27,12 @@
     "Explain the order in P⁻¹AP"
   ],
   "prerequisites": [
-    "la-cramers-rule"
+    "la-inverse-matrices",
+    "la-matrix-multiplication"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Reconstruct a vector from weighted basis arrows",
+    "Use an inverse to undo a coordinate translation"
   ],
   "outline": [
     {

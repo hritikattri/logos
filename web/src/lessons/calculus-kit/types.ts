@@ -45,7 +45,7 @@ export interface Lab {
   Diagram: ComponentType<{ values: Values }>;
   measurements: (values: Values) => Measurement[];
   domain: string;
-  stories: [Story, Story, Story];
+  stories: Story[];
   prediction: Question;
 }
 export interface NumericChallenge {
@@ -73,6 +73,7 @@ export interface LabState {
 }
 export interface Checkpoint {
   version: 1;
+  teaching_version: 2;
   active: string;
   labs: Record<string, LabState>;
   practiceOpen: boolean;

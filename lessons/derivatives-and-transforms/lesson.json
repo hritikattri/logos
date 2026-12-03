@@ -4,15 +4,16 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "derivatives-and-transforms",
-  "title": "A derivative is a local transformation",
-  "subtitle": "Watch nearby points stretch, reverse, or collapse, then test the stability of an iterated map.",
+  "title": "Derivatives and transforms",
+  "subtitle": "Interpret derivatives as local stretching, reversal, or collapse of nearby inputs.",
   "description": "Watch nearby points stretch, reverse, or collapse, then test the stability of an iterated map.",
   "subject": "Mathematics",
   "topic": "Calculus",
   "tags": [
     "derivatives and transforms",
     "calculus",
-    "interactive learning"
+    "interactive learning",
+    "a mathematical microscope"
   ],
   "objectives": [
     "Interpret a derivative as a local linear transformation",
@@ -23,8 +24,8 @@
     "combining-functions"
   ],
   "preparation": [
-    "The ideas in the linked prerequisite explorations",
-    "Basic algebra and functions"
+    "Read a derivative as a local scale factor",
+    "Substitute a perturbed input into a function and subtract its value at the center"
   ],
   "outline": [
     {
@@ -48,5 +49,11 @@
     "functions",
     "derivatives",
     "vectors"
+  ],
+  "activities": [
+    {
+      "id": "microscope",
+      "title": "A mathematical microscope"
+    }
   ]
 }

@@ -9,13 +9,38 @@
         "That happens because taking two spatial derivatives of a sine reproduces the same sine with a negative multiplier. The heat equation therefore becomes an ordinary differential equation for its amplitude.",
         "More complicated profiles can be assembled from these simple modes. Since the heat equation is linear, evolve each mode separately and add the answers."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Find a shape that keeps its form",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Turn spatial curvature into an amplitude rate",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Add independently evolving modes",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Inspect the broad sine mode and the fine harmonic. Increase the harmonic index and predict the factor by which its decay rate increases. Advance time and compare the amplitude readouts."
+        "The starting profile is sin(πx)+0.4 sin(nπx), with both ends at zero. Time zero shows both contributions. n counts half-waves across the unit rod; the broad term always uses n=1.",
+        "With n=2, the fine term’s exponential decay rate is four times the fundamental’s. Increase time and compare their amplitudes. The smaller starting amplitude 0.4 is a separate issue from the faster decay rate.",
+        "Change n from 2 to 4. Its decay rate gains another factor of four, because it depends on n². The prediction concerns the rate in the exponent, not a fixed fourfold ratio of remaining heights at every time."
       ],
       "equations": [],
       "lab": {
@@ -49,19 +74,82 @@
             "initial": 3,
             "step": 1
           }
-        ]
-      }
+        ],
+        "context": "x is position along a unit-length rod and t is elapsed time. The curve is temperature. Diffusivity κ sets the cooling rate; harmonic number n counts sine half-waves between the fixed cold ends."
+      },
+      "sequence": [
+        {
+          "title": "Compare the broad and fine modes",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Predict a rate before advancing time",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Double the spatial frequency",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Try T(x,t)=A(t) sin(nπx). Its second derivative in x is −(nπ)² times itself. Substitution gives A′=−κ(nπ)²A, whose solution is an exponential decay.",
-        "The index n counts half-waves along the rod. Doubling n quadruples the decay rate. This is why diffusion erases sharp detail before broad structure."
+        "Try T(x,t)=A(t)sin(nπx), with integer n≥1 on a rod from 0 to 1. Sine is zero at both ends, so this form fits the boundary condition. A(t) is the height multiplier still to determine.",
+        "A time derivative gives A′(t)sin(nπx). Two x derivatives give −(nπ)²A(t)sin(nπx). Substitute into T_t=κT_xx and match the sine coefficient for all x. The amplitude must satisfy A′=−κn²π²A; we are not dividing pointwise by sine at its zeros.",
+        "A quantity whose rate is a constant multiple of itself evolves exponentially. With starting amplitude a_n, the coefficient is a_n e^(−κn²π²t). Each mode has its own n² decay factor; linearity lets us add solutions with independently chosen initial amplitudes."
       ],
       "equations": [
+        "T(x,t)=A(t)\\sin(n\\pi x)",
+        "A^\\prime(t)=-\\kappa n^2\\pi^2 A(t)",
         "T_n(x,t)=a_n e^{-\\kappa n^2\\pi^2t}\\sin(n\\pi x)",
-        "T(x,t)=\\sum_{n=1}^{\\infty}a_n e^{-\\kappa n^2\\pi^2t}\\sin(n\\pi x)"
+        "T(x,t)=\\sum_{n=1}^\\infty a_n e^{-\\kappa n^2\\pi^2t}\\sin(n\\pi x)"
+      ],
+      "equation_explanations": [
+        "Try T(x,t)=A(t)sin(nπx), with integer n≥1 on a rod from 0 to 1. Sine is zero at both ends, so this form fits the boundary condition. A(t) is the height multiplier still to determine.",
+        "A time derivative gives A′(t)sin(nπx). Two x derivatives give −(nπ)²A(t)sin(nπx). Substitute into T_t=κT_xx and match the sine coefficient for all x. The amplitude must satisfy A′=−κn²π²A; we are not dividing pointwise by sine at its zeros.",
+        "A quantity whose rate is a constant multiple of itself evolves exponentially. With starting amplitude a_n, the coefficient is a_n e^(−κn²π²t). Each mode has its own n² decay factor; linearity lets us add solutions with independently chosen initial amplitudes.",
+        "A quantity whose rate is a constant multiple of itself evolves exponentially. With starting amplitude a_n, the coefficient is a_n e^(−κn²π²t). Each mode has its own n² decay factor; linearity lets us add solutions with independently chosen initial amplitudes."
+      ],
+      "sequence": [
+        {
+          "title": "Choose a mode that fits the ends",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Differentiate in space and time separately",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Solve the amplitude equation",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2,
+            3
+          ]
+        }
       ]
     },
     {
@@ -73,13 +161,28 @@
       ],
       "equations": [
         "T(x,1)=2e^{-1}\\sin(\\pi x)+e^{-4}\\sin(2\\pi x)"
+      ],
+      "equation_explanations": [
+        "Start with amplitudes 2 and 1 for the first two sine modes and choose κ = 1/π². At t = 1 their exponential factors are e⁻¹ and e⁻⁴. The second mode loses amplitude faster because its n² factor is four times larger."
+      ],
+      "sequence": [
+        {
+          "title": "Follow the numerical example from start to finish",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the rate law and its geometric meaning to justify your answer. The feedback explains what changes, rather than just naming a correct option."
       ],
       "equations": [],
       "question": {
@@ -90,8 +193,22 @@
           "It remains unchanged."
         ],
         "correct": 0,
-        "explanation": "The rate is κn²π², so replacing n by 3n multiplies it by 9."
-      }
+        "explanation": "The rate is κn²π², so replacing n by 3n multiplies it by 9.",
+        "feedback": [
+          "The rate is κn²π², so replacing n by 3n multiplies it by 9.",
+          "The rate depends on n², not n. Tripling n gives (3n)²=9n², so it multiplies the decay rate by nine.",
+          "Higher-frequency sine modes have larger curvature relative to their height. The heat equation therefore changes them faster."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -100,7 +217,17 @@
         "The sine basis fits these fixed-zero endpoints. Insulated or periodic boundaries require a different mode selection.",
         "An infinite expansion needs convergence conditions. The finite two-mode experiment is an exact solution of its stated PDE and boundary problem."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What assumptions the result needs",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

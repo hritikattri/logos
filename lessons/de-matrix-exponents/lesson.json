@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Matrix exponentials: a continuous transformation",
-  "subtitle": "Tiny linear steps accumulate into a flow.",
+  "title": "How (and why) to raise e to the power of a matrix",
+  "subtitle": "Define matrix exponentials and use them to solve systems of differential equations.",
   "description": "For a scalar state, x′=ax has solution x(t)=e^(at)x(0). For a vector state whose components influence each other, the analogous equation is x′=Ax. Its solution uses a matrix exponential.",
   "subject": "Mathematics",
   "topic": "Differential equations",
@@ -27,11 +27,13 @@
     "Solve a coupled linear system"
   ],
   "prerequisites": [
-    "la-eigenvalues",
-    "de-eulers-formula-dynamically"
+    "la-matrix-multiplication",
+    "de-differential-equations",
+    "eulers-number"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Multiply a whole matrix by a vector and by another matrix",
+    "Recognize a proportional rate law; the matrix power series is introduced here"
   ],
   "outline": [
     {

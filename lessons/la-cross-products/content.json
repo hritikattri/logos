@@ -9,13 +9,38 @@
         "In three dimensions we can encode that oriented area using an arrow perpendicular to the parallelogram. Its length is the area, and its direction records the order of the inputs through the right-hand rule.",
         "This perpendicular area arrow is the cross product. Swapping the inputs reverses it. Unlike the dot product, its result is a vector."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Enclose an area with two arrows",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Choose an arrow to encode oriented area",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Keep input order in the result",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Change the angle between the inputs and watch the area go to zero when they align. Add a vertical component to u; use the dot-product checks to verify perpendicularity despite the oblique screen view."
+        "Keep u horizontal with length 2, v vertical with length 3, and the extra z component zero. Their parallelogram is a rectangle of area 6. The perpendicular output arrow has length 6.",
+        "Keep those lengths and decrease the angle toward zero. The perpendicular height decreases even though the two side lengths do not. At parallel alignment the area and the cross product become zero.",
+        "Restore a nonzero angle and add a z component to u. The drawing is a projection, so perpendicularity may be hard to judge visually. Check that the computed result has dot product zero with each input; those are independent coordinate checks."
       ],
       "equations": [],
       "lab": {
@@ -57,19 +82,79 @@
             "initial": 0,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "u and v are the two arrows, θ their angle in the xy-plane, and z the extra vertical component of u. The cross product is perpendicular to both. Its length is parallelogram area; dotting it with either input checks perpendicularity."
+      },
+      "sequence": [
+        {
+          "title": "Begin with a rectangle",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Reduce the enclosed height",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Tilt the base plane",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "The parallelogram base is the length of u. Its height is the length of v times sin θ. That gives the magnitude of u×v.",
-        "The component formula is chosen so the result is perpendicular to both inputs and its scalar product with any third vector gives signed volume. You will derive that second viewpoint in the next lesson."
+        "Use |u| as the base. The part of v perpendicular to u has length |v|sin θ, where θ is their angle from 0 to π. Base times this height gives the magnitude of the cross product.",
+        "There are two opposite perpendicular directions to a plane. In right-handed coordinates choose the one obtained by curling from u toward v. Reversing that ordered pair changes the sign of the output. When the area is zero, the result is the zero arrow with no direction.",
+        "Subscripts 1,2,3 denote x,y,z components. The formula below packages the chosen orientation and area into one vector. It is not componentwise multiplication. The next lesson derives these differences by expanding a signed-volume measurement."
       ],
       "equations": [
         "\\|\\mathbf u\\times\\mathbf v\\|=\\|\\mathbf u\\|\\|\\mathbf v\\|\\sin\\theta",
+        "\\mathbf v\\times\\mathbf u=-\\mathbf u\\times\\mathbf v",
         "\\mathbf u\\times\\mathbf v=(u_2v_3-u_3v_2,\\ u_3v_1-u_1v_3,\\ u_1v_2-u_2v_1)"
+      ],
+      "equation_explanations": [
+        "Use |u| as the base. The part of v perpendicular to u has length |v|sin θ, where θ is their angle from 0 to π. Base times this height gives the magnitude of the cross product.",
+        "There are two opposite perpendicular directions to a plane. In right-handed coordinates choose the one obtained by curling from u toward v. Reversing that ordered pair changes the sign of the output. When the area is zero, the result is the zero arrow with no direction.",
+        "Subscripts 1,2,3 denote x,y,z components. The formula below packages the chosen orientation and area into one vector. It is not componentwise multiplication. The next lesson derives these differences by expanding a signed-volume measurement."
+      ],
+      "sequence": [
+        {
+          "title": "Compute area from base and perpendicular height",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Supply the direction missing from an area number",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Introduce the coordinate formula with its role",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -81,13 +166,28 @@
       ],
       "equations": [
         "(2,0,0)\\times(0,3,0)=(0,0,6)"
+      ],
+      "equation_explanations": [
+        "The two inputs lie along positive x and positive y with lengths 2 and 3. Their rectangle has area 6. In the usual right-handed coordinates, x followed by y gives the positive z direction, so the area arrow is (0,0,6)."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -98,8 +198,22 @@
           "The squared length of u"
         ],
         "correct": 0,
-        "explanation": "The two inputs are parallel and enclose zero area. The cross product is the zero vector."
-      }
+        "explanation": "The two inputs are parallel and enclose zero area. The cross product is the zero vector.",
+        "feedback": [
+          "The two inputs are parallel and enclose zero area. The cross product is the zero vector.",
+          "A unit normal would have length 1, but two identical inputs enclose zero area. No nonzero normal can represent that zero area.",
+          "Squared length is u·u, the dot product. The cross product instead measures oriented area, and identical directions enclose none."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -108,7 +222,17 @@
         "The cross product is not componentwise multiplication. It combines pairs of components with signed subtraction.",
         "The standard three-component cross product does not extend unchanged to arbitrary dimensions. Exterior products provide the more general oriented-area language."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

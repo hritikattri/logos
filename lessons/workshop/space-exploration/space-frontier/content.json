@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How do we decide whether a proposed shortcut through space is physically possible?",
+      "paragraphs": [
+        "Light travels at c in vacuum for inertial observers. Massive objects following ordinary timelike trajectories have local speeds below c. Signals and causes are constrained by the causal structure.",
+        "General relativity describes gravity through spacetime geometry. Its solutions can contain regions whose causal connections differ from flat spacetime.",
+        "Compare Established with Speculative. Does a mathematical description by itself supply evidence that the required conditions occur?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Start with special relativity",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Examine an event horizon",
+      "paragraphs": [
+        "An event horizon bounds a region from which light cannot escape to distant outside observers. It is not simply a difficult mountain requiring a more powerful conventional engine.",
+        "Wormhole and warp-spacetime ideas explore unusual geometries. Writing a geometry does not show that it can be physically produced, stabilized, or traversed. Required matter and causality constraints remain decisive.",
+        "In an expanding universe, which events can exchange signals depends on the expansion history. A light-year distance alone does not specify whether a distant region is causally accessible.",
+        "Alcubierre and Lobo discuss obstacles such as unusual energy conditions and causal horizons in warp-spacetime studies. James and colleagues explain the wormhole imagery used in Interstellar by tracing light through an assumed geometry. A scientifically grounded visualization can therefore answer what a hypothetical geometry would look like without establishing that the geometry occurs in nature."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Distinguish a spacetime model from a usable route",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Read the limits of the evidence",
+          "paragraphs": [
+            2,
+            3
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Does a mathematical warp geometry establish that we can construct it?",
+        "choices": [
+          "No",
+          "Yes",
+          "Only if the diagram is 3D"
+        ],
+        "correct": 0,
+        "explanation": "Existence of an equation is not evidence of physical realization.",
+        "feedback": [
+          "Existence of an equation is not evidence of physical realization.",
+          "Physical matter and causality constraints remain.",
+          "Visualization is not evidence."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Established",
+            "steps": [
+              "Local relativity",
+              "Timelike motion",
+              "Causal signals"
+            ],
+            "explanation": "Ordinary massive travel is sublight."
+          },
+          {
+            "label": "Black holes",
+            "steps": [
+              "Curved spacetime",
+              "Event horizon",
+              "No outside escape"
+            ],
+            "explanation": "Observations support black-hole environments; the horizon is a GR causal result."
+          },
+          {
+            "label": "Speculative",
+            "steps": [
+              "Proposed geometry",
+              "Physical constraints",
+              "Unresolved realization"
+            ],
+            "explanation": "Mathematical possibility is not an engineering demonstration."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Separate evidence from possibility",
+      "paragraphs": [
+        "Select the conceptual statements in the diagram and compare their evidential status. Established local relativity, observed black-hole environments, and speculative spacetime engineering have different kinds of support.",
+        "Choose Black holes. Identify a claim about an observed object separately from a claim about using it for travel."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Separate evidence from possibility",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Can ordinary outward light escape from inside an event horizon to a distant observer?",
+        "choices": [
+          "Yes, with a stronger lamp",
+          "Always, if light is blue",
+          "No"
+        ],
+        "correct": 2,
+        "explanation": "The horizon is a causal boundary.",
+        "feedback": [
+          "Brightness does not change causal accessibility.",
+          "Color does not change the local speed of light.",
+          "The horizon is a causal boundary."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

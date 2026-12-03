@@ -9,13 +9,38 @@
         "Each destination now needs three numbers, giving three columns with three entries each. A 3×3 matrix can rotate, shear, stretch, or collapse three-dimensional space.",
         "The screen below is only a projection of that space. Use the coordinates to check what the drawing suggests: a projected right angle usually does not look like a right angle."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Use three coordinate directions",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Read a 3×3 matrix by columns",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate the spatial map from its projection",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Rotate about the z axis, then change the vertical scale. Track the output of (1,1,1). Set the vertical scale to zero and ask which dimension disappears."
+        "Set vertical scale to 1 and rotate by a quarter turn around z. The test vector starts at (1,1,1); its output becomes (−1,1,1). Its height stays 1 because this rotation acts only on horizontal coordinates.",
+        "Keep the rotation and set vertical scale to 2. The output height doubles while its horizontal coordinates stay fixed. The new result is (−1,1,2); use the coordinate readout rather than apparent screen lengths to check.",
+        "Set vertical scale to zero. Every input’s z contribution disappears, so all outputs lie in the xy plane. Three entries still describe an output, but only two independent spatial directions remain reachable."
       ],
       "equations": [],
       "lab": {
@@ -41,19 +66,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "The input arrow is (1,1,1). Angle θ rotates it around the vertical z axis; the vertical scale then multiplies its height. A zero vertical scale collapses space onto a plane. The screen is a flat projection of this 3D transformation."
+      },
+      "sequence": [
+        {
+          "title": "Rotate without changing height",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Scale the third direction",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Collapse height completely",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "The first, second, and third columns are the images of e₁, e₂, and e₃. Multiplication weights all three columns by the input coordinates.",
-        "A rotation around z changes x and y while leaving z alone. Scaling z afterward commutes with this particular rotation because they affect independent parts; arbitrary 3D rotations do not commute."
+        "e₁=(1,0,0), e₂=(0,1,0), and e₃=(0,0,1) are the unit arrows. The input (x,y,z) is x e₁+y e₂+z e₃. A linear map sends those pieces to the corresponding weighted columns.",
+        "After angle θ around z, e₁ lands at (cos θ,sin θ,0), e₂ at (−sin θ,cos θ,0), and e₃ stays (0,0,1). Put those three destinations into columns to obtain the rotation matrix. θ is measured in radians.",
+        "For θ=π/2, cosine is zero and sine is one. The matrix therefore sends (x,y,z) to (−y,x,z). A subsequent z scale multiplies only the last entry. This particular scale commutes with this particular rotation because neither mixes z with x or y."
       ],
       "equations": [
         "A\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=xA\\mathbf e_1+yA\\mathbf e_2+zA\\mathbf e_3",
-        "R_z(\\theta)=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}"
+        "R_z(\\theta)=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}",
+        "R_z(\\pi/2)(x,y,z)^T=(-y,x,z)^T"
+      ],
+      "equation_explanations": [
+        "e₁=(1,0,0), e₂=(0,1,0), and e₃=(0,0,1) are the unit arrows. The input (x,y,z) is x e₁+y e₂+z e₃. A linear map sends those pieces to the corresponding weighted columns.",
+        "After angle θ around z, e₁ lands at (cos θ,sin θ,0), e₂ at (−sin θ,cos θ,0), and e₃ stays (0,0,1). Put those three destinations into columns to obtain the rotation matrix. θ is measured in radians.",
+        "For θ=π/2, cosine is zero and sine is one. The matrix therefore sends (x,y,z) to (−y,x,z). A subsequent z scale multiplies only the last entry. This particular scale commutes with this particular rotation because neither mixes z with x or y."
+      ],
+      "sequence": [
+        {
+          "title": "Decompose the input into three pieces",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Construct rotation from basis destinations",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Check the quarter-turn numerically",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -65,13 +150,28 @@
       ],
       "equations": [
         "\\operatorname{diag}(1,1,3)R_z(\\pi/2)(1,0,2)^T=(0,1,6)^T"
+      ],
+      "equation_explanations": [
+        "The superscript T turns a displayed coordinate row into a column. R_z(π/2) rotates (1,0,2) to (0,1,2). The diagonal matrix diag(1,1,3) then triples only the third coordinate, giving (0,1,6)."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -82,8 +182,22 @@
           "It doubles."
         ],
         "correct": 0,
-        "explanation": "The z direction collapses. Every 3D box lands in a plane and has zero 3D volume."
-      }
+        "explanation": "The z direction collapses. Every 3D box lands in a plane and has zero 3D volume.",
+        "feedback": [
+          "The z direction collapses. Every 3D box lands in a plane and has zero 3D volume.",
+          "A flat image can retain areas within its plane, but not three-dimensional volume. Every box has lost its thickness in z.",
+          "The z scale is zero, not two. Multiplying the side-length volume factors gives 1×1×0=0."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -92,7 +206,17 @@
         "Projection onto the screen is not part of the transformation being studied. It is the camera used to display its result.",
         "Homogeneous coordinates add a fourth component when graphics systems need to represent translations with matrix multiplication. That is a different construction from a linear map of ordinary 3D vectors."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

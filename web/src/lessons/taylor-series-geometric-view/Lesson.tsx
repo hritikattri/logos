@@ -1,6 +1,7 @@
+import { reviewedStories } from '../calculus-kit/narratives';
 import { createLesson } from '../calculus-kit/Lesson';
 import { Area, Chart, colors } from '../calculus-kit/Chart';
-import { control, question, readings, story } from '../calculus-kit/authoring';
+import { control, question, readings } from '../calculus-kit/authoring';
 import { factorial, geometricArea, integratedPower } from '../calculus-kit/models';
 import type { Definition, Values } from '../calculus-kit/types';
 function Pieces({ values: v }: { values: Values }) {
@@ -108,39 +109,7 @@ export const definition: Definition = {
       },
       domain:
         'This is the rate graph F′, not the accumulated function F. The rectangle is teal, the signed triangle gold or pink, and the curved gap pink. Width h is positive; a negative triangle subtracts.',
-      stories: [
-        story(
-          'Approximate the change in an area function.',
-          [
-            'The graph supplies F′. The accumulated change in F from a to a+h is the area under this rate graph over that short interval.',
-            'A starting-height rectangle supplies F′(a)h. If the rate itself is changing, its tangent adds or subtracts a triangle.',
-          ],
-          [['The accumulated change', String.raw`F(a+h)-F(a)=\int_a^{a+h}F'(x)\,dx`]],
-        ),
-        story(
-          'Integrating a local line produces a quadratic term.',
-          [
-            'The tangent to F′ has height F′(a)+F″(a)(x−a). Its area is a rectangle plus a triangle with base h and signed height F″(a)h.',
-            'For this polynomial rate, the curved remainder is exactly h³/3. No approximation is hidden in the displayed accounting.',
-          ],
-          [
-            ['Second-order approximation', String.raw`F(a+h)\approx F(a)+F'(a)h+\frac{F''(a)}2h^2`],
-            [
-              'Exact for this rate',
-              String.raw`\Delta F=(1+a+a^2)h+\frac{1+2a}{2}h^2+\frac{h^3}{3}`,
-            ],
-          ],
-        ),
-        story(
-          'The factorial has a geometric origin.',
-          [
-            'The factor 1/2 is the area of the triangle, not a decorative coefficient. Integrating higher powers similarly introduces divisions by 3, 4, and so on.',
-            'A higher-order approximation uses information about how the rate changes. The remainder still matters for a finite h.',
-          ],
-          [['Orders of the pieces', String.raw`O(h),\qquad O(h^2),\qquad O(h^3)`]],
-          'Do not mistake this rate graph for F itself. Its height is F′ and its tangent slope is F″.',
-        ),
-      ],
+      stories: reviewedStories('taylor-series-geometric-view', 'pieces'),
       prediction: question(
         'Which derivative is the slope of the rate graph F′?',
         ['F', 'F′', 'F″'],
@@ -170,32 +139,7 @@ export const definition: Definition = {
       },
       domain:
         'The curve is t^(n−1)/(n−1)!, and its integral from 0 to h is hⁿ/n!. For n=2 the gap is triangular; higher orders have curved tops. Axes rescale to the selected interval.',
-      stories: [
-        story(
-          'Start with a rate of one.',
-          [
-            'Integrating a constant rate 1 from 0 to h gives h. Treat that accumulated quantity as a new rate and integrate again.',
-            'The second picture is a triangle of area h²/2. Later pictures accumulate increasingly curved powers.',
-          ],
-          [['A recurrence of areas', String.raw`I_0(h)=1,\qquad I_n(h)=\int_0^h I_{n-1}(t)dt`]],
-        ),
-        story(
-          'Each new integral divides by one more integer.',
-          [
-            'Integrating t^(n−1) produces h^n/n. The previous integrations have already supplied the remaining factors in the factorial.',
-            'The endpoint rectangle has n times the actual area for this particular power curve.',
-          ],
-          [['Inductive step', String.raw`\int_0^h\frac{t^{n-1}}{(n-1)!}dt=\frac{h^n}{n!}`]],
-        ),
-        story(
-          'Taylor coefficients reverse repeated differentiation.',
-          [
-            'Repeated differentiation multiplies a power by descending integers. Repeated integration divides by ascending integers.',
-            'Those are compatible explanations for the same factorial coefficients: one local algebraic, the other accumulated and geometric.',
-          ],
-          [['The coefficient pattern', String.raw`\frac{f^{(n)}(a)}{n!}(x-a)^n`]],
-        ),
-      ],
+      stories: reviewedStories('taylor-series-geometric-view', 'factorial'),
       prediction: question(
         'What is the third repeated integral of the constant 1, with every lower endpoint zero?',
         [

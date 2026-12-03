@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "Would the same protection work near the Sun and between planets?",
+      "paragraphs": [
+        "Spacecraft encounter charged particles, radiation, dust and sunlight. The environment varies with distance from stars, planetary magnetic fields, and interplanetary conditions.",
+        "Radiation can affect living tissue and electronics. Duration, particle types, energy spectra and shielding geometry matter. A single number called radiation cannot capture all those differences.",
+        "Compare Close Sun and Crew transit. Identify the hazard and what would have to be measured for each environment."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Space is not empty in the engineering sense",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Distinguish heat from radiation damage",
+      "paragraphs": [
+        "A surface near the Sun receives intense radiant energy. Energetic particles can also damage electronics and material structures. These mechanisms require different responses.",
+        "Choose between a close-Sun probe, a crewed Mars transit, and an outer-system probe. The diagram highlights the differing environmental questions.",
+        "Parker Solar Probe has sampled the solar corona. Its observations demonstrate a specific close-Sun scientific capability, not universal survival of the solar environment."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Compare two exposures",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "What Parker had to protect",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Why is a single radiation number insufficient?",
+        "choices": [
+          "All particles act identically",
+          "Only temperature matters",
+          "Particle types, energy and exposure differ"
+        ],
+        "correct": 2,
+        "explanation": "Effects depend on the environment and response.",
+        "feedback": [
+          "Different particles produce different effects.",
+          "Heat and radiation damage differ.",
+          "Effects depend on the environment and response."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Close Sun",
+            "steps": [
+              "High irradiation",
+              "Thermal control",
+              "Solar science"
+            ],
+            "explanation": "Parker provides a real mission example."
+          },
+          {
+            "label": "Crew transit",
+            "steps": [
+              "Particle exposure",
+              "Health monitoring",
+              "Long exposure"
+            ],
+            "explanation": "Human effects require dedicated evidence."
+          },
+          {
+            "label": "Outer system",
+            "steps": [
+              "Low solar flux",
+              "Long lifetime",
+              "Remote operation"
+            ],
+            "explanation": "Available power and reliability become central trouble spots."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Evaluate the remaining risk",
+      "paragraphs": [
+        "Dust hazards depend on relative motion and local populations; long missions expose equipment for longer. A credible assessment needs measured environments and validated material response.",
+        "Choose Outer system. Which assumption from the close-Sun case would you reconsider first?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Evaluate the remaining risk",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What does Parker demonstrate?",
+        "choices": [
+          "Radiation is absent",
+          "A particular close-Sun science capability",
+          "All spacecraft survive anywhere"
+        ],
+        "correct": 1,
+        "explanation": "Its mission provides evidence under its conditions.",
+        "feedback": [
+          "The corona is a challenging environment.",
+          "Its mission provides evidence under its conditions.",
+          "The observation has limited scope."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "id": "space-energy",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 6,
+    "total": 30
+  },
+  "title": "Where does the energy come from?",
+  "subtitle": "Compare electronic, nuclear and particle energy scales.",
+  "description": "Compare electronic, nuclear and particle energy scales.",
+  "subject": "Space Exploration",
+  "topic": "I · Foundations",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "energy"
+  ],
+  "objectives": [
+    "Compare electronic, nuclear and particle energy scales.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "How much energy is released in one event?"
+    },
+    {
+      "id": "experiment",
+      "title": "Change the nucleus"
+    },
+    {
+      "id": "conclusion",
+      "title": "Energy is not yet thrust"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "constants",
+      "title": "NIST · 2022 CODATA constants",
+      "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+      "note": "Table XXXV: eV, atomic mass unit, c and electron rest energy"
+    },
+    {
+      "id": "fission",
+      "title": "US DOE · Radiological control fundamentals",
+      "url": "https://www.energy.gov/documents/doe-hdbk-1122-99studyguidemodule104pdf",
+      "note": "Energy released per fission, introductory nuclear physics section"
+    },
+    {
+      "id": "cern",
+      "title": "CERN · Antimatter",
+      "url": "https://home.cern/science/physics/antimatter/",
+      "note": "Annihilation products and difficulty of energy conversion"
+    },
+    {
+      "id": "bonds",
+      "title": "OpenStax · Strengths of covalent bonds",
+      "url": "https://openstax.org/books/chemistry-atoms-first/pages/9-4-strengths-of-ionic-and-covalent-bonds",
+      "note": "Hydrogen molecule bond energy example; compare per-molecule and per-mole units"
+    },
+    {
+      "id": "fusion-intro",
+      "title": "US DOE · The Harnessed Atom educational guide",
+      "url": "https://www.energy.gov/sites/prod/files/2016/04/f30/The_Harnessed_Atom_Teachers_Edition_web_26Feb2016_3.pdf",
+      "note": "Introductory distinction between fission and fusion"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "In a chemical reaction nuclei retain their identities while electrons and bonds rearrange. Lower total energy of the products permits energy to leave as heat or light. Typical microscopic bond energies are on the scale of electron volts.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "fission",
+          "locator": "Energy released per fission, introductory nuclear physics section",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "cern",
+          "locator": "Annihilation products and difficulty of energy conversion",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "bonds",
+          "locator": "Hydrogen molecule bond energy example; compare per-molecule and per-mole units",
+          "note": "Supports the specific example in the reading."
+        },
+        {
+          "source_id": "fusion-intro",
+          "locator": "Introductory distinction between fission and fusion",
+          "note": "Supports the specific example in the reading."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "The correct energy-per-mass comparison divides by the mass of all reacting partners, including oxidizer for chemical reactions. Annihilation of an electron and positron at rest converts their rest energy into other particles, whereas nuclear reactions retain most rest mass in products. Counting energy per event alone can mislead.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "fission",
+          "locator": "Energy released per fission, introductory nuclear physics section",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "The released energy may emerge as heat, radiation, or particle motion. A spacecraft needs useful directed momentum, a power system and supporting hardware. An energy reservoir does not establish a working propulsion technology.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "fission",
+          "locator": "Energy released per fission, introductory nuclear physics section",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-energy/content.json",
+  "concepts": [
+    "energy",
+    "relativity"
+  ]
+}

@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Differential equations: rules for change",
-  "subtitle": "A pendulum becomes a moving point in a space of states.",
+  "title": "Differential equations, a tourist's guide",
+  "subtitle": "Differential equations, phase space, and a pendulum model.",
   "description": "A pendulum’s angle does not tell you what it will do next. At the same angle it might be moving left, moving right, or momentarily stopped. To predict its motion, you need angular velocity as well.",
   "subject": "Mathematics",
   "topic": "Differential equations",
@@ -30,7 +30,8 @@
     "geometric-derivatives"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Read a derivative as a rate of change",
+    "Distinguish an angle from angular velocity; radians are used"
   ],
   "outline": [
     {

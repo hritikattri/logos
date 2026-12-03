@@ -9,13 +9,38 @@
         "Imagine the eigenvalues as two numbers equally spaced around their average. That average is half the trace. Once their product is fixed, their squared separation from the average is fixed too.",
         "This makes a useful mental shortcut and also reveals when the eigenvalues become a complex conjugate pair. It is the quadratic formula organized around a geometric midpoint."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Read the eigenvalue sum and product",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Place the pair around their midpoint",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use the quadratic formula geometrically",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Use equal diagonal entries and vary the off-diagonal entries. Compare the trace, determinant, and reported eigenvalues. Find a matrix with a repeated eigenvalue and then one with complex values."
+        "Set rows to (3,2),(2,3). The trace is 6 and determinant 5. Before reading the eigenvalues, ask which two numbers sum to 6 and multiply to 5: they are 5 and 1.",
+        "Set off-diagonal entries to zero, keeping both diagonal entries 3. Both eigenvalues are now 3. This example is a uniform scaling, though a repeated value in other matrices need not provide two independent eigenvectors.",
+        "Set rows to (0,−1),(1,0). Trace is zero and determinant 1. Two real numbers centered at zero have product −s², which cannot equal +1. The eigenvalues must be complex, matching the absence of a real invariant line."
       ],
       "equations": [],
       "lab": {
@@ -73,19 +98,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "For matrix rows (a,b) and (c,d), trace means a+d and determinant means ad−bc. λ labels an eigenvalue, a scale along a preserved direction. The two eigenvalues lie symmetrically around half the trace, with their product fixed by the determinant."
+      },
+      "sequence": [
+        {
+          "title": "Choose a symmetric example",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Make the two values coincide",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Leave the real number line",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Let m=(a+d)/2. Write the eigenvalues as m+s and m−s. Their product is m²−s²=det A, so s²=m²−det A.",
-        "Positive s² gives two real values, zero gives a repeated value, and negative s² gives complex conjugates. Equivalently, the discriminant is (a−d)²+4bc."
+        "For A with rows (a,b),(c,d), det(A−λI)=(a−λ)(d−λ)−bc. Expanding gives λ²−(a+d)λ+(ad−bc). Therefore the two roots sum to the trace a+d and multiply to the determinant ad−bc.",
+        "Let m=tr(A)/2 and write the pair as m+s,m−s. Their product is m²−s². Setting it equal to det A gives s²=m²−det A. A negative squared spread means the roots are a complex conjugate pair.",
+        "Add and subtract the square-root spread from the common midpoint. For trace 6 and determinant 8, m=3 and s=√(9−8)=1, giving 4 and 2. Trace and determinant determine this pair only for a 2×2 matrix."
       ],
       "equations": [
-        "\\lambda_{\\pm}=\\frac{\\operatorname{tr}A}{2}\\pm\\sqrt{\\left(\\frac{\\operatorname{tr}A}{2}\\right)^2-\\det A}",
-        "\\lambda_++\\lambda_-=\\operatorname{tr}A,\\qquad\\lambda_+\\lambda_-=\\det A"
+        "\\lambda^2-\\operatorname{tr}(A)\\lambda+\\det A=0",
+        "(m+s)(m-s)=m^2-s^2=\\det A",
+        "\\lambda_\\pm=\\frac{\\operatorname{tr}A}{2}\\pm\\sqrt{\\left(\\frac{\\operatorname{tr}A}{2}\\right)^2-\\det A}"
+      ],
+      "equation_explanations": [
+        "For A with rows (a,b),(c,d), det(A−λI)=(a−λ)(d−λ)−bc. Expanding gives λ²−(a+d)λ+(ad−bc). Therefore the two roots sum to the trace a+d and multiply to the determinant ad−bc.",
+        "Let m=tr(A)/2 and write the pair as m+s,m−s. Their product is m²−s². Setting it equal to det A gives s²=m²−det A. A negative squared spread means the roots are a complex conjugate pair.",
+        "Add and subtract the square-root spread from the common midpoint. For trace 6 and determinant 8, m=3 and s=√(9−8)=1, giving 4 and 2. Trace and determinant determine this pair only for a 2×2 matrix."
+      ],
+      "sequence": [
+        {
+          "title": "Expand the characteristic equation",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Measure from the midpoint",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Read the two scales",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -97,13 +182,28 @@
       ],
       "equations": [
         "\\begin{pmatrix}3&2\\\\2&3\\end{pmatrix}:\\quad\\lambda=3\\pm\\sqrt{9-5}=5,1"
+      ],
+      "equation_explanations": [
+        "The diagonal entries add to 6, so the eigenvalue midpoint is 3. The determinant is 3 × 3 − 2 × 2 = 5. Their distance from the midpoint is √(9−5) = 2, giving 5 and 1."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -114,8 +214,22 @@
           "3 and 3"
         ],
         "correct": 0,
-        "explanation": "Their midpoint is 3 and squared spread is 9−8=1, giving 3±1."
-      }
+        "explanation": "Their midpoint is 3 and squared spread is 9−8=1, giving 3±1.",
+        "feedback": [
+          "Their midpoint is 3 and squared spread is 9−8=1, giving 3±1.",
+          "1 and 8 have the right product 8, but their sum is 9 rather than trace 6. Both constraints must hold.",
+          "3 and 3 have the right sum 6, but product 9 rather than determinant 8. The required spread from 3 is one."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -124,7 +238,17 @@
         "Trace and determinant determine the eigenvalues of a 2×2 matrix, but not its eigenvectors.",
         "For larger matrices, trace and determinant still encode the sum and product of eigenvalues with multiplicity, but do not determine the full spectrum."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

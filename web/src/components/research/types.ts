@@ -10,6 +10,7 @@ export interface StudyControl {
   options?: { label: string; value: number }[];
 }
 export interface StudyChapter {
+  context?: string;
   id: string;
   act: string;
   title: string;

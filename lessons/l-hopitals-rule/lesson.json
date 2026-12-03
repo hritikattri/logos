@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "l-hopitals-rule",
-  "title": "Compare the vanishing rates",
-  "subtitle": "Compare two disappearing quantities while keeping the theorem’s assumptions in view.",
+  "title": "L’Hôpital’s rule",
+  "subtitle": "Evaluate certain indeterminate limits by comparing derivatives, and check when the rule applies.",
   "description": "Compare two disappearing quantities while keeping the theorem’s assumptions in view.",
   "subject": "Mathematics",
   "topic": "Calculus",
@@ -24,8 +24,8 @@
     "combining-functions"
   ],
   "preparation": [
-    "The ideas in the linked prerequisite explorations",
-    "Basic algebra and functions"
+    "Differentiate the numerator and denominator separately",
+    "Recognize 0/0 as an indeterminate limiting form, not a defined number"
   ],
   "outline": [
     {

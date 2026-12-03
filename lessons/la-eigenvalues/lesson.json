@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Eigenvectors: directions a map preserves",
-  "subtitle": "Find the arrows that only stretch, shrink, or reverse.",
+  "title": "Eigenvectors and eigenvalues",
+  "subtitle": "Find vectors whose directions are preserved by a linear transformation.",
   "description": "Most arrows turn when a matrix acts on them. Some special directions stay on their original line. Along those directions, the complicated transformation behaves like multiplication by a single number.",
   "subject": "Mathematics",
   "topic": "Linear algebra",
@@ -27,10 +27,12 @@
     "Use an eigenbasis to understand repeated action"
   ],
   "prerequisites": [
-    "la-change-of-basis"
+    "la-determinant",
+    "la-linear-transformations"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Track how a matrix changes an arrow",
+    "Use determinant zero to recognize a lost direction"
   ],
   "outline": [
     {

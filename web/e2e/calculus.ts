@@ -1,3 +1,4 @@
+import { selectExample, selectFrame, openPractice } from './lesson-navigation';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { accessibilityReport } from './accessibility';
@@ -30,6 +31,7 @@ export async function checkCalculusLessons(page: Page, selectedId?: string) {
       })
       .locator('strong');
   const choose = async (region: string, index: number) => {
+    await openPractice(page);
     await page
       .getByRole('region', { name: region, exact: true })
       .locator('.ck-options>button')
@@ -41,10 +43,8 @@ export async function checkCalculusLessons(page: Page, selectedId?: string) {
       await page.setViewportSize({ width: 1440, height: 1080 });
       await page.goto(`/lesson/${item.id}`);
       await expect(page.locator('.ck-lesson')).toHaveAttribute('data-lesson', item.id);
-      const tabs = page.getByRole('navigation', { name: 'Lesson experiments' }),
-        steps = page.getByRole('navigation', { name: 'Explanation stages' });
       for (let lab = 0; lab < 2; lab++) {
-        await tabs.getByRole('button').nth(lab).click();
+        await selectExample(page, lab);
         if (item.id === 'implicit-differentiation' && lab === 0) {
           await page.getByRole('button', { name: 'Vertical tangent', exact: true }).click();
           await expect(reading('dy / dx')).toHaveText('vertical tangent');
@@ -170,8 +170,16 @@ export async function checkCalculusLessons(page: Page, selectedId?: string) {
           await page.getByRole('button', { name: 'Boundary of the linear test' }).click();
           await expect(reading('Linear stability')).toHaveText('linear test inconclusive');
         }
-        for (let stage = 0; stage < 3; stage++) {
-          await steps.getByRole('button').nth(stage).click();
+        for (
+          let stage = 0,
+            count = await page
+              .getByRole('combobox', { name: 'Explanation', exact: true })
+              .locator('option')
+              .count();
+          stage < count;
+          stage++
+        ) {
+          await selectFrame(page, stage);
           await expect(page.locator('.ck-story .katex-mathml')).not.toHaveCount(0);
         }
         await choose('Prediction', item.predictions[lab]);
@@ -182,7 +190,7 @@ export async function checkCalculusLessons(page: Page, selectedId?: string) {
             .nth(item.predictions[lab]),
         ).toHaveClass(/correct/);
       }
-      await page.locator('.ck-practice-details>summary').click();
+      await openPractice(page);
       for (const answer of item.answers) await choose('Transfer exercise', answer);
       await page.getByRole('textbox', { name: 'Your answer', exact: false }).fill('not a number');
       await page.getByRole('button', { name: 'Check answer', exact: true }).click();

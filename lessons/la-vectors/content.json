@@ -9,13 +9,38 @@
         "Coordinates are instructions relative to chosen axes. In the usual plane, (3,1) means three copies of the horizontal unit arrow plus one copy of the vertical unit arrow. A list of numbers and a geometric arrow become two descriptions of the same object.",
         "Adding vectors means performing both moves. Multiplying by a scalar means changing the length by that factor; a negative factor reverses direction. We will keep the origin fixed so that you can compare every move against the same reference."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "An arrow records a move",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Coordinates count unit steps",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Addition and scaling change the move",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Begin with the horizontal direction (1,0) and vertical direction (0,1). Change Input x and Input y and follow the two pieces head to tail. Open “Change the two directions” to try other arrows."
+        "Leave the two directions at (1,0) and (0,1). Set Input x=3 and Input y=2. The endpoint should be three steps right and two up. The two head-to-tail pieces explain how the endpoint is assembled.",
+        "Keep x=3 and set y=−2. A negative weight reverses the vertical contribution; it does not make a negative length. The endpoint moves below the horizontal axis while the horizontal contribution stays fixed.",
+        "Open “Change the two directions” and change the second direction to (1,1). The same weights now add three copies of (1,0) and two of (1,1), ending at (5,2). Coordinates only have meaning relative to the chosen directions."
       ],
       "equations": [],
       "lab": {
@@ -73,19 +98,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "The two available directions are the column arrows (a,c) and (b,d). x and y are their weights. With the usual unit directions (1,0) and (0,1), these weights are ordinary horizontal and vertical coordinates."
+      },
+      "sequence": [
+        {
+          "title": "Build (3,2)",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Reverse one contribution",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change a direction, keep its weight",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Call the horizontal unit arrow e₁ and the vertical one e₂. The vector with coordinates (x,y) is x e₁ + y e₂. Addition follows because horizontal and vertical displacements can be collected separately.",
-        "Scaling distributes over those pieces. This is why the coordinate rules are simple: they are the arithmetic of instructions along fixed directions, rather than unrelated formulas to memorize."
+        "Let e₁=(1,0) and e₂=(0,1). Multiplying an arrow by x means take x copies of it, reversing direction for negative x. An arrow v with coordinates (x,y) is the sum of its horizontal and vertical moves.",
+        "Take one move (x,y) and another (u,v). Here u and v are ordinary numbers, not names of arrows. Moving first horizontally by x then by u gives total x+u. The vertical moves total y+v. The coordinate rule records those two totals.",
+        "Scaling a whole displacement by a number c scales every unit-step contribution. Thus c(xe₁+ye₂)=cx e₁+cy e₂. For c=−2, both signs reverse and the arrow becomes twice as long; its angle does not get multiplied by −2."
       ],
       "equations": [
         "\\mathbf v=x\\mathbf e_1+y\\mathbf e_2",
-        "(x,y)+(u,v)=(x+u,y+v),\\qquad c(x,y)=(cx,cy)"
+        "(x,y)+(u,v)=(x+u,y+v)",
+        "c(x,y)=(cx,cy)"
+      ],
+      "equation_explanations": [
+        "Let e₁=(1,0) and e₂=(0,1). Multiplying an arrow by x means take x copies of it, reversing direction for negative x. An arrow v with coordinates (x,y) is the sum of its horizontal and vertical moves.",
+        "Take one move (x,y) and another (u,v). Here u and v are ordinary numbers, not names of arrows. Moving first horizontally by x then by u gives total x+u. The vertical moves total y+v. The coordinate rule records those two totals.",
+        "Scaling a whole displacement by a number c scales every unit-step contribution. Thus c(xe₁+ye₂)=cx e₁+cy e₂. For c=−2, both signs reverse and the arrow becomes twice as long; its angle does not get multiplied by −2."
+      ],
+      "sequence": [
+        {
+          "title": "Name the two unit directions",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Why coordinates add separately",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Why scaling changes both coordinates",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -97,13 +182,28 @@
       ],
       "equations": [
         "(2,1)+(-1,3)=(1,4),\\qquad 2(1,4)=(2,8)"
+      ],
+      "equation_explanations": [
+        "Add the two horizontal moves, 2 and −1, to get 1; add the vertical moves, 1 and 3, to get 4. Doubling that resulting displacement doubles each coordinate."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -114,8 +214,22 @@
           "(0,−5)"
         ],
         "correct": 0,
-        "explanation": "Multiply each component by −2. Both signs reverse and the length doubles."
-      }
+        "explanation": "Multiply each component by −2. Both signs reverse and the length doubles.",
+        "feedback": [
+          "Multiply each component by −2. Both signs reverse and the length doubles.",
+          "That result multiplies by +2. A negative multiplier must reverse both coordinate signs as well as doubling their magnitudes.",
+          "Scaling multiplies every coordinate. Subtracting 2 from each coordinate is a translation of the endpoint, not multiplication of the arrow."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -124,7 +238,17 @@
         "A position and a displacement can share coordinates, but they play different physical roles: subtracting two positions produces a displacement. Be explicit about which one an arrow represents.",
         "Next, span asks which destinations are possible when you can choose how much of each available direction to use."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

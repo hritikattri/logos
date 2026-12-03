@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "The one-way speed of light: where the clock convention enters",
-  "subtitle": "Follow a pulse out and back, then inspect the assumption hidden in distant timestamps.",
+  "title": "Why No One Has Measured The Speed Of Light",
+  "subtitle": "Why one-way light-speed measurements depend on how distant clocks are synchronized.",
   "description": "To measure a speed, divide distance by travel time. For a light pulse traveling from A to B, the departure and arrival occur at different places. Measuring that one-way time requires clocks at both places whose readings can be compared.",
   "subject": "Physics",
   "topic": "Relativity and measurement",
@@ -22,7 +22,8 @@
   ],
   "prerequisites": [],
   "preparation": [
-    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+    "Calculate speed as distance divided by travel time",
+    "Distinguish readings made on one clock from comparisons of distant clocks"
   ],
   "outline": [
     {

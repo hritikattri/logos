@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How much energy is released in one event?",
+      "paragraphs": [
+        "In a chemical reaction nuclei retain their identities while electrons and bonds rearrange. Lower total energy of the products permits energy to leave as heat or light. Typical microscopic bond energies are on the scale of electron volts.",
+        "An electron volt (eV) is the energy change associated with an elementary charge crossing one volt. One MeV is one million eV. A few eV per molecular event and hundreds of MeV per fission count different objects.",
+        "OpenStax gives a hydrogen-molecule binding energy around 7.24×10⁻¹⁹ joules. Divide by 1.602×10⁻¹⁹ joules per electron volt to get about 4.52 eV. Breaking that bond requires energy; forming it releases energy. Net chemical reaction energy depends on every bond broken and formed.",
+        "Compare two events, first in electron volts and then as a fraction of the starting rest energy. What counts as one event in each case?"
+      ],
+      "equations": [
+        "1\\ \\mathrm{MeV}=10^6\\ \\mathrm{eV}",
+        "7.24\\times10^{-19}/(1.602\\times10^{-19})\\approx4.52"
+      ],
+      "sequence": [
+        {
+          "title": "Start with electron bonds",
+          "paragraphs": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "equations": [
+            0,
+            1
+          ]
+        }
+      ],
+      "equation_explanations": [
+        "An electron volt (eV) is the energy change associated with an elementary charge crossing one volt. One MeV is one million eV. A few eV per molecular event and hundreds of MeV per fission count different objects.",
+        "OpenStax gives a hydrogen-molecule binding energy around 7.24×10⁻¹⁹ joules. Divide by 1.602×10⁻¹⁹ joules per electron volt to get about 4.52 eV. Breaking that bond requires energy; forming it releases energy. Net chemical reaction energy depends on every bond broken and formed."
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Change the nucleus",
+      "paragraphs": [
+        "In fission a heavy nucleus splits into smaller nuclei; in fusion light nuclei combine. The total rest mass of products may be lower than that of reactants. The difference corresponds to released energy.",
+        "The chart uses representative values: a few eV for a chemical event, about 200 MeV for a fission event, about 17.6 MeV for a deuterium–tritium fusion event, and 1.022 MeV of rest energy for an electron–positron pair. The event masses are radically different.",
+        "The correct energy-per-mass comparison divides by the mass of all reacting partners, including oxidizer for chemical reactions. Annihilation of an electron and positron at rest converts their rest energy into other particles, whereas nuclear reactions retain most rest mass in products. Counting energy per event alone can mislead.",
+        "Rest-energy fraction means reaction Q divided by initial total rest energy. The model uses representative event masses, including both reacting partners. This explains how electron–positron annihilation can release a larger fraction even though one electron pair has less energy than one heavy nuclear fission event."
+      ],
+      "equations": [
+        "Q=(m_{\\rm initial}-m_{\\rm final})c^2",
+        "f=Q/(m_{\\rm initial}c^2)"
+      ],
+      "sequence": [
+        {
+          "title": "Change the nucleus",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Inspect the scales",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Give each process a common denominator",
+          "paragraphs": [
+            3
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Compare fractional mass changes",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "equation_explanations": [
+        "In fission a heavy nucleus splits into smaller nuclei; in fusion light nuclei combine. The total rest mass of products may be lower than that of reactants. The difference corresponds to released energy.",
+        "Rest-energy fraction means reaction Q divided by initial total rest energy. The model uses representative event masses, including both reacting partners. This explains how electron–positron annihilation can release a larger fraction even though one electron pair has less energy than one heavy nuclear fission event."
+      ],
+      "question": {
+        "prompt": "Why compare energy per initial mass as well as per event?",
+        "choices": [
+          "All events involve one identical molecule",
+          "An electron volt is a mass",
+          "Events involve very different masses"
+        ],
+        "correct": 2,
+        "explanation": "A common mass denominator makes the comparison meaningful.",
+        "feedback": [
+          "Nuclear and electron events count different particles.",
+          "eV measures energy.",
+          "A common mass denominator makes the comparison meaningful."
+        ]
+      },
+      "model": "space.energy.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Energy is not yet thrust",
+      "paragraphs": [
+        "The released energy may emerge as heat, radiation, or particle motion. A spacecraft needs useful directed momentum, a power system and supporting hardware. An energy reservoir does not establish a working propulsion technology.",
+        "Choose an event. Identify the number you would still need to turn its energy into an engine's useful output."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Energy is not yet thrust",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Does annihilation guarantee all energy becomes useful thrust?",
+        "choices": [
+          "Only if units are eV",
+          "No, products and conversion matter",
+          "Yes, E=mc² implies thrust"
+        ],
+        "correct": 1,
+        "explanation": "Energy release is different from directed momentum.",
+        "feedback": [
+          "Changing units changes no physics.",
+          "Energy release is different from directed momentum.",
+          "Mass-energy accounting does not specify a propulsion mechanism."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How can a tiny acceleration change a probe's motion appreciably?",
+      "paragraphs": [
+        "Electric thrusters use electrical energy to accelerate material. The spacecraft still exchanges momentum with expelled ions or plasma.",
+        "An ion thruster can operate with a relatively small force over a long duration. Its high exhaust speed can economize propellant for a given ideal velocity change, while electrical power restricts how much momentum it produces each second.",
+        "Keep acceleration fixed and double the operating time. Compare the factors by which speed and distance change."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Separate power and propellant",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Use a constant acceleration example",
+      "paragraphs": [
+        "Let a be acceleration in metres per second squared and t duration in seconds. Starting at rest, velocity grows linearly if acceleration stays constant.",
+        "Integrating the linear speed over time gives distance at constant acceleration. The model omits gravity and treats the acceleration as prescribed.",
+        "NASA’s Dawn mission used ion propulsion over extended periods to reach and orbit Vesta and Ceres. It illustrates how a small continuous push can support a mission that needs substantial cumulative changes in velocity."
+      ],
+      "equations": [
+        "v=at",
+        "d=\\tfrac12at^2"
+      ],
+      "sequence": [
+        {
+          "title": "Build up speed one second at a time",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0,
+            1
+          ]
+        },
+        {
+          "title": "Read the Dawn example",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "equation_explanations": [
+        "Let a be acceleration in metres per second squared and t duration in seconds. Starting at rest, velocity grows linearly if acceleration stays constant.",
+        "Integrating the linear speed over time gives distance at constant acceleration. The model omits gravity and treats the acceleration as prescribed."
+      ],
+      "question": {
+        "prompt": "Why can small acceleration still matter?",
+        "choices": [
+          "It acts over a long time",
+          "It changes light speed",
+          "It removes all mass"
+        ],
+        "correct": 0,
+        "explanation": "Velocity increments accumulate.",
+        "feedback": [
+          "Velocity increments accumulate.",
+          "Light speed is fixed.",
+          "Thrusters still need propellant."
+        ]
+      },
+      "model": "space.electric.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Recognize the limit",
+      "paragraphs": [
+        "Do not interpret the ideal distance curve as an interplanetary trajectory. Available power, changing spacecraft mass, operating schedules and gravity determine a real transfer.",
+        "Use the speed increment to explain why continuous operation matters. Which assumption would fail during an unpowered coast?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Recognize the limit",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What powered Dawn’s ion propulsion?",
+        "choices": [
+          "Solar gravity alone",
+          "Chemical combustion in the ion beam",
+          "Electrical power"
+        ],
+        "correct": 2,
+        "explanation": "Electrical energy accelerates ions.",
+        "feedback": [
+          "Gravity is not the ion engine power source.",
+          "Electric acceleration is the defining mechanism.",
+          "Electrical energy accelerates ions."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

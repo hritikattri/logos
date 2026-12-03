@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "taylor-series-geometric-view",
-  "title": "See the terms as accumulated pieces",
-  "subtitle": "Find the rectangle, signed triangle, and curved remainder behind a local expansion.",
+  "title": "Taylor series: a geometric view",
+  "subtitle": "Interpret the terms of a Taylor expansion through geometric contributions to area.",
   "description": "Find the rectangle, signed triangle, and curved remainder behind a local expansion.",
   "subject": "Mathematics",
   "topic": "Calculus",
@@ -24,8 +24,8 @@
     "area-and-slope"
   ],
   "preparation": [
-    "The ideas in the linked prerequisite explorations",
-    "Basic algebra and functions"
+    "Interpret area under a rate graph as change in its accumulated function",
+    "Use rectangle and triangle areas; keep F distinct from F′"
   ],
   "outline": [
     {

@@ -9,13 +9,38 @@
         "Multiplication by i rotates an arrow 90°. If a moving point has velocity i times its position, it follows a circle at constant speed. Adding a real multiplier makes that circle expand or contract into a spiral.",
         "This is useful for physical oscillations. A damped sinusoid is the real component of a decaying complex rotation. Complex notation packages two real coordinates into one object."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Turn proportional growth sideways",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Interpret i as a quarter-turn",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Read a damped oscillation as one coordinate",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Keep the radial growth rate at zero and vary angular speed. Then add negative or positive growth. Predict the radius without using the rotation angle."
+        "Set the real growth rate to zero, starting radius to 1, and angular speed to 1. As time advances, the point moves around a unit circle. Its distance from the origin stays fixed even though both real coordinates change.",
+        "Set growth rate to −0.2 while keeping angular speed 1. The radius is multiplied by e^(−0.2t); the angle is still t. A spiral combines two independent effects, not a changing definition of angle.",
+        "Double angular speed to 2 without changing the growth rate. The point now completes turns twice as fast, but after the same elapsed time its radius is unchanged from the previous case. Compare the separate radius and phase readouts."
       ],
       "equations": [],
       "lab": {
@@ -57,19 +82,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "Time t advances the state. A real growth rate changes the radius exponentially; angular frequency ω changes its angle in radians per time unit. A negative growth rate contracts the motion."
+      },
+      "sequence": [
+        {
+          "title": "Remove radial growth",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate turning from shrinking",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change only angular speed",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Write the exponent as σ+iω. Because these scalar terms commute, the exponential factors into a real scale exp(σt) and a unit rotation exp(iωt). Euler’s formula expresses the rotation using sine and cosine.",
-        "Differentiation multiplies the result by the same complex rate. That makes complex exponentials natural building blocks for linear differential equations and, later, the Laplace transform."
+        "Let z=x+iy, where i²=−1. Multiplying by i gives iz=−y+ix: the real coordinate becomes −y and the imaginary coordinate becomes x. This is a 90° turn of the position arrow, giving a geometric meaning to an imaginary rate.",
+        "Let σ be radial growth rate and ω angular speed, with time t. The radius factor e^(σt) multiplies the rotating unit arrow cos(ωt)+i sin(ωt). Their product is e^((σ+iω)t). The real and imaginary parts are observable coordinate functions.",
+        "Differentiating the radius contributes σ times the state. Differentiating the unit rotation contributes iω times the state. Adding gives z′=(σ+iω)z. Thus one complex coefficient records two real, coupled rates."
       ],
       "equations": [
-        "e^{(\\sigma+i\\omega)t}=e^{\\sigma t}(\\cos\\omega t+i\\sin\\omega t)",
-        "\\frac{d}{dt}e^{st}=s e^{st},\\qquad s=\\sigma+i\\omega"
+        "i(x+iy)=-y+ix",
+        "e^{(\\sigma+i\\omega)t}=e^{\\sigma t}\\bigl(\\cos(\\omega t)+i\\sin(\\omega t)\\bigr)",
+        "\\frac{dz}{dt}=(\\sigma+i\\omega)z"
+      ],
+      "equation_explanations": [
+        "Let z=x+iy, where i²=−1. Multiplying by i gives iz=−y+ix: the real coordinate becomes −y and the imaginary coordinate becomes x. This is a 90° turn of the position arrow, giving a geometric meaning to an imaginary rate.",
+        "Let σ be radial growth rate and ω angular speed, with time t. The radius factor e^(σt) multiplies the rotating unit arrow cos(ωt)+i sin(ωt). Their product is e^((σ+iω)t). The real and imaginary parts are observable coordinate functions.",
+        "Differentiating the radius contributes σ times the state. Differentiating the unit rotation contributes iω times the state. Adding gives z′=(σ+iω)z. Thus one complex coefficient records two real, coupled rates."
+      ],
+      "sequence": [
+        {
+          "title": "Write a complex point as two real coordinates",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Separate radius from angle",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Check the rate rule directly",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -81,13 +166,28 @@
       ],
       "equations": [
         "z(\\pi)=e^{-0.2\\pi}(\\cos2\\pi+i\\sin2\\pi)=e^{-0.2\\pi}"
+      ],
+      "equation_explanations": [
+        "z(t) = e^(−0.2t)e^(2it) has decay rate −0.2 and angular frequency 2. At time π its angle is 2π, a full turn. The cosine is 1 and sine 0, leaving the real radius e^(−0.2π), about 0.533."
+      ],
+      "sequence": [
+        {
+          "title": "Follow the numerical example from start to finish",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the rate law and its geometric meaning to justify your answer. The feedback explains what changes, rather than just naming a correct option."
       ],
       "equations": [],
       "question": {
@@ -98,8 +198,22 @@
           "The initial radius only"
         ],
         "correct": 0,
-        "explanation": "The factor exp(iωt) has unit magnitude and phase ωt. The real part controls exp(σt)."
-      }
+        "explanation": "The factor exp(iωt) has unit magnitude and phase ωt. The real part controls exp(σt).",
+        "feedback": [
+          "The factor exp(iωt) has unit magnitude and phase ωt. The real part controls exp(σt).",
+          "The real part σ controls the factor e^(σt), which changes radius. The imaginary part contributes a unit-magnitude rotation.",
+          "The initial radius is specified by the starting state z(0). The imaginary rate determines how fast its direction turns afterward."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "oscillator",
@@ -111,6 +225,30 @@
       "equations": [
         "ms^2+bs+k=0,\\qquad s=\\frac{-b\\pm\\sqrt{b^2-4mk}}{2m}",
         "x(t)=e^{-t}(C\\cos2t+D\\sin2t)\\quad\\text{when }x^{\\prime\\prime}+2x^{\\prime}+5x=0"
+      ],
+      "equation_explanations": [
+        "m is mass, b damping, and k spring stiffness in m x″ + b x′ + kx = 0. Trying x = e^(st) lets us cancel a common nonzero exponential, leaving this quadratic for the growth-and-rotation rate s. The ± sign supplies its two roots.",
+        "For mass 1, damping 2, and stiffness 5, the roots are −1±2i: decay rate −1 and angular frequency 2. Combining those conjugate exponential modes gives a real displacement with constants C and D determined by initial position and velocity."
+      ],
+      "sequence": [
+        {
+          "title": "Find the exponential rates",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Check the resulting motion and initial data",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -120,7 +258,17 @@
         "Complex notation is bookkeeping for a real physical model unless the state itself has a quantum or other complex interpretation. Specify which component is observed.",
         "Not every nonlinear signal is one complex exponential. The power comes from combining such modes and stating when superposition is valid."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What assumptions the result needs",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

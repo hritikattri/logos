@@ -1,0 +1,124 @@
+/* Reading and figure layout shared by ordinary lessons and research articles. */
+:root {
+  --paper: #f6f4ed;
+  --ink: #253e38;
+  background: #f6f4ed;
+}
+.focused .lesson-page {
+  max-width: 1512px;
+  padding: 42px 48px 60px;
+}
+.focused .topbar {
+  max-width: 1512px;
+}
+.lesson-title {
+  max-width: 1050px;
+}
+.lesson-title > h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: -1.5px;
+  line-height: 1.12;
+}
+.lesson-title > p:not(.eyebrow) {
+  max-width: 820px;
+}
+.lesson-title .preparation,
+.lesson-title .lesson-connections {
+  font-size: 15px;
+}
+.document-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 1.1fr);
+  gap: 38px;
+  align-items: start;
+  margin: 26px 0;
+}
+.document-spread > .document-prose {
+  min-width: 0;
+}
+.document-prose > p {
+  margin: 0 0 22px;
+  max-width: 70ch;
+}
+.document-spread > .document-model {
+  min-width: 0;
+  position: sticky;
+  top: 24px;
+}
+.document-spread .exploration-lab {
+  margin-top: 0;
+}
+.responsive-plot text {
+  font-size: var(--svg-label-size, 14px) !important;
+}
+.responsive-plot path[stroke] {
+  vector-effect: non-scaling-stroke;
+}
+.responsive-geometry .lg-piece-label {
+  font-size: var(--svg-label-size, 23px) !important;
+}
+.reading-figure-label {
+  font-size: 14px;
+  color: #48614e;
+}
+@media (max-width: 1000px) {
+  .document-spread {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .document-spread > .document-model {
+    position: static;
+  }
+  .focused .lesson-page {
+    padding: 32px 26px 48px;
+  }
+}
+@media (max-width: 600px) {
+  .focused .lesson-page {
+    padding: 26px 20px 40px;
+  }
+  .lesson-title > h1 {
+    font-size: 38px;
+    letter-spacing: -1px;
+  }
+  .topbar .breadcrumbs {
+    font-size: 13px;
+  }
+  .document-spread {
+    margin: 20px 0;
+  }
+}
+/* One authored argument at a time, using the existing reading rhythm. */
+.lesson-guided-reading {
+  max-width: 70ch;
+  margin-block: 0 1.8rem;
+}
+.lesson-guided-reading h2,
+.lesson-authored-step h3 {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.35;
+  margin-block: 1rem 0.7rem;
+}
+.lesson-guided-reading p {
+  line-height: 1.7;
+}
+.experiment-preview {
+  max-width: 55rem;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.experiment-preview > label {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  font-weight: 600;
+}
+.experiment-preview select {
+  font: inherit;
+  padding: 0.6rem;
+  max-width: 100%;
+}
+.experiment-sources {
+  margin: 1rem 0;
+  line-height: 1.6;
+}

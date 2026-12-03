@@ -9,13 +9,38 @@
         "For equal centered Gaussians, the joint density depends on x²+y². Its surface is rotationally symmetric. A slice along x+y=s can be rotated into a simpler coordinate direction without changing its shape.",
         "The coordinate along the diagonal is (x+y)/√2. That √2 explains the wider distribution of the sum. For unequal widths, the corresponding rule is that variances add."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "A special family is closed under independent addition",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Rotate an equal-width joint Gaussian",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Translate diagonal distance into sum distance",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Keep both means fixed and vary the two standard deviations. Compare the blue sum density with each input. Double one standard deviation and inspect the sum variance."
+        "Set both standard deviations to 1. The sum curve has standard deviation √2, not 2. Its center is the sum of the input centers; its variance is the sum of their squared widths.",
+        "Double one standard deviation from 1 to 2, keeping the other at 1. The new sum variance is 4+1=5, so its standard deviation is √5. A width change is squared before its contribution is added.",
+        "Change the mean slider without changing either width. The output center moves by the same change, while its spread stays fixed. The numerical example below uses nonzero centers to check the general addition rule."
       ],
       "equations": [],
       "lab": {
@@ -49,19 +74,91 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "X and Y are two independent random values. A proposed sum s collects all pairs whose values add to s. For Gaussian inputs, σ₁ and σ₂ are their standard deviations, and their variances are σ₁² and σ₂²."
+      },
+      "sequence": [
+        {
+          "title": "Add equal independent widths",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change only one input width",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate the center from spread",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "For independent X and Y, E(X+Y)=E(X)+E(Y) and Var(X+Y)=Var(X)+Var(Y). Gaussian closure adds the stronger statement that these two numbers fully determine the sum’s distribution.",
-        "The equal-variance geometric argument rotates the joint distribution. A direct convolution calculation handles unequal variances and gives the same mean and variance rule."
+        "Independent standard-normal X,Y have joint density proportional to e^(−(x²+y²)/2), which depends only on distance from the origin. Rotate coordinates to U=(X+Y)/√2 and V=(Y−X)/√2. The rotation preserves area and x²+y²=u²+v².",
+        "In the new coordinates the joint density factors into the standard-normal shape in u times the same shape in v. Integrating over v contributes one, leaving U standard normal. Since X+Y=√2 U, the sum is normal with standard deviation √2.",
+        "For centered inputs of widths σ₁,σ₂, the convolution exponent splits into a square in x plus s²/[2(σ₁²+σ₂²)]. Integrating the x-dependent Gaussian leaves a normal density in s with variance V=σ₁²+σ₂². This calculation proves shape closure; variance addition alone would not.",
+        "Write each input as its mean plus a centered Gaussian. Their means add directly. The independent centered parts give the variance calculation just derived. Thus two independent Gaussian inputs with means μ₁,μ₂ and variances σ₁²,σ₂² have the following sum distribution."
       ],
       "equations": [
-        "X\\sim N(\\mu_1,\\sigma_1^2),\\ Y\\sim N(\\mu_2,\\sigma_2^2),\\ X\\perp Y",
+        "U=\\frac{X+Y}{\\sqrt2},\\qquad V=\\frac{Y-X}{\\sqrt2}",
+        "X+Y=\\sqrt2\\,U,\\qquad U\\sim N(0,1)",
+        "\\frac{x^2}{2\\sigma_1^2}+\\frac{(s-x)^2}{2\\sigma_2^2}=\\frac{V}{2\\sigma_1^2\\sigma_2^2}\\left(x-\\frac{s\\sigma_1^2}{V}\\right)^2+\\frac{s^2}{2V},\\quad V=\\sigma_1^2+\\sigma_2^2",
         "X+Y\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)"
+      ],
+      "equation_explanations": [
+        "Independent standard-normal X,Y have joint density proportional to e^(−(x²+y²)/2), which depends only on distance from the origin. Rotate coordinates to U=(X+Y)/√2 and V=(Y−X)/√2. The rotation preserves area and x²+y²=u²+v².",
+        "In the new coordinates the joint density factors into the standard-normal shape in u times the same shape in v. Integrating over v contributes one, leaving U standard normal. Since X+Y=√2 U, the sum is normal with standard deviation √2.",
+        "For centered inputs of widths σ₁,σ₂, the convolution exponent splits into a square in x plus s²/[2(σ₁²+σ₂²)]. Integrating the x-dependent Gaussian leaves a normal density in s with variance V=σ₁²+σ₂². This calculation proves shape closure; variance addition alone would not.",
+        "Write each input as its mean plus a centered Gaussian. Their means add directly. The independent centered parts give the variance calculation just derived. Thus two independent Gaussian inputs with means μ₁,μ₂ and variances σ₁²,σ₂² have the following sum distribution."
+      ],
+      "sequence": [
+        {
+          "title": "Start with the centered standard case",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Integrate out the unused rotated coordinate",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Check unequal widths by completing the square",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        },
+        {
+          "title": "Restore centers and state the rule",
+          "paragraphs": [
+            3
+          ],
+          "equations": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -73,13 +170,28 @@
       ],
       "equations": [
         "\\mu_{X+Y}=2-1=1,\\qquad\\sigma_{X+Y}=\\sqrt{3^2+4^2}=5"
+      ],
+      "equation_explanations": [
+        "μ labels a mean and σ a standard deviation. Add the means 2 and −1 to get 1. Add the variances 3² and 4² to get 25; taking its square root gives standard deviation 5."
+      ],
+      "sequence": [
+        {
+          "title": "Check the arithmetic in a complete example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Before choosing, identify the population, random quantity, or geometric area the question asks about. Check your reasoning against the feedback."
       ],
       "equations": [],
       "question": {
@@ -90,8 +202,22 @@
           "1"
         ],
         "correct": 0,
-        "explanation": "Each variance is 1. The sum variance is 2, giving standard deviation √2."
-      }
+        "explanation": "Each variance is 1. The sum variance is 2, giving standard deviation √2.",
+        "feedback": [
+          "Each variance is 1. The sum variance is 2, giving standard deviation √2.",
+          "Standard deviations do not add for independent inputs. Their variances do: 1²+1²=2, so the standard deviation is √2.",
+          "The sum has more variance than either independent input: its variance is 2 rather than 1. Independence does not cancel their fluctuations."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -100,7 +226,17 @@
         "Gaussian marginals alone do not guarantee their sum is Gaussian under arbitrary dependence. Independence is a sufficient assumption here.",
         "Closure identifies a special family, while the central limit theorem explains why many other starting distributions approach this family after repeated addition and standardization."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Assumptions and limits of the argument",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

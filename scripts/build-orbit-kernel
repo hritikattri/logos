@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+clang --target=wasm32 -nostdlib -O2 -fno-math-errno -Wl,--no-entry -Wl,--export=sample -Wl,--export=positions -Wl,--export-memory -Wl,--strip-all simulations/kernels/orbit.c -o web/src/science/orbit.wasm

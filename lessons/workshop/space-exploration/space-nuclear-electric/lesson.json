@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "space-nuclear-electric",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 10,
+    "total": 30
+  },
+  "title": "Nuclear electric propulsion",
+  "subtitle": "Understand the distinction between onboard power and thrust.",
+  "description": "Understand the distinction between onboard power and thrust.",
+  "subject": "Space Exploration",
+  "topic": "II · Propulsion",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "nuclear-electric"
+  ],
+  "objectives": [
+    "Understand the distinction between onboard power and thrust.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-electric",
+    "space-energy"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "How does generating electricity change the propulsion problem?"
+    },
+    {
+      "id": "experiment",
+      "title": "Compare thermal and electric concepts"
+    },
+    {
+      "id": "conclusion",
+      "title": "State the status"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "nuclear",
+      "title": "NASA · Space Nuclear Propulsion",
+      "url": "https://www.nasa.gov/space-technology-mission-directorate/tdm/space-nuclear-propulsion/",
+      "note": "Thermal and electric propulsion concepts; historical Rover and NERVA context"
+    },
+    {
+      "id": "ep",
+      "title": "NASA · In-space propulsion technology survey",
+      "url": "https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion/",
+      "note": "Electric propulsion and propellantless technologies"
+    },
+    {
+      "id": "heat",
+      "title": "NASA · Small spacecraft thermal systems survey",
+      "url": "https://www.nasa.gov/wp-content/uploads/2025/02/7-soa-thermal-2024.pdf",
+      "note": "Energy balance and radiative heat rejection, p. 4"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "NASA has researched electric and nuclear thermal architectures. A concept description does not demonstrate that all components can operate together for the desired mission duration.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "nuclear",
+          "locator": "Thermal and electric propulsion concepts; historical Rover and NERVA context",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "heat",
+          "locator": "Energy balance and radiative heat rejection, p. 4",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "A power conversion system, distribution equipment, protective measures and heat rejection add vehicle mass. The useful comparison is a system-level one.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "nuclear",
+          "locator": "Thermal and electric propulsion concepts; historical Rover and NERVA context",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "NASA has researched electric and nuclear thermal architectures. A concept description does not demonstrate that all components can operate together for the desired mission duration.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "nuclear",
+          "locator": "Thermal and electric propulsion concepts; historical Rover and NERVA context",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-nuclear-electric/content.json",
+  "concepts": [
+    "energy"
+  ]
+}

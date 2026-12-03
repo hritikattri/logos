@@ -4,15 +4,16 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "limits",
-  "title": "Approach the point, keep the question",
-  "subtitle": "Separate nearby behavior from an assigned value, and test limits with exact counterexamples.",
+  "title": "Limits",
+  "subtitle": "What a function approaches near a point, including holes, jumps, and oscillation.",
   "description": "Separate nearby behavior from an assigned value, and test limits with exact counterexamples.",
   "subject": "Mathematics",
   "topic": "Calculus",
   "tags": [
     "limits",
     "calculus",
-    "interactive learning"
+    "interactive learning",
+    "continuity is not enough"
   ],
   "objectives": [
     "Distinguish an assigned value from a punctured-neighborhood limit",
@@ -23,8 +24,8 @@
     "geometric-derivatives"
   ],
   "preparation": [
-    "The ideas in the linked prerequisite explorations",
-    "Basic algebra and functions"
+    "Read a graph and factor a difference of squares",
+    "Distinguish an input near a point from the value at the point"
   ],
   "outline": [
     {
@@ -47,5 +48,11 @@
   "concepts": [
     "functions",
     "limits"
+  ],
+  "activities": [
+    {
+      "id": "counterexamples",
+      "title": "Continuity is not enough"
+    }
   ]
 }

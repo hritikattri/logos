@@ -1,0 +1,235 @@
+.numeric-experiment {
+  border: 1px solid #c8d1c8;
+  background: #fffdf7;
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: 9px;
+  min-width: 0;
+}
+.numeric-experiment header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+}
+.numeric-experiment h3 {
+  font:
+    1.45rem Georgia,
+    serif;
+  line-height: 1.35;
+  margin: 0;
+}
+.numeric-experiment p {
+  line-height: 1.65;
+}
+.numeric-experiment button {
+  border: 1px solid #b4c4b6;
+  background: #f9f8f1;
+  border-radius: 5px;
+  padding: 8px 12px;
+  color: #25463c;
+  cursor: pointer;
+}
+.numeric-experiment button:hover {
+  background: #dce9db;
+}
+.numeric-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 18px;
+  margin: 18px 0;
+}
+@media (max-width: 750px) {
+  .numeric-experiment header {
+    flex-wrap: wrap;
+  }
+  .numeric-controls {
+    grid-template-columns: 1fr;
+  }
+}
+.numeric-experiment > header {
+  align-items: center;
+  gap: 0.8rem;
+}
+.numeric-experiment > p {
+  margin: 1rem 0;
+  color: #364c42;
+}
+.numeric-experiment .numeric-controls {
+  margin: 1.5rem 0;
+  gap: 1rem 1.4rem;
+}
+.numeric-controls .lg-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  min-width: 0;
+  margin: 0;
+}
+.numeric-controls .lg-range label {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.numeric-controls .lg-range output {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #275b4c;
+  font-variant-numeric: tabular-nums;
+}
+.numeric-controls .lg-range input {
+  grid-column: 1/-1;
+  width: 100%;
+  margin: 0;
+  min-height: 28px;
+  accent-color: #326d59;
+}
+.experiment-results {
+  border-top: 1px solid #c9d3c9;
+  padding-top: 1rem;
+}
+.experiment-results h4 {
+  font:
+    600 1rem/1.4 system-ui,
+    sans-serif;
+  margin: 0 0 0.5rem;
+}
+.result-row {
+  border-bottom: 1px solid #ccd6ce;
+}
+.experiment-sources summary {
+  cursor: pointer;
+  list-style: none;
+}
+.result-heading::-webkit-details-marker,
+.experiment-sources summary::-webkit-details-marker {
+  display: none;
+}
+.result-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem 0.85rem;
+  padding: 0.85rem 0.3rem;
+  line-height: 1.4;
+  font-size: 1rem;
+}
+.result-heading strong {
+  color: #204d41;
+  font:
+    500 1.25rem/1.35 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.result-heading strong span {
+  font:
+    400 0.9rem/1.4 system-ui,
+    sans-serif;
+}
+.result-heading svg,
+.experiment-sources summary svg {
+  color: #4b6b5d;
+}
+.result-row[open] summary svg,
+.experiment-sources[open] summary svg {
+  transform: rotate(180deg);
+}
+.experiment-sources summary:hover {
+  background: #f0f4ed;
+}
+.result-working {
+  padding: 0.2rem 0.3rem 1rem;
+  min-width: 0;
+}
+.result-equation {
+  padding: 0.85rem 1rem;
+  background: #f0f4ed;
+  border-inline-start: 3px solid #739484;
+  overflow-x: auto;
+  color: #193b30;
+  font-size: 1.12rem;
+}
+.result-equation .math-display {
+  display: block;
+}
+.result-equation .katex-display {
+  margin: 0;
+  text-align: left;
+}
+.result-equation .katex-display > .katex {
+  text-align: left;
+}
+.result-working p {
+  margin: 0.6rem 0 0;
+  line-height: 1.55;
+}
+.numeric-experiment .experiment-observation {
+  margin: 1rem 0 0;
+  line-height: 1.65;
+}
+.experiment-sources summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.6rem 0;
+  font-weight: 600;
+}
+.experiment-sources ul {
+  padding-left: 1.4rem;
+  margin: 0.4rem 0;
+}
+.experiment-sources li + li {
+  margin-top: 0.5rem;
+}
+.numeric-experiment {
+  container-type: inline-size;
+}
+@container (max-width: 410px) {
+  .result-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem 0.5rem;
+  }
+  .result-heading strong {
+    grid-column: 1;
+  }
+  .result-heading svg {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+}
+.experiment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+.numeric-experiment :is(summary, button, input):focus-visible,
+.experiment-sources summary:focus-visible {
+  outline: 2px solid #227760;
+  outline-offset: 2px;
+}
+
+.result-working p {
+  margin: 0 0 0.5rem;
+}
+.experiment-select {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  min-width: 0;
+}
+.experiment-select select {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #a9b8ae;
+  border-radius: 4px;
+  padding: 0.5rem;
+  max-width: 100%;
+}
+
+.result-equation:focus-visible {
+  outline: 2px solid #227760;
+  outline-offset: 2px;
+}

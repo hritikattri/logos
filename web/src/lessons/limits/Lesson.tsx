@@ -1,6 +1,7 @@
+import { reviewedStories } from '../calculus-kit/narratives';
 import { createLesson } from '../calculus-kit/Lesson';
 import { Chart, colors, Dot } from '../calculus-kit/Chart';
-import { control, menu, question, readings, story } from '../calculus-kit/authoring';
+import { control, menu, question, readings } from '../calculus-kit/authoring';
 import { hole, oscillation } from '../calculus-kit/models';
 import { nudge } from '../calculus-kit/state';
 import type { Definition, Values } from '../calculus-kit/types';
@@ -103,36 +104,7 @@ export const definition: Definition = {
       },
       domain:
         'The original fraction is undefined at 1. The pink point is a separately assigned extension. The open circle marks the punctured formula, not a finite-width gap.',
-      stories: [
-        story(
-          'Ask about nearby inputs, not the forbidden one.',
-          [
-            'The expression cannot be evaluated at x = 1. A limit asks a different question: where do outputs head for inputs arbitrarily close to 1, excluding 1 itself?',
-            'Moving the isolated pink point does not move any neighboring values.',
-          ],
-          [['The two questions', String.raw`f(1)\quad\text{versus}\quad\lim_{x\to1}f(x)`]],
-        ),
-        story(
-          'Simplify on the punctured neighborhood.',
-          [
-            'Factor and cancel only where x − 1 is nonzero. There the outputs are exactly x + 1.',
-            'The left and right probes therefore approach 2. No input change is set equal to zero inside the original quotient.',
-          ],
-          [
-            ['An equality with a domain', String.raw`\frac{(x-1)(x+1)}{x-1}=x+1\quad(x\ne1)`],
-            ['The limit', String.raw`\lim_{x\to1}\frac{x^2-1}{x-1}=2`],
-          ],
-        ),
-        story(
-          'Continuity adds one more requirement.',
-          [
-            'An extension is continuous at 1 only when the assigned value equals the limit. The limit itself does not require that assignment.',
-            'A finite table suggests a pattern. The cancellation gives a reason valid for every sufficiently nearby input.',
-          ],
-          [['Continuity at the point', String.raw`f(1)=\lim_{x\to1}f(x)=2`]],
-          'A limit need not equal an assigned value, and the original formula need not be defined at the limiting point.',
-        ),
-      ],
+      stories: reviewedStories('limits', 'hole'),
       prediction: question(
         'If only the assigned value f(1) changes from 4 to −1, what happens to the limit?',
         ['It becomes −1', 'It stays 2', 'It stops existing'],
@@ -173,48 +145,7 @@ export const definition: Definition = {
             })(),
       domain:
         'Neither counterexample is defined at zero. The oscillation plot is sampled and cannot resolve every oscillation. The explicit sequences, not the pixel pattern, justify the failure.',
-      stories: [
-        story(
-          'A limit has to survive every route in the domain.',
-          [
-            'For the jump, inputs on the negative side give −1 and inputs on the positive side give +1. Shrinking the interval does not reconcile them.',
-            'For sin(1/x), outputs can keep oscillating even on just the positive side.',
-          ],
-          [
-            [
-              'The jump',
-              String.raw`\lim_{x\to0^-}\operatorname{sgn}(x)=-1,\quad\lim_{x\to0^+}\operatorname{sgn}(x)=1`,
-            ],
-          ],
-        ),
-        story(
-          'Construct exact witnesses.',
-          [
-            'Choose inputs so their reciprocal angles land at the top and bottom of sine. Both sequences go to zero while their outputs remain different.',
-            'A successful limit would force both output sequences to converge to the same number. These cannot.',
-          ],
-          [
-            [
-              'Two sequences, one approach point',
-              String.raw`x_n=\frac1{\pi/2+2\pi n},\quad z_n=\frac1{3\pi/2+2\pi n}`,
-            ],
-            ['Outputs stay separated', String.raw`\sin(1/x_n)=1,\qquad\sin(1/z_n)=-1`],
-          ],
-        ),
-        story(
-          'A calculator can miss the bad route.',
-          [
-            'Seeing several values close to a candidate does not prove a limit. The claim must control all sufficiently close inputs in the domain.',
-            'One-sided limits are separate questions. A two-sided limit exists only when both one-sided limits exist and agree.',
-          ],
-          [
-            [
-              'The logical test',
-              String.raw`\lim_{x\to a}f(x)=L\ \Longleftrightarrow\ \lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=L`,
-            ],
-          ],
-        ),
-      ],
+      stories: reviewedStories('limits', 'failure'),
       prediction: question(
         'One chosen sequence gives outputs approaching 0. Does that prove a limit of 0?',
         ['Yes', 'No; other approaches may disagree', 'Only for positive inputs'],

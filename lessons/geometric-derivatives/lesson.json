@@ -3,8 +3,8 @@
   "id": "geometric-derivatives",
   "version": 1,
   "renderer": "geometric-derivatives",
-  "title": "See the derivative happen",
-  "subtitle": "Five familiar rules, rebuilt from shapes you can change.",
+  "title": "Derivative formulas through geometry",
+  "subtitle": "Derive five common derivative formulas using areas, lengths, and small changes.",
   "description": "Grow a square, separate a cube, reshape a rectangle, and travel around a circle. Follow each finite change all the way to its derivative.",
   "subject": "Mathematics",
   "topic": "Calculus",
@@ -12,7 +12,9 @@
     "derivatives",
     "geometry",
     "limits",
-    "rates of change"
+    "rates of change",
+    "derive the square rule",
+    "sketch the derivative"
   ],
   "objectives": [
     "Account for exact geometric changes before taking a limit",
@@ -21,8 +23,8 @@
   ],
   "prerequisites": [],
   "preparation": [
-    "Basic algebra and functions",
-    "A first encounter with the idea of a limit"
+    "Read a function graph and manipulate basic algebra",
+    "Know square and cube areas or volumes; radians and limiting rates are introduced in the examples"
   ],
   "outline": [
     {
@@ -66,5 +68,19 @@
     "functions",
     "limits",
     "derivatives"
+  ],
+  "activities": [
+    {
+      "id": "derivation",
+      "title": "Derive the square rule"
+    },
+    {
+      "id": "sketch",
+      "title": "Sketch the derivative"
+    },
+    {
+      "id": "secant",
+      "title": "Construct a slope"
+    }
   ]
 }

@@ -142,6 +142,14 @@ fn collection_and_format_are_backward_compatible_and_validated() {
     let entry = serde_json::to_value(catalog.find("dirac").unwrap()).unwrap();
     assert_eq!(entry["collection"], "research");
     assert_eq!(entry["format"], "video");
+    let mut workshop = manifest("space-mission", &[]);
+    workshop["collection"] = json!("workshop");
+    write(temp.path(), "workshop", workshop);
+    let catalog = Catalog::load(&ws).unwrap();
+    assert_eq!(
+        serde_json::to_value(catalog.find("space-mission").unwrap()).unwrap()["collection"],
+        "workshop"
+    );
     research["format"] = json!("unrecognized");
     write(temp.path(), "research", research);
     assert!(Catalog::load(&ws).is_err());

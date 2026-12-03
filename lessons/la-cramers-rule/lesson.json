@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Cramer’s rule: solve with area ratios",
-  "subtitle": "A transformation scales two related areas by the same factor.",
+  "title": "Cramer's rule, explained geometrically",
+  "subtitle": "Solve linear systems using determinants and ratios of signed areas.",
   "description": "The equation Ax=b asks for the coordinates of b in the column basis of A. Cramer’s rule recovers each coordinate by comparing determinants.",
   "subject": "Mathematics",
   "topic": "Linear algebra",
@@ -27,10 +27,12 @@
     "Solve a small system with signed-area ratios"
   ],
   "prerequisites": [
-    "la-cross-products-extended"
+    "la-determinant",
+    "la-inverse-matrices"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Calculate a 2×2 signed determinant",
+    "Interpret matrix columns as available coordinate directions"
   ],
   "outline": [
     {

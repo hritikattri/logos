@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Vectors: directions with coordinates",
-  "subtitle": "Turn a pair of numbers into a move through space.",
+  "title": "Vectors",
+  "subtitle": "Vector coordinates, addition, and scalar multiplication.",
   "description": "A vector can describe a displacement: walk three metres east and one metre north. Drawing an arrow records the size and direction of that move. Sliding the whole arrow elsewhere does not change the displacement it represents.",
   "subject": "Mathematics",
   "topic": "Linear algebra",
@@ -28,7 +28,8 @@
   ],
   "prerequisites": [],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Read a coordinate pair as horizontal and vertical moves",
+    "Multiply signed numbers and add coordinates"
   ],
   "outline": [
     {

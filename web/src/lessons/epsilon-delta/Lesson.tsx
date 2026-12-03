@@ -1,6 +1,7 @@
+import { reviewedStories } from '../calculus-kit/narratives';
 import { createLesson } from '../calculus-kit/Lesson';
 import { Chart, colors, Dot } from '../calculus-kit/Chart';
-import { control, menu, question, readings, story } from '../calculus-kit/authoring';
+import { control, menu, question, readings } from '../calculus-kit/authoring';
 import { epsilonSquare, jumpWitness } from '../calculus-kit/models';
 import type { Definition, Values } from '../calculus-kit/types';
 function Bands({ values: v }: { values: Values }) {
@@ -93,49 +94,15 @@ export const definition: Definition = {
       measurements: (v) => {
         const m = epsilonSquare(v.epsilon, v.delta);
         return readings({
-          'Endpoint error supremum': m.bound,
-          'Largest admissible δ': m.largest,
+          'Boundary error bound': m.bound,
+          'Largest input radius δ that works': m.largest,
           'All interior inputs fit?': m.valid ? 'yes — exact bound' : 'no — interval too wide',
           'Certified δ = ε/5': m.safe,
         });
       },
       domain:
-        'ε and δ are positive. The input condition is strict and excludes x = 2. Endpoint errors are suprema of the open interval; the endpoints themselves are excluded.',
-      stories: [
-        story(
-          'The challenger chooses the output demand first.',
-          [
-            'An epsilon-delta statement is a promise: for every positive output tolerance, there is a positive input radius that works for every allowed nearby input.',
-            'The input point is excluded. You cannot win by checking only one or two favorable x values.',
-          ],
-          [
-            [
-              'Quantifier order matters',
-              String.raw`\forall\varepsilon>0\ \exists\delta>0:\quad0<|x-2|<\delta\Rightarrow|x^2-4|<\varepsilon`,
-            ],
-          ],
-        ),
-        story(
-          'Turn a whole interval into one bound.',
-          [
-            'Write x = 2 + h. The output error is |4h + h²|. For |h| < δ, the error is strictly below 4δ + δ².',
-            'If δ ≤ 1, the bound is at most 5δ. Choosing δ = ε/5 works for the tolerance range in this experiment; for arbitrary ε use min(1, ε/5).',
-          ],
-          [
-            ['Exact algebra', String.raw`|x^2-4|=|h(4+h)|\le4|h|+h^2`],
-            ['A certificate for every ε', String.raw`\delta=\min(1,\varepsilon/5)`],
-          ],
-          'A certificate controls all inputs at once. It is not a dense sampling test.',
-        ),
-        story(
-          'There can be many winning radii.',
-          [
-            'You do not need the largest possible δ. Any smaller positive radius also works.',
-            'For this quadratic and these positive radii, the right endpoint gives the error supremum 4δ + δ². Equality with ε is still sufficient because the input interval is open.',
-          ],
-          [['The sharp radius here', String.raw`\delta_* =\sqrt{4+\varepsilon}-2`]],
-        ),
-      ],
+        'ε and δ are positive. We test inputs strictly inside the interval, excluding x = 2. The boundary error is an upper bound for their output errors; the boundary points themselves are not included.',
+      stories: reviewedStories('epsilon-delta', 'promise'),
       prediction: question(
         'Who chooses ε before δ in the limit definition?',
         [
@@ -171,42 +138,7 @@ export const definition: Definition = {
       },
       domain:
         'The two candidate limits are 0 and 1. The displayed ε range stays below 1, so the chosen witness fails for every positive δ, not just the slider values.',
-      stories: [
-        story(
-          'A narrow input interval need not narrow the outputs.',
-          [
-            'The jump keeps values −1 and +1 arbitrarily close to zero. Moving the isolated point at zero would not repair that.',
-            'Pick the proposed limit and watch the witness follow your δ.',
-          ],
-          [
-            [
-              'Failure of the promise',
-              String.raw`\exists\varepsilon>0\ \forall\delta>0\ \exists x:\quad0<|x|<\delta,\ |f(x)-L|\ge\varepsilon`,
-            ],
-          ],
-        ),
-        story(
-          'Choose an input that is always inside.',
-          [
-            'For the candidate L = 0, use x = δ/2. It is strictly between 0 and δ, but the output is 1.',
-            'For L = 1, use x = −δ/2. Its output is −1, a distance 2 from the proposed limit. Shrinking δ does not change either obstruction.',
-          ],
-          [
-            [
-              'Witnesses valid for any δ > 0',
-              String.raw`x=\delta/2\quad(L=0),\qquad x=-\delta/2\quad(L=1)`,
-            ],
-          ],
-        ),
-        story(
-          'This is a proof of failure, not a failed search.',
-          [
-            'A slider can try only finitely many radii. The witness formula works for every positive radius, which is why it establishes the failure rigorously.',
-            'A limit proof and a counterexample have opposite quantifier patterns. Read their order aloud before manipulating symbols.',
-          ],
-          [['What a single bad input defeats', String.raw`|f(x)-L|\ge\varepsilon`]],
-        ),
-      ],
+      stories: reviewedStories('epsilon-delta', 'witness'),
       prediction: question(
         'If every δ admits one bad input inside the punctured interval, does the tolerance promise hold?',
         [

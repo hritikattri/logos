@@ -12,8 +12,9 @@ export function Evidence({ lesson }: { lesson: Lesson }) {
     <details className="research-evidence">
       <summary>Claims, assumptions, and sources</summary>
       <p>
-        The video remains the teaching source. These links show what supports each claim and where
-        an illustration has limits.
+        {lesson.collection === 'workshop'
+          ? 'These references identify the evidence, assumptions and limitations of each result.'
+          : 'The video remains the teaching source. These links show what supports each claim and where an illustration has limits.'}
       </p>
       {lesson.claims.map((claim) => (
         <article id={`claim-${claim.id}`} key={claim.id}>

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "What would count as evidence for a fusion-powered spacecraft?",
+      "paragraphs": [
+        "Fusion joins light nuclei into products with different total binding energies. Under appropriate reactions, the initial rest mass exceeds the final rest mass and energy is released.",
+        "A nuclear reaction can release much more energy per microscopic event than chemical rearrangements. This motivates proposals for long-range spacecraft rather than establishing that an engine is practical.",
+        "Compare the two concept cards, then select Evidence. Which statement would require a test of an integrated spacecraft?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Start from binding energy",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Distinguish classes of concept",
+      "paragraphs": [
+        "Some proposed approaches rely on a sustained fusion plasma; others imagine discrete fusion events. Historical studies such as Daedalus and later Icarus are examples of conceptual interstellar research.",
+        "A mission would need energy release, a way to convert it into useful momentum or electricity, and a complete vehicle. The qualitative model displays those separate questions.",
+        "A reaction releasing energy does not demonstrate a net energy-producing integrated system. Supporting energy demand, losses, material survival and operations need independent evidence.",
+        "The British Interplanetary Society identifies Daedalus as a 1973–78 volunteer study and Icarus as a later conceptual project originating in 2009. Their stated aims were feasibility investigation and technology assessment. Neither is evidence of operational interstellar propulsion."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What the historical studies proposed",
+          "paragraphs": [
+            0,
+            3
+          ],
+          "equations": []
+        },
+        {
+          "title": "Which claim still needs evidence?",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Why does the energy scale motivate fusion proposals?",
+        "choices": [
+          "Fusion eliminates all vehicle mass",
+          "Fusion automatically provides net thrust",
+          "More energy can be released per reacting mass than in chemistry"
+        ],
+        "correct": 2,
+        "explanation": "Binding-energy changes make it an interesting energy source.",
+        "feedback": [
+          "Supporting systems still have mass.",
+          "Conversion to useful momentum is a separate question.",
+          "Binding-energy changes make it an interesting energy source."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Continuous concept",
+            "steps": [
+              "Fusion reactions",
+              "Energy conversion",
+              "Vehicle"
+            ],
+            "explanation": "Sustained operation is a system-level question."
+          },
+          {
+            "label": "Pulsed concept",
+            "steps": [
+              "Discrete events",
+              "Energy handling",
+              "Vehicle"
+            ],
+            "explanation": "A concept must show integration and reliability."
+          },
+          {
+            "label": "Evidence",
+            "steps": [
+              "Reaction physics",
+              "System net output",
+              "Mission"
+            ],
+            "explanation": "Each stage requires separate evidence."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Set the research boundary",
+      "paragraphs": [
+        "The relevant question is what scientific and engineering evidence would close the gaps between reaction-level physics and a functioning spacecraft. The study does not infer a feasible mission from energy density.",
+        "Read the evidence card alongside one proposal. Identify one claim the available evidence can support and one that remains open."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Set the research boundary",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Which claim requires more evidence?",
+        "choices": [
+          "Energy is conserved",
+          "A spacecraft can sustain practical fusion propulsion",
+          "Nuclear binding energies exist"
+        ],
+        "correct": 1,
+        "explanation": "A complete system must be demonstrated.",
+        "feedback": [
+          "Energy conservation is a governing principle.",
+          "A complete system must be demonstrated.",
+          "Binding energy is established physics."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

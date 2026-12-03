@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "space-electric",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 8,
+    "total": 30
+  },
+  "title": "Electric and ion propulsion",
+  "subtitle": "See how gentle continuous acceleration accumulates.",
+  "description": "See how gentle continuous acceleration accumulates.",
+  "subject": "Space Exploration",
+  "topic": "II · Propulsion",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "electric"
+  ],
+  "objectives": [
+    "See how gentle continuous acceleration accumulates.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-rocket"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "How can a tiny acceleration change a probe's motion appreciably?"
+    },
+    {
+      "id": "experiment",
+      "title": "Use a constant acceleration example"
+    },
+    {
+      "id": "conclusion",
+      "title": "Recognize the limit"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "dawn",
+      "title": "NASA · Dawn ion propulsion",
+      "url": "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/",
+      "note": "Ion engine description and long thrust duration"
+    },
+    {
+      "id": "ep",
+      "title": "NASA · In-space propulsion technology survey",
+      "url": "https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion/",
+      "note": "Electric propulsion and propellantless technologies"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "Electric thrusters use electrical energy to accelerate material. The spacecraft still exchanges momentum with expelled ions or plasma.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "dawn",
+          "locator": "Ion engine description and long thrust duration",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "NASA’s Dawn mission used ion propulsion over extended periods to reach and orbit Vesta and Ceres. It illustrates how a small continuous push can support a mission that needs substantial cumulative changes in velocity.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "dawn",
+          "locator": "Ion engine description and long thrust duration",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Do not interpret the ideal distance curve as an interplanetary trajectory. Available power, changing spacecraft mass, operating schedules and gravity determine a real transfer.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "dawn",
+          "locator": "Ion engine description and long thrust duration",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-electric/content.json",
+  "concepts": [
+    "integration",
+    "electromagnetism"
+  ]
+}

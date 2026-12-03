@@ -9,7 +9,24 @@
         "This question deliberately exposes a familiar picture: electrons carrying packets of battery energy all the way around the wire. That picture confuses the motion of charge carriers with the propagation of an electromagnetic disturbance.",
         "There is another distinction to keep in view. The earliest nonzero influence at a load, enough power to produce visible light, and eventual steady operation need not occur at the same time. The wire geometry and the meaning of “lights up” matter."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Define what “the bulb responds” means",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate carrier motion from signal propagation",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "electrons",
@@ -19,27 +36,76 @@
         "A transformer provides a useful clue: energy crosses between coils without electrons crossing the insulating gap. The electromagnetic field supplies the connection.",
         "This does not make charges irrelevant. Surface-charge distributions, currents, conductor shape, and materials help establish the fields and their boundary conditions. A field account explains how the circuit works, rather than removing the circuit from the story."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Follow the local electron response",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Keep charges and conductor geometry in the field account",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "poynting",
       "title": "The Poynting vector points along electromagnetic energy flow",
       "paragraphs": [
-        "Electric and magnetic fields contain energy. In vacuum, the vector S=(E×B)/μ₀ gives electromagnetic energy flux: energy per unit area per unit time, with a direction.",
-        "The cross product makes S perpendicular to both fields. Around an ordinary resistive circuit, energy can leave the source into the surrounding field and enter the load through its surface. For a resistive wire itself, some field energy enters the conductor and becomes heat.",
-        "This is local bookkeeping. Poynting’s theorem relates changing field energy, outward field flux, and work done on matter. It replaces the misleading idea that we must track one electron from the power station to the toaster."
+        "E is electric field and B magnetic field. In vacuum, electromagnetism gives energy-flux vector S=(E×B)/μ₀, where μ₀ is vacuum permeability. Flux means power per area, with a direction. We adopt this field law rather than trying to derive all Maxwell equations from a circuit picture.",
+        "The cross product makes S perpendicular to both E and B. In a two-conductor line, the electric field points between conductors and the magnetic field wraps around their currents. Their combination can direct energy along the surrounding field toward the load, without one electron traveling the source-to-load distance.",
+        "u is field energy per volume, J current density, and ∇·S net outward energy flow per volume. The rate ∂u/∂t plus outward flow equals −J·E, the field’s energy loss to matter. For a resistor J·E is positive: the field delivers energy that becomes heat."
       ],
       "equations": [
         "\\mathbf S=\\frac1{\\mu_0}\\mathbf E\\times\\mathbf B",
         "\\frac{\\partial u}{\\partial t}+\\nabla\\cdot\\mathbf S=-\\mathbf J\\cdot\\mathbf E"
+      ],
+      "equation_explanations": [
+        "E is electric field and B magnetic field. In vacuum, electromagnetism gives energy-flux vector S=(E×B)/μ₀, where μ₀ is vacuum permeability. Flux means power per area, with a direction. We adopt this field law rather than trying to derive all Maxwell equations from a circuit picture.",
+        "u is field energy per volume, J current density, and ∇·S net outward energy flow per volume. The rate ∂u/∂t plus outward flow equals −J·E, the field’s energy loss to matter. For a resistor J·E is positive: the field delivers energy that becomes heat."
+      ],
+      "sequence": [
+        {
+          "title": "Name the energy-flow quantity",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Read the direction before interpreting the circuit",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Account for local energy conservation",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
       "id": "experiment",
       "title": "A schematic field picture with explicit limits",
       "paragraphs": [
-        "The diagram represents an ideal two-conductor transmission line supplying a resistive load. It shows the field and energy directions, while the readouts compare circuit power with two different travel distances.",
-        "Vary voltage and resistance to verify the steady-power relationship. Then compare the direct vacuum separation with the long wire length. The short travel bound permits an early influence; it does not calculate how much power that coupling delivers."
+        "Set voltage 12 V and resistance 6 Ω. Ohm’s law gives current 2 A; multiplying voltage by current gives steady power 24 W. The schematic field arrows describe energy direction in a matched line, not a computed transient of the enormous-wire puzzle.",
+        "The current doubles, so power increases fourfold, from 24 W to 96 W. This follows from P=V²/R. It is a prediction about a settled resistive load, not the amplitude of the first arriving disturbance.",
+        "Read the delay for the direct separation and the delay for the full wire length. Distance divided by c supplies a causal vacuum travel scale. It does not tell how much power reaches the bulb then, or whether its filament is visibly bright."
       ],
       "equations": [],
       "lab": {
@@ -81,19 +147,75 @@
             "initial": 300000000,
             "step": 30000000
           }
-        ]
-      }
+        ],
+        "context": "Voltage V and resistance R set steady current I=V/R and power VI. The distance and wire length give two separate propagation-delay comparisons at c, vacuum light speed. Neither comparison by itself solves the giant-loop circuit’s full transient response."
+      },
+      "sequence": [
+        {
+          "title": "Check a settled circuit calculation",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Double voltage at fixed resistance",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare two travel-time questions",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "ac",
       "title": "Alternating current can still deliver net forward power",
       "paragraphs": [
-        "For a matched resistive line, voltage and current reverse together. The associated electric and magnetic fields reverse together too, so their cross product retains the forward direction.",
-        "A real AC load can also store energy temporarily in inductive or capacitive fields and return some of it. Reactive power and reflections therefore require more detail than the claim that energy always flows forward at every point and instant.",
-        "The useful lesson is that average charge displacement does not set the range of energy transfer. Time-dependent fields can carry energy even when a charge carrier does not migrate from source to destination."
+        "Instantaneous power is P(t)=V(t)I(t). If voltage and current reverse sign together, their product stays positive. Likewise reversing both E and B leaves E×B unchanged. Charge drift therefore need not point one way for energy to have a forward average flow.",
+        "For sinusoidal V=V₀cos(ωt) and I=I₀cos(ωt−φ), φ is their phase offset. Averaging the product over a cycle gives V₀I₀cos φ/2. Root-mean-square amplitudes are V_rms=V₀/√2 and I_rms=I₀/√2, giving the usual average-power formula.",
+        "An inductor or capacitor can temporarily store energy and return it, so instantaneous flow need not always be forward. A matched resistive line is the simple special case. The steady schematic does not compute arbitrary reflected waves or reactive-load behavior."
       ],
       "equations": [
-        "P(t)=V(t)I(t),\\qquad\\langle P\\rangle=V_{\\rm rms}I_{\\rm rms}\\cos\\phi"
+        "P(t)=V(t)I(t)",
+        "\\langle P\\rangle=V_{\\rm rms}I_{\\rm rms}\\cos\\phi"
+      ],
+      "equation_explanations": [
+        "Instantaneous power is P(t)=V(t)I(t). If voltage and current reverse sign together, their product stays positive. Likewise reversing both E and B leaves E×B unchanged. Charge drift therefore need not point one way for energy to have a forward average flow.",
+        "For sinusoidal V=V₀cos(ωt) and I=I₀cos(ωt−φ), φ is their phase offset. Averaging the product over a cycle gives V₀I₀cos φ/2. Root-mean-square amplitudes are V_rms=V₀/√2 and I_rms=I₀/√2, giving the usual average-power formula."
+      ],
+      "sequence": [
+        {
+          "title": "Distinguish a reversing current from reversing average power",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Introduce phase and effective amplitudes",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Keep storage and reflections in the story",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
       ]
     },
     {
@@ -104,7 +226,24 @@
         "Its amplitude depends on the complete geometry, distributed capacitance and inductance, source and load impedances, and subsequent reflections. The source video itself notes that the bulb does not immediately receive the full battery voltage.",
         "An ideal load with no response threshold can register a tiny early signal. A visible incandescent bulb needs enough energy deposited over time to heat its filament. Thus “roughly one meter divided by c” is an onset scale under idealizations, not a universal full-brightness prediction."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Separate earliest influence from delivered power",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Include the load’s physical response",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "worked",
@@ -115,6 +254,21 @@
       ],
       "equations": [
         "\\frac{1\\text{ m}}c\\approx3.34\\text{ ns},\\qquad I=V/R=2\\text{ A},\\qquad P=VI=24\\text{ W}"
+      ],
+      "equation_explanations": [
+        "c is light speed, so distance divided by c gives vacuum travel time. For the separate settled resistor example, V = 12 volts and R = 6 ohms. Ohm’s law gives I = 2 amperes, and power P = VI = 24 watts."
+      ],
+      "sequence": [
+        {
+          "title": "Work through the numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -132,8 +286,22 @@
           "Yes; electrons instantly traverse the whole loop."
         ],
         "correct": 0,
-        "explanation": "A causal onset is only the earliest influence. Power requires a field amplitude and a load response, determined by the full transient problem."
-      }
+        "explanation": "A causal onset is only the earliest influence. Power requires a field amplitude and a load response, determined by the full transient problem.",
+        "feedback": [
+          "A causal onset is only the earliest influence. Power requires a field amplitude and a load response, determined by the full transient problem.",
+          "Causality limits how early an influence can arrive; it does not determine that signal’s amplitude or the load’s settling behavior.",
+          "Electrons respond locally to fields and drift much more slowly than electromagnetic signals. They do not instantly cross the long wire."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Which event have you actually timed?",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

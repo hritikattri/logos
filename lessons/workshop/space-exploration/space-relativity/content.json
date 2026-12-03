@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "Would the crew and the people at home agree on the trip duration?",
+      "paragraphs": [
+        "Imagine two stations at rest relative to one another. Their separation is d in that frame. A traveler crossing it at constant speed v takes time d/v measured with synchronized station clocks.",
+        "Special relativity relates the traveler’s elapsed proper time to station-frame duration. Let β=v/c, a number below one. The square-root factor reduces the elapsed onboard time.",
+        "Two mirrors are separated by height L perpendicular to motion; one tick is the light going up and returning down. In the clock’s frame a half-tick lasts L/c. In a stationary frame, the moving mirrors shift sideways while the light travels. Its diagonal path is longer.",
+        "Choose a flyby, then a stop at the same destination. Keep the cruise speed fixed and compare how much distance the speed-change legs consume."
+      ],
+      "equations": [
+        "\\tau=t\\sqrt{1-\\beta^2}"
+      ],
+      "sequence": [
+        {
+          "title": "Distinguish the destination frame",
+          "paragraphs": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "equations": [
+            0
+          ]
+        }
+      ],
+      "equation_explanations": [
+        "Special relativity relates the traveler’s elapsed proper time to station-frame duration. Let β=v/c, a number below one. The square-root factor reduces the elapsed onboard time."
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Use the same speed on both paths",
+      "paragraphs": [
+        "At v=0.6c the factor is √(1−0.36)=0.8. A constant-speed leg lasting ten years in the station frame lasts eight years on the moving clock.",
+        "A flyby may retain speed and leave the system behind. A rendezvous needs a relative velocity compatible with remaining nearby. Braking therefore adds a mission requirement.",
+        "Use the journey model to compare prescribed speed histories. Light delay is fixed by separation; the traveler cannot make a message propagate faster by moving faster.",
+        "Call stationary-frame half-tick t and moving-clock half-tick τ. The vertical leg is cτ, the horizontal leg vt, and the diagonal ct. Applying Pythagoras and dividing by c² gives the proper-time relation.",
+        "In the model β rises linearly from zero to its cruise value over a chosen station-frame duration. The area under its speed–time graph is distance; a triangular speed-change leg covers half the distance that a constant-speed leg of that duration would cover. For a stopped arrival add a second triangle. If the triangles exceed the separation, the prescribed trajectory cannot fit."
+      ],
+      "equations": [
+        "(ct)^2=(c\\tau)^2+(vt)^2"
+      ],
+      "sequence": [
+        {
+          "title": "Use the same speed on both paths",
+          "paragraphs": [
+            3
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Calculate the difference",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Add arrival requirements",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change the speed assumption",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        },
+        {
+          "title": "Include acceleration and braking",
+          "paragraphs": [
+            4
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "At 0.6c, what fraction of station-frame cruise time elapses on board?",
+        "choices": [
+          "1.6",
+          "0",
+          "0.8"
+        ],
+        "correct": 2,
+        "explanation": "√(1−0.36)=0.8.",
+        "feedback": [
+          "Proper time is shorter for this leg.",
+          "It is positive for all sublight velocities.",
+          "√(1−0.36)=0.8."
+        ]
+      },
+      "equation_explanations": [
+        "Call stationary-frame half-tick t and moving-clock half-tick τ. The vertical leg is cτ, the horizontal leg vt, and the diagonal ct. Applying Pythagoras and dividing by c² gives the proper-time relation."
+      ],
+      "model": "space.journey.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Identify the omitted stages",
+      "paragraphs": [
+        "The earlier constant-speed example has no acceleration or braking legs. The model now includes prescribed speed-change legs, not a physical engine. A shorter onboard time does not establish that any engine can achieve the assumed speed, or that a spacecraft can withstand a real journey.",
+        "Raise the cruise speed. Compare the station clock with the onboard clock and check that the prescribed legs still fit between the stations."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Identify the omitted stages",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What extra condition defines a rendezvous?",
+        "choices": [
+          "A change in the speed of light",
+          "A compatible arrival velocity",
+          "A faster light signal"
+        ],
+        "correct": 1,
+        "explanation": "Remaining nearby requires suitable relative motion.",
+        "feedback": [
+          "c is unchanged.",
+          "Remaining nearby requires suitable relative motion.",
+          "Signals are unrelated to orbital matching."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

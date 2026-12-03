@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Matrices move an entire space",
-  "subtitle": "Follow the basis arrows and every other point follows.",
+  "title": "Linear transformations and matrices",
+  "subtitle": "Understand a matrix by tracking what it does to basis vectors.",
   "description": "A transformation takes an input vector and returns an output vector. Think of moving every point of graph paper at once. A linear transformation preserves vector addition and scalar multiplication.",
   "subject": "Mathematics",
   "topic": "Linear algebra",
@@ -30,7 +30,8 @@
     "la-span"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Express an arrow as a combination of two basis directions",
+    "Understand that a function maps an input to an output"
   ],
   "outline": [
     {

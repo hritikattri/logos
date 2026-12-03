@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "area-and-slope",
-  "title": "Flatten an area, read a slope",
-  "subtitle": "Connect equal-area average heights with secants of an antiderivative.",
+  "title": "Area and slope",
+  "subtitle": "The relationship between accumulated area, average height, and the slope of an antiderivative.",
   "description": "Connect equal-area average heights with secants of an antiderivative.",
   "subject": "Mathematics",
   "topic": "Calculus",
@@ -23,8 +23,8 @@
     "integration"
   ],
   "preparation": [
-    "The ideas in the linked prerequisite explorations",
-    "Basic algebra and functions"
+    "Use an antiderivative to evaluate accumulated signed area",
+    "Calculate the slope between two graph points"
   ],
   "outline": [
     {

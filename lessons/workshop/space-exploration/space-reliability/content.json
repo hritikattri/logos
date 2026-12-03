@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How likely is a mission to finish if every essential system must survive?",
+      "paragraphs": [
+        "A mission may need navigation, power, communication, and thermal regulation. If each is essential, failure of any one can halt the intended science.",
+        "Let p be each required function’s probability of surviving the full modeled mission. If n such functions fail independently, all survive with probability p multiplied n times.",
+        "Keep individual survival probability fixed and increase the number of required functions. Compare single units with independent backups."
+      ],
+      "equations": [
+        "P=p^n"
+      ],
+      "sequence": [
+        {
+          "title": "A journey has many required functions",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": [
+            0
+          ]
+        }
+      ],
+      "equation_explanations": [
+        "Let p be each required function’s probability of surviving the full modeled mission. If n such functions fail independently, all survive with probability p multiplied n times."
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Add a redundant unit",
+      "paragraphs": [
+        "For two independent units, both fail with probability (1−p)². A function succeeds if at least one unit survives. For n independent duplicated functions:",
+        "Give each unit a 95% chance of lasting the mission. A single unit fails with probability 0.05. Two independent units for the same job would both fail with probability 0.05 × 0.05 = 0.0025, so a pair succeeds with probability 0.9975. For four required jobs, compare 0.95⁴ ≈ 81.45% with 0.9975⁴ ≈ 99.00%.",
+        "The calculation assumes failures are independent. A common power supply, shared heat exposure, or common manufacturing fault can disable both units at once."
+      ],
+      "equations": [
+        "P_{\\rm redundant}=[1-(1-p)^2]^n"
+      ],
+      "sequence": [
+        {
+          "title": "Calculate what a backup buys",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "What if both copies share a fault?",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "equation_explanations": [
+        "For two independent units, both fail with probability (1−p)². A function succeeds if at least one unit survives. For n independent duplicated functions:"
+      ],
+      "question": {
+        "prompt": "Why multiply survival probabilities?",
+        "choices": [
+          "The model proves independence",
+          "Every required independent function must survive",
+          "They have no relationship"
+        ],
+        "correct": 1,
+        "explanation": "Independent joint events multiply.",
+        "feedback": [
+          "Independence is assumed.",
+          "Independent joint events multiply.",
+          "The mission requires all functions."
+        ]
+      },
+      "model": "space.reliability.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Include logistics and cost",
+      "paragraphs": [
+        "Redundancy adds equipment and maintenance needs. Spare parts, launch mass, mission time and uncertain costs affect the decision. Use the probability model to understand one trade-off, not to certify reliability.",
+        "Imagine both copies share one power supply. Which assumption in the displayed probability would a shared failure violate?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Include logistics and cost",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What can defeat duplicated units?",
+        "choices": [
+          "A common-mode failure",
+          "An extra independent backup",
+          "A lower number of functions"
+        ],
+        "correct": 0,
+        "explanation": "A shared cause can disable both backups.",
+        "feedback": [
+          "A shared cause can disable both backups.",
+          "Independent backup helps in the model.",
+          "Fewer required functions help in this model."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

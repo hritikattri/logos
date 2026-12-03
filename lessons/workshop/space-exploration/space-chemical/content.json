@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "What can an ordinary rocket do before we consider other engines?",
+      "paragraphs": [
+        "Chemical propulsion releases bond energy in reactants. Hot products expand and can leave a nozzle with directed momentum. The vehicle reacts to that momentum.",
+        "Fuel is an energy-releasing reactant. Oxidizer enables combustion in many engines. Propellant is the material expelled; the onboard mass budget includes everything consumed or discarded.",
+        "Start with equal dry and propellant masses. Increase just the dry mass to represent a heavier science instrument. What happens to the ideal speed change?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "The working fluid",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Look at the ideal mass model",
+      "paragraphs": [
+        "The workbench abstracts the engine into an effective exhaust speed. It lets us see the vehicle effect without making claims about chamber conditions or nozzle design.",
+        "Choose 400 kg dry mass and 400 kg propellant. The craft starts at 800 kg and finishes at 400 kg, so its mass ratio is 2. With the example exhaust speed of 3 km/s, enter 3 × ln(2) to get an ideal speed change of 2.08 km/s.",
+        "Short maneuvers and operations in strong gravity can require forces large compared with the vehicle’s weight. High thrust and high propellant efficiency are separate performance properties."
+      ],
+      "equations": [
+        "\\Delta v=3\\ln(2)\\ \\mathrm{km/s}"
+      ],
+      "sequence": [
+        {
+          "title": "Calculate the speed change for equal masses",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Where high thrust matters",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "equation_explanations": [
+        "A 400 kg dry spacecraft with 400 kg propellant has mass ratio 2. With an assumed effective exhaust speed of 3 km/s its ideal velocity change is approximately 2.08 km/s."
+      ],
+      "question": {
+        "prompt": "What is expelled in chemical propulsion?",
+        "choices": [
+          "Gravity",
+          "Reaction products",
+          "Only pure energy"
+        ],
+        "correct": 1,
+        "explanation": "The hot product mass carries momentum.",
+        "feedback": [
+          "Gravity is not a propellant.",
+          "The hot product mass carries momentum.",
+          "Energy is not the only quantity involved."
+        ]
+      },
+      "model": "space.mass.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Define the baseline",
+      "paragraphs": [
+        "Chemical spacecraft have extensive flight heritage. Their usable performance remains limited by reaction chemistry, materials and vehicle mass. Later chapters compare other concepts with this baseline.",
+        "Keep the heavier payload and compare the new mass ratio with the old one. Where does the payload appear in the calculation?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Define the baseline",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What is included in propellant accounting?",
+        "choices": [
+          "All expelled reactant mass",
+          "Fuel only in every engine",
+          "Payload only"
+        ],
+        "correct": 0,
+        "explanation": "Oxidizer and other expelled material count.",
+        "feedback": [
+          "Oxidizer and other expelled material count.",
+          "Ignoring oxidizer understates mass.",
+          "Payload generally remains onboard."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

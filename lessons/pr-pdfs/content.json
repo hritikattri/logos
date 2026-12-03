@@ -5,17 +5,42 @@
       "id": "start",
       "title": "Start with a picture",
       "paragraphs": [
-        "Suppose the unknown probability of heads could be any real number between zero and one. There are infinitely many possibilities. Assigning a positive probability to every exact value would not produce a normalized distribution.",
+        "Suppose the unknown probability of heads could be any real number between zero and one. This is a continuum of candidates, not a finite list of possibilities. Instead of giving positive probability to every exact candidate, assign probability to intervals of candidates.",
         "Instead use a probability density. The height describes probability per unit width; the probability of an interval is its area under the curve. A single point has zero width and can have probability zero without being logically impossible.",
         "After observing successes and failures, a continuous posterior can express which ranges of the unknown probability are plausible. Its assumptions include both the trial model and the prior."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Allow a continuous range of candidate probabilities",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Assign probabilities to intervals using area",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Update a whole density after observations",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Change the observed successes and failures. Move the interval endpoints and watch its area. Shrink the interval around the peak: a high density does not stop its probability from shrinking toward zero."
+        "Set successes and failures to zero. The prior density for p is uniform between zero and one. Its height is 1, but one exact value of p still has zero interval width and therefore zero probability under this continuous model.",
+        "Set seven successes and three failures. The density shifts toward larger p while retaining a range of plausible values. The posterior is conditional on independent trials, one shared p, and the stated uniform prior.",
+        "Put the interval around the peak, then move its endpoints together. Its probability shrinks with its width even if the density height is above one. The curve height is probability per unit p, not the probability of the exact point."
       ],
       "equations": [],
       "lab": {
@@ -57,19 +82,91 @@
             "initial": 0.8,
             "step": 0.01
           }
-        ]
-      }
+        ],
+        "context": "p is an unknown success probability between zero and one. The curve is its posterior density after the chosen successes and failures, starting from a uniform prior. Density height is not probability; probability is the area between the selected interval endpoints."
+      },
+      "sequence": [
+        {
+          "title": "Start before any observations",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Update from successes and failures",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Distinguish height from interval probability",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "For a continuous variable, probabilities are integrals of its density. Densities can exceed one because only area, not height, must remain between zero and one.",
-        "A uniform prior for p updated by k successes and n−k failures gives density proportional to p^k(1−p)^(n−k). Normalizing produces a beta distribution, with posterior mean (k+1)/(n+2)."
+        "For a continuous variable X with density f_X, probability between a and b is ∫_a^b f_X(x)dx. The total area is one. A single point has zero width, so P(X=x)=0; this does not mean a sampled value cannot equal any number.",
+        "For k successes in n independent trials with common success chance p, likelihood is proportional to pᵏ(1−p)ⁿ⁻ᵏ. A uniform prior is constant, so the posterior density has this same shape. The proportionality must be replaced by a normalizing area before it is a probability density.",
+        "Beta(α,β) is the normalized density proportional to p^(α−1)(1−p)^(β−1) on [0,1]. Matching exponents gives α=k+1, β=n−k+1. This is a name for the density just constructed, not an extra inference rule.",
+        "The expected p is ∫p f(p|data)dp. Its numerator has one extra power of p. Repeated integration by parts gives ∫₀¹pᵏ(1−p)^m dp=k!m!/(k+m+1)! for nonnegative integer k,m. Taking the ratio of the two normalizers cancels their factorials, leaving (k+1)/(n+2)."
       ],
       "equations": [
-        "P(a\\le X\\le b)=\\int_a^b f_X(x)\\,dx,\\qquad P(X=x)=0\\ \\text{for a continuous density}",
-        "p\\mid\\text{data}\\sim\\operatorname{Beta}(k+1,n-k+1),\\qquad E[p\\mid\\text{data}]=\\frac{k+1}{n+2}"
+        "P(a\\le X\\le b)=\\int_a^bf_X(x)\\,dx",
+        "f(p\\mid\\text{data})=\\frac{p^k(1-p)^{n-k}}{\\int_0^1u^k(1-u)^{n-k}\\,du}",
+        "p\\mid\\text{data}\\sim\\operatorname{Beta}(k+1,n-k+1)",
+        "\\mathbb E[p\\mid\\text{data}]=\\frac{\\int_0^1p^{k+1}(1-p)^{n-k}\\,dp}{\\int_0^1p^k(1-p)^{n-k}\\,dp}=\\frac{k+1}{n+2}"
+      ],
+      "equation_explanations": [
+        "For a continuous variable X with density f_X, probability between a and b is ∫_a^b f_X(x)dx. The total area is one. A single point has zero width, so P(X=x)=0; this does not mean a sampled value cannot equal any number.",
+        "For k successes in n independent trials with common success chance p, likelihood is proportional to pᵏ(1−p)ⁿ⁻ᵏ. A uniform prior is constant, so the posterior density has this same shape. The proportionality must be replaced by a normalizing area before it is a probability density.",
+        "Beta(α,β) is the normalized density proportional to p^(α−1)(1−p)^(β−1) on [0,1]. Matching exponents gives α=k+1, β=n−k+1. This is a name for the density just constructed, not an extra inference rule.",
+        "The expected p is ∫p f(p|data)dp. Its numerator has one extra power of p. Repeated integration by parts gives ∫₀¹pᵏ(1−p)^m dp=k!m!/(k+m+1)! for nonnegative integer k,m. Taking the ratio of the two normalizers cancels their factorials, leaving (k+1)/(n+2)."
+      ],
+      "sequence": [
+        {
+          "title": "Define density by its interval probabilities",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Use the trial likelihood to reshape a prior",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Name the resulting family without hiding its meaning",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        },
+        {
+          "title": "Compute a posterior average as a ratio of integrals",
+          "paragraphs": [
+            3
+          ],
+          "equations": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -81,13 +178,28 @@
       ],
       "equations": [
         "\\int_0^{1/2}2\\,dx=1,\\qquad E[p\\mid7\\text{ successes},3\\text{ failures}]=\\frac8{12}"
+      ],
+      "equation_explanations": [
+        "A uniform density of height 2 on an interval of width 1/2 has total area 1. Separately, seven successes and three failures update a uniform prior to Beta(8,4); its posterior mean is 8/(8+4) = 2/3."
+      ],
+      "sequence": [
+        {
+          "title": "Check the arithmetic in a complete example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Before choosing, identify the population, random quantity, or geometric area the question asks about. Check your reasoning against the feedback."
       ],
       "equations": [],
       "question": {
@@ -98,8 +210,22 @@
           "Only if its total area is 3."
         ],
         "correct": 0,
-        "explanation": "A density of 3 over an interval of width 1/3 has total probability 1. The normalization constrains the integral."
-      }
+        "explanation": "A density of 3 over an interval of width 1/3 has total probability 1. The normalization constrains the integral.",
+        "feedback": [
+          "A density of 3 over an interval of width 1/3 has total probability 1. The normalization constrains the integral.",
+          "A density is probability per unit horizontal width. Height can exceed one if the region carrying it is narrow enough to keep total area one.",
+          "Every probability density must have total area one. Height 3 on an interval of width 1/3 is a valid example, with area 1."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -108,7 +234,17 @@
         "Continuous does not mean every conceivable value is possible. A point outside the support is impossible under the model; zero probability inside a continuous support has a different meaning.",
         "Mixed distributions can have point masses and a continuous part. The claim that every exact value has probability zero applies to the continuous-density case."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Assumptions and limits of the argument",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

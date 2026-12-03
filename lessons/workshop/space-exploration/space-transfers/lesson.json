@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "space-transfers",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 4,
+    "total": 30
+  },
+  "title": "Travelling between planets",
+  "subtitle": "Connect moving orbits and understand why timing matters.",
+  "description": "Connect moving orbits and understand why timing matters.",
+  "subject": "Space Exploration",
+  "topic": "I · Foundations",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "transfers"
+  ],
+  "objectives": [
+    "Connect moving orbits and understand why timing matters.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-orbits"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "Where should a probe aim if Mars keeps moving?"
+    },
+    {
+      "id": "experiment",
+      "title": "Name the ellipse length"
+    },
+    {
+      "id": "conclusion",
+      "title": "Reaching the planet’s orbit"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "gravity",
+      "title": "NASA · Gravity & Mechanics",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/",
+      "note": "How orbits work; free fall"
+    },
+    {
+      "id": "assist",
+      "title": "NASA · Gravity Assist Primer",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/primer/",
+      "note": "Momentum exchange in planetary flybys"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "The Earth and Mars travel around the Sun at different angular speeds. A transfer must meet the destination where it will be when the craft arrives.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "gravity",
+          "locator": "How orbits work; free fall",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "assist",
+          "locator": "Momentum exchange in planetary flybys",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "For R=1.5, a=1.25 AU. The half-period is about 0.699 years, roughly 255 days. The model is a geometry exercise; it does not calculate a launch opportunity.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "gravity",
+          "locator": "How orbits work; free fall",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "assist",
+          "locator": "Momentum exchange in planetary flybys",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "A gravity assist exchanges momentum with a moving planet. In an ideal planet-centered view the incoming and outgoing speed magnitudes can match, while the Sun-centered velocities differ. Arrival and braking are additional mission stages.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "gravity",
+          "locator": "How orbits work; free fall",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "assist",
+          "locator": "Momentum exchange in planetary flybys",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-transfers/content.json",
+  "concepts": [
+    "vectors",
+    "energy"
+  ]
+}

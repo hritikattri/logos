@@ -1,3 +1,4 @@
+import { selectSection, selectFrame, openPractice } from './lesson-navigation';
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { accessibilityReport } from './accessibility';
@@ -12,12 +13,12 @@ export async function checkEulerLesson(page: Page) {
     if (new URL(request.url()).hostname !== '127.0.0.1') external.push(request.url());
   });
   await page.goto('/');
-  await page.getByRole('link', { name: 'Find the natural growth clock', exact: true }).click();
+  await page
+    .getByRole('link', { name: "What's so special about Euler's number e?", exact: true })
+    .click();
   await expect(
     page.getByRole('heading', { name: 'A doubling measures a whole interval.' }),
   ).toBeVisible();
-  const tabs = page.getByRole('navigation', { name: 'Exponential experiments' });
-  const steps = page.getByRole('navigation', { name: 'Build the exponential rule' });
   const prediction = page.getByRole('region', { name: 'Exponential prediction' });
   const readings = page.locator('.eu-observations .eu-readout strong');
   const range = async (id: string, value: string) => {
@@ -53,7 +54,7 @@ export async function checkEulerLesson(page: Page) {
   await range('#eu-time', '2');
   await expect(readings.first()).toHaveText('4');
   await expect(readings.nth(1)).toHaveText('4');
-  await steps.getByRole('button', { name: '3 Take the limit', exact: true }).click();
+  await selectFrame(page, 2);
   await range('#eu-nudge', '600');
   const normalized = Number(await readings.nth(2).textContent());
   expect(normalized).toBeLessThan(1);
@@ -65,10 +66,11 @@ export async function checkEulerLesson(page: Page) {
   await page.getByRole('button', { name: 'a = ½', exact: true }).click();
   expect(Number(await readings.nth(1).textContent())).toBeLessThan(0);
   await page.getByRole('button', { name: 'a = 2', exact: true }).click();
+  await openPractice(page);
   await prediction.getByRole('button', { name: 'B It settles below 1' }).click();
   await capture('measure');
   await accessible();
-  await tabs.getByRole('button', { name: /Find the base/ }).click();
+  await selectSection(page, 'section/calibrate');
   await page.getByRole('button', { name: 'Follow the matching base', exact: true }).click();
   await expect(readings.first()).toHaveText('2');
   await expect(readings.nth(1)).toHaveText('1');
@@ -82,20 +84,21 @@ export async function checkEulerLesson(page: Page) {
   await expect(page.locator('.eu-calibration-note')).toContainText('still below 1');
   await page.getByRole('button', { name: 'Use e', exact: true }).click();
   expect(Number(await readings.nth(1).textContent())).toBeGreaterThan(1);
-  await steps.getByRole('button', { name: '3 Take the limit', exact: true }).click();
+  await selectFrame(page, 2);
   await expect(page.locator('.eu-rate-pair .eu-readout.accent strong')).toHaveText('1');
   await page.locator('.eu-narrative details summary').click();
   await range('#eu-nudge', '700');
   await expect(page.locator('.eu-narrative details')).toHaveAttribute('open', '');
+  await openPractice(page);
   await prediction.getByRole('button', { name: 'A Greater than 1' }).click();
   await capture('calibrate');
   await accessible();
-  await steps.getByRole('button', { name: '4 Connect', exact: true }).click();
+  await selectFrame(page, 3);
   await expect(
     page.getByRole('heading', { name: 'Compounding is the same calibration.' }),
   ).toBeVisible();
-  await tabs.getByRole('button', { name: /Change the clock/ }).click();
-  await steps.getByRole('button', { name: '3 Take the limit', exact: true }).click();
+  await selectSection(page, 'section/clock');
+  await selectFrame(page, 2);
   await page.getByRole('button', { name: 'Decay: k = −½' }).click();
   await range('#eu-initial', '3');
   await range('#eu-time', '2');
@@ -106,10 +109,11 @@ export async function checkEulerLesson(page: Page) {
   await expect(readings.nth(2)).toHaveText('0');
   await page.getByRole('button', { name: 'Growth: k = 1' }).click();
   await expect(readings.nth(1)).toHaveText((await readings.nth(2).textContent()) ?? '');
+  await openPractice(page);
   await prediction.getByRole('button', { name: 'B −2 exp(−0.5t)' }).click();
   await capture('clock');
   await accessible();
-  await page.locator('.eu-practice-details>summary').click();
+  await openPractice(page);
   const practice = page.getByRole('region', { name: 'Exponential derivative exercise' });
   await practice.getByRole('button', { name: 'A 3 exp(5t)' }).click();
   await expect(practice.getByRole('status')).toContainText('Keep the initial multiplier');
@@ -129,9 +133,8 @@ export async function checkEulerLesson(page: Page) {
   expect(record.status).toBe('explored');
   expect(record.state.experiments.calibrate.slider).toBe(700);
   await page.reload();
-  await expect(tabs.getByRole('button', { name: /Change the clock/ })).toHaveAttribute(
-    'aria-current',
-    'step',
+  await expect(page.getByRole('combobox', { name: 'Lesson section', exact: true })).toHaveValue(
+    'section/clock',
   );
   await expect(page.locator('#eu-rate')).toHaveValue('1');
   await expect(
@@ -146,7 +149,7 @@ export async function checkEulerLesson(page: Page) {
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await capture('mobile');
-  await tabs.getByRole('button', { name: /Find the base/ }).click();
+  await selectSection(page, 'section/calibrate');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.getByRole('button', { name: 'Shrink h', exact: true }).click();
   await expect(page.locator('#eu-nudge')).toHaveValue('1000');

@@ -1,6 +1,7 @@
+import { reviewedStories } from '../calculus-kit/narratives';
 import { createLesson } from '../calculus-kit/Lesson';
 import { Chart, colors, Dot } from '../calculus-kit/Chart';
-import { control, question, readings, story } from '../calculus-kit/authoring';
+import { control, question, readings } from '../calculus-kit/authoring';
 import { cosineTaylor, geometric } from '../calculus-kit/models';
 import type { Definition, Values } from '../calculus-kit/types';
 function Cosine({ values: v }: { values: Values }) {
@@ -103,39 +104,7 @@ export const definition: Definition = {
       },
       domain:
         'Teal is cosine, gold its Taylor polynomial, pink the test error. The bound uses |cosine derivatives| ≤ 1 on the whole interval between a and x. Graph values outside the vertical window are clipped.',
-      stories: [
-        story(
-          'A polynomial has adjustable local information.',
-          [
-            'Its constant term can match a function value. The next coefficient can match its first derivative, then the next its second derivative.',
-            'Use powers of x−a so higher powers vanish at the expansion center after taking too few derivatives.',
-          ],
-          [['Match at a chosen center', String.raw`P_n^{(k)}(a)=f^{(k)}(a)\quad(0\le k\le n)`]],
-        ),
-        story(
-          'Repeated differentiation explains the factorial.',
-          [
-            'Differentiating (x−a)^k exactly k times produces k!. Its coefficient must therefore be divided by k! to supply the desired kth derivative.',
-            'Higher-order terms do not alter already matched lower-order derivatives at the center.',
-          ],
-          [
-            [
-              'One coefficient per derivative',
-              String.raw`\left.\frac{d^k}{dx^k}\left[c_k(x-a)^k\right]\right|_{x=a}=k!c_k`,
-            ],
-            ['Cosine near zero', String.raw`P_4(x)=1-\frac{x^2}{2!}+\frac{x^4}{4!}`],
-          ],
-        ),
-        story(
-          'Matching is local; accuracy needs a remainder.',
-          [
-            'For cosine, every derivative has magnitude at most 1. The Lagrange remainder therefore supplies a checkable bound at any test input.',
-            'Adding a degree does not always visibly improve the polynomial: cosine has zero odd derivatives at zero. A Taylor match is not a universal best fit on an entire interval.',
-          ],
-          [['Cosine remainder bound', String.raw`|\cos x-P_n(x)|\le\frac{|x-a|^{n+1}}{(n+1)!}`]],
-          'A finite polynomial is an approximation. Equality to an infinite Taylor series requires the remainder to tend to zero.',
-        ),
-      ],
+      stories: reviewedStories('taylor-series', 'match'),
       prediction: question(
         'Why does the coefficient of (x−a)⁴ divide the fourth derivative by 4!?',
         [
@@ -175,42 +144,7 @@ export const definition: Definition = {
       },
       domain:
         'The function is undefined at x = 1. The infinite geometric series converges only for |x| < 1. The finite-sum identity remains valid outside that interval when x ≠ 1.',
-      stories: [
-        story(
-          'A finite identity does not guarantee convergence.',
-          [
-            'Multiplying the partial sum by 1−x makes intermediate powers cancel. The leftover term can be written exactly.',
-            'Watch that leftover as n increases. Its fate depends on x.',
-          ],
-          [
-            [
-              'Finite remainder, x ≠ 1',
-              String.raw`\frac1{1-x}-\sum_{k=0}^nx^k=\frac{x^{n+1}}{1-x}`,
-            ],
-          ],
-        ),
-        story(
-          'The remainder decides whether the series equals the function.',
-          [
-            'For |x| < 1, x^(n+1) tends to zero. At x = −1 the partial sums alternate between 1 and 0, even though the function value is 1/2.',
-            'For |x| > 1 the powers grow in magnitude, so the partial sums do not converge to the function.',
-          ],
-          [
-            [
-              'The convergence interval',
-              String.raw`\sum_{k=0}^{\infty}x^k=\frac1{1-x}\quad\text{only when }|x|<1`,
-            ],
-          ],
-        ),
-        story(
-          'Keep three claims separate.',
-          [
-            'The polynomial matches derivatives at its center. A finite remainder describes its current error. An infinite series represents the function only where that remainder tends to zero.',
-            'Smoothness alone does not guarantee that a function equals its Taylor series. Convergence and equality need justification.',
-          ],
-          [['What must vanish', String.raw`f(x)-P_n(x)\longrightarrow0`]],
-        ),
-      ],
+      stories: reviewedStories('taylor-series', 'radius'),
       prediction: question(
         'At x = −1, the geometric partial sums alternate 1, 0, 1, 0. Do they converge to the function value 1/2?',
         [

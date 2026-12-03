@@ -9,13 +9,38 @@
         "The pair (angle, angular velocity) is a state. Each state comes with a rule for its rate of change. A differential equation specifies that rule; a solution is a trajectory that follows it from a chosen starting state.",
         "This changes the goal from guessing one formula to understanding the landscape of possible motions. Damping makes trajectories spiral toward rest; without damping, energy-conserving trajectories can loop."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Why an angle is not a whole state",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "A rate rule predicts the next change",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "A solution is a path through states",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Start with zero damping and inspect the loop. Increase damping and see the trajectory spiral inward. Vary the initial angle and compare small swings with large ones."
+        "The horizontal axis is angle θ, not horizontal position of the bob; the vertical axis is angular velocity ω. A point on this graph describes both where the pendulum is in its swing and how fast it is moving.",
+        "Set damping to zero. A trajectory loops through positive and negative angle and velocity. At its left and right extremes the velocity is zero; near angle zero its speed is largest. Read those stages as states of one swing.",
+        "Increase damping. The path winds toward angle zero and velocity zero. It spirals in state space because each swing is smaller, not because the pendulum bob physically follows a spiral through the room."
       ],
       "equations": [],
       "lab": {
@@ -41,19 +66,75 @@
             "initial": 2,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "θ is the pendulum angle and ω its angular velocity. The horizontal and vertical coordinates of this plot form a state (θ,ω), not a picture of the bob’s position. Damping removes energy, so trajectories can spiral toward rest."
+      },
+      "sequence": [
+        {
+          "title": "Identify what each axis measures",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Follow an undamped loop",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Remove energy without changing the variables",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Newton’s law gives angular acceleration proportional to −sin θ, plus a damping term opposing angular velocity. Introduce ω=θ′ to replace one second-order equation with two first-order equations.",
-        "The first equation says how position changes; the second says how velocity changes. An initial condition supplies both θ(0) and ω(0). Without it, you are describing a family of solutions."
+        "θ is angle from the downward vertical. Gravity pulls tangentially with a factor sin θ; dividing tangential acceleration by rod length gives θ″=−(g/L)sin θ. The negative sign restores the pendulum toward zero. A simple damping model adds a term opposing angular velocity.",
+        "Measure time in units of √(L/g), so the gravity coefficient becomes one. Let ω=θ′ and let γ be damping strength in these units. The second-order angle equation becomes two first-order rate rules: how angle changes, and how velocity changes.",
+        "The rate rules assign a direction of change at every state, but do not choose where a trajectory begins. Release from angle θ₀ at rest by specifying both θ(0)=θ₀ and ω(0)=0. A small time step first estimates each change as its current rate times that step."
       ],
       "equations": [
-        "\\theta^{\\prime}=\\omega,\\qquad\\omega^{\\prime}=-\\sin\\theta-\\gamma\\omega",
+        "\\theta^\\prime=\\omega,\\qquad\\omega^\\prime=-\\sin\\theta-\\gamma\\omega",
         "\\theta(0)=\\theta_0,\\qquad\\omega(0)=0"
+      ],
+      "equation_explanations": [
+        "Measure time in units of √(L/g), so the gravity coefficient becomes one. Let ω=θ′ and let γ be damping strength in these units. The second-order angle equation becomes two first-order rate rules: how angle changes, and how velocity changes.",
+        "The rate rules assign a direction of change at every state, but do not choose where a trajectory begins. Release from angle θ₀ at rest by specifying both θ(0)=θ₀ and ω(0)=0. A small time step first estimates each change as its current rate times that step."
+      ],
+      "sequence": [
+        {
+          "title": "Write the acceleration law",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Choose time units and introduce velocity",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Supply both starting quantities",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -65,13 +146,28 @@
       ],
       "equations": [
         "\\theta(t)\\approx a\\cos t,\\qquad\\omega(t)\\approx-a\\sin t\\quad(|a|\\ll1)"
+      ],
+      "equation_explanations": [
+        "a is a small release angle, and t is the scaled time. Replacing sin θ by θ gives θ ≈ a cos t. Differentiating that angle gives angular velocity ω ≈ −a sin t. The condition |a| ≪ 1 means the angle in radians is much smaller than one."
+      ],
+      "sequence": [
+        {
+          "title": "Follow the numerical example from start to finish",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the rate law and its geometric meaning to justify your answer. The feedback explains what changes, rather than just naming a correct option."
       ],
       "equations": [],
       "question": {
@@ -82,8 +178,22 @@
           "Every pendulum has a different mass."
         ],
         "correct": 0,
-        "explanation": "Direction and speed matter for the future. Angle plus angular velocity supplies the necessary initial data for this model."
-      }
+        "explanation": "Direction and speed matter for the future. Angle plus angular velocity supplies the necessary initial data for this model.",
+        "feedback": [
+          "Direction and speed matter for the future. Angle plus angular velocity supplies the necessary initial data for this model.",
+          "Angles can be measured. The missing information is motion: the same angle can occur while moving in either direction or while stopped.",
+          "Different masses are not the reason two states differ. Even one pendulum can pass the same angle with different velocities."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -92,7 +202,17 @@
         "Many differential equations have no useful elementary closed form. Numerical integration and qualitative geometry still give valuable information.",
         "A plotted trajectory does not establish uniqueness for every possible equation. Existence and uniqueness depend on the rate law and its regularity."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What assumptions the result needs",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

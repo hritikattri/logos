@@ -1,5 +1,13 @@
+import { LiveExplanation } from '../../components/lesson/Explanation';
+import { calculusObservation } from './observation';
+import { calculusContext } from './context';
+import {
+  SectionPicker,
+  FramePicker,
+  useLessonNavigation,
+} from '../../components/lesson/Navigation';
 import { memo, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw } from 'lucide-react';
+import { Check, Lightbulb, RotateCcw } from 'lucide-react';
 import { MathText as M } from '../../components/Math';
 import type { LessonProps } from '../registry';
 import type { Checkpoint, Definition, LabState, Question, Story } from './types';
@@ -14,7 +22,6 @@ import {
   restoreState,
 } from './state';
 import './styles.css';
-const steps = ['Explore', 'Account', 'Connect'];
 export const StoryView = memo(function StoryView({ story }: { story: Story }) {
   return (
     <div className="ck-story">
@@ -85,9 +92,7 @@ export function QuestionView({
       </div>
       {answer !== null && (
         <p className="ck-feedback" role="status">
-          {answer === question.correct
-            ? question.explanation
-            : 'Try again. Use the experiment and identify the assumptions before choosing a rule.'}
+          {question.explanation}
         </p>
       )}
     </>
@@ -112,7 +117,7 @@ export function createLesson(def: Definition) {
         lesson_version: session.lesson.version,
         checkpoint_version: 1,
         status: complete(def, next) ? 'explored' : 'in_progress',
-        location: `${def.labs.find((l) => l.id === next.active)!.title} · ${steps[next.labs[next.active].stage]}`,
+        location: `${def.labs.find((l) => l.id === next.active)!.title} · ${def.labs.find((l) => l.id === next.active)!.stories[next.labs[next.active].stage].title}`,
       });
     }
     function update(patch: Partial<LabState>) {
@@ -124,36 +129,60 @@ export function createLesson(def: Definition) {
       },
       [session],
     );
-    const nextLab = def.labs[def.labs.indexOf(lab) + 1],
+    const steps = lab.stories.map((story) => story.title),
+      nextLab = def.labs[def.labs.indexOf(lab) + 1],
       exercise = def.questions.findIndex((q, i) => state.answers[i] !== q.correct),
       choiceDone = exercise === -1;
+    useLessonNavigation(
+      {
+        index: current.stage,
+        total: steps.length,
+        title: steps[current.stage],
+        back: current.stage > 0 ? () => update({ stage: current.stage - 1 }) : undefined,
+        next: () => {
+          if (current.stage < steps.length - 1)
+            update({
+              stage: current.stage + 1,
+              visited: current.visited || current.stage + 1 === steps.length - 1,
+            });
+          else if (nextLab) commit({ ...latest.current, active: nextLab.id });
+          else {
+            commit({ ...latest.current, practiceOpen: true });
+            requestAnimationFrame(() =>
+              document.getElementById('ck-practice')?.scrollIntoView({ block: 'start' }),
+            );
+          }
+        },
+        nextLabel:
+          current.stage === steps.length - 1 ? (nextLab ? 'Next section' : 'Try it') : 'Next',
+      },
+      2,
+    );
     return (
       <div className="ck-lesson" data-lesson={def.id}>
-        <nav className="ck-tabs" aria-label="Lesson experiments">
-          {def.labs.map((item, i) => (
-            <button
-              key={item.id}
-              aria-current={item.id === lab.id ? 'step' : undefined}
-              className={item.id === lab.id ? 'active' : ''}
-              onClick={() => commit({ ...latest.current, active: item.id })}
-            >
-              <span>
-                {state.labs[item.id].visited && state.labs[item.id].solved ? (
-                  <Check size={14} />
-                ) : (
-                  `0${i + 1}`
-                )}
-              </span>
-              {item.title}
-            </button>
-          ))}
-        </nav>
+        <SectionPicker
+          value={lab.id}
+          options={def.labs.map((l) => ({ id: l.id, title: l.title }))}
+          onChange={(id) => commit({ ...latest.current, active: id })}
+        />
         <header className="ck-intro">
-          <p className="eyebrow">CHANGE SOMETHING. FOLLOW THE CONSEQUENCE.</p>
           <h2>{lab.title}</h2>
           <p>{lab.description}</p>
         </header>
         <div className="ck-workbench">
+          <section className="ck-reasoning" aria-label="Build the explanation">
+            <FramePicker
+              titles={steps}
+              index={current.stage}
+              onChange={(stage) =>
+                update({ stage, visited: current.visited || stage === steps.length - 1 })
+              }
+            />
+            <p className="lesson-essential-context">{calculusContext(def.id, lab.id)}</p>
+            <div className="ck-reasoning-body">
+              <StoryView story={lab.stories[current.stage]} />
+            </div>
+          </section>
           <section className="ck-lab" aria-label="Interactive experiment">
             <div className="ck-lab-top">
               <span>
@@ -241,82 +270,21 @@ export function createLesson(def: Definition) {
               )}
               <p className="ck-domain">{lab.domain} Decimal readouts are rounded.</p>
             </div>
-          </section>
-          <section className="ck-reasoning" aria-label="Build the explanation">
-            <nav className="ck-stages" aria-label="Explanation stages">
-              {steps.map((step, i) => (
-                <button
-                  key={step}
-                  aria-current={current.stage === i ? 'step' : undefined}
-                  className={current.stage === i ? 'active' : ''}
-                  onClick={() => update({ stage: i, visited: current.visited || i === 1 })}
-                >
-                  <span>{i + 1}</span>
-                  {step}
-                </button>
-              ))}
-            </nav>
-            <div className="ck-reasoning-body">
-              <StoryView story={lab.stories[current.stage]} />
-              <div className="ck-step-actions">
-                <button
-                  className="text-button"
-                  disabled={current.stage === 0}
-                  onClick={() =>
-                    update({
-                      stage: current.stage - 1,
-                      visited: current.visited || current.stage - 1 === 1,
-                    })
-                  }
-                >
-                  <ArrowLeft size={14} />
-                  Back
-                </button>
-                {current.stage < 2 ? (
-                  <button
-                    className="button"
-                    onClick={() => update({ stage: current.stage + 1, visited: true })}
-                  >
-                    Next: {steps[current.stage + 1].toLowerCase()}
-                    <ArrowRight size={14} />
-                  </button>
-                ) : nextLab ? (
-                  <button
-                    className="button"
-                    onClick={() => commit({ ...latest.current, active: nextLab.id })}
-                  >
-                    Next experiment
-                    <ArrowRight size={14} />
-                  </button>
-                ) : (
-                  <a
-                    href="#ck-practice"
-                    className="button"
-                    onClick={() => commit({ ...latest.current, practiceOpen: true })}
-                  >
-                    Try the exercise
-                    <ArrowRight size={14} />
-                  </a>
+            <LiveExplanation>
+              <p>
+                {calculusObservation(
+                  def.id,
+                  lab.id,
+                  current.values,
+                  lab.measurements(current.values),
                 )}
-              </div>
-            </div>
+              </p>
+            </LiveExplanation>
           </section>
         </div>
-        <section className="ck-prediction" aria-label="Prediction">
-          <p className="eyebrow">
-            <Lightbulb size={16} />
-            PAUSE & PREDICT
-          </p>
-          <QuestionView
-            question={lab.prediction}
-            answer={current.answer}
-            onAnswer={(answer) =>
-              update({ answer, solved: current.solved || answer === lab.prediction.correct })
-            }
-          />
-        </section>
+
         <details
-          className="ck-practice-details"
+          className="lesson-practice"
           id="ck-practice"
           open={state.practiceOpen}
           onToggle={(event) => {
@@ -325,13 +293,20 @@ export function createLesson(def: Definition) {
               commit({ ...latest.current, practiceOpen });
           }}
         >
-          <summary>
-            <span>
-              <span className="ck-mini-label">YOUR TURN</span>
-              <strong>Use the idea away from the sliders.</strong>
-            </span>
-            <ArrowRight size={18} />
-          </summary>
+          <summary>Try it yourself</summary>
+          <section className="ck-prediction" aria-label="Prediction">
+            <p className="eyebrow">
+              <Lightbulb size={16} />
+              PAUSE & PREDICT
+            </p>
+            <QuestionView
+              question={lab.prediction}
+              answer={current.answer}
+              onAnswer={(answer) =>
+                update({ answer, solved: current.solved || answer === lab.prediction.correct })
+              }
+            />
+          </section>
           <section className="ck-practice" aria-label="Transfer exercise">
             {!choiceDone ? (
               <>

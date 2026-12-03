@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "What did these missions actually accomplish?",
+      "paragraphs": [
+        "Apollo brought humans to the Moon and returned them. Its success criteria differ from a robotic probe collecting planetary measurements.",
+        "The Voyager spacecraft visited outer planets, then continued to study the heliosphere and interstellar environment. Voyager 1 crossed the heliopause in 2012 and Voyager 2 in 2018.",
+        "Apollo 11 departed on 16 July 1969, landed on 20 July and returned on 24 July. Its roughly eight-day total flight duration includes two very different travel legs and surface operations. Compare this observed record with the hypothetical duration in another chapter.",
+        "Select Voyager and Dawn. Compare what each spacecraft had to do at its targets and what evidence returned to Earth."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Compare missions on their purpose",
+          "paragraphs": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Dawn",
+      "paragraphs": [
+        "Dawn used ion propulsion to investigate Vesta and Ceres in orbit. Its prolonged thrust periods were part of its scientific architecture.",
+        "New Horizons explored Pluto during a flyby and continued into the Kuiper Belt. Brief close observation and subsequent data return were distinct mission stages.",
+        "Parker was designed to sample the solar corona and investigate the solar wind. Its close-Sun science relies on a vehicle prepared for that environment."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Dawn",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "New Horizons",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Parker Solar Probe",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Which mission used ion propulsion for visits to Vesta and Ceres?",
+        "choices": [
+          "Dawn",
+          "Parker Solar Probe",
+          "New Horizons"
+        ],
+        "correct": 0,
+        "explanation": "Dawn’s mission records establish that.",
+        "feedback": [
+          "Dawn’s mission records establish that.",
+          "Parker studies the Sun.",
+          "New Horizons flew past Pluto."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Apollo",
+            "steps": [
+              "Human landing",
+              "Surface science",
+              "Return"
+            ],
+            "explanation": "Human return was essential."
+          },
+          {
+            "label": "Voyager",
+            "steps": [
+              "Outer planets",
+              "Heliopause",
+              "Interstellar measurements"
+            ],
+            "explanation": "A continuing scientific mission."
+          },
+          {
+            "label": "Dawn",
+            "steps": [
+              "Ion propulsion",
+              "Vesta orbit",
+              "Ceres orbit"
+            ],
+            "explanation": "Two orbiting targets."
+          },
+          {
+            "label": "New Horizons",
+            "steps": [
+              "Pluto approach",
+              "Flyby",
+              "Data return"
+            ],
+            "explanation": "Arrival was a brief encounter."
+          },
+          {
+            "label": "Parker",
+            "steps": [
+              "Solar approach",
+              "Corona sampling",
+              "Solar wind observations"
+            ],
+            "explanation": "Close-Sun conditions dominate design."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Compare the evidence",
+      "paragraphs": [
+        "Select an actual mission. Trace the objective, encounter type and returned observations. A record of flight achievements establishes more than a proposal, while every mission still has a specific scope.",
+        "Choose one mission and describe an achievement supported by its record. Which future mission claim would need different evidence?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Compare the evidence",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What distinguishes Voyager’s heliopause crossing from interstellar star travel?",
+        "choices": [
+          "The heliopause is a star",
+          "Both are the same distance",
+          "Entering interstellar medium is not reaching another star"
+        ],
+        "correct": 2,
+        "explanation": "The nearby stellar distance is vastly larger.",
+        "feedback": [
+          "It is a boundary of the solar wind.",
+          "Their scales differ.",
+          "The nearby stellar distance is vastly larger."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

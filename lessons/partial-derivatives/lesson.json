@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "partial-derivatives",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "interactive",
+  "title": "Partial derivatives",
+  "subtitle": "Read partial derivatives from a surface, its cross-sections, and their tangent lines.",
+  "description": "Connect a three-dimensional surface, a movable cutting plane, a curve, and its tangent.",
+  "subject": "Mathematics",
+  "topic": "Multivariable calculus",
+  "collection": "learn",
+  "format": "lesson",
+  "tags": [
+    "surface",
+    "interactive learning"
+  ],
+  "objectives": [
+    "Interpret a partial derivative as a slope with one coordinate fixed",
+    "Read the same point in a surface and its cross-section"
+  ],
+  "prerequisites": [
+    "geometric-derivatives"
+  ],
+  "preparation": [
+    "Read a tangent slope on a plane curve",
+    "Locate a point using two surface coordinates and a height"
+  ],
+  "outline": [
+    {
+      "id": "surface",
+      "title": "Read the surface through its cuts"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [],
+  "concepts": [
+    "functions",
+    "derivatives"
+  ]
+}

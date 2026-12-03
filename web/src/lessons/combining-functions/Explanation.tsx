@@ -259,6 +259,10 @@ export const Explanation = memo(function Explanation({
                 The outer local rate is <M tex="\cos u" />, evaluated at the value that actually
                 reaches sine. The inner local rate is <M tex="2x" />. Multiply them.
               </p>
+              <p>
+                In the general formula, g names the inner function and f the outer one. Here g(x)=x²
+                and f(u)=sin u, so f′ must be evaluated at g(x), the value actually reaching it.
+              </p>
               <Equation label="The chain rule" tex="\frac{d}{dx}f(g(x))=f'(g(x))\,g'(x)" />
               <Equation
                 label="Here, u = x²"
@@ -273,7 +277,8 @@ export const Explanation = memo(function Explanation({
                 <p>
                   The split fraction is a useful explanation, but not a proof for every case.
                   Differentiability says each map is a linear response plus an error that vanishes
-                  relative to its input change.
+                  relative to its input change. The notation o(h) means a remainder whose ratio to h
+                  approaches zero; o(Δu) has the corresponding meaning for the intermediate change.
                 </p>
                 <Equation tex="\Delta u=g'(x)h+o(h)" />
                 <Equation tex="\Delta y=f'(u)\Delta u+o(\Delta u)" />

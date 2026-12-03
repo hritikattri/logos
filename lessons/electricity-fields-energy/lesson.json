@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Electricity: follow the fields carrying the energy",
-  "subtitle": "Separate charge motion, signal propagation, and power delivered to a load.",
+  "title": "The Biggest Misconception About Electricity",
+  "subtitle": "How electromagnetic fields carry energy from a source to a circuit’s load.",
   "description": "The video asks you to imagine a battery and a bulb one meter apart, connected by an enormous loop of wire. The wire is so long that light takes a substantial fraction of a second to travel along it. After closing the switch, when does the bulb respond?",
   "subject": "Physics",
   "topic": "Electromagnetism",
@@ -24,7 +24,8 @@
     "la-cross-products"
   ],
   "preparation": [
-    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+    "Distinguish voltage, current, and resistance; Ohm’s law is used explicitly",
+    "Use a cross product for direction; the field-energy laws are stated starting inputs"
   ],
   "outline": [
     {

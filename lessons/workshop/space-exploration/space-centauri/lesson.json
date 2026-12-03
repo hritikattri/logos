@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "id": "space-centauri",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 27,
+    "total": 30
+  },
+  "title": "An interstellar mission to Alpha Centauri",
+  "subtitle": "Compare conceptual arrival and science requirements for a nearby stellar system.",
+  "description": "Compare conceptual arrival and science requirements for a nearby stellar system.",
+  "subject": "Space Exploration",
+  "topic": "IV · Missions",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "centauri"
+  ],
+  "objectives": [
+    "Compare conceptual arrival and science requirements for a nearby stellar system.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-scale",
+    "space-relativity",
+    "space-destinations"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "When could information from a Proxima flyby reach Earth?"
+    },
+    {
+      "id": "experiment",
+      "title": "Separate the arrival modes"
+    },
+    {
+      "id": "conclusion",
+      "title": "Make a requirements assessment"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "solar",
+      "title": "NASA · Solar System Facts",
+      "url": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "note": "Size and distance; heliosphere and outer regions"
+    },
+    {
+      "id": "exoplanets",
+      "title": "NASA · How we find and characterize exoplanets",
+      "url": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/",
+      "note": "Transit photometry, spectroscopy and radial velocity"
+    },
+    {
+      "id": "cern",
+      "title": "CERN · Antimatter",
+      "url": "https://home.cern/science/physics/antimatter/",
+      "note": "Annihilation products and difficulty of energy conversion"
+    },
+    {
+      "id": "sail",
+      "title": "NASA · Extreme solar sailing for exploration",
+      "url": "https://www.nasa.gov/general/extreme-solar-sailing-for-breakthrough-space-exploration/",
+      "note": "Concept study and proposed scientific missions"
+    },
+    {
+      "id": "proxima",
+      "title": "NASA · Proxima b 3D model description",
+      "url": "https://science.nasa.gov/resource/proxima-b-3d-model/",
+      "note": "Orbital period and distinction of habitable zone from habitability"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "Consider a robotic mission aimed at characterizing the nearby Proxima Centauri system. A useful result would include identifiable observations and data returned to Earth.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "solar",
+          "locator": "Size and distance; heliosphere and outer regions",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "exoplanets",
+          "locator": "Transit photometry, spectroscopy and radial velocity",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "cern",
+          "locator": "Annihilation products and difficulty of energy conversion",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "sail",
+          "locator": "Concept study and proposed scientific missions",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "proxima",
+          "locator": "Orbital period and distinction of habitable zone from habitability",
+          "note": "Supports the specific example in the reading."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "Chemical and electric propulsion have flight examples; fusion, antimatter and externally driven interstellar sail concepts raise different unresolved questions. None of their conceptual motivation establishes an operational starship.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "solar",
+          "locator": "Size and distance; heliosphere and outer regions",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "exoplanets",
+          "locator": "Transit photometry, spectroscopy and radial velocity",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Any complete proposal must show how observations, longevity, pointing, power, data and arrival mode fit together. Here speed is a hypothetical input and no engine is claimed capable of delivering it.",
+      "kind": "open",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "solar",
+          "locator": "Size and distance; heliosphere and outer regions",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "exoplanets",
+          "locator": "Transit photometry, spectroscopy and radial velocity",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-centauri/content.json",
+  "concepts": [
+    "evidence"
+  ]
+}

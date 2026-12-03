@@ -1,3 +1,4 @@
+import { currentObservation } from './observations';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
@@ -67,6 +68,14 @@ describe('the requested source inventory', () => {
         .split(/\s+/).length;
       expect(words).toBeGreaterThan(manifest.collection === 'research' ? 600 : 200);
       expect(doc.sections.some((s) => s.question)).toBe(true);
+      for (const section of doc.sections) {
+        if (section.equations.length) {
+          expect(section.equation_explanations, `${id}/${section.id}`).toHaveLength(
+            section.equations.length,
+          );
+          expect(section.equation_explanations!.every((p) => p.trim().length > 0)).toBe(true);
+        }
+      }
       const labs = doc.sections.flatMap((s) => (s.lab ? [s.lab] : []));
       expect(labs.length).toBeGreaterThan(0);
       for (const s of doc.sections)
@@ -82,6 +91,16 @@ describe('the requested source inventory', () => {
         for (const values of cases) {
           const model = buildModel(spec, values);
           expect(model.explanation.length).toBeGreaterThan(20);
+          const observation = currentObservation(spec, values, model);
+          expect(observation.length).toBeGreaterThan(30);
+          expect(observation, `${id}: ${spec.kind}/${spec.mode}`).not.toMatch(
+            /\[missing:|NaN|undefined/,
+          );
+          for (const r of model.readouts)
+            if (r.calculation) {
+              expect(r.calculation.formula).not.toMatch(/NaN|undefined/);
+              expect(r.calculation.explanation.length).toBeGreaterThan(20);
+            }
           expect(model.x[1]).toBeGreaterThan(model.x[0]);
           expect(model.y[1]).toBeGreaterThan(model.y[0]);
           const points = [

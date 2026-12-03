@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "Where should a probe aim if Mars keeps moving?",
+      "paragraphs": [
+        "Imagine sending a probe from Earth’s orbit to Mars’s orbit. Reaching the right distance from the Sun is only half the problem. The planet must be at the same place at the same time.",
+        "Set the outer radius to 1.5 AU and move the path slider to zero. The target is already ahead of the probe. Slide to the end: the planet and probe meet on the far side of the Sun. The model chooses that departure alignment so you can see what a rendezvous requires.",
+        "Trace the bright arc from the inner circle to the outer circle. At each end it just touches the circle and points along it. The Sun sits at one focus of the ellipse, away from its middle.",
+        "Increase the outer radius. The launch radius stays fixed at 1 AU while the far end moves outward. The path becomes longer and the coast takes more time."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Two moving destinations",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Draw a simplified transfer",
+          "paragraphs": [
+            2,
+            3
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Name the ellipse length",
+      "paragraphs": [
+        "How large an ellipse did we just draw? Its long diameter is the sum of the near and far distances from the Sun. Its semi-major axis is half that diameter. Set the outer radius R to 1.5 AU: the semi-major axis is (1 + 1.5)/2 = 1.25 AU.",
+        "How long must mission control wait? Around the Sun, an ellipse with semi-major axis a in AU takes a^(3/2) Earth years for a full circuit. The journey here runs from the nearest to the farthest point, exactly half a circuit in time.",
+        "For a = 1.25 AU, enter 0.5 × 1.25^1.5 on a calculator. That gives 0.6988 years. Multiply by 365.25 to get about 255 days. Move the slider from departure to arrival and watch how far the target travels in those days."
+      ],
+      "equations": [
+        "a=(1+R)/2",
+        "T=\\tfrac12 a^{3/2}"
+      ],
+      "sequence": [
+        {
+          "title": "Name the ellipse length",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Convert size into duration",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Work an example",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "equation_explanations": [
+        "Call the inner radius 1 AU and outer radius R AU. The semi-major axis a is the average of the two extreme radii.",
+        "Kepler’s third law gives period proportional to a raised to the power 3/2 for orbits around the same Sun. In Earth-year and AU units the transfer half-period is:"
+      ],
+      "question": {
+        "prompt": "What must match at arrival?",
+        "choices": [
+          "The Sun’s surface",
+          "The destination’s future position",
+          "Its present position only"
+        ],
+        "correct": 1,
+        "explanation": "The destination moves during the crossing.",
+        "feedback": [
+          "The Sun is the central body.",
+          "The destination moves during the crossing.",
+          "Present position is not the future one."
+        ]
+      },
+      "model": "space.transfer.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Reaching the planet’s orbit",
+      "paragraphs": [
+        "Try a larger outer radius. Both the transfer time and the destination’s orbital period change. Their ratio tells you what fraction of its orbit the planet travels while the probe coasts. Real departure dates also require the planets’ actual positions, and a spacecraft arriving alongside a planet still has to match its velocity."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Reaching the planet’s orbit",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Why is the calculated duration an approximation?",
+        "choices": [
+          "Circular coplanar orbits and ideal transfer",
+          "Time has no units",
+          "Gravity was removed"
+        ],
+        "correct": 0,
+        "explanation": "The geometry omits real eccentricities and perturbations.",
+        "feedback": [
+          "The geometry omits real eccentricities and perturbations.",
+          "Duration has time units.",
+          "Gravity sets the orbital period."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

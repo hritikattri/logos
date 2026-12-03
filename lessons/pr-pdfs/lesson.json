@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Probability density: why a point can have probability zero",
-  "subtitle": "An interval has width; one exact value does not.",
+  "title": "Why \"probability of 0\" does not mean \"impossible\" | Probabilities of probabilities, part 2",
+  "subtitle": "Probability densities, interval probabilities, and events with probability zero.",
   "description": "Suppose the unknown probability of heads could be any real number between zero and one. There are infinitely many possibilities. Assigning a positive probability to every exact value would not produce a normalized distribution.",
   "subject": "Mathematics",
   "topic": "Probability",
@@ -31,7 +31,8 @@
     "integration"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Distinguish count probability from a continuous density",
+    "Use area under a curve for interval probability; a uniform prior is specified"
   ],
   "outline": [
     {

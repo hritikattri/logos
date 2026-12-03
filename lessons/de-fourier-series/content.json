@@ -9,13 +9,38 @@
         "The important move is to regard a function as a combination of basis functions. For periodic signals, sines, cosines, or rotating complex exponentials provide useful coordinates.",
         "Fourier discovered this structure while studying heat. Each frequency cools at its own simple rate. Once a profile is decomposed, its evolution becomes much easier to compute."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Build a sharp shape from smooth waves",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Treat waves as coordinate directions",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use the same decomposition for heat flow",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Increase the number of odd harmonics at time zero. Look near a jump: the overshoot narrows but does not simply disappear. Then advance heat time to see high frequencies fade."
+        "Set heat time to zero and the number of terms to one. The curve is (4/π)sin x, an approximation to a square wave with levels −1 and +1. It is smooth, so it cannot already contain a jump.",
+        "Increase the term count. Each added term has frequency 3,5,7,… and a smaller coefficient. Compare the flatter regions with the remaining narrow overshoot near zero; more terms improve the approximation without making a finite sum discontinuous.",
+        "Hold the term count and increase heat time. The higher-frequency terms decay faster, leaving a broad smooth shape. The same wave coordinates that describe the starting profile make its later evolution easy to compute."
       ],
       "equations": [],
       "lab": {
@@ -49,19 +74,82 @@
             "initial": 0.03,
             "step": 0.01
           }
-        ]
-      }
+        ],
+        "context": "The displayed curve adds sine harmonics with frequencies 1,3,5,… . Each extra term adds another wave. Near a jump a finite sum can overshoot; the drawing is an approximation to the target square wave."
+      },
+      "sequence": [
+        {
+          "title": "Start with one sine component",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Add the next odd frequencies",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Let the components cool",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Orthogonality separates the coefficients: over a full period, different integer-frequency complex rotations average to zero against each other. Multiplying by a matching reverse rotation isolates one coefficient.",
-        "For an odd square wave, only odd sine modes remain, with amplitudes 4/(πk). A finite sum is an approximation, and the infinite limit at a jump is the midpoint of the two side limits."
+        "For period 2π, different integer sine frequencies have zero average product over a full period. Multiplying f by sin(nx) and integrating isolates its matching coefficient. The factor 1/π accounts for the integral of sin²(nx), which equals π.",
+        "For f=−1 on (−π,0) and +1 on (0,π), the two halves contribute equally to that product integral. Integrating sine from 0 to π gives [1−cos(nπ)]/n. Even n gives zero; odd n gives 4/(πn). This is why the approximation uses only odd harmonics.",
+        "For complex rotations e^(inx), multiply by the reverse rotation e^(−inx) and average over the full period. A matching frequency becomes constant; different integer frequencies cancel around the circle. The resulting complex coefficient stores both sine and cosine information."
       ],
       "equations": [
+        "b_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f(x)\\sin(nx)\\,dx",
+        "b_n=\\frac2\\pi\\int_0^\\pi\\sin(nx)\\,dx=\\frac{2(1-(-1)^n)}{\\pi n}",
         "f(x)\\sim\\frac4\\pi\\left(\\sin x+\\frac{\\sin3x}{3}+\\frac{\\sin5x}{5}+\\cdots\\right)",
         "c_n=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}f(x)e^{-inx}\\,dx"
+      ],
+      "equation_explanations": [
+        "For period 2π, different integer sine frequencies have zero average product over a full period. Multiplying f by sin(nx) and integrating isolates its matching coefficient. The factor 1/π accounts for the integral of sin²(nx), which equals π.",
+        "For f=−1 on (−π,0) and +1 on (0,π), the two halves contribute equally to that product integral. Integrating sine from 0 to π gives [1−cos(nπ)]/n. Even n gives zero; odd n gives 4/(πn). This is why the approximation uses only odd harmonics.",
+        "For f=−1 on (−π,0) and +1 on (0,π), the two halves contribute equally to that product integral. Integrating sine from 0 to π gives [1−cos(nπ)]/n. Even n gives zero; odd n gives 4/(πn). This is why the approximation uses only odd harmonics.",
+        "For complex rotations e^(inx), multiply by the reverse rotation e^(−inx) and average over the full period. A matching frequency becomes constant; different integer frequencies cancel around the circle. The resulting complex coefficient stores both sine and cosine information."
+      ],
+      "sequence": [
+        {
+          "title": "Isolate a sine coefficient by averaging",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Calculate the square-wave coefficients",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1,
+            2
+          ]
+        },
+        {
+          "title": "Extend the same idea to rotating arrows",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            3
+          ]
+        }
       ]
     },
     {
@@ -73,13 +161,28 @@
       ],
       "equations": [
         "S_2(\\pi/2)=\\frac4\\pi\\left(1-\\frac13\\right)=\\frac8{3\\pi}"
+      ],
+      "equation_explanations": [
+        "S₂ names the approximation using two sine terms, frequencies 1 and 3. At x = π/2 these terms are 1 and −1/3. Multiplying their sum by 4/π gives 8/(3π), about 0.849, compared with the target height 1."
+      ],
+      "sequence": [
+        {
+          "title": "Follow the numerical example from start to finish",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the rate law and its geometric meaning to justify your answer. The feedback explains what changes, rather than just naming a correct option."
       ],
       "equations": [],
       "question": {
@@ -90,8 +193,22 @@
           "−1"
         ],
         "correct": 0,
-        "explanation": "Under the usual piecewise-smooth conditions the Fourier series converges to the average of the one-sided limits: (−1+1)/2=0."
-      }
+        "explanation": "Under the usual piecewise-smooth conditions the Fourier series converges to the average of the one-sided limits: (−1+1)/2=0.",
+        "feedback": [
+          "Under the usual piecewise-smooth conditions the Fourier series converges to the average of the one-sided limits: (−1+1)/2=0.",
+          "At x=0 every sine term is zero, even though the right-hand target level is +1. The symmetric series takes the midpoint of the two side limits.",
+          "The left-hand target level is −1, but the symmetric Fourier limit at the jump averages −1 and +1, giving zero."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -100,7 +217,17 @@
         "A finite Fourier sum cannot literally contain a discontinuity. The persistent near-jump overshoot is the Gibbs phenomenon.",
         "The source also constructs planar drawings with rotating vectors. Our experiment concentrates on the real sine-wave and heat-flow connection; the coefficient formula explains the broader complex version."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What assumptions the result needs",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

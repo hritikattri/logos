@@ -1,3 +1,4 @@
+import { useSvgTypography } from '../../components/diagram/useSvgTypography';
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 import { fmt } from './state';
@@ -38,13 +39,20 @@ export function Chart({
   xLabel?: string;
   yLabel?: string;
 }) {
+  const typography = useSvgTypography(640);
   const clip = useId().replace(/:/g, '');
   const scale = {
     x: (n: number) => 65 + ((n - xlim[0]) / (xlim[1] - xlim[0])) * 505,
     y: (n: number) => 292 - ((n - ylim[0]) / (ylim[1] - ylim[0])) * 250,
   };
   return (
-    <svg className="ck-chart" viewBox="0 0 640 350" role="img" aria-label={title}>
+    <svg
+      {...typography}
+      className="ck-chart responsive-plot"
+      viewBox="0 0 640 350"
+      role="img"
+      aria-label={title}
+    >
       <defs>
         <clipPath id={clip}>
           <rect x="65" y="42" width="505" height="250" />

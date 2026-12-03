@@ -9,13 +9,38 @@
         "Call the whole-line area I. Squaring it turns a one-dimensional problem into the volume under exp(−x²−y²). That surface depends only on distance from the origin, so circles become the natural slices.",
         "This is where π enters. It comes from the circumference of radial rings in the two-dimensional calculation, not from an arbitrary decoration attached to the normal distribution."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "An area without an elementary antiderivative",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Square the question to gain rotational symmetry",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Find the geometric source of π",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Increase the cutoff radius. Compare the shaded one-dimensional area with √π, and compare the disk integral with π. Explain why neither finite region has already captured the entire infinite surface."
+        "The shaded interval is −R to R under e^(−x²). Increase R and compare its area with √π. A finite interval still leaves positive tails outside it, so a close numerical value is not yet an equality.",
+        "The 2D readout integrates e^(−x²−y²) over a disk of radius R. Squaring the truncated 1D area instead integrates over a square of side 2R. Those are different finite regions; their limiting whole-plane areas agree.",
+        "As R increases, the 1D area approaches √π and the disk integral approaches π. The relation is between the whole-line area squared and the whole-plane integral, not the ordinary square of the disk radius."
       ],
       "equations": [],
       "lab": {
@@ -33,19 +58,82 @@
             "initial": 2,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "The curve is e^(−x²). The radius control R sets a finite cutoff: from −R to R for the curve, and radius R for the two-dimensional disk. The whole-line area approaches √π; the whole-plane surface integral approaches π."
+      },
+      "sequence": [
+        {
+          "title": "Read the one-dimensional cutoff",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare a disk with a square",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Let the whole region grow",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Since the integrand is positive and integrable, the product integral can be viewed as a double integral. In polar coordinates x²+y²=r² and the area element is r dr dθ.",
-        "Integrating the angle gives 2π. The radial integral is 1/2 after the substitution u=r², so I²=π. Since I is positive, I=√π."
+        "Let I=∫e^(−x²)dx over the real line. The area is finite: for |x|≥1, x²≥|x|, so the tails are bounded by the integrable e^(−|x|). Positivity will determine which square root to take at the end.",
+        "Use a separate variable y for the second copy. Multiplying the two integrals gives a double integral over the whole plane. The height e^(−x²)e^(−y²)=e^(−(x²+y²)) depends only on radius, so circles become a useful way to slice it.",
+        "A ring sector has arc length r dθ and thickness dr, hence area r dr dθ. Integrating the angle gives circumference factor 2π. Substitute u=r², so du=2r dr, in the remaining radial integral. It becomes 1/2, giving I²=π and positive I=√π."
       ],
       "equations": [
-        "I^2=\\iint_{\\mathbb R^2}e^{-(x^2+y^2)}\\,dx\\,dy=\\int_0^{2\\pi}\\int_0^\\infty e^{-r^2}r\\,dr\\,d\\theta=\\pi",
-        "\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx=\\sqrt\\pi"
+        "I=\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx",
+        "I^2=\\iint_{\\mathbb R^2}e^{-(x^2+y^2)}\\,dx\\,dy",
+        "I^2=2\\pi\\int_0^\\infty e^{-r^2}r\\,dr=\\pi\\int_0^\\infty e^{-u}\\,du=\\pi",
+        "I=\\sqrt\\pi"
+      ],
+      "equation_explanations": [
+        "Let I=∫e^(−x²)dx over the real line. The area is finite: for |x|≥1, x²≥|x|, so the tails are bounded by the integrable e^(−|x|). Positivity will determine which square root to take at the end.",
+        "Use a separate variable y for the second copy. Multiplying the two integrals gives a double integral over the whole plane. The height e^(−x²)e^(−y²)=e^(−(x²+y²)) depends only on radius, so circles become a useful way to slice it.",
+        "A ring sector has arc length r dθ and thickness dr, hence area r dr dθ. Integrating the angle gives circumference factor 2π. Substitute u=r², so du=2r dr, in the remaining radial integral. It becomes 1/2, giving I²=π and positive I=√π.",
+        "A ring sector has arc length r dθ and thickness dr, hence area r dr dθ. Integrating the angle gives circumference factor 2π. Substitute u=r², so du=2r dr, in the remaining radial integral. It becomes 1/2, giving I²=π and positive I=√π."
+      ],
+      "sequence": [
+        {
+          "title": "Name a finite, positive whole-line area",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Multiply two copies and combine their exponents",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Add thin circular rings",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2,
+            3
+          ]
+        }
       ]
     },
     {
@@ -57,13 +145,28 @@
       ],
       "equations": [
         "\\int_{-\\infty}^{\\infty}e^{-x^2/2}\\,dx=\\sqrt{2\\pi},\\qquad f(x)=\\frac1{\\sigma\\sqrt{2\\pi}}e^{-(x-\\mu)^2/(2\\sigma^2)}"
+      ],
+      "equation_explanations": [
+        "Replacing x by √2 times a new coordinate stretches the area from √π to √(2π). In the density f(x), μ is the center and σ > 0 its standard deviation. Dividing by σ√(2π) makes the area under the stretched curve exactly one."
+      ],
+      "sequence": [
+        {
+          "title": "Check the arithmetic in a complete example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Before choosing, identify the population, random quantity, or geometric area the question asks about. Check your reasoning against the feedback."
       ],
       "equations": [],
       "question": {
@@ -74,8 +177,22 @@
           "1/r"
         ],
         "correct": 0,
-        "explanation": "A thin ring sector has arc length r dθ and thickness dr, giving area r dr dθ."
-      }
+        "explanation": "A thin ring sector has arc length r dθ and thickness dr, giving area r dr dθ.",
+        "feedback": [
+          "A thin ring sector has arc length r dθ and thickness dr, giving area r dr dθ.",
+          "r² measures disk area scale, not the area of a thin sector. The sector width along its arc is r dθ, multiplied by thickness dr.",
+          "At larger radius the same angular wedge is wider, so its area grows with r rather than shrinking as 1/r."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -84,7 +201,17 @@
         "The integral explains normalization. A separate argument connects normal distributions to sums, independence, and rotational symmetry.",
         "A radial joint density with independent Cartesian coordinates strongly constrains their shape. The source develops this deeper explanation; the next convolution lesson connects it to adding random variables."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Assumptions and limits of the argument",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

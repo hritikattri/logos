@@ -1,0 +1,57 @@
+{
+  "retrieved": "2026-12-03",
+  "distances": [
+    {
+      "name": "Moon (mean from Earth)",
+      "source": "https://science.nasa.gov/moon/facts/",
+      "origin": "NASA gives 384,400 km as the average centre-to-centre Earth–Moon distance.",
+      "value": 384400,
+      "unit": "km"
+    },
+    {
+      "name": "Mars (mean radius from Sun)",
+      "source": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/",
+      "origin": "NASA’s planetary table gives about 227.9 million km for the size of the orbit of Mars around the Sun.",
+      "value": 227.9,
+      "unit": "million km"
+    },
+    {
+      "name": "Jupiter (mean radius from Sun)",
+      "source": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/",
+      "origin": "NASA’s planetary table places Jupiter about 778 million km from the Sun on average.",
+      "value": 778,
+      "unit": "million km"
+    },
+    {
+      "name": "Voyager 1 · 1990-02-14 from Sun",
+      "source": "https://science.nasa.gov/resource/first-ever-solar-system-family-portrait-1990/",
+      "origin": "When Voyager 1 took the family portrait on 14 February 1990, NASA places it about 6 billion km from the Sun.",
+      "value": 6,
+      "unit": "billion km"
+    },
+    {
+      "name": "100 AU reference",
+      "source": "Defined reference: 100 astronomical units",
+      "origin": "This benchmark is our choice: lay 100 astronomical units end to end.",
+      "value": 100,
+      "unit": "AU"
+    },
+    {
+      "name": "Proxima Centauri (approx.)",
+      "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/",
+      "origin": "Astronomers estimate Proxima’s distance from its apparent shift against distant stars as Earth orbits the Sun (stellar parallax). Here we round that distance to 4.2 light-years.",
+      "value": 4.2,
+      "unit": "ly"
+    }
+  ],
+  "exoplanet": {
+    "name": "TRAPPIST-1 d",
+    "radiusRatio": 0.06063,
+    "radiusRatioUncertainty": 0.00052,
+    "transitDepthPercent": 0.3676,
+    "transitDepthUncertaintyPercent": 0.0063,
+    "periodDays": 4.049219,
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1",
+    "locator": "TRAPPIST-1 d planetary parameters, reported solution containing both radius ratio and transit depth"
+  }
+}

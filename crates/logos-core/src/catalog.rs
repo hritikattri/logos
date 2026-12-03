@@ -35,6 +35,7 @@ pub enum Collection {
     #[default]
     Learn,
     Research,
+    Workshop,
 }
 
 #[derive(Clone, Copy, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
@@ -78,6 +79,8 @@ pub struct Lesson {
     pub prerequisites: Vec<String>,
     pub preparation: Vec<String>,
     pub outline: Vec<OutlineItem>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub activities: Vec<OutlineItem>,
     pub suggested_minutes: u32,
     #[serde(default)]
     pub sources: Vec<Source>,
@@ -264,7 +267,7 @@ impl Catalog {
                 );
             }
         }
-        for item in &lesson.outline {
+        for item in lesson.outline.iter().chain(&lesson.activities) {
             if !valid_id(&item.id) || item.title.trim().is_empty() || !ids.insert(&item.id) {
                 bail!("Invalid or duplicate outline entry in {}", lesson.id);
             }
@@ -274,7 +277,11 @@ impl Catalog {
             if !valid_id(&claim.id)
                 || !claims.insert(&claim.id)
                 || claim.text.trim().is_empty()
-                || !lesson.outline.iter().any(|s| s.id == claim.part)
+                || !lesson
+                    .outline
+                    .iter()
+                    .chain(&lesson.activities)
+                    .any(|s| s.id == claim.part)
                 || claim.references.is_empty()
             {
                 bail!("Invalid claim in {}", lesson.id);
@@ -347,5 +354,38 @@ impl Catalog {
                 terms.iter().all(|term| haystack.contains(term))
             })
             .collect()
+    }
+}
+
+#[cfg(test)]
+mod activity_tests {
+    use super::Lesson;
+
+    #[test]
+    fn original_manifests_do_not_require_activity_metadata() {
+        let lesson: Lesson =
+            serde_json::from_str(include_str!("../../../lessons/la-vectors/lesson.json")).unwrap();
+        assert!(lesson.activities.is_empty());
+        assert!(
+            serde_json::to_value(lesson)
+                .unwrap()
+                .get("activities")
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn activity_metadata_roundtrips_without_replacing_reading_sections() {
+        let lesson: Lesson = serde_json::from_str(include_str!(
+            "../../../lessons/la-cross-products/lesson.json"
+        ))
+        .unwrap();
+        assert_eq!(lesson.outline[0].id, "start");
+        assert_eq!(lesson.activities[0].id, "cross");
+        assert_eq!(lesson.activities[1].id, "inverse");
+        let restored: Lesson =
+            serde_json::from_value(serde_json::to_value(lesson).unwrap()).unwrap();
+        assert_eq!(restored.outline.len(), 6);
+        assert_eq!(restored.activities.len(), 2);
     }
 }

@@ -1,6 +1,7 @@
+import { reviewedStories } from '../calculus-kit/narratives';
 import { createLesson } from '../calculus-kit/Lesson';
 import { Area, Chart, colors, Dot } from '../calculus-kit/Chart';
-import { control, question, readings, story } from '../calculus-kit/authoring';
+import { control, question, readings } from '../calculus-kit/authoring';
 import { average, signedAverage } from '../calculus-kit/models';
 import type { Definition, Values } from '../calculus-kit/types';
 function Flatten({ values: v }: { values: Values }) {
@@ -106,36 +107,7 @@ export const definition: Definition = {
       },
       domain:
         'The upper graph is f = x² and its equal-area rectangle. The lower graph is F = x³/3 with a secant. Each graph has its own labeled vertical quantity. The averaging is uniform in x.',
-      stories: [
-        story(
-          'Area divided by width produces an average height.',
-          [
-            'A flat rectangle with the same width and signed area must have height equal to area divided by width. It need not match the function at the midpoint.',
-            'Move the endpoints. The matching rectangle and antiderivative secant respond together.',
-          ],
-          [['Average of a continuous function', String.raw`f_{\rm avg}(b-a)=\int_a^b f(x)dx`]],
-        ),
-        story(
-          'Replace area by a change in an antiderivative.',
-          [
-            'If F′ = f, then the signed area is F(b)−F(a). Dividing by b−a produces exactly the slope of the line between the endpoint values of F.',
-            'The average height of f is therefore the average slope of its antiderivative over the interval.',
-          ],
-          [
-            ['Two descriptions of the same number', String.raw`f_{\rm avg}=\frac{F(b)-F(a)}{b-a}`],
-            ['Quadratic example', String.raw`f_{\rm avg}=\frac{a^2+ab+b^2}{3}\quad(f=x^2)`],
-          ],
-        ),
-        story(
-          'A shrinking average becomes a local height.',
-          [
-            'As b approaches a, continuity makes the average of f on the shrinking interval approach f(a).',
-            'The antiderivative’s secant slope simultaneously approaches F′(a). The fundamental theorem identifies those two limits.',
-          ],
-          [['Local agreement', String.raw`\lim_{b\to a}\frac1{b-a}\int_a^b f(x)dx=f(a)=F'(a)`]],
-          'An interval average is not generally the average of its two endpoint heights.',
-        ),
-      ],
+      stories: reviewedStories('area-and-slope', 'average'),
       prediction: question(
         'For a nonlinear function, must the average height equal the average of the two endpoint heights?',
         ['Yes', 'No; the whole interval matters', 'Only if the interval is short'],
@@ -170,37 +142,7 @@ export const definition: Definition = {
       },
       domain:
         'Pink is below the axis and subtracts from the integral. The gold horizontal segment is the signed mean. A zero average need not mean zero values throughout.',
-      stories: [
-        story(
-          'An average can be zero without everything being zero.',
-          [
-            'For an interval symmetric about zero, the negative and positive parts of f(x) = x cancel.',
-            'Flattening the signed area gives height zero, even though the total geometric area is positive.',
-          ],
-          [['Two areas', String.raw`\int_{-1}^{1}x\,dx=0,\qquad\int_{-1}^{1}|x|\,dx=1`]],
-        ),
-        story(
-          'The antiderivative explains the cancellation.',
-          [
-            'F(−1) and F(1) are equal, so the secant rise is zero. A horizontal secant does not imply that every tangent between the endpoints is horizontal.',
-            'For a general interval [a,b], the average of x is its center.',
-          ],
-          [['Mean of a linear function', String.raw`\frac1{b-a}\int_a^b x\,dx=\frac{a+b}{2}`]],
-        ),
-        story(
-          'Choose the quantity before doing the integral.',
-          [
-            'Mean signed velocity is net displacement divided by elapsed time. Mean speed uses absolute velocity and is a different number.',
-            'The same distinction appears whenever a signed contribution can cancel another. Decide whether cancellation is part of the question.',
-          ],
-          [
-            [
-              'Signed versus magnitude averages',
-              String.raw`\frac1{b-a}\int_a^b f\quad\text{versus}\quad\frac1{b-a}\int_a^b|f|`,
-            ],
-          ],
-        ),
-      ],
+      stories: reviewedStories('area-and-slope', 'signed'),
       prediction: question(
         'If the integral average of f is zero, must f(x) be zero at every point?',
         ['Yes', 'No; signed contributions may cancel', 'Only for continuous functions'],

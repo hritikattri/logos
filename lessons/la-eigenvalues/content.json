@@ -9,13 +9,38 @@
         "A nonzero vector with this property is an eigenvector. Its scaling factor is its eigenvalue. Negative eigenvalues reverse the arrow; zero eigenvalues collapse it.",
         "These directions simplify repeated transformations and systems that evolve over time. When enough independent eigenvectors exist, the right basis turns the map into separate scalings."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Find directions preserved by the map",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Name the arrow and its scale factor",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use preserved directions for repeated actions",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Vary the test vector and try to make the direction test zero. Keep the test vector nonzero. Change A into a 90° rotation and see why real eigendirections disappear."
+        "Set A’s rows to (2,1),(1,2), then test vector (1,1). Its output is (3,3), exactly three times the input. The whole line is preserved even though other directions may turn.",
+        "Test (1,−1). Its output is unchanged, so its eigenvalue is 1. The two independent directions let you describe any input as their combination, then evolve each piece by its own scale factor.",
+        "Set rows to (0,−1),(1,0), a quarter-turn rotation. Every nonzero real arrow turns off its original line. The zero input would give a zero direction test too, but cannot supply an eigenvector direction."
       ],
       "equations": [],
       "lab": {
@@ -73,19 +98,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "The matrix has columns (a,c) and (b,d). The input v=(x,y) is a test arrow. An eigenvector is nonzero and stays on its line after mapping; λ is its scale factor. A zero direction test can also mean a collapsed output, so check the input and output lengths."
+      },
+      "sequence": [
+        {
+          "title": "Try the diagonal direction",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Find the other independent direction",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Try a map with no real preserved line",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "The equation Av=λv can be rearranged as (A−λI)v=0. A nonzero solution exists precisely when A−λI is singular, giving the characteristic equation.",
-        "In a basis of independent eigenvectors, each coordinate evolves by its own eigenvalue. A matrix need not have such a basis, so diagonalization is a condition to check, not a universal promise."
+        "v is a nonzero input arrow and λ is its scale factor. The equation A v=λv says the output stays on v’s line. λ<0 reverses it; λ=0 collapses it. Nonzero v is required so the equation carries directional information.",
+        "Let I be the identity. Rearranging gives (A−λI)v=0. A nonzero v can vanish under that map only if it has a lost direction, so its determinant must be zero. Solve this characteristic equation for the allowed scales.",
+        "If independent eigenvectors fill the space, collect them as columns of P. In that basis the map simply scales coordinates, so its matrix D is diagonal. Convert to that basis, scale, and convert back to obtain A=PDP⁻¹. A repeated eigenvalue alone does not guarantee such a basis."
       ],
       "equations": [
-        "A\\mathbf v=\\lambda\\mathbf v,\\quad\\mathbf v\\ne0",
-        "\\det(A-\\lambda I)=0,\\qquad A=PDP^{-1}\\ \\text{when an eigenbasis exists}"
+        "A\\mathbf v=\\lambda\\mathbf v,\\qquad\\mathbf v\\ne0",
+        "\\det(A-\\lambda I)=0",
+        "A=PDP^{-1},\\qquad A^n=PD^nP^{-1}"
+      ],
+      "equation_explanations": [
+        "v is a nonzero input arrow and λ is its scale factor. The equation A v=λv says the output stays on v’s line. λ<0 reverses it; λ=0 collapses it. Nonzero v is required so the equation carries directional information.",
+        "Let I be the identity. Rearranging gives (A−λI)v=0. A nonzero v can vanish under that map only if it has a lost direction, so its determinant must be zero. Solve this characteristic equation for the allowed scales.",
+        "If independent eigenvectors fill the space, collect them as columns of P. In that basis the map simply scales coordinates, so its matrix D is diagonal. Convert to that basis, scale, and convert back to obtain A=PDP⁻¹. A repeated eigenvalue alone does not guarantee such a basis."
+      ],
+      "sequence": [
+        {
+          "title": "State the preserved-direction equation",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Turn the condition into an equation for λ",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Use the eigenvectors as coordinate directions",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -97,13 +182,28 @@
       ],
       "equations": [
         "A^3(2,0)^T=3^3(1,1)^T+1^3(1,-1)^T=(28,26)^T"
+      ],
+      "equation_explanations": [
+        "For A with rows (2,1) and (1,2), (1,1) has eigenvalue 3 and (1,−1) eigenvalue 1. The starting vector (2,0) is their sum. Three applications multiply those pieces by 3³ and 1³, giving (28,26)."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -114,8 +214,22 @@
           "Only for invertible matrices."
         ],
         "correct": 0,
-        "explanation": "The zero vector satisfies the equation trivially and carries no direction, so it is excluded from the definition."
-      }
+        "explanation": "The zero vector satisfies the equation trivially and carries no direction, so it is excluded from the definition.",
+        "feedback": [
+          "The zero vector satisfies the equation trivially and carries no direction, so it is excluded from the definition.",
+          "The zero vector satisfies A0=λ0 for every λ, which supplies no particular scale or direction. That is why the definition explicitly excludes it.",
+          "Invertibility controls whether directions collapse; it does not change the requirement that an eigenvector be nonzero."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -124,7 +238,17 @@
         "A real rotation can have complex eigenvalues without any real eigenvector direction. The field of scalars matters.",
         "A repeated eigenvalue does not guarantee two independent eigenvectors. A shear is a useful counterexample."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

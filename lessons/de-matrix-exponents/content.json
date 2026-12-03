@@ -9,13 +9,38 @@
         "Imagine taking a very short step: the new state is approximately (I+AΔt)x. Repeating many tiny steps builds a smooth flow. The limiting transformation is e^(At).",
         "This is not exponentiating each matrix entry separately. It is an operation on the whole linear map, built from matrix powers or the limit of small updates."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Replace a scalar state by a vector",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Build continuous motion from small linear updates",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Distinguish a matrix operation from entrywise powers",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Use the growth rate σ and angular speed ω. The model solves x′=σx−ωy and y′=ωx+σy. Set σ=0 for rotation; make it negative for a contracting spiral."
+        "Set σ=0, ω=1, and starting radius 1. The state follows x′=−y,y′=x, so it rotates without radial change. The matrix acts on a two-coordinate state even though the resulting path looks like one continuous curve.",
+        "Set σ negative with the same ω. The extra terms σx,σy contract the state while the rotation continues. The matrix A has rows (σ,−ω),(ω,σ), combining both actions in one rate law.",
+        "Choose time π with σ=0,ω=1. The state is the negative of its start, because a half-turn has occurred. The matrix e^(πA) is therefore −I for this rotation generator, not the matrix obtained by exponentiating its entries."
       ],
       "equations": [],
       "lab": {
@@ -57,19 +82,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "Time t advances the state. A real growth rate changes the radius exponentially; angular frequency ω changes its angle in radians per time unit. A negative growth rate contracts the motion."
+      },
+      "sequence": [
+        {
+          "title": "Start with pure rotation",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Add a radial component",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Test one future state",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "The convergent power series uses I, A, A², and higher matrix powers. Differentiating the series for e^(At) gives A e^(At), exactly the required rate law.",
-        "For A=σI+ωJ, where J rotates by 90°, J²=−I. Separating even and odd powers yields cosines and sines, while σ contributes ordinary growth."
+        "A² means apply A twice; I leaves every state unchanged. Define e^(At) by the convergent power series I+At+A²t²/2!+… . The constant term is I because at time zero the evolution must leave the initial state untouched.",
+        "Differentiate the terms: the t²/2! term becomes A²t and the next becomes A³t²/2!, continuing the same series with an A factored out. Thus d(e^(At))/dt=A e^(At), and x(t)=e^(At)x(0) has both the required rate and starting state.",
+        "For J with rows (0,−1),(1,0), J²=−I. Even powers in the series give I cos(ωt), and odd powers give J sin(ωt). A=σI+ωJ has commuting parts, so its exponential is this rotation multiplied by e^(σt)."
       ],
       "equations": [
-        "e^{At}=I+At+\\frac{A^2t^2}{2!}+\\cdots,\\qquad\\mathbf x(t)=e^{At}\\mathbf x(0)",
-        "e^{(\\sigma I+\\omega J)t}=e^{\\sigma t}\\begin{pmatrix}\\cos\\omega t&-\\sin\\omega t\\\\\\sin\\omega t&\\cos\\omega t\\end{pmatrix}"
+        "e^{At}=I+At+\\frac{A^2t^2}{2!}+\\frac{A^3t^3}{3!}+\\cdots",
+        "\\frac{d}{dt}e^{At}=Ae^{At},\\qquad\\mathbf x(t)=e^{At}\\mathbf x(0)",
+        "e^{(\\sigma I+\\omega J)t}=e^{\\sigma t}\\begin{pmatrix}\\cos(\\omega t)&-\\sin(\\omega t)\\\\\\sin(\\omega t)&\\cos(\\omega t)\\end{pmatrix}"
+      ],
+      "equation_explanations": [
+        "A² means apply A twice; I leaves every state unchanged. Define e^(At) by the convergent power series I+At+A²t²/2!+… . The constant term is I because at time zero the evolution must leave the initial state untouched.",
+        "Differentiate the terms: the t²/2! term becomes A²t and the next becomes A³t²/2!, continuing the same series with an A factored out. Thus d(e^(At))/dt=A e^(At), and x(t)=e^(At)x(0) has both the required rate and starting state.",
+        "For J with rows (0,−1),(1,0), J²=−I. Even powers in the series give I cos(ωt), and odd powers give J sin(ωt). A=σI+ωJ has commuting parts, so its exponential is this rotation multiplied by e^(σt)."
+      ],
+      "sequence": [
+        {
+          "title": "Define powers of a whole linear map",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Check that the series solves the rate law",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Recover the rotation formula from even and odd powers",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -81,13 +166,28 @@
       ],
       "equations": [
         "e^{\\pi J}=-I,\\qquad N^2=0\\implies e^{tN}=I+tN"
+      ],
+      "equation_explanations": [
+        "J is the 90° rotation generator, so evolution for time π rotates halfway around: e^(πJ) = −I. In the separate shear example N has rows (0,1) and (0,0). Since N² = 0, every higher power vanishes and its exponential is exactly I+tN."
+      ],
+      "sequence": [
+        {
+          "title": "Follow the numerical example from start to finish",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the rate law and its geometric meaning to justify your answer. The feedback explains what changes, rather than just naming a correct option."
       ],
       "equations": [],
       "question": {
@@ -98,8 +198,22 @@
           "Only when both are diagonal in the original basis."
         ],
         "correct": 0,
-        "explanation": "Noncommuting matrix products prevent the scalar proof from carrying over. AB=BA is a sufficient condition; diagonal form is not required."
-      }
+        "explanation": "Noncommuting matrix products prevent the scalar proof from carrying over. AB=BA is a sufficient condition; diagonal form is not required.",
+        "feedback": [
+          "Noncommuting matrix products prevent the scalar proof from carrying over. AB=BA is a sufficient condition; diagonal form is not required.",
+          "Scalar exponents commute, but matrix products inside the power series need not. The factorization cannot be assumed for arbitrary A and B.",
+          "Commuting matrices need not already be diagonal. For example, I commutes with every square matrix. AB=BA is a sufficient condition for the exponential factorization."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -108,7 +222,17 @@
         "A matrix exponential is always invertible, with inverse e^(−At), even when A itself is singular.",
         "A stable-looking sampled trajectory does not prove global stability of an arbitrary nonlinear system. The model here is a constant-coefficient linear equation with an explicit solution."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What assumptions the result needs",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

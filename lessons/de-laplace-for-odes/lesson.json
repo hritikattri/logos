@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Solve differential equations through their poles",
-  "subtitle": "Move derivatives into algebra, including their initial data.",
+  "title": "Why Laplace transforms are so useful",
+  "subtitle": "Use Laplace transforms to solve differential equations with initial conditions.",
   "description": "A forced oscillator combines inertia, damping, restoring force, and an external input. Direct time-domain calculations can become cumbersome when the input switches on or changes shape.",
   "subject": "Mathematics",
   "topic": "Differential equations",
@@ -27,10 +27,12 @@
     "Infer time-domain modes from poles"
   ],
   "prerequisites": [
-    "de-laplace-transform"
+    "de-laplace-transform",
+    "de-differential-equations"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Use the one-sided Laplace integral and its convergence region",
+    "Specify both position and velocity for an oscillator; integration by parts is explained in the derivation"
   ],
   "outline": [
     {

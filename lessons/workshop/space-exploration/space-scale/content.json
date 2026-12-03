@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How far away is the Moon in signal time?",
+      "paragraphs": [
+        "Suppose a rover on the Moon sees an obstacle. Could a driver on Earth steer around it in real time? First find out how long a single signal spends in flight.",
+        "Choose Moon. Its orbit brings it nearer and farther away over a month. NASA gives 384,400 km as the average distance between the centres of Earth and the Moon. Use that as a first estimate of the radio path. Radio waves travel at light speed in vacuum, about 300,000 km each second. The trip takes 384,400 ÷ 300,000 ≈ 1.28 seconds each way.",
+        "Imagine using the Earth–Sun distance as a ruler. Earth’s orbit is slightly oval, so the actual distance changes. Astronomers use a ruler of fixed length called the astronomical unit (AU). In 2012 the International Astronomical Union fixed its length at exactly 149,597,870.7 km, preserving the scale astronomers had measured for Earth’s orbit. Choose AU. The Moon is 384,400 ÷ 149,597,870.7 ≈ 0.00257 of one ruler away, about a quarter of one percent.",
+        "Select Proxima Centauri. For stars, try a longer ruler: the distance light travels in one year. Astronomers use a Julian year of exactly 365.25 days. Multiply 365.25 × 24 × 60 × 60 to get seconds, then multiply by 299,792.458 km per second to get one light-year. About 4.2 of those rulers reach Proxima."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Use a familiar distance",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change the ruler",
+          "paragraphs": [
+            2,
+            3
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Read the ladder",
+      "paragraphs": [
+        "Can the Moon and Proxima fit on the same useful diagram? On a linear ruler drawn across a screen, the Moon would nearly coincide with Earth. Here each equal horizontal step multiplies the distance by the same factor.",
+        "Move between Moon, the 100 AU reference and Proxima. Read each distance in AU. The vertical offsets give the labels room; only horizontal position measures distance.",
+        "To find out when a probe arrives, first find its speed in km/s. Choose 0.1c. This means one tenth of light speed, or about 29,979 km/s. Divide the distance in kilometres by that speed to obtain seconds, then divide by 31,557,600 for years.",
+        "Choose Proxima and 0.1c. Light takes about 4.2 years to cross this gap, so a probe going ten times slower takes about 42 years on clocks at rest with the endpoints. Switch to 0.6c and check the station-frame result. The onboard clock is a separate reading."
+      ],
+      "equations": [
+        "t=d/v"
+      ],
+      "sequence": [
+        {
+          "title": "Read the ladder",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Calculate time",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Compare a hypothetical cruise",
+          "paragraphs": [
+            3
+          ],
+          "equations": []
+        }
+      ],
+      "equation_explanations": [
+        "Call the separation d and the constant speed v. Dividing distance by speed gives duration. Use consistent units, for example kilometres and kilometres per second."
+      ],
+      "question": {
+        "prompt": "What does a light-year measure?",
+        "choices": [
+          "Distance",
+          "Time",
+          "Acceleration"
+        ],
+        "correct": 0,
+        "explanation": "It is the distance light covers in a year.",
+        "feedback": [
+          "It is the distance light covers in a year.",
+          "A year measures time; light-year measures distance.",
+          "Acceleration measures change in velocity."
+        ]
+      },
+      "model": "space.distance.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Check what distance measures",
+      "paragraphs": [
+        "Choose Mars and inspect its distance label. This entry measures from the Sun; using it as today’s Earth–Mars separation would give the wrong radio delay. The Moon entry, by contrast, measures from Earth. The two endpoints are part of every distance measurement."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Check what distance measures",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "At fixed distance, doubling constant speed does what?",
+        "choices": [
+          "Doubles travel time",
+          "Changes light speed",
+          "Halves travel time"
+        ],
+        "correct": 2,
+        "explanation": "Time is distance divided by speed.",
+        "feedback": [
+          "This reverses the relation.",
+          "Light speed is unchanged.",
+          "Time is distance divided by speed."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

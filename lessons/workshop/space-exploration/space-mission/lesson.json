@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "space-mission",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 1,
+    "total": 30
+  },
+  "title": "What are we trying to accomplish?",
+  "subtitle": "Define the scientific purpose before comparing spacecraft.",
+  "description": "Define the scientific purpose before comparing spacecraft.",
+  "subject": "Space Exploration",
+  "topic": "I · Foundations",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "mission"
+  ],
+  "objectives": [
+    "Define the scientific purpose before comparing spacecraft.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "What counts as a successful mission?"
+    },
+    {
+      "id": "experiment",
+      "title": "Select a mission"
+    },
+    {
+      "id": "conclusion",
+      "title": "Set requirements"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "basics",
+      "title": "NASA · Basics of Space Flight",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/",
+      "note": "Mission inception, trajectories, operations and spacecraft systems"
+    },
+    {
+      "id": "architecture",
+      "title": "NASA · Architecture white papers",
+      "url": "https://www.nasa.gov/architecture-white-papers/",
+      "note": "Human mission logistics and architecture considerations"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "Imagine a probe sent to an icy moon. Its goal is to measure surface composition and send those measurements home. Merely reaching the moon’s distance from the Sun does not achieve that goal.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "architecture",
+          "locator": "Human mission logistics and architecture considerations",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "Suppose two instruments each produce 50 MB during an encounter but the spacecraft can return only 60 MB. At least 40 MB must be stored for later transmission or omitted. Arrival did not guarantee science return.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "architecture",
+          "locator": "Human mission logistics and architecture considerations",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Record destination, observation, arrival mode, duration, data return and survival needs. These requirements become the yardstick for comparing technologies in later chapters.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "architecture",
+          "locator": "Human mission logistics and architecture considerations",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-mission/content.json",
+  "concepts": [
+    "evidence"
+  ]
+}

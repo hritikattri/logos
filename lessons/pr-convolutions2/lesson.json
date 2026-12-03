@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Convolution: add outcomes, not curve heights",
-  "subtitle": "Collect every pair that leads to the same total.",
+  "title": "Convolutions | Why X+Y in probability is a beautiful mess",
+  "subtitle": "Find the distribution of a sum by combining pairs of outcomes.",
   "description": "To find the chance that two dice sum to 7, do not add the chances of rolling each face. List the pairs: (1,6), (2,5), and so on. Each pair contributes to the same total.",
   "subject": "Mathematics",
   "topic": "Probability",
@@ -27,10 +27,11 @@
     "Recognize the role of independence"
   ],
   "prerequisites": [
-    "pr-clt"
+    "pr-binomial-distributions"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Multiply probabilities within an independent pair",
+    "Add probabilities over mutually exclusive pairs"
   ],
   "outline": [
     {

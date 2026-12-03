@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How should we judge a historical proposal that never flew?",
+      "paragraphs": [
+        "In the nuclear age researchers wondered whether very large amounts of nuclear energy could propel spacecraft far beyond conventional chemical expectations. Project Orion was a historical effort built around repeated nuclear impulses.",
+        "The proposed architecture placed a structural interface between external impulses and a spacecraft. The idea was to transmit momentum while protecting the rest of the vehicle from abrupt loads.",
+        "Compare Concept with Evidence. Which part describes an intended mission, and which part records something that was actually demonstrated?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "The historical question",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Follow the functional chain",
+      "paragraphs": [
+        "The diagram separates an external impulse, the vehicle interface and spacecraft motion. It explains the category of proposal without specifying explosive devices, pulse parameters, or engineering prescriptions.",
+        "A physical principle or an isolated demonstration does not establish a complete viable propulsion system. For a proposal of this kind, environmental effects and operational hazards are central feasibility questions.",
+        "The project emerged in a period of intense nuclear research and international concern about atmospheric nuclear tests. Political and environmental constraints were among the reasons nuclear explosive propulsion did not become a normal spaceflight technology.",
+        "The 1963 treaty addressed nuclear tests in the atmosphere, outer space and underwater. The historical State Department report records that agreement. Nuclear explosive propulsion was therefore intertwined with public environmental harm and international policy, as well as theoretical vehicle performance."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Read the historical proposal in context",
+          "paragraphs": [
+            0,
+            3
+          ],
+          "equations": []
+        },
+        {
+          "title": "Distinguish a proposal from a demonstrated flight",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What differentiates the concept from a continuously heated flow?",
+        "choices": [
+          "Discrete external impulses",
+          "No momentum transfer",
+          "Solar panels alone"
+        ],
+        "correct": 0,
+        "explanation": "The conceptual architecture uses impulses.",
+        "feedback": [
+          "The conceptual architecture uses impulses.",
+          "Momentum transfer is essential.",
+          "Solar panels do not define Orion."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Concept",
+            "steps": [
+              "External impulse",
+              "Vehicle interface",
+              "Motion"
+            ],
+            "explanation": "Historical architecture, not a working device model."
+          },
+          {
+            "label": "Environment",
+            "steps": [
+              "Radiological concerns",
+              "Public safety",
+              "Policy"
+            ],
+            "explanation": "Externalities change the viability of a proposal."
+          },
+          {
+            "label": "Evidence",
+            "steps": [
+              "Proposed principle",
+              "Testing scope",
+              "Flight evidence"
+            ],
+            "explanation": "No operational Orion spacecraft demonstrated this mission."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Connect the wider lesson",
+      "paragraphs": [
+        "The reason to study Orion is to understand how radically an energy source can change a proposed architecture, and how non-propulsive constraints can end that proposal.",
+        "Select Environment. Which consequence would still matter even if a proposed vehicle could move as claimed?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Connect the wider lesson",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What makes high energy alone insufficient?",
+        "choices": [
+          "Energy determines all feasibility",
+          "A concept is flight evidence",
+          "Environment, integration and reliability are also required"
+        ],
+        "correct": 2,
+        "explanation": "A spacecraft must meet the complete mission requirements.",
+        "feedback": [
+          "Energy is one factor.",
+          "A proposal is not a flight.",
+          "A spacecraft must meet the complete mission requirements."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

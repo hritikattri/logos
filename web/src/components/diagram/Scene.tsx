@@ -293,3 +293,19 @@ export function Labels({ items }: { items: Label[] }) {
     </g>
   );
 }
+
+export function WorldPath({
+  points,
+  closed = false,
+  ...style
+}: {
+  points: readonly Point[];
+  closed?: boolean;
+} & Pick<
+  React.SVGProps<SVGPathElement>,
+  'fill' | 'fillOpacity' | 'stroke' | 'strokeWidth' | 'strokeDasharray' | 'children'
+>) {
+  const { project } = useScene();
+  const d = points.map((point, i) => (i ? 'L' : 'M') + project(point).join(',')).join(' ');
+  return <path d={d + (closed ? 'Z' : '')} {...style} />;
+}

@@ -26,6 +26,9 @@
     16px system-ui,
     sans-serif;
 }
+.diagram-label:not(.selectable) {
+  pointer-events: none;
+}
 .diagram-label rect {
   fill: #fcfdfb;
   fill-opacity: 0.96;

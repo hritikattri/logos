@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "When does obtaining supplies locally save a shipment from Earth?",
+      "paragraphs": [
+        "Every supply launched from Earth adds logistics. Obtaining useful materials at a destination could reduce the amount transported, but it introduces equipment and power needs.",
+        "A resource is a material in the environment. A commodity is the usable output that meets a mission need. Water ice in a deposit is not yet water delivered to a habitat.",
+        "Compare Lunar water with Mars atmosphere. For each, trace the steps between finding a material and having a usable supply."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Start with transport",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Follow a process chain",
+      "paragraphs": [
+        "Choose a resource pathway. The diagram connects prospecting, processing and storage. Each stage introduces uncertainty, maintenance and energy demand.",
+        "The MOXIE experiment on Mars used atmospheric carbon dioxide as the source for producing oxygen. This demonstrated the principle at its tested scale; a depot requires a much larger integrated system.",
+        "Suppose a hypothetical resource system adds 100 kg of hardware and replaces 30 kg of delivered supplies each month. Ignoring power and support mass, the delivered-mass difference crosses zero after 100/30≈3.33 months."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Trace a resource from deposit to usable supply",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "When is the transported mass paid back?",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Does the discovery of ice guarantee usable water?",
+        "choices": [
+          "Yes, all ice is immediately usable",
+          "Only if gravity is absent",
+          "No, collection and processing are needed"
+        ],
+        "correct": 2,
+        "explanation": "The resource must be converted to a usable commodity.",
+        "feedback": [
+          "Accessibility and quality matter.",
+          "Gravity is not the determining condition.",
+          "The resource must be converted to a usable commodity."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Lunar water",
+            "steps": [
+              "Locate deposit",
+              "Recover material",
+              "Store water"
+            ],
+            "explanation": "Accessibility and processing must be established."
+          },
+          {
+            "label": "Mars atmosphere",
+            "steps": [
+              "Atmospheric gas",
+              "Oxygen experiment",
+              "Product"
+            ],
+            "explanation": "MOXIE demonstrated a process at small scale."
+          },
+          {
+            "label": "Manufacturing",
+            "steps": [
+              "Local material",
+              "Processing",
+              "Useful part"
+            ],
+            "explanation": "Quality, durability and maintenance matter."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Identify the unknowns",
+      "paragraphs": [
+        "Resource abundance, accessible concentration, equipment lifetime and output quality decide whether the process helps. The arithmetic is only a first accounting comparison.",
+        "Choose Manufacturing. Which pieces of equipment must arrive before the destination can provide anything itself?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Identify the unknowns",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What did MOXIE demonstrate?",
+        "choices": [
+          "A self-sufficient settlement",
+          "Oxygen production at its tested scale",
+          "A completed Mars fuel depot"
+        ],
+        "correct": 1,
+        "explanation": "The experiment provides limited but important evidence.",
+        "feedback": [
+          "Settlement requires many other systems.",
+          "The experiment provides limited but important evidence.",
+          "A full depot was not demonstrated."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "space-communication",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 19,
+    "total": 30
+  },
+  "title": "Communication, navigation, and autonomy",
+  "subtitle": "Explore light delay and science data capacity.",
+  "description": "Explore light delay and science data capacity.",
+  "subject": "Space Exploration",
+  "topic": "III · Spacecraft systems",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "communication"
+  ],
+  "objectives": [
+    "Explore light delay and science data capacity.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-scale"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "Can the probe send home everything it records each day?"
+    },
+    {
+      "id": "experiment",
+      "title": "Budget daily contact"
+    },
+    {
+      "id": "conclusion",
+      "title": "Keep the assumptions visible"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "comm",
+      "title": "NASA · Telecommunications",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter10-1/",
+      "note": "Telemetry, tracking and Deep Space Network"
+    },
+    {
+      "id": "basics",
+      "title": "NASA · Basics of Space Flight",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/",
+      "note": "Mission inception, trajectories, operations and spacecraft systems"
+    },
+    {
+      "id": "constants",
+      "title": "NIST · 2022 CODATA constants",
+      "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+      "note": "Table XXXV: eV, atomic mass unit, c and electron rest energy"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "A spacecraft needs time for a signal to reach Earth, and time to send all its bits. Delay measures travel time; data rate measures information sent per second.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "comm",
+          "locator": "Telemetry, tracking and Deep Space Network",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "Radio tracking can constrain range and motion. A computation combines observations and a trajectory model. Far from Earth, delayed commands motivate onboard decision-making.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "comm",
+          "locator": "Telemetry, tracking and Deep Space Network",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "The tool treats rate and contact time as supplied values. It does not predict radio signal strength, antenna performance, or a real spacecraft operating schedule.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "comm",
+          "locator": "Telemetry, tracking and Deep Space Network",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-communication/content.json",
+  "concepts": [
+    "waves",
+    "relativity"
+  ]
+}

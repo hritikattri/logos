@@ -1,8 +1,10 @@
+import { Calculation, LiveExplanation } from '../lesson/Explanation';
+import { currentObservation } from './observations';
 import { useId } from 'react';
-import { Scene, useScene } from '../diagram/Scene';
+import { Scene, useScene, WorldPath } from '../diagram/Scene';
 import { Button } from '../ui';
 import { buildModel, teal } from './models';
-import type { LabResult, LabSpec, LabValues, Point } from './types';
+import type { LabResult, LabSpec, LabValues } from './types';
 import './styles.css';
 const number = (n: number) => Number(n.toFixed(3)).toString();
 function wrapLabel(text: string, width: number) {
@@ -19,8 +21,6 @@ function Plot({ model }: { model: LabResult }) {
   const view = useScene(),
     id = useId(),
     p = view.project;
-  const path = (points: Point[]) =>
-    points.map((point, i) => `${i ? 'L' : 'M'}${p(point).join(',')}`).join(' ');
   const left = p([model.x[0], 0])[0],
     right = p([model.x[1], 0])[0];
   const top = p([0, model.y[1]])[1],
@@ -73,28 +73,29 @@ function Plot({ model }: { model: LabResult }) {
       </g>
       <g clipPath={`url(#${id})`}>
         {model.polygons?.map((shape, i) => (
-          <path
+          <WorldPath
             key={`p${i}`}
-            d={path(shape.points) + 'Z'}
+            points={shape.points}
+            closed
             fill={shape.color ?? teal}
             fillOpacity={0.17}
             stroke={shape.color ?? teal}
             strokeWidth={2}
           >
             <title>{shape.label}</title>
-          </path>
+          </WorldPath>
         ))}
         {model.curves.map((curve, i) => (
-          <path
+          <WorldPath
             key={`c${i}`}
-            d={path(curve.points)}
+            points={curve.points}
             stroke={curve.color ?? teal}
             fill="none"
             strokeWidth={curve.dash ? 1.5 : 2.5}
             strokeDasharray={curve.dash ? '6 5' : undefined}
           >
             <title>{curve.label}</title>
-          </path>
+          </WorldPath>
         ))}
         {model.arrows?.map((a, i) => {
           const from = p(a.from),
@@ -179,10 +180,10 @@ export function ExplorationLab({
           Reset experiment
         </Button>
       </header>
-      <p>{spec.instructions}</p>
+      {spec.context && <p className="lesson-model-context">{spec.context}</p>}
       <Scene
         title={spec.title}
-        description={model.explanation}
+        description={currentObservation(spec, values, model)}
         height={equal ? 340 : 390}
         camera={{
           x: model.x,
@@ -210,17 +211,33 @@ export function ExplorationLab({
           {controls(secondary)}
         </details>
       )}
-      <dl className="exploration-readouts" aria-live="polite" aria-atomic="true">
+      <dl className="exploration-readouts" aria-label="Current measurements">
         {model.readouts.map((r) => (
           <div key={r.label}>
-            <dt>{r.label}</dt>
-            <dd>{r.value}</dd>
+            {r.calculation ? (
+              <>
+                <dt className="sr-only">{r.label}</dt>
+                <dd>
+                  <Calculation label={r.label} value={r.value} formula={r.calculation.formula}>
+                    {r.calculation.explanation}
+                  </Calculation>
+                </dd>
+              </>
+            ) : (
+              <>
+                <dt>{r.label}</dt>
+                <dd>{r.value}</dd>
+              </>
+            )}
           </div>
         ))}
       </dl>
-      <p className="exploration-observation">{model.explanation}</p>
+      <LiveExplanation>
+        <p>{currentObservation(spec, values, model)}</p>
+      </LiveExplanation>
       <details>
         <summary>Model assumptions and numerical details</summary>
+        <p>{model.explanation}</p>
         <p>{spec.caption}</p>
         <p>
           The diagram clips to its displayed axes; values outside the window can still appear in the

@@ -1,3 +1,4 @@
+import { selectSection, openPractice } from './lesson-navigation';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect, repository } from './fixtures';
@@ -34,18 +35,25 @@ for (const topic of ['linear-algebra', 'differential-equations', 'probability'])
         await expect(page.getByRole('slider').first()).toHaveValue(String(spec.controls[0].min));
         expect((await accessibilityReport(page)).violations).toEqual([]);
       }
-      await page
-        .getByRole('navigation', { name: 'Reading sections' })
-        .getByRole('button', { name: 'Build the mathematics', exact: true })
-        .click();
-      await expect(
-        page.locator('.document-section .katex, .document-section .mathjax-output').first(),
-      ).toBeVisible();
-      await expect(page.locator('.document-section .katex-error')).toHaveCount(0);
-      await page
-        .getByRole('navigation', { name: 'Reading sections' })
-        .getByRole('button', { name: 'Use it yourself', exact: true })
-        .click();
+      await selectSection(page, 'section/derive');
+      const argument = doc.sections.find((s) => s.id === 'derive')!;
+      for (let index = 0; index < argument.sequence!.length; index++) {
+        const frame = argument.sequence![index];
+        await page
+          .getByRole('combobox', { name: 'Explanation', exact: true })
+          .selectOption(String(index));
+        await expect(page.locator('.lesson-reading-frame h3')).toHaveText(frame.title);
+        for (const paragraph of frame.paragraphs)
+          await expect(page.locator('.lesson-reading-frame')).toContainText(
+            argument.paragraphs[paragraph],
+          );
+        await expect(page.locator('.lesson-reading-frame .research-equation')).toHaveCount(
+          frame.equations?.length ?? 0,
+        );
+        await expect(page.locator('.document-section .katex-error')).toHaveCount(0);
+      }
+      await selectSection(page, 'section/check');
+      await openPractice(page);
       const check = doc.sections.find((s) => s.question)!.question!;
       await page.getByRole('button', { name: check.choices[check.correct], exact: true }).click();
       await expect(page.getByText(check.explanation, { exact: true })).toBeVisible();
@@ -68,12 +76,19 @@ test('eight video articles expose every chapter, source, model, and evidence qua
       `https://www.youtube.com/watch?v=${entry.video_id}`,
     );
     for (const section of doc.sections) {
-      await page
-        .getByRole('navigation', { name: 'Reading sections' })
-        .getByRole('button', { name: section.title, exact: true })
-        .click();
+      await selectSection(page, 'section/' + section.id);
       await expect(page.locator('.document-section > h2')).toHaveText(section.title);
-      await expect(page.locator('.document-section > p').first()).toBeVisible();
+      for (let index = 0; index < section.sequence!.length; index++) {
+        await page
+          .getByRole('combobox', { name: 'Explanation', exact: true })
+          .selectOption(String(index));
+        await expect(page.locator('.lesson-reading-frame h3')).toHaveText(
+          section.sequence![index].title,
+        );
+        await expect(
+          page.locator('.document-section .lesson-reading-frame p').first(),
+        ).toBeVisible();
+      }
       if (section.lab) {
         await expect(page.getByRole('slider').first()).toBeVisible();
         await expect(page.locator('.exploration-readouts')).not.toContainText('NaN');
@@ -94,7 +109,10 @@ test('course navigation, full-text discovery, and narrow-screen experiments', as
   await expect(page.locator('.lesson-card').first()).toContainText('01 / 16');
   await page.goto('/search?q=stationary');
   await expect(
-    page.locator('.platform-list li').filter({ hasText: 'Quantum paths and action' }).first(),
+    page
+      .locator('.platform-list li')
+      .filter({ hasText: manifest('quantum-paths-action').title })
+      .first(),
   ).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   for (const id of ['la-eigenvalues', 'pr-clt', 'one-way-speed-of-light']) {

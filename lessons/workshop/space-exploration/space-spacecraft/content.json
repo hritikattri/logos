@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How does a measurement become a result on Earth?",
+      "paragraphs": [
+        "A camera, spectrometer or sample collection system performs the science. Its rated performance says little about whether the spacecraft can deliver its observations.",
+        "A power system supplies electricity, the structure maintains alignment, thermal control maintains its usable environment, and data handling stores readings.",
+        "Choose Science and trace the path of one observation. Switch to Energy and find a dependency that could interrupt the same observation."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Start with the payload",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Move the whole assembly",
+      "paragraphs": [
+        "Propulsion changes vehicle motion. Navigation estimates its state; attitude control points the instrument and communications equipment. These tasks are related but distinct.",
+        "Choose a subsystem. Follow its downstream dependencies in the diagram. Loss of electrical power can stop observations even while the spacecraft follows its expected orbit.",
+        "If a 100 kg illustrative vehicle carries 25 kg instruments and 75 kg support equipment, an additional 10 kg support raises total dry mass to 110 kg. Payload fraction falls from 25% to about 22.7%."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Trace one instrument through the spacecraft",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Calculate the payload share",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Which function is separate from propulsion?",
+        "choices": [
+          "Exhaust momentum exchange",
+          "Pointing the instrument",
+          "Changing velocity"
+        ],
+        "correct": 1,
+        "explanation": "Attitude control points the instrument.",
+        "feedback": [
+          "Exhaust exchange produces thrust.",
+          "Attitude control points the instrument.",
+          "Propulsion changes velocity."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Science",
+            "steps": [
+              "Instrument",
+              "Data memory",
+              "Downlink"
+            ],
+            "explanation": "Measurement is useful only if it can be recovered."
+          },
+          {
+            "label": "Energy",
+            "steps": [
+              "Power supply",
+              "Electrical bus",
+              "Instrument"
+            ],
+            "explanation": "Power loss can disable science."
+          },
+          {
+            "label": "Motion",
+            "steps": [
+              "Navigation estimate",
+              "Attitude control",
+              "Observation"
+            ],
+            "explanation": "Pointing and translation have different tasks."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Evaluate as a system",
+      "paragraphs": [
+        "A spacecraft architecture should connect every required observation to the power, pointing, storage, and availability needed for it. Mass and energy budgets are shared constraints.",
+        "Imagine the camera still works but one supporting subsystem fails. Use a card to locate where the science mission would stop."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Evaluate as a system",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What happens to payload fraction when support mass increases and payload stays fixed?",
+        "choices": [
+          "It decreases",
+          "It increases",
+          "It stays exactly constant"
+        ],
+        "correct": 0,
+        "explanation": "The numerator stays fixed while total mass increases.",
+        "feedback": [
+          "The numerator stays fixed while total mass increases.",
+          "That reverses the division.",
+          "Total mass changed."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

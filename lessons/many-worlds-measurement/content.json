@@ -5,12 +5,32 @@
       "id": "two-rules",
       "title": "One equation for motion, another rule for measurement",
       "paragraphs": [
-        "The video starts with a tension in textbook quantum mechanics. Between measurements the wave function evolves continuously through the Schrödinger equation. During measurement, a separate rule assigns a definite outcome with probabilities from the Born rule.",
-        "What exactly counts as a measurement? A detector is made of the same kinds of atoms as the object it measures. If those atoms follow quantum dynamics, why should a special boundary suddenly trigger a different process?",
-        "This is a version of the measurement problem. Many-worlds is one proposed answer: apply the same unitary quantum evolution to the system, detector, environment, and observer, with no fundamental collapse."
+        "A quantum state |ψ⟩ is a list of complex amplitudes written in ket notation. The Hamiltonian H is a rule acting on that list, representing energy; it is not generally an ordinary scalar. The Schrödinger equation specifies its time evolution, with i²=−1 and ℏ=Planck’s constant/(2π). We use this physical law as a starting point.",
+        "The usual textbook account also assigns definite measured outcomes with Born probabilities. A detector itself is made of quantum matter, so it is not obvious where a different evolution rule should begin. Many-worlds proposes keeping unitary evolution for the whole system, detector, and observer. That proposal still requires an account of definite experience and probability."
       ],
       "equations": [
         "i\\hbar\\frac{d}{dt}|\\psi\\rangle=H|\\psi\\rangle"
+      ],
+      "equation_explanations": [
+        "A quantum state |ψ⟩ is a list of complex amplitudes written in ket notation. The Hamiltonian H is a rule acting on that list, representing energy; it is not generally an ordinary scalar. The Schrödinger equation specifies its time evolution, with i²=−1 and ℏ=Planck’s constant/(2π). We use this physical law as a starting point."
+      ],
+      "sequence": [
+        {
+          "title": "State the dynamical starting rule",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Identify the additional measurement question",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        }
       ]
     },
     {
@@ -21,38 +41,108 @@
         "The Born rule converts amplitudes into probabilities through squared magnitudes. It is not a license to add probabilities first when the alternatives remain coherent.",
         "Schrödinger’s cat magnifies the question. A microscopic alternative is coupled to a detector and then to a macroscopic record. The thought experiment asks how definite experience fits into the state description; it is not an experimental recipe for handling animals."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Distinguish phase-sensitive amplitudes from ignorance",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Scale the measurement problem up to a macroscopic record",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "entanglement",
       "title": "Let the detector obey the same linear dynamics",
       "paragraphs": [
-        "An ideal detector maps one input state to a record labeled 0 and another to a record labeled 1. Linearity then says a superposed input evolves into a sum of correlated system–detector states.",
-        "The detector does not have its own independent pure state in this joint description. It is entangled with the system. Including an observer adds another correlation, rather than changing the basic algebra.",
-        "The many-worlds reading treats these differently recorded components as physically real parts of one universal state. A collapse theory changes the dynamical story; an interpretive comparison must specify which claims are dynamical and which concern what the state represents."
+        "|0⟩ and |1⟩ name two distinguishable system states, and |D_ready⟩ a ready detector. An ideal detector takes input 0 to record D₀ and input 1 to D₁. Writing two kets together describes their joint state, not multiplication of ordinary probabilities.",
+        "Let α,β be amplitudes with |α|²+|β|²=1. Linearity evolves each term separately, retaining its coefficient. The result correlates each system alternative with its matching detector record; this is entanglement. No step of this algebra selects one term as the sole outcome."
       ],
       "equations": [
-        "(\\alpha|0\\rangle+\\beta|1\\rangle)|D_{\\rm ready}\\rangle\\longrightarrow\\alpha|0\\rangle|D_0\\rangle+\\beta|1\\rangle|D_1\\rangle"
+        "|0\\rangle|D_{\\rm ready}\\rangle\\to|0\\rangle|D_0\\rangle,\\qquad|1\\rangle|D_{\\rm ready}\\rangle\\to|1\\rangle|D_1\\rangle",
+        "(\\alpha|0\\rangle+\\beta|1\\rangle)|D_{\\rm ready}\\rangle\\to\\alpha|0\\rangle|D_0\\rangle+\\beta|1\\rangle|D_1\\rangle"
+      ],
+      "equation_explanations": [
+        "|0⟩ and |1⟩ name two distinguishable system states, and |D_ready⟩ a ready detector. An ideal detector takes input 0 to record D₀ and input 1 to D₁. Writing two kets together describes their joint state, not multiplication of ordinary probabilities.",
+        "Let α,β be amplitudes with |α|²+|β|²=1. Linearity evolves each term separately, retaining its coefficient. The result correlates each system alternative with its matching detector record; this is entanglement. No step of this algebra selects one term as the sole outcome."
+      ],
+      "sequence": [
+        {
+          "title": "Specify the detector on two separate inputs",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Apply linear evolution to their superposition",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
       "id": "decoherence",
       "title": "The environment carries away the relative-phase information",
       "paragraphs": [
-        "A macroscopic detector interacts with photons, air molecules, and surrounding material. Different detector records become correlated with different environment states. If those environment states are nearly distinguishable, local interference is suppressed.",
-        "Mathematically, the interference term for the accessible system is multiplied by the overlap between its associated environment states. Ignoring the environment gives a reduced density matrix that looks approximately like a classical mixture for the relevant measurements.",
-        "That does not by itself select one global outcome. Decoherence explains the suppression of local interference and the stability of records; how to interpret the remaining joint state is the disputed step."
+        "Photons or air molecules can carry different records E₀,E₁ of the two detector alternatives. If the records are identical, their state overlap ⟨E₁|E₀⟩ has magnitude one. Orthogonal records have overlap zero and are perfectly distinguishable in principle.",
+        "For local measurements that do not access the environment, the cross term between alternatives is multiplied by that environment overlap. ρ₀₁ is the corresponding off-diagonal entry of a reduced density matrix, a table encoding the subsystem’s accessible probabilities. A star means complex conjugation and ∝ means proportional to.",
+        "As overlap approaches zero, the accessible interference term disappears. This explains why local records behave approximately like a classical mixture. It does not itself delete a term from the full joint state or choose one global outcome. That remaining interpretive question is the lesson’s central distinction."
       ],
       "equations": [
         "\\rho_{01}^{\\rm reduced}\\propto\\alpha\\beta^*\\langle E_1|E_0\\rangle"
+      ],
+      "equation_explanations": [
+        "For local measurements that do not access the environment, the cross term between alternatives is multiplied by that environment overlap. ρ₀₁ is the corresponding off-diagonal entry of a reduced density matrix, a table encoding the subsystem’s accessible probabilities. A star means complex conjugation and ∝ means proportional to."
+      ],
+      "sequence": [
+        {
+          "title": "Add a record in the environment",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Locate the term responsible for interference",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Separate suppressed interference from a selected outcome",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
       ]
     },
     {
       "id": "experiment",
       "title": "Suppress interference without pretending to count worlds",
       "paragraphs": [
-        "The coherence slider represents the magnitude of the environment overlap in a balanced two-alternative interference model. Lower it and see fringes lose contrast. At zero overlap the local interference term vanishes.",
-        "The same reduced interference curve can arise in different interpretations. The plot contains no measurement that decides whether branches are all real, one outcome collapses, or another account is appropriate."
+        "Set environment overlap to 1 and vary relative phase. The probability at the selected phase can rise and fall because coherent alternatives interfere. This is a balanced two-alternative model, not a display of complete macroscopic worlds.",
+        "Hold phase fixed and lower overlap toward zero. The fringe contrast fades; at zero the probability curve is flat at 1/2. An environment with perfectly distinguishable records removes the relative-phase effect from this accessible subsystem.",
+        "A flat curve demonstrates loss of local interference in the model. It does not decide whether the global state contains all branches or a different physical account applies. Distinguishing interpretations requires more than renaming the same local probabilities."
       ],
       "equations": [],
       "lab": {
@@ -78,8 +168,32 @@
             "initial": 1,
             "step": 0.05
           }
-        ]
-      }
+        ],
+        "context": "The two outcomes have complex probability amplitudes. Their squared magnitudes give outcome weights. Environment overlap measures how distinguishable the two associated records are; reducing it suppresses locally accessible interference."
+      },
+      "sequence": [
+        {
+          "title": "Change phase while preserving coherence",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Remove accessible interference",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate the observed curve from its interpretation",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "objections",
@@ -89,7 +203,24 @@
         "The count of worlds is not an exact primitive integer supplied by the usual decoherence calculation. Branches are an approximate description of effectively separate records. Treating them as equal-weight lottery tickets ignores their amplitudes.",
         "Nor does the interpretation imply every imaginable event occurs. The dynamics and conservation laws constrain the allowed state. A story with zero amplitude does not become permitted just because someone can describe it."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Track conserved energy in the whole normalized state",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Do not replace amplitudes with a branch count",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "weights",
@@ -99,7 +230,24 @@
         "Everettian accounts offer arguments for how to interpret probability and recover the Born rule when all components remain in the universal state. Those arguments and their assumptions are debated. Saying “the equation keeps evolving” does not, on its own, settle that issue.",
         "There is also no ordinary mechanism here for sending messages between decohered macroscopic branches. The video’s parallel universes belong to a quantum-interpretation discussion, distinct from the second exterior in an eternal black-hole spacetime."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Use squared amplitudes for Born weights",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate probability arguments from ordinary inter-branch communication",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "worked",
@@ -111,6 +259,30 @@
       "equations": [
         "|\\Psi\\rangle=\\frac{\\sqrt3}{2}|0,D_0,E_0\\rangle+\\frac12|1,D_1,E_1\\rangle",
         "\\langle E_1|E_0\\rangle=0\\quad\\Rightarrow\\quad P(0)=3/4,\\ P(1)=1/4"
+      ],
+      "equation_explanations": [
+        "|Ψ⟩ is the joint system, detector, and environment state. The labels 0,D₀,E₀ identify one correlated record; 1,D₁,E₁ identify the other. Their amplitudes are √3/2 and 1/2, whose squared magnitudes are 3/4 and 1/4.",
+        "The bracketed overlap equals zero when the two environment records are orthogonal, meaning perfectly distinguishable as quantum states. Under the Born probability rule, record weights remain the squared amplitudes 3/4 and 1/4. Decoherence suppresses interference; it does not itself pick one global outcome."
+      ],
+      "sequence": [
+        {
+          "title": "Calculate the example",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Check its interpretation",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -128,8 +300,22 @@
           "Yes; every branch must have equal probability."
         ],
         "correct": 0,
-        "explanation": "Decoherence suppresses interference in a subsystem. The ontology of the full state and probability interpretation require additional arguments."
-      }
+        "explanation": "Decoherence suppresses interference in a subsystem. The ontology of the full state and probability interpretation require additional arguments.",
+        "feedback": [
+          "Decoherence suppresses interference in a subsystem. The ontology of the full state and probability interpretation require additional arguments.",
+          "Missing fringes are a local loss of interference, not an image or a direct measurement of separate worlds. Several accounts reproduce that local effect.",
+          "Two terms need not have equal amplitude. Their Born weights can be unequal, such as 3/4 and 1/4, even after decoherence."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "A compelling interpretation is still an interpretation",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

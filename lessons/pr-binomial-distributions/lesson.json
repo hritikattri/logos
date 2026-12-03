@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Binomial distributions: count successes and weigh evidence",
-  "subtitle": "A perfect rating from ten reviews is not certainty.",
+  "title": "Binomial distributions | Probabilities of probabilities, part 1",
+  "subtitle": "Count successes in repeated trials and evaluate evidence from sample sizes.",
   "description": "Suppose a seller has ten positive reviews out of ten. Another has many more reviews with a few negatives. To compare evidence, begin with a model of how reviews arise from an unknown success probability.",
   "subject": "Mathematics",
   "topic": "Probability",
@@ -30,7 +30,8 @@
     "pr-bayes-theorem"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Multiply independent trial probabilities and add disjoint alternatives",
+    "Distinguish a fixed success chance from evidence about an unknown chance"
   ],
   "outline": [
     {

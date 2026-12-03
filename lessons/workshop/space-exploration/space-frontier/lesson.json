@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "id": "space-frontier",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 29,
+    "total": 30
+  },
+  "title": "The limits of exploration",
+  "subtitle": "Distinguish proven causal limits from mathematical possibilities and speculative ideas.",
+  "description": "Distinguish proven causal limits from mathematical possibilities and speculative ideas.",
+  "subject": "Space Exploration",
+  "topic": "V · The frontier",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "frontier"
+  ],
+  "objectives": [
+    "Distinguish proven causal limits from mathematical possibilities and speculative ideas.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "How do we decide whether a proposed shortcut through space is physically possible?"
+    },
+    {
+      "id": "experiment",
+      "title": "Examine an event horizon"
+    },
+    {
+      "id": "conclusion",
+      "title": "Separate evidence from possibility"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "blackhole",
+      "title": "NASA · Black hole anatomy",
+      "url": "https://science.nasa.gov/universe/black-holes/anatomy/",
+      "note": "Event horizon and observed radiation from surroundings"
+    },
+    {
+      "id": "constants",
+      "title": "NIST · 2022 CODATA constants",
+      "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+      "note": "Table XXXV: eV, atomic mass unit, c and electron rest energy"
+    },
+    {
+      "id": "solar",
+      "title": "NASA · Solar System Facts",
+      "url": "https://science.nasa.gov/solar-system/solar-system-facts/",
+      "note": "Size and distance; heliosphere and outer regions"
+    },
+    {
+      "id": "relativity",
+      "title": "NASA · Universe glossary",
+      "url": "https://science.nasa.gov/universe/glossary/",
+      "note": "Special relativity and invariant light speed"
+    },
+    {
+      "id": "warp-study",
+      "title": "Alcubierre and Lobo · Warp drive basics",
+      "url": "https://arxiv.org/abs/2103.05610",
+      "note": "Abstract: energy conditions, causal horizons and closed timelike curves; book chapter published 2017, arXiv version 2021"
+    },
+    {
+      "id": "wormhole-visualization",
+      "title": "James, von Tunzelmann, Franklin and Thorne · Visualizing Interstellar’s Wormhole",
+      "url": "https://arxiv.org/abs/1502.03809",
+      "note": "Abstract: assumed wormhole geometries and camera-ray visualization, 2015"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "Select the conceptual statements in the diagram and compare their evidential status. Established local relativity, observed black-hole environments, and speculative spacetime engineering have different kinds of support.",
+      "kind": "open",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "blackhole",
+          "locator": "Event horizon and observed radiation from surroundings",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "solar",
+          "locator": "Size and distance; heliosphere and outer regions",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "relativity",
+          "locator": "Special relativity and invariant light speed",
+          "note": "Specific supporting historical record or reference datum."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "In an expanding universe, which events can exchange signals depends on the expansion history. A light-year distance alone does not specify whether a distant region is causally accessible.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "blackhole",
+          "locator": "Event horizon and observed radiation from surroundings",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Select the conceptual statements in the diagram and compare their evidential status. Established local relativity, observed black-hole environments, and speculative spacetime engineering have different kinds of support.",
+      "kind": "open",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "blackhole",
+          "locator": "Event horizon and observed radiation from surroundings",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "geometry-not-realization",
+      "text": "A mathematically described geometry and a ray-traced visualization do not establish the existence of a physically realizable transport system.",
+      "kind": "open",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "warp-study",
+          "locator": "Abstract: energy conditions, causal horizons and closed timelike curves; book chapter published 2017, arXiv version 2021",
+          "note": "Reviewed abstract and publication record."
+        },
+        {
+          "source_id": "wormhole-visualization",
+          "locator": "Abstract: assumed wormhole geometries and camera-ray visualization, 2015",
+          "note": "Reviewed abstract and publication record."
+        }
+      ],
+      "assumptions": [
+        "The geometries are theoretical inputs, not validated spacecraft technology."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-frontier/content.json",
+  "concepts": [
+    "general-relativity",
+    "relativity",
+    "evidence"
+  ]
+}

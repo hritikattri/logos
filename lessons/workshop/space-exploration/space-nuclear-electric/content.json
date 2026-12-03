@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How does generating electricity change the propulsion problem?",
+      "paragraphs": [
+        "An electric thruster requires a power source. A solar array is one possibility. A proposed nuclear electric system supplies power through conversion of nuclear heat.",
+        "Energy conversion can supply electricity and also leave waste heat. A vehicle must support both the useful electrical branch and thermal management.",
+        "Switch from Thermal to Electric and follow the extra conversion stage. Then inspect Supporting systems to see why power alone does not determine performance."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Start with an electrical load",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Compare thermal and electric concepts",
+      "paragraphs": [
+        "Thermal propulsion heats a working fluid directly. Electric propulsion uses electrical energy to accelerate material. These are distinct architectures even when the source is nuclear.",
+        "If a conversion system receives energy, conservation requires the output electricity plus losses to account for that input. Increasing useful conversion does not remove the need to manage heat.",
+        "A power conversion system, distribution equipment, protective measures and heat rejection add vehicle mass. The useful comparison is a system-level one."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Follow the extra conversion step",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Which systems must accompany the thruster?",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Which stage distinguishes nuclear electric from nuclear thermal?",
+        "choices": [
+          "Both have identical vehicle systems",
+          "Electrical power conversion before propulsion",
+          "Neither uses energy"
+        ],
+        "correct": 1,
+        "explanation": "Electric propulsion requires the electrical branch.",
+        "feedback": [
+          "Different conversion chains require different equipment.",
+          "Electric propulsion requires the electrical branch.",
+          "Both require energy."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Thermal",
+            "steps": [
+              "Heat source",
+              "Working fluid",
+              "Exhaust"
+            ],
+            "explanation": "Heat goes into propellant."
+          },
+          {
+            "label": "Electric",
+            "steps": [
+              "Energy source",
+              "Electric power",
+              "Thruster"
+            ],
+            "explanation": "Electrical conversion is an additional stage."
+          },
+          {
+            "label": "Supporting systems",
+            "steps": [
+              "Waste heat",
+              "Thermal control",
+              "Environment"
+            ],
+            "explanation": "The heat branch remains part of the mission."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "State the status",
+      "paragraphs": [
+        "NASA has researched electric and nuclear thermal architectures. A concept description does not demonstrate that all components can operate together for the desired mission duration.",
+        "Pick a supporting system. Explain what measurement you would want before estimating the mass of a complete spacecraft."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "State the status",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Why count waste heat?",
+        "choices": [
+          "Conservation and thermal limits",
+          "It increases electricity automatically",
+          "It cancels payload mass"
+        ],
+        "correct": 0,
+        "explanation": "Losses must be rejected or stored.",
+        "feedback": [
+          "Losses must be rejected or stored.",
+          "Heat is not automatically useful electrical power.",
+          "Mass accounting is independent."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

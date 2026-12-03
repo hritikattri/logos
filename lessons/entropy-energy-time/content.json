@@ -9,38 +9,104 @@
         "What matters is the quality and distribution of that energy. Sunlight arrives from a hot source and Earth radiates at a much lower temperature. The flow supports processes that consume useful differences while producing entropy.",
         "A living planet can therefore maintain local structure while the combined environment gains entropy. Earth is an open system. “Everything must become locally messier” is not the second law."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Ask what sunlight supplies besides net energy",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Treat Earth as an open system",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "engine",
       "title": "A heat engine needs both a hot side and a cold side",
       "paragraphs": [
-        "A cyclic engine absorbs heat Qh from a hot reservoir, converts part into work W, and rejects the remaining Qc into a colder reservoir. Energy conservation says W=Qh−Qc.",
-        "Carnot’s ideal reversible engine puts a limit on efficiency depending only on the reservoir temperatures. A reversible cycle can be run backward without leaving net changes elsewhere; a real engine introduces additional irreversibility.",
-        "Temperatures in this formula are absolute kelvin values. Even a frictionless cyclic engine cannot turn all the heat taken from one finite-temperature reservoir into work while leaving no other effect."
+        "A cyclic engine takes heat Q_h from a hot reservoir, delivers work W, and rejects Q_c to a cold reservoir. Since the engine returns to its starting state each cycle, energy conservation gives W=Q_h−Q_c. Efficiency η is the work fraction W/Q_h.",
+        "For reservoirs at fixed absolute temperatures T_h>T_c, the hot side loses entropy Q_h/T_h and the cold side gains Q_c/T_c. Total entropy cannot decrease in the cyclic process, so Q_c/T_c≥Q_h/T_h. Rearranging gives the Carnot bound; equality is the ideal reversible case."
       ],
       "equations": [
-        "\\eta=\\frac W{Q_h}=1-\\frac{Q_c}{Q_h}\\le1-\\frac{T_c}{T_h}"
+        "W=Q_h-Q_c,\\qquad\\eta=\\frac W{Q_h}=1-\\frac{Q_c}{Q_h}",
+        "\\frac{Q_c}{T_c}-\\frac{Q_h}{T_h}\\ge0\\quad\\Longrightarrow\\quad\\eta\\le1-\\frac{T_c}{T_h}"
+      ],
+      "equation_explanations": [
+        "A cyclic engine takes heat Q_h from a hot reservoir, delivers work W, and rejects Q_c to a cold reservoir. Since the engine returns to its starting state each cycle, energy conservation gives W=Q_h−Q_c. Efficiency η is the work fraction W/Q_h.",
+        "For reservoirs at fixed absolute temperatures T_h>T_c, the hot side loses entropy Q_h/T_h and the cold side gains Q_c/T_c. Total entropy cannot decrease in the cyclic process, so Q_c/T_c≥Q_h/T_h. Rearranging gives the Carnot bound; equality is the ideal reversible case."
+      ],
+      "sequence": [
+        {
+          "title": "Keep energy and useful work distinct",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Use the entropy balance to bound efficiency",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
       "id": "counting",
       "title": "Macrostates hide many microscopic arrangements",
       "paragraphs": [
-        "A macrostate records coarse features such as how much energy is in each part of a system. A microstate specifies a detailed arrangement compatible with those features. Many microstates can look identical at the coarse scale.",
-        "A balanced distribution often corresponds to vastly more microstates than an extreme imbalance. Typical evolution therefore leads toward the larger collection, assuming dynamics that explore the accessible possibilities appropriately.",
-        "Boltzmann entropy relates entropy to multiplicity: S=kB ln Ω. The logarithm makes independent multiplicities additive. This counting explanation is more precise than treating entropy as a visual messiness score."
+        "A microstate specifies a detailed arrangement. A macrostate records fewer features, such as how many particles lie left. For N labeled particles with k left, choosing their positions gives multiplicity Ω=binomial(N,k). Each arrangement is distinct even when the coarse count is the same.",
+        "Boltzmann’s statistical relation is S=k_B ln Ω, with k_B setting physical units. This is the connection we adopt between entropy and the count. Larger Ω means higher entropy, not a universal visual messiness score. For independent systems counts multiply, so the logarithm makes entropies add."
       ],
       "equations": [
-        "S=k_B\\ln\\Omega"
+        "\\Omega(k)=\\binom Nk",
+        "S=k_B\\ln\\Omega,\\qquad\\ln(\\Omega_1\\Omega_2)=\\ln\\Omega_1+\\ln\\Omega_2"
+      ],
+      "equation_explanations": [
+        "A microstate specifies a detailed arrangement. A macrostate records fewer features, such as how many particles lie left. For N labeled particles with k left, choosing their positions gives multiplicity Ω=binomial(N,k). Each arrangement is distinct even when the coarse count is the same.",
+        "Boltzmann’s statistical relation is S=k_B ln Ω, with k_B setting physical units. This is the connection we adopt between entropy and the count. Larger Ω means higher entropy, not a universal visual messiness score. For independent systems counts multiply, so the logarithm makes entropies add."
+      ],
+      "sequence": [
+        {
+          "title": "Specify what is counted",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Relate multiplicity to entropy",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
       "id": "experiment",
       "title": "Watch multiplicity overwhelm an extreme arrangement",
       "paragraphs": [
-        "As a simpler counting model, let each of N particles occupy the left or right half independently with equal probability. The macrostate is the number in the left half; its multiplicity is a binomial coefficient.",
-        "Increase N. Compare the number of balanced arrangements with the single all-left arrangement. The same panel separately calculates an ideal engine efficiency and an entropy change for heat transfer; these are related ideas, not one shared molecular simulation."
+        "Choose four independent particles, each equally likely left or right. There are 2⁴=16 labeled arrangements. Only one puts all particles left, but six put two on each side. More arrangements can share the same coarse description.",
+        "As N grows, balanced fractions account for overwhelmingly more arrangements than extreme imbalances. The bars count possibilities; they do not show a molecular time evolution. A statistical tendency needs dynamics that explore those possibilities.",
+        "Set hot temperature 600 K and cold 300 K. The panel separately computes ideal engine efficiency and the entropy gain for a one-joule direct transfer. These are thermodynamic calculations, not values produced by the particle-count simulation."
       ],
       "equations": [],
       "lab": {
@@ -74,31 +140,107 @@
             "initial": 300,
             "step": 10
           }
-        ]
-      }
+        ],
+        "context": "The count panel measures possible left–right arrangements of the selected particles. Hot T_h and cold T_c are temperatures in kelvin. Efficiency is the maximum fraction of absorbed heat available as work. The separate entropy readout gives the total change for transferring one joule from hot to cold, in joules per kelvin."
+      },
+      "sequence": [
+        {
+          "title": "Count four particles explicitly",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Increase the particle count",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare a separate heat-transfer calculation",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "heat",
       "title": "Why spontaneous heat flow produces entropy",
       "paragraphs": [
-        "For a small reversible heat transfer, dS=dQrev/T. If an amount Q flows from a hot reservoir to a cold one, the hot side loses Q/Th and the cold side gains Q/Tc.",
-        "Since Tc<Th, the gain exceeds the loss. Energy is conserved, but the total entropy increases. Reversing that transfer requires another effect, such as work input to a refrigerator.",
-        "Statistical fluctuations can lower entropy in small systems for a time. The second law is overwhelmingly reliable at macroscopic scales, rather than a claim that every microscopic trajectory has strictly increasing coarse-grained entropy."
+        "Transfer positive heat Q from a reservoir held at T_h to one held at T_c<T_h. The hot reservoir loses entropy Q/T_h and the cold gains Q/T_c. Reservoir state changes can be evaluated using reversible comparison paths even though the actual direct transfer is irreversible.",
+        "The same energy Q is conserved, but dividing it by the lower temperature gives a larger entropy gain than the hot side’s loss. For one joule from 600 K to 300 K the difference is 1/600 J/K. Reversing the transfer requires another compensating effect, such as refrigerator work."
       ],
       "equations": [
-        "\\Delta S_{\\rm total}=\\frac Q{T_c}-\\frac Q{T_h}>0\\qquad(T_h>T_c)"
+        "\\Delta S_h=-\\frac Q{T_h},\\qquad\\Delta S_c=\\frac Q{T_c}",
+        "\\Delta S_{\\rm total}=\\frac Q{T_c}-\\frac Q{T_h}>0"
+      ],
+      "equation_explanations": [
+        "Transfer positive heat Q from a reservoir held at T_h to one held at T_c<T_h. The hot reservoir loses entropy Q/T_h and the cold gains Q/T_c. Reservoir state changes can be evaluated using reversible comparison paths even though the actual direct transfer is irreversible.",
+        "The same energy Q is conserved, but dividing it by the lower temperature gives a larger entropy gain than the hot side’s loss. For one joule from 600 K to 300 K the difference is 1/600 J/K. Reversing the transfer requires another compensating effect, such as refrigerator work."
+      ],
+      "sequence": [
+        {
+          "title": "Track the same heat at two temperatures",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Add the reservoir changes",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
       "id": "life",
       "title": "Life uses a flow through the system",
       "paragraphs": [
-        "A refrigerator maintains a cold interior by consuming work and releasing more heat outside. Living systems similarly maintain local organization by exchanging energy and matter with their surroundings.",
-        "For thermal radiation, the entropy flux depends on the temperature of the radiation source, not merely the energy flux. In a blackbody approximation its ratio to power is 4/(3T). Low-temperature outgoing radiation therefore carries more entropy per unit energy than incoming high-temperature sunlight.",
-        "Real Earth radiation, reflected sunlight, atmosphere, and temporary energy storage complicate the accounting. The conceptual point survives: a near-balanced energy budget can coexist with substantial entropy production."
+        "A plant can build local structure while consuming sunlight and exporting heat and matter. The entropy comparison must include those exchanges. The second law applies to the combined process and environment, not to a demand that every small region become less organized.",
+        "For ideal blackbody radiation at temperature T, thermodynamics gives emitted entropy rate Ṡ=4P/(3T), where P is emitted power. We use that radiation result here without deriving its spectrum. At equal powers, radiation from a source twenty times colder carries twenty times as much entropy per unit time.",
+        "Hot sunlight arrives and cooler radiation leaves. Their near-balanced energy budget can coexist with net entropy export, allowing useful local processes. Real atmosphere, reflection, and storage make Earth more complicated than two perfect blackbodies."
       ],
       "equations": [
         "\\dot S_{\\rm blackbody}=\\frac{4P}{3T}"
+      ],
+      "equation_explanations": [
+        "For ideal blackbody radiation at temperature T, thermodynamics gives emitted entropy rate Ṡ=4P/(3T), where P is emitted power. We use that radiation result here without deriving its spectrum. At equal powers, radiation from a source twenty times colder carries twenty times as much entropy per unit time."
+      ],
+      "sequence": [
+        {
+          "title": "Include the environment in the system boundary",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use the blackbody radiation result with its assumptions",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Apply the comparison cautiously to Earth",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
       ]
     },
     {
@@ -109,7 +251,24 @@
         "The early universe’s smoothness needs care. For matter interacting mainly through short-range forces, smoothness often suggests equilibrium. With gravity, a nearly uniform distribution can have low gravitational entropy compared with collapsed structures such as black holes.",
         "The video reaches black-hole entropy and the long-term cosmic picture. Black-hole thermodynamics associates entropy with horizon area. Its implications for ultimate equilibrium depend on cosmology and quantum gravity; our counting slider establishes none of those distant forecasts."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Why a low-entropy past matters",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Keep gravitational and ordinary mixing examples distinct",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "worked",
@@ -120,6 +279,21 @@
       ],
       "equations": [
         "\\eta_{\\max}=\\frac12,\\qquad\\Delta S_{\\rm direct}=\\frac1{600}\\text{ J/K}"
+      ],
+      "equation_explanations": [
+        "η_max is maximum engine efficiency between 600 K and 300 K: 1−300/600 = 1/2. The entropy value shown is for a separate direct transfer of one joule between those temperatures: 1/300−1/600 = 1/600 joule per kelvin."
+      ],
+      "sequence": [
+        {
+          "title": "Work through the numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -137,8 +311,22 @@
           "No; living things have no entropy."
         ],
         "correct": 0,
-        "explanation": "The plant is an open system. Local organization can increase while the total entropy of the process and environment increases."
-      }
+        "explanation": "The plant is an open system. Local organization can increase while the total entropy of the process and environment increases.",
+        "feedback": [
+          "The plant is an open system. Local organization can increase while the total entropy of the process and environment increases.",
+          "The second law permits local organization when the total entropy including the environment increases. Plants are open systems exchanging energy and matter.",
+          "Living matter has entropy like other matter. Its organization is maintained by physical exchanges, not an exemption from thermodynamics."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Local order does not settle the entropy budget",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

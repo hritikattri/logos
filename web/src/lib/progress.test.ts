@@ -8,6 +8,34 @@ function response(body: string, revision: number): Progress {
   return { ...draft, lesson_id: 'test', revision, updated_at: 1 };
 }
 describe('checkpoint saving', () => {
+  it('keeps new activities, earlier checkpoints, and reflections when switching renderers', async () => {
+    const transport = vi.fn(async (_path: string, init?: RequestInit) =>
+      init ? response(String(init.body), 1) : null,
+    ) as typeof request;
+    const session = new ProgressSession(lesson, transport);
+    await session.load();
+    session.update({
+      notes: 'Keep this explanation',
+      state: {
+        active: 'cube',
+        parts: { cube: { x: 2 } },
+        learning: {
+          version: 1,
+          active: 'microscope',
+          tools: { microscope: { depth: 3 } },
+          frames: { 'reading:start': 2, cross: 8 },
+        },
+      },
+    });
+    session.update({ state: { active: 'root', parts: { cube: { x: 2 }, root: { x: 4 } } } });
+    expect(session.getSnapshot().progress?.state).toMatchObject({
+      active: 'root',
+      parts: { cube: { x: 2 } },
+      learning: { tools: { microscope: { depth: 3 } }, frames: { 'reading:start': 2, cross: 8 } },
+    });
+    expect(session.getSnapshot().progress?.notes).toBe('Keep this explanation');
+    await session.flush();
+  });
   it('serializes overlapping changes and keeps notes when updating the experiment', async () => {
     let finish: (value: Progress) => void = () => {};
     const writes: string[] = [];

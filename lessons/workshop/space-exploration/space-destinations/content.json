@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How much can a dip in starlight tell us about a planet?",
+      "paragraphs": [
+        "Many exoplanets are inferred from subtle changes in starlight. A transit occurs when an orbiting planet crosses the visible face of its star.",
+        "In a simplified uniformly bright star, a fully overlapping dark planet blocks area πRₚ² out of πRₛ². Here Rₚ and Rₛ are planet and stellar radius.",
+        "Move the planet across the star, then change its radius at the centre of the crossing. Which change affects the deepest possible dip?"
+      ],
+      "equations": [
+        "\\frac{\\Delta F}{F}=\\left(\\frac{R_p}{R_s}\\right)^2"
+      ],
+      "sequence": [
+        {
+          "title": "Start with light, not a photograph",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": [
+            0
+          ]
+        }
+      ],
+      "equation_explanations": [
+        "In a simplified uniformly bright star, a fully overlapping dark planet blocks area πRₚ² out of πRₛ². Here Rₚ and Rₛ are planet and stellar radius."
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Work a transit example",
+      "paragraphs": [
+        "If planetary radius is one tenth of stellar radius, the ideal central depth is one hundredth, or 1%. Use the size and position controls to inspect how small this geometric shadow is.",
+        "Radial velocity measurements infer the star’s motion from spectral shifts. Combined with transits, observations can constrain mass and radius. Spectroscopy can give additional information about atmosphere.",
+        "NASA’s Exoplanet Archive provides measured or inferred parameters and references. Missing data do not indicate a zero value. Uncertainties and different estimates matter.",
+        "Select TRAPPIST-1 d. The archive lists a planet-to-star radius ratio of 0.06063 ± 0.00052. A disc’s area scales as radius squared. If the star is evenly bright, the covered fraction is 0.06063². Multiply by 100 to predict a 0.3676% dip. Compare that with the archive’s reported dip of 0.3676 ± 0.0063%."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Estimate a radius from the missing light",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare the estimate with archive data",
+          "paragraphs": [
+            2,
+            3
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "A centered planet with radius 0.1 times stellar radius blocks what fraction in this model?",
+        "choices": [
+          "1%",
+          "10%",
+          "100%"
+        ],
+        "correct": 0,
+        "explanation": "Area ratio squares the radius ratio.",
+        "feedback": [
+          "Area ratio squares the radius ratio.",
+          "This is the radius ratio.",
+          "The planet is much smaller."
+        ]
+      },
+      "model": "space.transit.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Avoid the habitability shortcut",
+      "paragraphs": [
+        "A planet in a potentially temperate orbital region does not necessarily have an atmosphere, water or life. Destination choice should distinguish known properties from hypotheses.",
+        "Use the archive observation. Compare its measured depth with the simple model and identify an assumption about the surface of the star."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Avoid the habitability shortcut",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Does orbital location alone establish habitability?",
+        "choices": [
+          "Yes",
+          "Only in a binary star",
+          "No"
+        ],
+        "correct": 2,
+        "explanation": "Atmosphere, environment and other factors are unknown.",
+        "feedback": [
+          "Location is only one condition.",
+          "Binary status does not establish habitability.",
+          "Atmosphere, environment and other factors are unknown."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

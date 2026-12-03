@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "space-chemical",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 7,
+    "total": 30
+  },
+  "title": "Chemical propulsion",
+  "subtitle": "Understand the energy-to-hot-gas-to-motion chain.",
+  "description": "Understand the energy-to-hot-gas-to-motion chain.",
+  "subject": "Space Exploration",
+  "topic": "II · Propulsion",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "chemical"
+  ],
+  "objectives": [
+    "Understand the energy-to-hot-gas-to-motion chain.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-rocket",
+    "space-energy"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "What can an ordinary rocket do before we consider other engines?"
+    },
+    {
+      "id": "experiment",
+      "title": "Look at the ideal mass model"
+    },
+    {
+      "id": "conclusion",
+      "title": "Define the baseline"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "rocket",
+      "title": "NASA · Newton and the rocket equation",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/",
+      "note": "Newton’s laws; the rocket equation"
+    },
+    {
+      "id": "ep",
+      "title": "NASA · In-space propulsion technology survey",
+      "url": "https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion/",
+      "note": "Electric propulsion and propellantless technologies"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "Chemical propulsion releases bond energy in reactants. Hot products expand and can leave a nozzle with directed momentum. The vehicle reacts to that momentum.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "rocket",
+          "locator": "Newton’s laws; the rocket equation",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "Short maneuvers and operations in strong gravity can require forces large compared with the vehicle’s weight. High thrust and high propellant efficiency are separate performance properties.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "rocket",
+          "locator": "Newton’s laws; the rocket equation",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Chemical spacecraft have extensive flight heritage. Their usable performance remains limited by reaction chemistry, materials and vehicle mass. Later chapters compare other concepts with this baseline.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "rocket",
+          "locator": "Newton’s laws; the rocket equation",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "ep",
+          "locator": "Electric propulsion and propellantless technologies",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-chemical/content.json",
+  "concepts": [
+    "energy"
+  ]
+}

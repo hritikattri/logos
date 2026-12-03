@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "harmonic-waves",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "interactive",
+  "title": "Harmonic waves",
+  "subtitle": "Compare a waveform, its rotating vectors, and the amplitudes of its harmonics.",
+  "description": "Build a signal from harmonics and track its waveform, rotating vectors, and amplitudes together.",
+  "subject": "Mathematics",
+  "topic": "Fourier analysis",
+  "collection": "learn",
+  "format": "lesson",
+  "tags": [
+    "harmonics",
+    "interactive learning"
+  ],
+  "objectives": [
+    "Construct a signal by adding harmonic components",
+    "Connect a vector sum with a waveform value",
+    "Distinguish harmonic amplitudes from power"
+  ],
+  "prerequisites": [
+    "la-vectors"
+  ],
+  "preparation": [
+    "Add vector components and use sine as vertical position on a circle",
+    "Measure phase in radians; amplitudes and frequency multiples are defined in the lesson"
+  ],
+  "outline": [
+    {
+      "id": "harmonics",
+      "title": "One wave, three representations"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [],
+  "concepts": [
+    "functions",
+    "vectors"
+  ]
+}

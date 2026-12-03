@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Markov chains: prediction with a carefully chosen state",
-  "subtitle": "From a mistaken argument about free will to random walks, search, and language.",
+  "title": "The Strange Math That Predicts (Almost) Anything",
+  "subtitle": "Markov chains, transition probabilities, random walks, and prediction.",
   "description": "The video begins with a dispute between Andrei Markov and Pavel Nekrasov. A law of large numbers says that under suitable assumptions, averages settle near an expected value. Nekrasov tried to infer independence—and then free will—from regularity in social statistics.",
   "subject": "Mathematics",
   "topic": "Probability and computation",
@@ -25,7 +25,8 @@
     "la-matrix-multiplication"
   ],
   "preparation": [
-    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+    "Read conditional probabilities and a probability distribution",
+    "Follow a recurrence; the PageRank section uses matrix columns"
   ],
   "outline": [
     {

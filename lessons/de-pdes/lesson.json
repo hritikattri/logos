@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "PDEs: when an entire shape changes",
-  "subtitle": "Heat flow turns nearby differences into a time derivative.",
+  "title": "But what is a partial differential equation?",
+  "subtitle": "How partial differential equations describe changes across space and time.",
   "description": "A cooling rod has a temperature at every position. Its state is not a small list of numbers but a whole temperature profile. As heat flows, that profile changes shape.",
   "subject": "Mathematics",
   "topic": "Differential equations",
@@ -27,10 +27,12 @@
     "Derive diffusion from neighbor differences"
   ],
   "prerequisites": [
-    "de-differential-equations"
+    "de-differential-equations",
+    "partial-derivatives"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Hold one input fixed while differentiating another",
+    "Read a second derivative as curvature rather than slope"
   ],
   "outline": [
     {

@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Euler’s identity as a rule of motion",
-  "subtitle": "A sideways velocity carries you halfway around a circle.",
+  "title": "e^(iπ) in 3.14 minutes, using dynamics",
+  "subtitle": "Derive Euler’s identity by following motion around a unit circle.",
   "description": "Define a moving complex number z by two rules: it starts at 1, and its velocity is i times its current position. Multiplication by i turns the position arrow 90°, so the velocity is always tangent to a circle.",
   "subject": "Mathematics",
   "topic": "Differential equations",
@@ -30,7 +30,8 @@
     "de-complex-exponents"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Use multiplication by i as a quarter-turn",
+    "Use radians and the derivatives of sine and cosine"
   ],
   "outline": [
     {

@@ -266,15 +266,20 @@ function Matrices({ values: v }: { values: Values }) {
     result = m.anti(set[a], set[b]);
   return (
     <div className={`study-matrix-bench dim-${v.dimension}`}>
-      <div>
+      <div tabIndex={0} role="region" aria-label="First coefficient matrix">
         <span>FIRST COEFFICIENT</span>
         <M tex={`${names[a]}=${m.matrixTex(set[a])}`} display />
       </div>
-      <div>
+      <div tabIndex={0} role="region" aria-label="Second coefficient matrix">
         <span>SECOND COEFFICIENT</span>
         <M tex={`${names[b]}=${m.matrixTex(set[b])}`} display />
       </div>
-      <div className={m.norm(result) < 1e-10 ? 'study-matrix-pass' : 'study-matrix-fail'}>
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Mixed terms matrix"
+        className={m.norm(result) < 1e-10 ? 'study-matrix-pass' : 'study-matrix-fail'}
+      >
         <span>DO THE MIXED TERMS CANCEL?</span>
         <M tex={`${names[a]}${names[b]}+${names[b]}${names[a]}`} display />
         <M tex={`=${m.matrixTex(result)}`} display />

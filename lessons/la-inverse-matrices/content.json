@@ -9,13 +9,38 @@
         "The column space is the set of destinations the map can reach. The null space is the set of inputs that land at zero. These are two sides of understanding whether an equation has solutions and how many.",
         "A collapsed map can miss a destination entirely. If it does reach a destination, it may reach it from infinitely many inputs differing by a null-space vector."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Ask which input reaches a destination",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Name reachable and invisible directions",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Distinguish missing from nonunique solutions",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Set the second column equal to the first. Try to recover two independent input components from the output. Then restore nonzero area and observe that distinct inputs separate again."
+        "Start with the identity columns (1,0),(0,1). Distinct inputs have distinct outputs. If you know an output’s coordinates, you can recover the input exactly.",
+        "Set both columns to (1,0). Inputs (1,0) and (0,1) now give the same output. More generally, only x+y survives. The map cannot tell how much of that sum came from each input coordinate.",
+        "With those columns, every output has vertical coordinate zero. An output such as (1,1) cannot occur. For an output (1,0), there are infinitely many inputs x+y=1. Losing information can cause either no solution or many, depending on the requested destination."
       ],
       "equations": [],
       "lab": {
@@ -73,19 +98,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "The matrix columns (a,c) and (b,d) are destinations of the unit arrows. Input (x,y) maps to their weighted sum. Nonzero determinant means these directions can be separated and reversed; a collapsed map loses a direction, so some outputs are unreachable and others have many inputs."
+      },
+      "sequence": [
+        {
+          "title": "Compare inputs before collapse",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Erase one coordinate",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Look for an unreachable output",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "An inverse satisfies A⁻¹A=I and AA⁻¹=I. In two dimensions the determinant decides whether the basis images retain enough information to undo the transformation.",
-        "If x₀ reaches b and n lies in the null space, then x₀+n also reaches b. That follows directly by applying linearity to A(x₀+n)."
+        "For a square matrix A, its inverse A⁻¹ must undo A in both orders: A⁻¹A=I and AA⁻¹=I. I is the identity map. If two different inputs share an output, no single reverse rule can know which original input to return.",
+        "The null space ker A collects arrows n with A n=0. If A x₀=b, then linearity gives A(x₀+n)=A x₀+A n=b+0. Thus every null-space direction can be added to a solution without changing its destination.",
+        "For rows (a,b),(c,d), multiply A by the matrix with rows (d,−b),(−c,a). The off-diagonal entries cancel; the diagonal entries both become ad−bc. Dividing by this nonzero determinant yields I. If it is zero, this construction cannot recover the lost direction."
       ],
       "equations": [
-        "A\\mathbf x=\\mathbf b,\\qquad \\ker A=\\{\\mathbf n:A\\mathbf n=0\\}",
-        "A(\\mathbf x_0+\\mathbf n)=\\mathbf b,\\qquad A^{-1}=\\frac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\ \\text{if }ad-bc\\ne0"
+        "A^{-1}A=AA^{-1}=I",
+        "\\ker A=\\{\\mathbf n:A\\mathbf n=0\\},\\qquad A(\\mathbf x_0+\\mathbf n)=\\mathbf b",
+        "A^{-1}=\\frac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\quad(ad-bc\\ne0)"
+      ],
+      "equation_explanations": [
+        "For a square matrix A, its inverse A⁻¹ must undo A in both orders: A⁻¹A=I and AA⁻¹=I. I is the identity map. If two different inputs share an output, no single reverse rule can know which original input to return.",
+        "The null space ker A collects arrows n with A n=0. If A x₀=b, then linearity gives A(x₀+n)=A x₀+A n=b+0. Thus every null-space direction can be added to a solution without changing its destination.",
+        "For rows (a,b),(c,d), multiply A by the matrix with rows (d,−b),(−c,a). The off-diagonal entries cancel; the diagonal entries both become ad−bc. Dividing by this nonzero determinant yields I. If it is zero, this construction cannot recover the lost direction."
+      ],
+      "sequence": [
+        {
+          "title": "State what an inverse must do",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Track the inputs that disappear",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Verify the two-dimensional inverse formula",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -97,13 +182,28 @@
       ],
       "equations": [
         "A\\begin{pmatrix}3-t\\\\t\\end{pmatrix}=\\begin{pmatrix}3\\\\0\\end{pmatrix},\\qquad A\\begin{pmatrix}t\\\\-t\\end{pmatrix}=0"
+      ],
+      "equation_explanations": [
+        "Here A has rows (1,1) and (0,0). Any real t gives input (3−t,t) with output (3,0). An input change (t,−t) adds to zero in the first row and is therefore invisible to this map."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -114,8 +214,22 @@
           "No: it always has one solution."
         ],
         "correct": 0,
-        "explanation": "Reachable b have preimages plus null-space directions. Unreachable b have none."
-      }
+        "explanation": "Reachable b have preimages plus null-space directions. Unreachable b have none.",
+        "feedback": [
+          "Reachable b have preimages plus null-space directions. Unreachable b have none.",
+          "For b=0, the zero input is always a solution; singular maps also have nonzero inputs that map there. Some destinations are reachable even though uniqueness is lost.",
+          "A nontrivial null space supplies additional inputs for every reachable destination. A singular square matrix therefore cannot give exactly one solution."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -124,7 +238,17 @@
         "Rank is the dimension of the column space. A rank-one map of the plane reaches a line, even when its output vectors have two numerical entries.",
         "For numerical work, solving a linear system is usually preferable to explicitly forming the inverse. Near-collapse also makes solutions sensitive to small input errors."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

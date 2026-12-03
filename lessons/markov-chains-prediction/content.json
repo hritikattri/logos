@@ -9,26 +9,64 @@
         "That inference reverses the logic. Even if independence can imply a convergence result, observing convergence does not establish independence. Markov sought a concrete counterexample built from dependent events.",
         "Letters in a poem supply the idea. The chance that the next letter is a vowel can depend on whether the current letter is a vowel or a consonant. Yet a sufficiently well-behaved process of such dependent transitions can still have stable long-run averages."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Avoid reversing an implication about independence",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Construct regularity from dependent transitions",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "state",
       "title": "A state summarizes what the next step needs",
       "paragraphs": [
-        "A Markov chain has a set of states and probabilities for moving between them. Its defining property is conditional: once the present state is known, the remaining earlier history adds no further information about the next state.",
-        "This does not say consecutive outcomes are independent. Tomorrow can depend strongly on today. It says today’s chosen state carries all the history needed by the model’s transition rule.",
-        "Choosing that state is often the real modeling work. A single letter may be insufficient for realistic language prediction. A longer context, or a richer state, can preserve more relevant information."
+        "X_t names the state at step t. A model is Markovian if knowing X_t makes older history unnecessary for predicting X_(t+1). The present state can still strongly affect the next one. This is conditional memorylessness, not independence of adjacent observations.",
+        "A single letter might be insufficient for a language model, but a longer recent context may contain more predictive information. Calling a process Markovian depends on what has been included in its state and on whether the transition rule stays fixed."
       ],
       "equations": [
         "P(X_{t+1}=j\\mid X_t=i,X_{t-1},\\ldots)=P(X_{t+1}=j\\mid X_t=i)"
+      ],
+      "equation_explanations": [
+        "X_t names the state at step t. A model is Markovian if knowing X_t makes older history unnecessary for predicting X_(t+1). The present state can still strongly affect the next one. This is conditional memorylessness, not independence of adjacent observations."
+      ],
+      "sequence": [
+        {
+          "title": "Choose a state that contains the needed information",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Test whether the chosen state is rich enough",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        }
       ]
     },
     {
       "id": "experiment",
       "title": "Turn local transitions into a population forecast",
       "paragraphs": [
-        "Let state A represent one category and B the other. The slider a is the chance of moving A→B; b is the chance of B→A. We update the probability of occupying A rather than generating a single random trajectory.",
-        "Try a=b=1. The state alternates forever. A stationary distribution exists at equal weights, but a nonstationary starting distribution does not converge to it. This is why convergence needs conditions."
+        "Set a=0.2, b=0.3 and start entirely in A. Fraction 0.8 stays in A on the first step. On the second, 0.8×0.8+0.2×0.3=0.70 lies in A. We are evolving a probability distribution, not recording one individual’s random route.",
+        "Advance steps: the A probability approaches 0.6, where A-to-B flow 0.6×0.2 equals B-to-A flow 0.4×0.3. Individuals can continue moving even when the probability distribution has stopped changing.",
+        "Set a=b=1 and start in A. The distribution alternates between all A and all B. A balanced 1/2,1/2 distribution would stay fixed, but this starting distribution never approaches it. Stationary and attracting are different properties."
       ],
       "equations": [],
       "lab": {
@@ -70,19 +108,79 @@
             "initial": 20,
             "step": 1
           }
-        ]
-      }
+        ],
+        "context": "The two states are A and B. a is the chance of moving from A to B in one step, and b the chance of moving from B to A. The plotted value p is the probability of state A, not one individual’s location."
+      },
+      "sequence": [
+        {
+          "title": "Predict one update from a known distribution",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Find a stable balance",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Break convergence without removing stationarity",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "stationary",
       "title": "Stationarity balances probability flow",
       "paragraphs": [
-        "If p is the probability of A, the next step retains p(1−a) from A and gains (1−p)b from B. A stationary value p* remains unchanged by this update.",
-        "Solving gives p*=b/(a+b) when a+b>0. This is a balance of flows: p*a=(1−p*)b. In a general finite irreducible chain a unique stationary distribution exists; convergence from every starting distribution also needs aperiodicity."
+        "Let p_t be the probability of A. Probability p_t(1−a) stays there; probability (1−p_t)b arrives from B. Add these disjoint contributions to obtain the update. a and b are transition chances, not population fractions.",
+        "A stationary value p_* satisfies p_(t+1)=p_t=p_*. Cancel the common p_* term to obtain p_*a=(1−p_*)b: outgoing and incoming flows balance. For a+b>0, solve to get p_*=b/(a+b). If both transitions are zero, any starting distribution stays fixed.",
+        "Subtract p_* from the update. The deviation is multiplied by 1−a−b each step. A magnitude below one shrinks it; −1 alternates forever and +1 preserves it. This two-state calculation shows exactly why a stationary formula alone does not prove convergence."
       ],
       "equations": [
         "p_{t+1}=p_t(1-a)+(1-p_t)b",
-        "p_*a=(1-p_*)b\\quad\\Longrightarrow\\quad p_*=\\frac{b}{a+b}"
+        "p_*a=(1-p_*)b\\quad\\Longrightarrow\\quad p_*=\\frac b{a+b}",
+        "p_{t+1}-p_*=(1-a-b)(p_t-p_*)"
+      ],
+      "equation_explanations": [
+        "Let p_t be the probability of A. Probability p_t(1−a) stays there; probability (1−p_t)b arrives from B. Add these disjoint contributions to obtain the update. a and b are transition chances, not population fractions.",
+        "A stationary value p_* satisfies p_(t+1)=p_t=p_*. Cancel the common p_* term to obtain p_*a=(1−p_*)b: outgoing and incoming flows balance. For a+b>0, solve to get p_*=b/(a+b). If both transitions are zero, any starting distribution stays fixed.",
+        "Subtract p_* from the update. The deviation is multiplied by 1−a−b each step. A magnitude below one shrinks it; −1 alternates forever and +1 preserves it. This two-state calculation shows exactly why a stationary formula alone does not prove convergence."
+      ],
+      "sequence": [
+        {
+          "title": "Add the two routes into A",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Solve for a distribution that is unchanged",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Check whether other distributions approach it",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -93,18 +191,63 @@
         "A neutron-transport model might track a particle’s current position, direction, and energy, then sample its next interaction. The state must include the variables that determine the next-step distribution. This article does not model a weapon or compute a critical mass.",
         "Monte Carlo is broader than Markov chains: independent random samples also qualify. Markov chain Monte Carlo deliberately uses dependence to sample a target distribution. Correlation affects the effective information in the resulting sample and must be assessed."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Use samples when enumeration is impractical",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate Monte Carlo from Markov-chain sampling",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "pagerank",
       "title": "PageRank: importance becomes a long-run visit frequency",
       "paragraphs": [
-        "Imagine a browser following links at random. A page gets substantial long-run attention when other frequently visited pages send probability toward it. Counting incoming links alone misses this recursive structure.",
-        "The original PageRank model includes random teleportation: a fraction of steps jump to a page chosen from a prescribed distribution. This helps prevent trapping in disconnected components or closed loops. Pages with no outgoing links need an explicit dangling-page rule.",
-        "For the common uniform-teleportation version, the update mixes link-following with a uniform restart. With positive restart probability and appropriate dangling-page handling, the finite chain has a unique attracting stationary distribution. This historical model is not a claim about every signal in modern search ranking."
+        "Let π list page-visit probabilities as a column, and let P_ij be the probability of following a link from page i to page j. Each row of P sums to one. Therefore Pᵀπ computes the next column distribution; the transpose matches this convention.",
+        "With probability α follow a link, and with probability 1−α choose a page from restart distribution u. Adding these weighted alternatives defines the next distribution. At stationarity it equals π again. Uniform positive restart and a defined rule for pages without outgoing links prevent the usual trapping problems.",
+        "Solving the fixed-distribution equation gives the long-run attention in this random-surfer model. It explains a recursive ranking mechanism; it is not a claim that a small chain reproduces all signals in a present-day search engine."
       ],
       "equations": [
         "\\boldsymbol\\pi=\\alpha P^T\\boldsymbol\\pi+(1-\\alpha)\\mathbf u,\\qquad0<\\alpha<1"
+      ],
+      "equation_explanations": [
+        "With probability α follow a link, and with probability 1−α choose a page from restart distribution u. Adding these weighted alternatives defines the next distribution. At stationarity it equals π again. Uniform positive restart and a defined rule for pages without outgoing links prevent the usual trapping problems."
+      ],
+      "sequence": [
+        {
+          "title": "Define the probability vector and action order",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Mix link-following with a restart",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "State what this historical model establishes",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
       ]
     },
     {
@@ -115,7 +258,24 @@
         "Modern transformer language models use far richer context-dependent computations than a small fixed transition table. Describing token generation as conditional next-step prediction does not make a two-state Markov chain an adequate description of their mechanism.",
         "Likewise, feedback does not categorically forbid Markov modeling. A feedback system may be Markovian with a sufficiently rich state, or need nonstationary dynamics. The difficulty is capturing the relevant variables and how their transition law changes."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Enrich the state to preserve useful context",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Do not identify a two-state chain with a modern language model",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "worked",
@@ -126,6 +286,21 @@
       ],
       "equations": [
         "p_t=0.6+0.4(0.5)^t"
+      ],
+      "equation_explanations": [
+        "p_t is the probability of being in state A after t steps, starting with p₀ = 1. For a = 0.2 and b = 0.3, stationarity gives 0.6. Each update multiplies the gap from 0.6 by 1−a−b = 0.5, yielding the displayed formula."
+      ],
+      "sequence": [
+        {
+          "title": "Work through the numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -143,8 +318,22 @@
           "Yes, whenever a stationary distribution exists."
         ],
         "correct": 0,
-        "explanation": "The Markov property discards additional earlier history after conditioning on the current state. It retains dependence on that current state."
-      }
+        "explanation": "The Markov property discards additional earlier history after conditioning on the current state. It retains dependence on that current state.",
+        "feedback": [
+          "The Markov property discards additional earlier history after conditioning on the current state. It retains dependence on that current state.",
+          "The Markov property discards extra earlier history after conditioning on the present. It explicitly permits the next-state law to depend on that present state.",
+          "A stationary distribution only means one distribution is unchanged by updates. It does not remove dependence between adjacent states; even a deterministic alternation has a stationary distribution."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Memoryless does not mean independent",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

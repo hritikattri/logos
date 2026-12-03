@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "Does observing annihilation establish that it can power a flight?",
+      "paragraphs": [
+        "An electron and its antiparticle positron have equal rest masses and opposite charge. They can annihilate into other particles, conserving energy, momentum and charge.",
+        "For an electron and positron initially at rest, the total rest energy is twice the electron rest energy. Each is about 0.511 MeV, so the pair supplies 1.022 MeV to the products.",
+        "Start with Physics, then select Energy utility and Mission. At which step do the questions change from what particles do to what a vehicle could use?"
+      ],
+      "equations": [
+        "E_{\\rm pair}=2m_ec^2"
+      ],
+      "sequence": [
+        {
+          "title": "Introduce the antiparticle",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": [
+            0
+          ]
+        }
+      ],
+      "equation_explanations": [
+        "For an electron and positron initially at rest, the total rest energy is twice the electron rest energy. Each is about 0.511 MeV, so the pair supplies 1.022 MeV to the products."
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Conservation still applies",
+      "paragraphs": [
+        "Annihilation does not mean energy disappears or becomes an arbitrary form. The products have their own energy and momentum. They may include photons or, with other particles, additional products.",
+        "Compare knowing the particle physics with the separate questions of production, storage and controlled conversion. CERN emphasizes the difficulty of turning annihilation products into usable energy.",
+        "A small electron–positron event has less energy than a heavy fission event, but it also involves vastly less mass. The relevant theoretical advantage comes from the fraction of initial mass energy released."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Follow the energy after annihilation",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare amounts on the same basis",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What rest mass must be included for the pair?",
+        "choices": [
+          "Neither",
+          "Both electron and positron",
+          "Only the positron"
+        ],
+        "correct": 1,
+        "explanation": "Both contribute rest energy.",
+        "feedback": [
+          "The initial state contains both masses.",
+          "Both contribute rest energy.",
+          "The electron contributes equally."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Physics",
+            "steps": [
+              "Electron + positron",
+              "Annihilation",
+              "Products"
+            ],
+            "explanation": "Established particle process."
+          },
+          {
+            "label": "Energy utility",
+            "steps": [
+              "Products",
+              "Conversion problem",
+              "Useful energy"
+            ],
+            "explanation": "A large theoretical reservoir is insufficient."
+          },
+          {
+            "label": "Mission",
+            "steps": [
+              "Research evidence",
+              "Integration gaps",
+              "Spacecraft"
+            ],
+            "explanation": "An operational engine is not demonstrated."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Do not skip the vehicle",
+      "paragraphs": [
+        "Present research demonstrates antiparticles, not a practical antimatter propulsion system. The required infrastructure, conversion and safety make the proposed technology a distinct open question.",
+        "Return to the first card. Which observed phenomenon could remain true even if the proposed mission never becomes practical?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Do not skip the vehicle",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What does CERN’s particle evidence establish?",
+        "choices": [
+          "Antiparticles and annihilation physics",
+          "An operational antimatter spacecraft",
+          "Perfect conversion to exhaust"
+        ],
+        "correct": 0,
+        "explanation": "Particle physics and spacecraft engineering are distinct.",
+        "feedback": [
+          "Particle physics and spacecraft engineering are distinct.",
+          "No such operational vehicle is implied.",
+          "Products and losses matter."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

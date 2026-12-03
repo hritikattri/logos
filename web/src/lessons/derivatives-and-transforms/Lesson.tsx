@@ -1,6 +1,7 @@
+import { reviewedStories } from '../calculus-kit/narratives';
 import { createLesson } from '../calculus-kit/Lesson';
 import { Chart, colors, Dot } from '../calculus-kit/Chart';
-import { control, question, readings, story } from '../calculus-kit/authoring';
+import { control, question, readings } from '../calculus-kit/authoring';
 import { localMap, logistic } from '../calculus-kit/models';
 import { nudge } from '../calculus-kit/state';
 import type { Definition, Values } from '../calculus-kit/types';
@@ -124,35 +125,7 @@ export const definition: Definition = {
         }),
       domain:
         'Both lines use the same numeric offset scale after division by h. Matching colors follow the same input. At a=0 the finite map still folds the neighborhood; only its first-order limit collapses.',
-      stories: [
-        story(
-          'A derivative need not be pictured as a slope.',
-          [
-            'A function maps nearby inputs to nearby outputs. After subtracting the output at the center, inspect how that small neighborhood is stretched, compressed, or reversed.',
-            'Normalize both changes by h so the first-order behavior stays visible while the neighborhood shrinks.',
-          ],
-          [['Local response', String.raw`f(a+hu)-f(a)=h f'(a)u+o(h)`]],
-        ),
-        story(
-          'Separate the linear map from the nonlinear residue.',
-          [
-            'For the square, the exact normalized output is 2au + hu². The derivative prediction is the first term. The residual shrinks uniformly for the displayed offsets |u|≤1.',
-            'Negative a reverses the ordering of nearby points. At a=0, the normalized nonlinear spread tends to zero, even though finite neighborhoods still have nonzero images.',
-          ],
-          [
-            ['Exact local square map', String.raw`\frac{(a+hu)^2-a^2}{h}=2au+hu^2`],
-            ['A uniform displayed bound', String.raw`|hu^2|\le h\quad(|u|\le1)`],
-          ],
-        ),
-        story(
-          'Composition multiplies local transformations.',
-          [
-            'If one map locally multiplies by g′ and the next by f′ at the intermediate value, their composition multiplies those responses.',
-            'This viewpoint generalizes to several dimensions, where a local linear transformation can be a matrix rather than a single slope.',
-          ],
-          [['The one-dimensional chain rule', String.raw`(f\circ g)'(a)=f'(g(a))g'(a)`]],
-        ),
-      ],
+      stories: reviewedStories('derivatives-and-transforms', 'local'),
       prediction: question(
         'A negative derivative means the local map does what to the order of nearby real inputs?',
         [
@@ -194,40 +167,7 @@ export const definition: Definition = {
       },
       domain:
         'The selected domain [0,1] maps into itself for these r values. The test is local: |T′(p)|<1 attracts, >1 repels, and =1 is inconclusive. An exact fixed input stays fixed, even when unstable.',
-      stories: [
-        story(
-          'A fixed point is not automatically an attracting point.',
-          [
-            'Solving T(p)=p identifies a point that reproduces itself. It does not tell you what happens after a perturbation.',
-            'Use the exact-fixed-point preset and compare it with a nearby initial value. Being stationary and being stable are different properties.',
-          ],
-          [['The two fixed points', String.raw`T_r(0)=0,\qquad T_r(1-1/r)=1-1/r`]],
-        ),
-        story(
-          'Track a small error through the map.',
-          [
-            'Near p, an input error e becomes approximately T′(p)e. Repeated local multiplication shrinks small errors if the multiplier’s magnitude is below 1.',
-            'For this nonzero logistic fixed point, the multiplier is 2−r. A negative multiplier makes nearby errors alternate sides.',
-          ],
-          [
-            ['Local error dynamics', String.raw`T(p+e)-p=T'(p)e+O(e^2)`],
-            ['This fixed point', String.raw`T_r'(p)=r(1-2p)=2-r`],
-          ],
-        ),
-        story(
-          'Know what the first-order test cannot say.',
-          [
-            'At |T′(p)|=1, higher-order behavior matters. The derivative alone does not decide stability.',
-            'A repelling point can still hold an exactly fixed input forever. Local attraction also does not prove convergence from every possible initial point.',
-          ],
-          [
-            [
-              'Sufficient local criteria',
-              String.raw`\begin{aligned}|T'(p)|<1&:\ \text{attracting}\\|T'(p)|>1&:\ \text{repelling}\end{aligned}`,
-            ],
-          ],
-        ),
-      ],
+      stories: reviewedStories('derivatives-and-transforms', 'fixed'),
       prediction: question(
         'An unstable fixed point is used as the exact initial value in the mathematical map. Must it move away?',
         [

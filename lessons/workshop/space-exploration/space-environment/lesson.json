@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "id": "space-environment",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 18,
+    "total": 30
+  },
+  "title": "Surviving the space environment",
+  "subtitle": "Separate hazards encountered in different parts of space.",
+  "description": "Separate hazards encountered in different parts of space.",
+  "subject": "Space Exploration",
+  "topic": "III · Spacecraft systems",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "environment"
+  ],
+  "objectives": [
+    "Separate hazards encountered in different parts of space.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "Would the same protection work near the Sun and between planets?"
+    },
+    {
+      "id": "experiment",
+      "title": "Distinguish heat from radiation damage"
+    },
+    {
+      "id": "conclusion",
+      "title": "Evaluate the remaining risk"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "hazards",
+      "title": "NASA · Five hazards of human spaceflight",
+      "url": "https://www.nasa.gov/hrp/hazards/",
+      "note": "Radiation, isolation, gravity, distance and closed environments"
+    },
+    {
+      "id": "parker",
+      "title": "NASA · Parker Solar Probe",
+      "url": "https://science.nasa.gov/mission/parker-solar-probe/",
+      "note": "Solar corona science and close-Sun environment"
+    },
+    {
+      "id": "voyager",
+      "title": "NASA · Voyager Interstellar Mission",
+      "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+      "note": "Heliopause crossings and interstellar measurements"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "Spacecraft encounter charged particles, radiation, dust and sunlight. The environment varies with distance from stars, planetary magnetic fields, and interplanetary conditions.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "hazards",
+          "locator": "Radiation, isolation, gravity, distance and closed environments",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "parker",
+          "locator": "Solar corona science and close-Sun environment",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "voyager",
+          "locator": "Heliopause crossings and interstellar measurements",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "Parker Solar Probe has sampled the solar corona. Its observations demonstrate a specific close-Sun scientific capability, not universal survival of the solar environment.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "hazards",
+          "locator": "Radiation, isolation, gravity, distance and closed environments",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "parker",
+          "locator": "Solar corona science and close-Sun environment",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Dust hazards depend on relative motion and local populations; long missions expose equipment for longer. A credible assessment needs measured environments and validated material response.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "hazards",
+          "locator": "Radiation, isolation, gravity, distance and closed environments",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "parker",
+          "locator": "Solar corona science and close-Sun environment",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-environment/content.json",
+  "concepts": [
+    "energy",
+    "electromagnetism"
+  ]
+}

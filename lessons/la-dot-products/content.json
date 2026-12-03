@@ -9,13 +9,38 @@
         "The dot product adds one scale factor: multiply the signed projection length by the length of the measuring vector. A unit measuring vector returns the projection length directly.",
         "This also defines a linear map from the plane to a number. Every row of a matrix performs exactly such a measurement. That connection between a vector and a linear functional is called duality."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Measure along a chosen direction",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate projection length from a dot product",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Recognize a linear measurement",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Rotate w while holding the input vector fixed. Find zero, positive, and negative dot products. Double the length of w and check that the projection length stays fixed while the dot product doubles."
+        "Set v=(3,2), measuring angle zero, and measuring length 1. Its signed projection onto the horizontal direction is 3. Since the measuring vector is a unit vector, the dot product is also 3.",
+        "Rotate it by a quarter turn to point vertically. The dot product becomes 2, the vertical coordinate. Turn it halfway around from the horizontal direction and the dot product becomes −3. Signs record forward versus backward alignment.",
+        "Return to horizontal and increase measuring length from 1 to 2. The projection length stays 3 because the direction is unchanged, but the dot product doubles to 6. A dot product is therefore not always a projection length."
       ],
       "equations": [],
       "lab": {
@@ -57,19 +82,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "The input vector is v=(x,y). Angle θ turns the measuring vector w, whose length has its own slider. The dot product w·v equals w’s length times the signed projection length of v along w."
+      },
+      "sequence": [
+        {
+          "title": "Use the horizontal measuring direction",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Turn the measuring arrow",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Double only the measuring length",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "For orthonormal coordinates, dotting with (w₁,w₂) is the row map w₁x+w₂y. Its geometric expression is the product of both lengths and the cosine of their angle.",
-        "The projection vector is the scalar projection times a unit vector along w. These are different quantities: the dot product is a scalar, while the projection vector is an arrow."
+        "Let v=(x,y) and w=(w₁,w₂), with perpendicular unit coordinate axes. Projection onto each axis extracts the corresponding coordinate. The linear measurement represented by w weights those extracted coordinates by w₁ and w₂.",
+        "Let θ be the angle between nonzero v and w. v’s signed projection length along w is |v|cos θ. Multiplying by |w| gives the same dot product. Bars here mean arrow lengths, so perpendicular arrows give zero through cos(π/2)=0.",
+        "For nonzero w, divide the dot product by |w| to get signed projection length, then multiply by the unit arrow w/|w|. Combining the two denominators gives w·w=|w|². The result below is an arrow on w’s line."
       ],
       "equations": [
-        "\\mathbf w\\cdot\\mathbf v=w_1x+w_2y=\\|\\mathbf w\\|\\|\\mathbf v\\|\\cos\\theta",
+        "\\mathbf w\\cdot\\mathbf v=w_1x+w_2y",
+        "\\mathbf w\\cdot\\mathbf v=\\|\\mathbf w\\|\\|\\mathbf v\\|\\cos\\theta",
         "\\operatorname{proj}_{\\mathbf w}\\mathbf v=\\frac{\\mathbf w\\cdot\\mathbf v}{\\mathbf w\\cdot\\mathbf w}\\mathbf w"
+      ],
+      "equation_explanations": [
+        "Let v=(x,y) and w=(w₁,w₂), with perpendicular unit coordinate axes. Projection onto each axis extracts the corresponding coordinate. The linear measurement represented by w weights those extracted coordinates by w₁ and w₂.",
+        "Let θ be the angle between nonzero v and w. v’s signed projection length along w is |v|cos θ. Multiplying by |w| gives the same dot product. Bars here mean arrow lengths, so perpendicular arrows give zero through cos(π/2)=0.",
+        "For nonzero w, divide the dot product by |w| to get signed projection length, then multiply by the unit arrow w/|w|. Combining the two denominators gives w·w=|w|². The result below is an arrow on w’s line."
+      ],
+      "sequence": [
+        {
+          "title": "Calculate in orthonormal coordinates",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Calculate the same number geometrically",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Recover a projection arrow rather than a number",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -81,13 +166,28 @@
       ],
       "equations": [
         "(2,0)\\cdot(3,4)=6,\\qquad \\operatorname{proj}_{(2,0)}(3,4)=(3,0)"
+      ],
+      "equation_explanations": [
+        "The dot product is 2 × 3 + 0 × 4 = 6. Since w = (2,0) has squared length 4, the projection arrow is (6/4)(2,0) = (3,0), the horizontal part of (3,4)."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -98,8 +198,22 @@
           "They must have equal lengths."
         ],
         "correct": 0,
-        "explanation": "The length factors are nonzero, so cos θ=0. Their angle is 90°."
-      }
+        "explanation": "The length factors are nonzero, so cos θ=0. Their angle is 90°.",
+        "feedback": [
+          "The length factors are nonzero, so cos θ=0. Their angle is 90°.",
+          "For arrows pointing the same way, cosine is 1 and both nonzero length factors are positive. Their dot product cannot be zero.",
+          "Lengths alone do not determine the angle. Equal-length arrows can have positive, negative, or zero dot product depending on their directions."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -108,7 +222,17 @@
         "In a non-orthonormal basis, simply multiplying matching coordinate entries does not generally give the Euclidean dot product. The basis geometry must be included.",
         "Not every vector space comes with a preferred inner product. Duality is more general than this particularly convenient Euclidean identification."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

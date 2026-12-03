@@ -73,10 +73,10 @@
   background: #edf4e9;
 }
 .lesson-page :is(button, input, select, textarea, label) {
-  font-size: max(var(--text-ui), 1em) !important;
+  font-size: var(--text-ui);
 }
 .lesson-page p:not(.eyebrow) {
-  font-size: var(--text-body) !important;
+  font-size: var(--text-body);
   line-height: 1.8;
 }
 .lesson-page :is(input[type='number'], input[type='text'], select, textarea) {

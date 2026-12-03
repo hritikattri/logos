@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Undoing a map—and recognizing lost information",
-  "subtitle": "See systems of equations as questions about destinations.",
+  "title": "Inverse matrices, column space, and null space",
+  "subtitle": "Invertible transformations, linear systems, column space, and null space.",
   "description": "Solving Ax=b asks: which input vector lands at b? If A stretches and shears without collapsing a direction, each destination has one preimage. The inverse map takes destinations back to their inputs.",
   "subject": "Mathematics",
   "topic": "Linear algebra",
@@ -30,7 +30,8 @@
     "la-determinant"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Use the determinant to distinguish collapse from nonzero area",
+    "Interpret Ax=b as a question about which input reaches b"
   ],
   "outline": [
     {

@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "A 2×2 eigenvalue shortcut",
-  "subtitle": "Trace gives the midpoint; determinant fixes the spread.",
+  "title": "A quick trick for computing eigenvalues",
+  "subtitle": "Use trace and determinant to compute the eigenvalues of a 2 × 2 matrix.",
   "description": "For a 2×2 matrix, the two eigenvalues have a sum and a product that can be read without finding eigenvectors. Their sum is the trace; their product is the determinant.",
   "subject": "Mathematics",
   "topic": "Linear algebra",
@@ -30,7 +30,8 @@
     "la-eigenvalues"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Know what an eigenvalue means",
+    "Expand a quadratic and complete a square; complex roots are explained as needed"
   ],
   "outline": [
     {

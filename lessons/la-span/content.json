@@ -9,13 +9,38 @@
         "A linear combination means scaling each available vector and adding the results. If the directions are not parallel, their combinations fill the plane. If the directions align, changing two coefficients still only moves you along one line.",
         "A basis supplies enough independent directions to reach every point, with exactly one set of coefficients for each point. Independence means that no listed direction can be reconstructed from the others."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Ask which endpoints are reachable",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Combine available directions",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "A basis gives unique coordinates",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Vary the two column arrows. Find a pair with determinant zero, then vary the input coefficients. Notice that the mapped vector stays on one line even though both coefficients can change."
+        "Set the columns to (1,0) and (1,2). With weights x=2 and y=3, the mapped arrow ends at (5,6). The second direction supplies the entire vertical change; the first supplies the remaining horizontal change.",
+        "Change the second column to (2,0), parallel to the first (1,0). Vary either weight. Every endpoint stays on the horizontal line because neither available direction has a vertical component.",
+        "With those parallel columns, weights (2,0) and (0,1) both produce endpoint (2,0). Two sliders do not guarantee two independent choices of direction. A basis must provide unique weights, not just multiple arrows."
       ],
       "equations": [],
       "lab": {
@@ -73,19 +98,75 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "The two available arrows are (a,c) and (b,d). Input sliders x,y select how many copies of each to add. Their weighted sum is the output. Parallel available arrows restrict every output to one line."
+      },
+      "sequence": [
+        {
+          "title": "Reach a point in the plane",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Make the directions dependent",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Find two descriptions of one endpoint",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Write the available arrows as u and v. The expression a u + b v ranges over their span as real numbers a and b vary. To test independence, ask whether a nontrivial combination can equal the zero vector.",
-        "For two plane vectors, the signed area between the arrows detects independence. Nonzero area means the vectors are not parallel. You will derive that area expression in the determinant lesson."
+        "Call the available arrows u and v, and their real-valued weights a and b. The span is the collection of all endpoints a u+b v as the weights vary. The braces mean “the set of,” and ℝ denotes real numbers.",
+        "Suppose a u+b v=0 with b≠0. Rearranging gives v=−(a/b)u, so v repeats u’s direction. Independence requires that the only cancellation is a=b=0. This also explains unique coordinates: subtract two descriptions of an endpoint and their difference must be such a cancellation.",
+        "Nonparallel arrows make a parallelogram with nonzero area and reach every point in their plane. Parallel arrows flatten it into a line. The determinant lesson will quantify that area; you do not need its formula to see the loss of a direction here."
       ],
       "equations": [
         "\\operatorname{span}(\\mathbf u,\\mathbf v)=\\{a\\mathbf u+b\\mathbf v:a,b\\in\\mathbb R\\}",
-        "a\\mathbf u+b\\mathbf v=\\mathbf0\\implies a=b=0\\quad\\text{(independence)}"
+        "a\\mathbf u+b\\mathbf v=0\\ \\Longrightarrow\\ a=b=0\\quad\\text{for an independent pair}"
+      ],
+      "equation_explanations": [
+        "Call the available arrows u and v, and their real-valued weights a and b. The span is the collection of all endpoints a u+b v as the weights vary. The braces mean “the set of,” and ℝ denotes real numbers.",
+        "Suppose a u+b v=0 with b≠0. Rearranging gives v=−(a/b)u, so v repeats u’s direction. Independence requires that the only cancellation is a=b=0. This also explains unique coordinates: subtract two descriptions of an endpoint and their difference must be such a cancellation."
+      ],
+      "sequence": [
+        {
+          "title": "Write every possible combination",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Use cancellation to test independence",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Connect the test to the picture",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
       ]
     },
     {
@@ -97,13 +178,28 @@
       ],
       "equations": [
         "2(1,0)+3(1,2)=(5,6)"
+      ],
+      "equation_explanations": [
+        "Two copies of (1,0) supply (2,0), and three copies of (1,2) supply (3,6). Their sum reaches (5,6); the coefficients 2 and 3 are the coordinates relative to these two arrows."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -114,8 +210,22 @@
           "Only when both coefficients are positive."
         ],
         "correct": 0,
-        "explanation": "The second direction adds no new destinations. Their entire span is the line through (1,2)."
-      }
+        "explanation": "The second direction adds no new destinations. Their entire span is the line through (1,2).",
+        "feedback": [
+          "The second direction adds no new destinations. Their entire span is the line through (1,2).",
+          "Different endpoints do not guarantee independent directions. The second arrow is −2 times the first, so both contributions stay on the same line.",
+          "Span permits every real weight, including negative and zero. Restricting weights to positive numbers changes the question, and still cannot supply a missing direction."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -124,7 +234,17 @@
         "The zero vector spans only itself. Three vectors in the plane can span the plane, but cannot all be independent.",
         "A basis depends on the space being described. Two vectors can be a basis for a plane inside 3D without being a basis for all of 3D."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

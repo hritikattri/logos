@@ -9,13 +9,38 @@
         "This number describes the whole transformation, not only one square. Small rectangles tile larger regions, and linearity gives them the same area multiplier.",
         "When the parallelogram flattens into a line, its area is zero. That collapse tells you information has been lost, so the map cannot have a two-sided inverse."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Measure the image of a unit square",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use the same factor for other regions",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Recognize collapse from zero area",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Find matrices with determinants 1, −1, and 0. Use a shear to change the square’s shape while keeping its area. Notice why long sides alone do not determine the area."
+        "Set columns to (1,0) and (2,1). The unit square becomes a slanted parallelogram, but its base and perpendicular height are still one. Its area is 1 even though one side has become longer.",
+        "Swap those two columns. The parallelogram encloses the same ordinary area, but the ordered first and second directions have reversed. The determinant changes from +1 to −1 to keep that distinction.",
+        "Set both columns to (1,0). The unit square flattens onto a line and the determinant is zero. Changing input weights can no longer recover the vertical direction that was lost."
       ],
       "equations": [],
       "lab": {
@@ -73,19 +98,75 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "Columns (a,c) and (b,d) are the transformed unit arrows. They form the displayed parallelogram. Its signed area ad−bc is the determinant: positive preserves orientation, negative reverses it, and zero means the image has collapsed. x,y select an additional test input."
+      },
+      "sequence": [
+        {
+          "title": "Start with an area-preserving shear",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Reverse orientation",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Remove a direction",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "For columns (a,c) and (b,d), begin with the enclosing rectangle and subtract the surrounding triangles, or use base times signed height. The resulting signed area is ad−bc.",
-        "Applying B scales areas by det B; applying A afterward scales them again by det A. Therefore their composition scales area by the product. This explains the determinant product law geometrically."
+        "Let the columns be u=(a,c) and v=(b,d). Signed area is additive in either side, scales when a side scales, and is zero for parallel sides. Expanding the two arrows into their horizontal and vertical parts leaves only two perpendicular contributions.",
+        "The horizontal part of u and vertical part of v contribute ad in the usual orientation. The vertical part of u and horizontal part of v contribute −cb because their order is reversed. Their sum is ad−bc. This explains the subtraction, not just the numerical rule.",
+        "If B multiplies signed areas by det B, then A multiplies the resulting areas by det A. The whole map AB therefore has multiplier det(A)det(B). Ordinary area uses the magnitude; the determinant also keeps orientation."
       ],
       "equations": [
         "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc",
         "\\det(AB)=\\det(A)\\det(B)"
+      ],
+      "equation_explanations": [
+        "The horizontal part of u and vertical part of v contribute ad in the usual orientation. The vertical part of u and horizontal part of v contribute −cb because their order is reversed. Their sum is ad−bc. This explains the subtraction, not just the numerical rule.",
+        "If B multiplies signed areas by det B, then A multiplies the resulting areas by det A. The whole map AB therefore has multiplier det(A)det(B). Ordinary area uses the magnitude; the determinant also keeps orientation."
+      ],
+      "sequence": [
+        {
+          "title": "Write signed area as a two-input measurement",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Account for the sign of each contribution",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Apply two area scalings in succession",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -97,13 +178,29 @@
       ],
       "equations": [
         "\\det\\begin{pmatrix}2&1\\\\1&3\\end{pmatrix}=5,\\qquad \\text{area}(A R)=5\\,\\text{area}(R)"
-      ]
+      ],
+      "equation_explanations": [
+        "For columns (2,1) and (1,3), ad − bc is 2 × 3 − 1 × 1 = 5. R names any region and AR its image under the map. A region of area 4 therefore becomes area 20."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
+      ],
+      "model": "algebra.signed-area.v1"
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -114,8 +211,22 @@
           "0"
         ],
         "correct": 0,
-        "explanation": "The determinant is 1·1−2·0=1. The slant changes shape while preserving area."
-      }
+        "explanation": "The determinant is 1·1−2·0=1. The slant changes shape while preserving area.",
+        "feedback": [
+          "The determinant is 1·1−2·0=1. The slant changes shape while preserving area.",
+          "The entry 2 measures the shear, not area. The base and perpendicular height are both 1, so the signed area is 1.",
+          "The columns (1,0) and (2,1) are not parallel. They enclose a parallelogram of height 1 rather than a collapsed line."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -124,7 +235,17 @@
         "In 3D the corresponding quantity is signed volume. A negative determinant does not mean a negative physical volume; it encodes handedness.",
         "The determinant belongs to square matrices. Nonsquare maps have meaningful rank and dimension changes, but no ordinary determinant."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

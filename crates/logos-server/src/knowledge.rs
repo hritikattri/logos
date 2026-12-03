@@ -180,18 +180,62 @@ pub async fn search(
     }
     for (id, doc) in &catalog.documents {
         for section in &doc.sections {
+            if let Some(model) = section
+                .model
+                .as_deref()
+                .and_then(logos_core::content::registered_model)
+            {
+                entries.push(Entry {
+                    lesson_id: id.clone(),
+                    part: section.id.clone(),
+                    title: model.title.clone(),
+                    text: model
+                        .sources
+                        .iter()
+                        .map(|s| format!("{} {}", s.title, s.note))
+                        .collect::<Vec<_>>()
+                        .join(" "),
+                    kind: "explanation".into(),
+                });
+            }
+            if let Some(comparison) = &section.comparison {
+                for choice in &comparison.choices {
+                    entries.push(Entry {
+                        lesson_id: id.clone(),
+                        part: section.id.clone(),
+                        title: choice.label.clone(),
+                        text: format!("{} {}", choice.steps.join(" "), choice.explanation),
+                        kind: "explanation".into(),
+                    });
+                }
+            }
             entries.push(Entry {
                 lesson_id: id.clone(),
                 part: section.id.clone(),
                 title: section.title.clone(),
                 text: format!(
-                    "{} {} {}",
+                    "{} {} {} {} {}",
                     section.paragraphs.join(" "),
                     section.equations.join(" "),
+                    section.equation_explanations.join(" "),
+                    section
+                        .sequence
+                        .iter()
+                        .map(|frame| frame.title.as_str())
+                        .collect::<Vec<_>>()
+                        .join(" "),
                     section
                         .lab
                         .as_ref()
-                        .map(|lab| format!("{} {} {}", lab.title, lab.instructions, lab.caption))
+                        .map(|lab| {
+                            format!(
+                                "{} {} {} {}",
+                                lab.title,
+                                lab.instructions,
+                                lab.caption,
+                                lab.context.as_deref().unwrap_or_default()
+                            )
+                        })
                         .unwrap_or_default()
                 ),
                 kind: "explanation".into(),

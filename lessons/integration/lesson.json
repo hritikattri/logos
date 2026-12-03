@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "integration",
-  "title": "Add up a changing rate",
-  "subtitle": "Refine signed rectangles, distinguish displacement from distance, and inspect a moving-endpoint strip.",
+  "title": "Integration",
+  "subtitle": "Riemann sums, signed area, and the connection between integration and differentiation.",
   "description": "Refine signed rectangles, distinguish displacement from distance, and inspect a moving-endpoint strip.",
   "subject": "Mathematics",
   "topic": "Calculus",
@@ -24,8 +24,8 @@
     "geometric-derivatives"
   ],
   "preparation": [
-    "The ideas in the linked prerequisite explorations",
-    "Basic algebra and functions"
+    "Multiply a rate by an interval width to estimate a change",
+    "Use signed area and understand why refinement requires a limit"
   ],
   "outline": [
     {

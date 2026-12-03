@@ -9,13 +9,38 @@
         "A constant percentage increase is therefore different from a constant numerical increase. Repeated percentage changes multiply; repeated fixed additions do not.",
         "The source used an emerging epidemic to explain this mathematics. Here we use a hypothetical population with explicit fixed assumptions. Real epidemic forecasts require changing contact rates, susceptibility, reporting, and uncertainty."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Distinguish percentage growth from fixed additions",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Explain why larger amounts grow faster",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate a simple model from a forecast",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Keep the starting population fixed. Lower the proportional rate slightly and compare the population after the same elapsed time. Use the doubling-time readout to explain the change."
+        "Choose starting population 100, rate 0.1, and time 10. The model holds the proportional rate constant, so it predicts 100e≈272. The input rate 0.1 is a continuous rate, not exactly 10% growth per whole day.",
+        "Change only the rate to 0.05. The final amount is about 165, not half of 272. Slower compounding acts during every small time interval, so final amounts are not proportional to their rates.",
+        "Read the doubling time in each case: about 6.93 and 13.86 time units. Halving the rate doubles the doubling time. Changing the starting population instead rescales the entire curve without changing that interval."
       ],
       "equations": [],
       "lab": {
@@ -49,19 +74,79 @@
             "initial": 2,
             "step": 1
           }
-        ]
-      }
+        ],
+        "context": "N₀ is the starting population, t elapsed time, and r the continuous growth rate per time unit. The population is N₀e^(rt). Positive r grows, zero r stays constant, and negative r decays."
+      },
+      "sequence": [
+        {
+          "title": "Hold the model assumptions fixed",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Halve the rate, keep the elapsed time",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare doubling times",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "For discrete growth at fraction g per step, multiply by 1+g each step. After n steps the population is N₀(1+g)ⁿ. For continuous proportional rate r, the corresponding solution is N₀e^(rt).",
-        "The rates g and r are related by r=ln(1+g) when a step has unit duration. They are close only for small g. Doubling occurs when e^(rt)=2."
+        "If each step adds fraction g of the current amount, one update multiplies it by 1+g. Repeating n steps gives N_n=N₀(1+g)ⁿ. N₀ is the starting amount, and n counts complete steps.",
+        "A constant instantaneous relative rate r means N′/N=r. Its solution N(t)=N₀e^(rt) differentiates to rN(t) and matches N(0)=N₀. To match one whole step of discrete growth, e^r=1+g, so r=ln(1+g), where ln is the inverse of exp.",
+        "Compare N(t+τ) with N(t). Their ratio is e^(rτ); the starting amount and starting time cancel. For a doubling require e^(rτ)=2. Taking ln gives τ=ln 2/r for r>0, explaining why every doubling takes the same time in this model."
       ],
       "equations": [
-        "N_n=N_0(1+g)^n,\\qquad N(t)=N_0e^{rt}",
-        "t_{\\rm double}=\\frac{\\ln2}{r}\\quad(r>0)"
+        "N_n=N_0(1+g)^n",
+        "N^\\prime=rN,\\qquad N(t)=N_0e^{rt}",
+        "\\frac{N(t+\\tau)}{N(t)}=e^{r\\tau}=2\\quad\\Longrightarrow\\quad\\tau=\\frac{\\ln2}{r}"
+      ],
+      "equation_explanations": [
+        "If each step adds fraction g of the current amount, one update multiplies it by 1+g. Repeating n steps gives N_n=N₀(1+g)ⁿ. N₀ is the starting amount, and n counts complete steps.",
+        "A constant instantaneous relative rate r means N′/N=r. Its solution N(t)=N₀e^(rt) differentiates to rN(t) and matches N(0)=N₀. To match one whole step of discrete growth, e^r=1+g, so r=ln(1+g), where ln is the inverse of exp.",
+        "Compare N(t+τ) with N(t). Their ratio is e^(rτ); the starting amount and starting time cancel. For a doubling require e^(rτ)=2. Taking ln gives τ=ln 2/r for r>0, explaining why every doubling takes the same time in this model."
+      ],
+      "sequence": [
+        {
+          "title": "Start with repeated discrete multiplication",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Write the continuous rate law",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Solve for a doubling interval",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -73,13 +158,28 @@
       ],
       "equations": [
         "\\frac{100e^{0.1t}}{100e^{0.05t}}=e^{0.05t}"
+      ],
+      "equation_explanations": [
+        "Both populations start at 100. Dividing cancels that shared starting size. Exponential division subtracts the exponents, so the population with rate 0.1 has e^(0.05t) times the size of the one with rate 0.05."
+      ],
+      "sequence": [
+        {
+          "title": "Follow the numerical example from start to finish",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the rate law and its geometric meaning to justify your answer. The feedback explains what changes, rather than just naming a correct option."
       ],
       "equations": [],
       "question": {
@@ -90,8 +190,22 @@
           "It becomes zero."
         ],
         "correct": 0,
-        "explanation": "The doubling time ln 2/r depends on the rate, not the current population size."
-      }
+        "explanation": "The doubling time ln 2/r depends on the rate, not the current population size.",
+        "feedback": [
+          "The doubling time ln 2/r depends on the rate, not the current population size.",
+          "The population doubles, but the time to multiply by two does not. Dividing the rate law by N removes dependence on the current amount.",
+          "Larger populations have larger absolute rates but also need proportionally more added members to double. Those factors balance at a fixed relative rate."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -100,7 +214,17 @@
         "Constant exponential growth cannot continue indefinitely in a finite population. Its usefulness is local and conditional on its assumptions.",
         "Observed case counts and underlying infections are different quantities. Changing testing or reporting can imitate a change in growth rate."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What assumptions the result needs",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

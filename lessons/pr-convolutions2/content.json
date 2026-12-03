@@ -9,13 +9,38 @@
         "For independent variables, multiply the probability of the two components in a pair. Then add those products over every pair with the required sum. This operation is convolution.",
         "A table of all pairs reveals diagonal slices: x+y=s. A second view flips and shifts one distribution until matching positions correspond to that same total. Both pictures express one calculation."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "List pairs that make a target sum",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Multiply within a pair, add across alternatives",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Connect diagonal slices with a flipped distribution",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Change the target sum and read the contributing pairs. Compare the edge sums with the middle sums. Change the number of faces and reconstruct the triangular shape from pair counts."
+        "Choose six-sided dice and target sum 2. Only (1,1) contributes. Of 36 equally likely ordered pairs, this one contributes probability 1/36.",
+        "Change target to 7. The pairs are (1,6),(2,5),(3,4),(4,3),(5,2),(6,1), giving 6/36=1/6. The outcomes of each die are uniform, but their sums are not: different totals have different numbers of contributing pairs.",
+        "Increase the number of sides. Reconstruct the triangular count pattern: near each edge few pairs fit; near the middle many do. The general convolution formula replaces this uniform pair counting when the input outcomes have unequal probabilities."
       ],
       "equations": [],
       "lab": {
@@ -41,19 +66,79 @@
             "initial": 6,
             "step": 1
           }
-        ]
-      }
+        ],
+        "context": "X and Y are independent fair dice with the chosen number of sides. For target sum s, count all ordered pairs (X,Y) whose values add to s. Dividing by the total equally likely pairs gives the sum’s probability."
+      },
+      "sequence": [
+        {
+          "title": "Count the edge sum",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Count the middle sum",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Change the dice, keep the reasoning",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "For a discrete sum S=X+Y, condition on the value k of X. The matching Y value must be s−k. Under independence, that pair has probability P(X=k)P(Y=s−k).",
-        "For independent continuous variables, the sum over pairs becomes an integral of density products. Without independence, the full joint distribution is needed."
+        "Let S=X+Y and consider a proposed total s. If X=k, then Y must equal s−k. Under independence, the probability of that particular pair is P(X=k)P(Y=s−k).",
+        "Different first values k give disjoint pair events. Add their probabilities over all k to obtain the total. Σ means sum, and the second distribution is evaluated at s−k because the two values must add to s.",
+        "For independent continuous inputs, f_X and f_Y are densities. Condition on a small interval near x, then add density products over all x using an integral. Exact points have zero probability; the expression computes density of the sum, not a sum of positive point probabilities."
       ],
       "equations": [
+        "P(X=k,Y=s-k)=P(X=k)P(Y=s-k)",
         "P(X+Y=s)=\\sum_k P(X=k)P(Y=s-k)",
         "f_{X+Y}(s)=\\int_{-\\infty}^{\\infty}f_X(x)f_Y(s-x)\\,dx"
+      ],
+      "equation_explanations": [
+        "Let S=X+Y and consider a proposed total s. If X=k, then Y must equal s−k. Under independence, the probability of that particular pair is P(X=k)P(Y=s−k).",
+        "Different first values k give disjoint pair events. Add their probabilities over all k to obtain the total. Σ means sum, and the second distribution is evaluated at s−k because the two values must add to s.",
+        "For independent continuous inputs, f_X and f_Y are densities. Condition on a small interval near x, then add density products over all x using an integral. Exact points have zero probability; the expression computes density of the sum, not a sum of positive point probabilities."
+      ],
+      "sequence": [
+        {
+          "title": "Fix the first value and solve for the second",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Add every compatible pair",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Replace a discrete sum by continuous accumulation",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -65,13 +150,28 @@
       ],
       "equations": [
         "P(X+Y=7)=\\sum_{k=1}^6\\frac16\\frac16=\\frac16"
+      ],
+      "equation_explanations": [
+        "For total 7, each first die result k = 1,…,6 has one matching second result 7−k. Every ordered pair has probability 1/36. Adding the six pairs gives 6/36 = 1/6."
+      ],
+      "sequence": [
+        {
+          "title": "Check the arithmetic in a complete example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Before choosing, identify the population, random quantity, or geometric area the question asks about. Check your reasoning against the feedback."
       ],
       "equations": [],
       "question": {
@@ -82,8 +182,22 @@
           "It makes all outcomes continuous."
         ],
         "correct": 0,
-        "explanation": "Without independence, knowing the marginals is insufficient to compute P(X=k,Y=s−k)."
-      }
+        "explanation": "Without independence, knowing the marginals is insufficient to compute P(X=k,Y=s−k).",
+        "feedback": [
+          "Without independence, knowing the marginals is insufficient to compute P(X=k,Y=s−k).",
+          "Independent uniform dice already give nonuniform sums: 2 has one contributing pair while 7 has six. Independence factors pair probabilities; it does not equalize sum probabilities.",
+          "Independence applies to both discrete and continuous inputs. Dice are discrete and still require it for the product-of-marginals formula."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -92,7 +206,17 @@
         "Convolution adds random variables; a pointwise sum of density curves generally describes a different object and may not even be normalized.",
         "For continuous variables, each exact pair has probability zero. The integral uses probability densities and infinitesimal area, rather than counting positive-probability points."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Assumptions and limits of the argument",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Dot products: a vector becomes a measurement",
-  "subtitle": "Projection and linear maps meet in the same formula.",
+  "title": "Dot products and duality",
+  "subtitle": "The relationship between dot products, projections, and linear functionals.",
   "description": "Suppose you want to measure how much of a displacement points along a chosen direction. Project the displacement onto that direction. Forward alignment counts positively; backward alignment counts negatively.",
   "subject": "Mathematics",
   "topic": "Linear algebra",
@@ -27,10 +27,11 @@
     "Interpret a row vector as a linear measurement"
   ],
   "prerequisites": [
-    "la-nonsquare-matrices"
+    "la-vectors"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Resolve an arrow into horizontal and vertical components",
+    "Use cosine as a signed projection factor"
   ],
   "outline": [
     {

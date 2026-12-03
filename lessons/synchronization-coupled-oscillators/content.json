@@ -9,7 +9,24 @@
         "The video connects this event to clocks, metronomes, fireflies, orbital resonances, chemical reactions, and the heart. These systems differ physically, but share interactions between repeating processes.",
         "The organizing question is: can a weak connection change relative timing until independent rhythms become coordinated? Coordination can be beneficial, harmless, or dangerous depending on the system."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Study the feedback between people and a bridge",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compare systems without assuming identical mechanisms",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "clocks",
@@ -19,26 +36,64 @@
         "The support transmits small mechanical influences. A pendulum slightly ahead or behind can gain or lose energy at a phase-dependent moment, altering its timing. The clocks can lock in opposite phase, rather than all pointing the same way.",
         "Metronomes on a moving base provide another demonstration. The base is an active part of the coupled system. Fixing it rigidly changes the interaction and can remove the synchronizing mechanism."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Let a shared support transmit timing corrections",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Distinguish locking from pointing the same way",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "phase",
       "title": "Describe timing with a point on a circle",
       "paragraphs": [
-        "An oscillator’s phase specifies where it is in its cycle. One full turn represents one full cycle. Its natural angular frequency is how quickly that phase advances without coupling.",
-        "Equal frequency does not mean equal phase: two clocks can run at the same speed while remaining half a cycle apart. Frequency locking means their relative phase stops drifting; in-phase synchronization is the more specific case of nearly equal phases.",
-        "The Kuramoto model discards many amplitude details and retains phase, natural frequency, and a sinusoidal coupling rule. It is a deliberately simplified way to study collective timing."
+        "θ_i is oscillator i’s angle around its cycle and ω_i its uncoupled angular frequency. Equal frequencies can keep a constant nonzero phase gap: two clocks can run equally fast while staying half a cycle apart. A dot over θ means change per unit time.",
+        "The Kuramoto model lets each oscillator respond to sin(θ_j−θ_i) from every other one. K sets interaction strength and N counts oscillators; dividing the sum by N makes it an average influence. This is an assumed model of timing interaction, not a derivation from every physical synchronization mechanism."
       ],
       "equations": [
         "\\dot\\theta_i=\\omega_i+\\frac K N\\sum_{j=1}^N\\sin(\\theta_j-\\theta_i)"
+      ],
+      "equation_explanations": [
+        "The Kuramoto model lets each oscillator respond to sin(θ_j−θ_i) from every other one. K sets interaction strength and N counts oscillators; dividing the sum by N makes it an average influence. This is an assumed model of timing interaction, not a derivation from every physical synchronization mechanism."
+      ],
+      "sequence": [
+        {
+          "title": "Separate frequency from phase",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Add a specified coupling law",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "experiment",
       "title": "A population with no master clock",
       "paragraphs": [
-        "Every point is an oscillator phase on the unit circle. Their natural frequencies differ. Increase coupling and see whether the moving phases cluster despite that difference.",
-        "The mean arrow is an order parameter. Its length r is close to one when the phases align and close to zero when they spread around the circle. It measures phase coherence; it is not a direct measurement of thermodynamic entropy."
+        "Each dot lies on a unit circle because its angle is an oscillator’s phase, not its physical position. Natural frequencies differ. With coupling zero, their phases drift relative to one another even though each oscillator follows a regular cycle.",
+        "Increase coupling while keeping frequency spread fixed. Phase-dependent corrections can bring dots into a cluster. The mean arrow’s length r is near one for strong alignment and near zero for spread-out phases; it measures coherence, not thermodynamic entropy.",
+        "Increase the natural-frequency spread. The same coupling may no longer hold phases together over the same elapsed time. The two-oscillator calculation below isolates that competition without claiming the finite population proves a universal threshold."
       ],
       "equations": [],
       "lab": {
@@ -72,19 +127,79 @@
             "initial": 15,
             "step": 0.5
           }
-        ]
-      }
+        ],
+        "context": "Each point’s position on the circle is an oscillator’s phase, its place in a cycle. Coupling changes their timing. The mean arrow’s length r measures phase alignment: near one means clustered, near zero means spread out."
+      },
+      "sequence": [
+        {
+          "title": "Read phase as position within a cycle",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Add an interaction",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Compete with the interaction",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "locking",
       "title": "A two-oscillator calculation makes the mechanism concrete",
       "paragraphs": [
-        "For two reciprocally coupled oscillators, let their phase difference be δ. Under the convention θ₁′=ω₁+k sin(θ₂−θ₁) and θ₂′=ω₂+k sin(θ₁−θ₂), the difference evolves as δ′=Δω−2k sin δ.",
-        "A locked state needs sin δ=Δω/(2k). It can only exist when the frequency mismatch is no larger than 2|k|. For positive coupling, the branch with positive cos δ is stable.",
-        "This small calculation explains why interaction must compete with frequency differences. It also shows that locked oscillators can have a persistent nonzero phase offset."
+        "For two oscillators, define δ=θ₂−θ₁ and Δω=ω₂−ω₁. Let each reciprocal interaction have strength k. The equations are θ₁′=ω₁+k sin δ and θ₂′=ω₂−k sin δ, since reversing the gap reverses sine.",
+        "Subtract the first rate from the second. Both interaction terms oppose the same gap drift, giving factor 2. A locked gap needs δ′=0, so sin δ=Δω/(2k). A solution can exist only when the required sine has magnitude at most one.",
+        "For a fixed gap δ_*, write a small perturbation e. Expanding sine gives e′≈−2k cos(δ_*)e. For positive k and cos(δ_*)>0, errors shrink exponentially, so this branch is stable. At zero coefficient this linear test alone is inconclusive."
       ],
       "equations": [
-        "\\dot\\delta=\\Delta\\omega-2k\\sin\\delta,\\qquad |\\Delta\\omega|\\le2|k|\\ \\text{for a fixed phase difference}"
+        "\\dot\\theta_1=\\omega_1+k\\sin\\delta,\\qquad\\dot\\theta_2=\\omega_2-k\\sin\\delta",
+        "\\dot\\delta=\\Delta\\omega-2k\\sin\\delta,\\qquad|\\Delta\\omega|\\le2|k|",
+        "\\dot e\\approx-2k\\cos(\\delta_*)e"
+      ],
+      "equation_explanations": [
+        "For two oscillators, define δ=θ₂−θ₁ and Δω=ω₂−ω₁. Let each reciprocal interaction have strength k. The equations are θ₁′=ω₁+k sin δ and θ₂′=ω₂−k sin δ, since reversing the gap reverses sine.",
+        "Subtract the first rate from the second. Both interaction terms oppose the same gap drift, giving factor 2. A locked gap needs δ′=0, so sin δ=Δω/(2k). A solution can exist only when the required sine has magnitude at most one.",
+        "For a fixed gap δ_*, write a small perturbation e. Expanding sine gives e′≈−2k cos(δ_*)e. For positive k and cos(δ_*)>0, errors shrink exponentially, so this branch is stable. At zero coefficient this linear test alone is inconclusive."
+      ],
+      "sequence": [
+        {
+          "title": "Write two coupled rates with an explicit convention",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Subtract to obtain the gap dynamics",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Check whether a small error shrinks",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -95,7 +210,24 @@
         "Tidal locking involves gravitational deformation and dissipation; orbital resonances involve integer relationships between orbital periods. They share timing structure but are not simply identical phase models.",
         "The Belousov–Zhabotinsky reaction produces waves of chemical concentration. Cardiac tissue produces waves of electrical excitation. Spiral waves can be useful analogies across these systems, while quantitative conclusions require the correct reaction or tissue model."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Compare local pulses with global sinusoidal coupling",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use analogies without equating their physical mechanisms",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "entropy",
@@ -105,7 +237,24 @@
         "The bridge problem also involves feedback between people and structure, rather than a universal rule that crowds always synchronize. Adding damping changed that coupled dynamics and reduced the unwanted motion.",
         "The broader lesson of the video is to study interactions when putting parts together. Emergent collective behavior can be compatible with ordinary physical laws while being difficult to infer from isolated components."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Include power and dissipation in organized rhythms",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Connect damping with the original feedback problem",
+          "paragraphs": [
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "worked",
@@ -116,6 +265,21 @@
       ],
       "equations": [
         "\\delta_* = \\arcsin(0.4)\\approx0.412\\text{ rad}"
+      ],
+      "equation_explanations": [
+        "For frequency mismatch 0.4 and coupling k = 0.5, locking requires sin δ = 0.4/(2 × 0.5) = 0.4. arcsin is the inverse sine; it gives the stable small phase offset δ_* ≈ 0.412 radians, about 23.6°."
+      ],
+      "sequence": [
+        {
+          "title": "Work through the numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
@@ -133,8 +297,22 @@
           "Only if they stop oscillating."
         ],
         "correct": 0,
-        "explanation": "Equal average frequency makes their phase difference constant. That constant need not be zero."
-      }
+        "explanation": "Equal average frequency makes their phase difference constant. That constant need not be zero.",
+        "feedback": [
+          "Equal average frequency makes their phase difference constant. That constant need not be zero.",
+          "Frequency locking means the phase gap stops drifting, not necessarily that the gap is zero. A stable nonzero offset can remain.",
+          "Locked oscillators can continue completing cycles together. It is their relative timing that stays fixed, not their individual phase."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Distinguish locking from exact agreement",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

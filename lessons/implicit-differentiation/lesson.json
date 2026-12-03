@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "implicit-differentiation",
-  "title": "Move together, stay on the curve",
-  "subtitle": "A constraint links coordinates, tangents, and related rates.",
+  "title": "Implicit differentiation",
+  "subtitle": "Differentiate equations that relate two variables, and use the result to find tangent slopes.",
   "description": "A constraint links coordinates, tangents, and related rates.",
   "subject": "Mathematics",
   "topic": "Calculus",
@@ -23,8 +23,8 @@
     "combining-functions"
   ],
   "preparation": [
-    "The ideas in the linked prerequisite explorations",
-    "Basic algebra and functions"
+    "Apply the chain rule to a changing squared coordinate",
+    "Read x²+y²=r² as a fixed-distance constraint"
   ],
   "outline": [
     {

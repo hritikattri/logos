@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Many-worlds: what happens if the wave function never collapses?",
-  "subtitle": "Follow entanglement into a measuring device, then separate the calculation from its interpretation.",
+  "title": "Why Parallel Universes Are Probably Real",
+  "subtitle": "Quantum measurement, entanglement, and the many-worlds interpretation.",
   "description": "The video starts with a tension in textbook quantum mechanics. Between measurements the wave function evolves continuously through the Schrödinger equation. During measurement, a separate rule assigns a definite outcome with probabilities from the Born rule.",
   "subject": "Physics",
   "topic": "Quantum foundations",
@@ -21,11 +21,12 @@
     "Distinguish decoherence, Born weights, and interpretive claims"
   ],
   "prerequisites": [
-    "la-abstract-vector-spaces",
-    "pr-bayes-theorem"
+    "de-complex-exponents",
+    "la-dot-products"
   ],
   "preparation": [
-    "Start with the opening picture. Mathematical prerequisites are linked, and the source video remains available throughout."
+    "Use complex amplitudes and their squared magnitudes",
+    "Understand linear evolution; ket notation and environment overlap are introduced in the lesson"
   ],
   "outline": [
     {

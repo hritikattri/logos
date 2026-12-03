@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "pendulum-models",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "interactive",
+  "title": "Pendulum motion",
+  "subtitle": "Compare nonlinear pendulum motion with the small-angle approximation.",
+  "description": "Measure a nonlinear pendulum and compare its period with the small-angle prediction.",
+  "subject": "Physics",
+  "topic": "Mechanics",
+  "collection": "learn",
+  "format": "lesson",
+  "tags": [
+    "pendulum",
+    "interactive learning"
+  ],
+  "objectives": [
+    "Relate angular acceleration to a nonlinear differential equation",
+    "Measure a period from repeated zero crossings",
+    "Identify the assumptions behind a period-based length estimate"
+  ],
+  "prerequisites": [
+    "de-differential-equations"
+  ],
+  "preparation": [
+    "Read angle, angular velocity, and angular acceleration",
+    "Use radians in sine functions and distinguish a model from a measured time series"
+  ],
+  "outline": [
+    {
+      "id": "pendulum",
+      "title": "Measure the pendulum"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [],
+  "concepts": [
+    "derivatives"
+  ]
+}

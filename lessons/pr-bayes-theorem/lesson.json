@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Bayes’ theorem: resize the world around new evidence",
-  "subtitle": "Update a belief by keeping only the possibilities compatible with what you saw.",
+  "title": "Bayes theorem, the geometry of changing beliefs",
+  "subtitle": "Update probabilities using evidence, represented as areas.",
   "description": "Suppose a test returns positive. To interpret it, first ask which population you are now considering. You are no longer sampling from everyone; you are sampling only from people who would receive that positive result.",
   "subject": "Mathematics",
   "topic": "Probability",
@@ -28,7 +28,8 @@
   ],
   "prerequisites": [],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Read a probability as a fraction of a population",
+    "Multiply fractions and distinguish two reference populations"
   ],
   "outline": [
     {

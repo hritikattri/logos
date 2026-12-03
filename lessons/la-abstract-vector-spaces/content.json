@@ -5,17 +5,42 @@
       "id": "start",
       "title": "Start with a picture",
       "paragraphs": [
-        "A vector space is a collection of objects that can be added and scaled while obeying the vector-space rules. Arrows are one example. Polynomials are another: add two polynomials or multiply one by a number and you still have a polynomial.",
+        "A vector space is a collection of objects that can be added and scaled while obeying the vector-space rules. Arrows are one example. Polynomials are another: add two polynomials or multiply one by a number and you still have a polynomial. Adding functions means adding their outputs at each same input x; scaling means multiplying every output by the same real number.",
         "Restrict attention to degree at most two. Every object can be written as a·1+b·x+c·x², so the three functions 1, x, x² act as basis vectors. The coefficient list (a,b,c) is its coordinate vector.",
         "Differentiation now becomes a transformation between vectors. Its linearity means the derivative of a sum is the sum of derivatives, and scalar factors can be pulled outside."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Add and scale objects other than arrows",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use powers as polynomial basis directions",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Treat differentiation as a map",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Change the three coefficients. Watch both the polynomial and its derivative. Change only the constant term and explain why the derivative does not move."
+        "Set a=2,b=0,c=0. The polynomial is constant 2 and its derivative is zero. Changing a shifts the polynomial’s height without changing its slope.",
+        "Set b=−1,c=0. The polynomial now falls at constant rate −1, so the derivative is the horizontal line −1. The coefficient list (a,b,c) describes a function, not the location of an arrow on this graph.",
+        "Set c=0.5. The derivative becomes −1+x because differentiating 0.5x² gives x. The same coefficient-to-coefficient operation will be encoded as a matrix, linking calculus with linear algebra."
       ],
       "equations": [],
       "lab": {
@@ -49,19 +74,79 @@
             "initial": 0.5,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "A polynomial a + bx + cx² is represented by its coefficient list (a,b,c). Differentiation sends that list to (b,2c,0). The picture compares the polynomial with its derivative, not two coordinate descriptions of the same curve."
+      },
+      "sequence": [
+        {
+          "title": "Separate a constant from changing terms",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Add a linear contribution",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Add curvature",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Differentiate each basis function: 1 becomes 0, x becomes 1, and x² becomes 2x. Those three coordinate vectors form the columns of the derivative matrix.",
-        "Constant polynomials form the null space. The image consists of polynomials of degree at most one, a two-dimensional subspace."
+        "In the space of polynomials of degree at most two, the ordered basis is (1,x,x²). A polynomial a+bx+cx² therefore has coordinates (a,b,c). The coefficient c refers to x², not to the output at x=2.",
+        "Call differentiation D. D(1)=0, D(x)=1, and D(x²)=2x. Written in our three-coordinate basis, those destinations are (0,0,0),(1,0,0),(0,2,0). As with arrow transformations, place those destinations into the columns of D’s matrix.",
+        "Multiplying the coefficient vector gives (b,2c,0), which means polynomial b+2cx. Constants form the null space because their derivative is zero. Differentiation is linear because the same matrix preserves addition and scalar multiplication of coefficient lists."
       ],
       "equations": [
-        "D(a+bx+cx^2)=b+2cx",
-        "[D]=\\begin{pmatrix}0&1&0\\\\0&0&2\\\\0&0&0\\end{pmatrix}"
+        "p(x)=a+bx+cx^2\\quad\\longleftrightarrow\\quad[p]=(a,b,c)^T",
+        "[D]=\\begin{pmatrix}0&1&0\\\\0&0&2\\\\0&0&0\\end{pmatrix}",
+        "[D]\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}=\\begin{pmatrix}b\\\\2c\\\\0\\end{pmatrix}\\quad\\longleftrightarrow\\quad Dp=b+2cx"
+      ],
+      "equation_explanations": [
+        "In the space of polynomials of degree at most two, the ordered basis is (1,x,x²). A polynomial a+bx+cx² therefore has coordinates (a,b,c). The coefficient c refers to x², not to the output at x=2.",
+        "Call differentiation D. D(1)=0, D(x)=1, and D(x²)=2x. Written in our three-coordinate basis, those destinations are (0,0,0),(1,0,0),(0,2,0). As with arrow transformations, place those destinations into the columns of D’s matrix.",
+        "Multiplying the coefficient vector gives (b,2c,0), which means polynomial b+2cx. Constants form the null space because their derivative is zero. Differentiation is linear because the same matrix preserves addition and scalar multiplication of coefficient lists."
+      ],
+      "sequence": [
+        {
+          "title": "Choose the coordinate system for functions",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Differentiate the basis objects",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Apply the matrix and interpret the result",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -73,13 +158,28 @@
       ],
       "equations": [
         "(2,-3,4)^T\\xrightarrow{D}(-3,8,0)^T\\xrightarrow{D}(8,0,0)^T\\xrightarrow{D}0"
+      ],
+      "equation_explanations": [
+        "The superscript T means a column of coefficients in the basis (1,x,x²). Each arrow applies D, differentiation, once. The polynomial 2−3x+4x² becomes −3+8x, then 8, then zero."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -90,8 +190,22 @@
           "Adding the constant 1"
         ],
         "correct": 0,
-        "explanation": "Differentiation preserves sums and scalar multiples. Squaring introduces cross terms; adding 1 fails to send zero to zero."
-      }
+        "explanation": "Differentiation preserves sums and scalar multiples. Squaring introduces cross terms; adding 1 fails to send zero to zero.",
+        "feedback": [
+          "Differentiation preserves sums and scalar multiples. Squaring introduces cross terms; adding 1 fails to send zero to zero.",
+          "Squaring fails addition preservation: (p+q)² adds the cross term 2pq. Differentiation instead distributes over a sum exactly.",
+          "A linear map must send zero to zero. Adding 1 sends the zero polynomial to 1, so it is an affine shift rather than a linear map."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -100,7 +214,17 @@
         "Not every collection with addition is a vector space. It must be closed under all allowed scalars and satisfy the axioms.",
         "The space of all polynomials has no finite basis, although each individual polynomial uses finitely many powers. Abstract linear algebra extends well beyond finite lists."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

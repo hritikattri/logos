@@ -10,7 +10,7 @@ use std::{
     path::Path,
     time::{SystemTime, UNIX_EPOCH},
 };
-pub const CONTENT_API: u32 = 2;
+pub const CONTENT_API: u32 = 4;
 pub fn supports_content_api(version: u32) -> bool {
     (1..=CONTENT_API).contains(&version)
 }
@@ -20,13 +20,29 @@ pub struct Entry {
     pub manifest: Lesson,
     pub document: Document,
 }
-fn needs_api_two(entry: &Entry) -> bool {
-    entry.manifest.series.is_some()
+fn required_api(entry: &Entry) -> u32 {
+    if entry.document.shared_activity.is_some() {
+        return 4;
+    }
+    if entry
+        .document
+        .sections
+        .iter()
+        .any(|s| s.model.is_some() || s.comparison.is_some())
+    {
+        return 3;
+    }
+    if entry.manifest.series.is_some()
         || entry
             .document
             .sections
             .iter()
             .any(|section| section.lab.is_some())
+    {
+        2
+    } else {
+        1
+    }
 }
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -115,11 +131,7 @@ pub fn build(
     }
     Ok(Pack {
         schema_version: 1,
-        content_api: if entries.iter().any(needs_api_two) {
-            2
-        } else {
-            1
-        },
+        content_api: entries.iter().map(required_api).max().unwrap_or(1),
         id: id.into(),
         title: title.into(),
         version,
@@ -135,7 +147,10 @@ pub fn install(workspace: &Workspace, pack: Pack, allow_downgrade: bool) -> Resu
         || pack.title.trim().is_empty()
         || pack.lessons.is_empty()
         || pack.lessons.len() > 1000
-        || (pack.content_api == 1 && pack.lessons.iter().any(needs_api_two))
+        || pack
+            .lessons
+            .iter()
+            .any(|e| required_api(e) > pack.content_api)
     {
         bail!("Unsupported or invalid content pack");
     }

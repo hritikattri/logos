@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "document",
-  "title": "Why the cross-product formula works",
-  "subtitle": "A volume measurement secretly determines a vector.",
+  "title": "Cross products in the light of linear transformations",
+  "subtitle": "Derive the cross product through determinants and signed volume.",
   "description": "Fix two vectors u and v. Now let a third vector w vary. The determinant with columns u, v, w gives the signed volume of the resulting parallelepiped.",
   "subject": "Mathematics",
   "topic": "Linear algebra",
@@ -20,17 +20,21 @@
   "tags": [
     "3Blue1Brown",
     "linear-algebra",
-    "cross-products-extended"
+    "cross-products-extended",
+    "read a cross product in 3d",
+    "construct a vector from its normal"
   ],
   "objectives": [
     "Derive cross-product components from volume",
     "Connect determinants, dot products, and duality"
   ],
   "prerequisites": [
-    "la-cross-products"
+    "la-cross-products",
+    "la-determinant"
   ],
   "preparation": [
-    "Read each symbol when it is introduced; the experiment is safe to reset."
+    "Read a cross product as a perpendicular oriented-area arrow",
+    "Use a dot product as a linear scalar measurement"
   ],
   "outline": [
     {
@@ -77,5 +81,15 @@
     "vectors",
     "matrices"
   ],
-  "content_file": "lessons/la-cross-products-extended/content.json"
+  "content_file": "lessons/la-cross-products-extended/content.json",
+  "activities": [
+    {
+      "id": "cross",
+      "title": "Read a cross product in 3D"
+    },
+    {
+      "id": "inverse",
+      "title": "Construct a vector from its normal"
+    }
+  ]
 }

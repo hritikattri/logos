@@ -5,6 +5,7 @@ const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x
 export function initialState(def: Definition): Checkpoint {
   return {
     version: 1,
+    teaching_version: 2,
     active: def.labs[0].id,
     labs: Object.fromEntries(
       def.labs.map((lab) => [
@@ -64,7 +65,9 @@ export function restoreState(def: Definition, raw: unknown): Checkpoint {
       values: valuesFor(def, lab.id, record(saved.values) ? (saved.values as Values) : {}),
       stage:
         typeof saved.stage === 'number' && Number.isFinite(saved.stage)
-          ? Math.floor(clamp(saved.stage, 0, 2))
+          ? raw.teaching_version === 2
+            ? Math.floor(clamp(saved.stage, 0, lab.stories.length - 1))
+            : [0, 2, lab.stories.length - 1][Math.floor(clamp(saved.stage, 0, 2))]
           : 0,
       visited: saved.visited === true,
       solved: saved.solved === true,

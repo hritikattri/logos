@@ -4,8 +4,8 @@
   "version": 1,
   "checkpoint_version": 1,
   "renderer": "higher-order-derivatives",
-  "title": "Watch the rate itself change",
-  "subtitle": "Link position, velocity, acceleration, and jerk, then normalize a difference of differences.",
+  "title": "Higher order derivatives",
+  "subtitle": "Second and higher derivatives, from position and velocity to acceleration and jerk.",
   "description": "Link position, velocity, acceleration, and jerk, then normalize a difference of differences.",
   "subject": "Mathematics",
   "topic": "Calculus",
@@ -23,8 +23,8 @@
     "geometric-derivatives"
   ],
   "preparation": [
-    "The ideas in the linked prerequisite explorations",
-    "Basic algebra and functions"
+    "Read a derivative as a rate or slope",
+    "Distinguish signed velocity from nonnegative speed"
   ],
   "outline": [
     {

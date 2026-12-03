@@ -1,0 +1,220 @@
+{
+  "space.distance.v1": {
+    "family": "space",
+    "name": "distance",
+    "title": "Distance and travel time",
+    "sources": [
+      {
+        "title": "NASA · Planet Sizes and Locations",
+        "url": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/",
+        "note": "Table of average distance from Sun"
+      },
+      {
+        "title": "NIST · 2022 CODATA constants",
+        "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+        "note": "Table XXXV: eV, atomic mass unit, c and electron rest energy"
+      },
+      {
+        "title": "NASA Moon Facts",
+        "url": "https://science.nasa.gov/moon/facts/",
+        "note": "Size and distance"
+      },
+      {
+        "title": "NASA Voyager family portrait",
+        "url": "https://science.nasa.gov/resource/first-ever-solar-system-family-portrait-1990/",
+        "note": "The family portrait, 1990-02-14 distance from the Sun"
+      }
+    ]
+  },
+  "space.orbit.v1": {
+    "family": "space",
+    "name": "orbit",
+    "title": "Orbit in a central field",
+    "sources": [
+      {
+        "title": "NASA · Gravity & Mechanics",
+        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/",
+        "note": "How orbits work; free fall"
+      }
+    ]
+  },
+  "space.transfer.v1": {
+    "family": "space",
+    "name": "transfer",
+    "title": "Transfer between circular orbits",
+    "sources": [
+      {
+        "title": "NASA · Gravity & Mechanics",
+        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/",
+        "note": "How orbits work; free fall"
+      }
+    ]
+  },
+  "space.mass.v1": {
+    "family": "space",
+    "name": "mass",
+    "title": "Spacecraft mass ledger",
+    "sources": [
+      {
+        "title": "NASA · Newton and the rocket equation",
+        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/",
+        "note": "Newton’s laws; the rocket equation"
+      }
+    ]
+  },
+  "space.energy.v1": {
+    "family": "space",
+    "name": "energy",
+    "title": "Energy per event",
+    "sources": [
+      {
+        "title": "NIST · 2022 CODATA constants",
+        "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+        "note": "Table XXXV: eV, atomic mass unit, c and electron rest energy"
+      },
+      {
+        "title": "CERN · Antimatter",
+        "url": "https://home.cern/science/physics/antimatter/",
+        "note": "Annihilation products and difficulty of energy conversion"
+      },
+      {
+        "title": "OpenStax · Strengths of covalent bonds",
+        "url": "https://openstax.org/books/chemistry-atoms-first/pages/9-4-strengths-of-ionic-and-covalent-bonds",
+        "note": "Hydrogen molecule bond energy example; compare per-molecule and per-mole units"
+      },
+      {
+        "title": "US DOE · The Harnessed Atom educational guide",
+        "url": "https://www.energy.gov/sites/prod/files/2016/04/f30/The_Harnessed_Atom_Teachers_Edition_web_26Feb2016_3.pdf",
+        "note": "Introductory distinction between fission and fusion"
+      }
+    ]
+  },
+  "space.electric.v1": {
+    "family": "space",
+    "name": "electric",
+    "title": "Electric propulsion",
+    "sources": [
+      {
+        "title": "NASA · Dawn ion propulsion",
+        "url": "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/",
+        "note": "Ion engine description and long thrust duration"
+      },
+      {
+        "title": "NASA · In-space propulsion technology survey",
+        "url": "https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion/",
+        "note": "Electric propulsion and propellantless technologies"
+      }
+    ]
+  },
+  "space.journey.v1": {
+    "family": "space",
+    "name": "journey",
+    "title": "Prescribed relativistic journey",
+    "sources": [
+      {
+        "title": "OpenStax · Consequences of special relativity",
+        "url": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+        "note": "Time dilation and mass-energy equivalence"
+      }
+    ]
+  },
+  "space.power.v1": {
+    "family": "space",
+    "name": "power",
+    "title": "Solar power budget",
+    "sources": [
+      {
+        "title": "NASA · Onboard power systems",
+        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-3/",
+        "note": "Solar power and spacecraft power subsystems"
+      },
+      {
+        "title": "NASA · Small spacecraft thermal systems survey",
+        "url": "https://www.nasa.gov/wp-content/uploads/2025/02/7-soa-thermal-2024.pdf",
+        "note": "Energy balance and radiative heat rejection, p. 4"
+      }
+    ]
+  },
+  "space.comm.v1": {
+    "family": "space",
+    "name": "comm",
+    "title": "Communication budget",
+    "sources": [
+      {
+        "title": "NASA · Telecommunications",
+        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter10-1/",
+        "note": "Telemetry, tracking and Deep Space Network"
+      },
+      {
+        "title": "NIST · 2022 CODATA constants",
+        "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+        "note": "Table XXXV: eV, atomic mass unit, c and electron rest energy"
+      }
+    ]
+  },
+  "space.habitat.v1": {
+    "family": "space",
+    "name": "habitat",
+    "title": "Water recovery",
+    "sources": [
+      {
+        "title": "NASA · Life support subsystems",
+        "url": "https://www.nasa.gov/reference/jsc-life-support-subsystems/",
+        "note": "Open and closed-loop support systems"
+      }
+    ]
+  },
+  "space.reliability.v1": {
+    "family": "space",
+    "name": "reliability",
+    "title": "System reliability",
+    "sources": [
+      {
+        "title": "NASA · Architecture white papers",
+        "url": "https://www.nasa.gov/architecture-white-papers/",
+        "note": "Human mission logistics and architecture considerations"
+      }
+    ]
+  },
+  "space.transit.v1": {
+    "family": "space",
+    "name": "transit",
+    "title": "Transit photometry",
+    "sources": [
+      {
+        "title": "NASA · How we find and characterize exoplanets",
+        "url": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/",
+        "note": "Transit photometry, spectroscopy and radial velocity"
+      },
+      {
+        "title": "NASA Exoplanet Archive · TRAPPIST-1",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1",
+        "note": "Planet d solution: radius ratio and transit depth"
+      }
+    ]
+  },
+  "space.spin.v1": {
+    "family": "space",
+    "name": "spin",
+    "title": "Rotation and apparent gravity",
+    "sources": [
+      {
+        "title": "NASA · Five hazards of human spaceflight",
+        "url": "https://www.nasa.gov/hrp/hazards/",
+        "note": "Radiation, isolation, gravity, distance and closed environments"
+      }
+    ]
+  },
+  "algebra.signed-area.v1": {
+    "family": "algebra",
+    "name": "signed-area",
+    "title": "Signed area of two columns",
+    "sources": [
+      {
+        "title": "3Blue1Brown · The determinant",
+        "url": "https://www.3blue1brown.com/lessons/determinant",
+        "note": "Area scaling and orientation under a linear transformation."
+      }
+    ]
+  }
+}

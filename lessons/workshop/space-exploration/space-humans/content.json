@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "How much water must a crew bring if most of it is recycled?",
+      "paragraphs": [
+        "A crew requires a breathable atmosphere, suitable pressure and temperature, food, water and waste management. A failure can interrupt all other mission objectives.",
+        "Water goes through use, collection, processing and reuse. If a fraction is irrecoverable each cycle, supplies must make up the loss.",
+        "Keep the crew and duration fixed. Compare 90% recovery with 95% and watch the makeup water, the supply needed to replace losses."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "A spacecraft becomes a home",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Name the accounting variables",
+      "paragraphs": [
+        "Let N be people, D days, w the illustrative daily throughput per person and f the recovered fraction. Required makeup water in the simple ledger is:",
+        "Four people at an assumed 5 kg daily water throughput over 180 days circulate 3,600 kg. At 90% recovery, modeled makeup water is 360 kg. Initial fill and reserve are additional.",
+        "NASA groups human exploration hazards into radiation, isolation, distance, changing gravity and confined environments. A water loop alone does not solve any of those other problems."
+      ],
+      "equations": [
+        "M=NDw(1-f)"
+      ],
+      "sequence": [
+        {
+          "title": "Follow one day of water through the loop",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "What else a crew relies on",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "equation_explanations": [
+        "Let N be people, D days, w the illustrative daily throughput per person and f the recovered fraction. Required makeup water in the simple ledger is:"
+      ],
+      "question": {
+        "prompt": "What does 90% recovery mean here?",
+        "choices": [
+          "10% of throughput must be replaced",
+          "No water is needed",
+          "90% must be discarded"
+        ],
+        "correct": 0,
+        "explanation": "The unrecovered fraction is 0.1.",
+        "feedback": [
+          "The unrecovered fraction is 0.1.",
+          "Initial and replacement water are needed.",
+          "This reverses recovery."
+        ]
+      },
+      "model": "space.habitat.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "State the limits",
+      "paragraphs": [
+        "These are arbitrary teaching parameters, not human survival requirements. Actual life support is designed, monitored and validated with many interdependent systems.",
+        "Double the duration. Which quantities double even when the recovery percentage stays fixed?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "State the limits",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Why cannot the ledger certify habitability?",
+        "choices": [
+          "It calculates every medical risk",
+          "Crew size determines all conditions",
+          "It tracks water only under assumptions"
+        ],
+        "correct": 2,
+        "explanation": "Health and system safety need separate evidence.",
+        "feedback": [
+          "The model contains no medical outcomes.",
+          "Many variables matter.",
+          "Health and system safety need separate evidence."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

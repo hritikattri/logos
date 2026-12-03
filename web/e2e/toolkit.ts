@@ -1,3 +1,4 @@
+import { selectFrame } from './lesson-navigation';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
@@ -158,6 +159,7 @@ export async function checkToolkit(page: Page) {
     await test.step(`Narrow equation comparison: ${engine}`, async () => {
       await page.setViewportSize({ width: 320, height: 900 });
       await page.goto(`/lesson/dirac-antimatter?part=reflections&typesetter=${engine}`);
+      await selectFrame(page, 1);
       const equation = page.locator('.research-explanation .research-equation').last();
       await expect(equation).toHaveAttribute('data-typesetter', engine);
       if (engine === 'mathjax') {

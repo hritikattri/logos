@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "id": "space-mission-studio",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "workshop-chapter",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 30,
+    "total": 30
+  },
+  "title": "Mission Design Studio",
+  "subtitle": "Compare assumptions, inspect calculations and preserve your own conclusions.",
+  "description": "Compare assumptions, inspect calculations and preserve your own conclusions.",
+  "subject": "Space Exploration",
+  "topic": "V · The frontier",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "mission-studio"
+  ],
+  "objectives": [
+    "Compare assumptions, inspect calculations and preserve your own conclusions.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-rocket",
+    "space-power",
+    "space-communication"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "Which assumption changes the mission comparison?"
+    },
+    {
+      "id": "experiment",
+      "title": "Conduct a controlled comparison"
+    },
+    {
+      "id": "conclusion",
+      "title": "Make a conclusion"
+    }
+  ],
+  "suggested_minutes": 40,
+  "sources": [
+    {
+      "id": "basics",
+      "title": "NASA · Basics of Space Flight",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/",
+      "note": "Mission inception, trajectories, operations and spacecraft systems"
+    },
+    {
+      "id": "horizons",
+      "title": "JPL · Horizons System",
+      "url": "https://ssd.jpl.nasa.gov/horizons/",
+      "note": "Ephemeris data service; reference frames and epochs"
+    },
+    {
+      "id": "architecture",
+      "title": "NASA · Architecture white papers",
+      "url": "https://www.nasa.gov/architecture-white-papers/",
+      "note": "Human mission logistics and architecture considerations"
+    },
+    {
+      "id": "constants",
+      "title": "NIST · 2022 CODATA constants",
+      "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+      "note": "Table XXXV: eV, atomic mass unit, c and electron rest energy"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "A useful comparison holds most conditions fixed and changes a selected assumption. Begin with power, travel time, orbit shape, mass, water logistics or data capacity.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "horizons",
+          "locator": "Ephemeris data service; reference frames and epochs",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "architecture",
+          "locator": "Human mission logistics and architecture considerations",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "Save a named comparison when the question and assumptions are clear. JSON stores the inputs and results; CSV provides the corresponding table for independent inspection. Return later to revise your view.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "horizons",
+          "locator": "Ephemeris data service; reference frames and epochs",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Use the appropriate evidence: measured spacecraft performance, physical laws, explicitly modeled results and open proposals. No single numerical score ranks all interstellar concepts. Record which missing evidence would change your conclusion.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "horizons",
+          "locator": "Ephemeris data service; reference frames and epochs",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-mission-studio/content.json",
+  "concepts": [
+    "evidence"
+  ]
+}

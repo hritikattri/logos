@@ -9,13 +9,38 @@
         "A 3×2 matrix has two columns because there are two input basis arrows. Each column has three entries because its destination lives in three-dimensional space.",
         "Adding output coordinates does not create a third independent input direction. The image still has dimension at most two. This distinction between coordinate count and reachable dimension is the key idea."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Let input and output dimensions differ",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Count columns before counting rows",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Distinguish entries from independent directions",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Change the two input coordinates. The output is (x,y,x+y). Verify that every destination lies on the plane z=x+y, even though the output has three entries."
+        "Set x=2 and y=−1. The output is (2,−1,1), because its third coordinate is x+y. The model needs only two sliders to locate this 3D point.",
+        "Could these same rules reach (2,−1,5)? Its first two coordinates already force x=2,y=−1, so the third must be 1. All reachable outputs satisfy z=x+y.",
+        "Vary either slider and watch the output remain on that plane. The enclosing coordinate space is 3D, but the image—the reachable set—is only two-dimensional. Do not infer image dimension from the number of displayed coordinates."
       ],
       "equations": [],
       "lab": {
@@ -41,19 +66,75 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "x and y are the two input coordinates. The three output coordinates are (x,y,x+y). Every output therefore lies on the plane z=x+y; three output entries do not create a third independent input direction."
+      },
+      "sequence": [
+        {
+          "title": "Create a point from two inputs",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Ask for an impossible destination",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Move through the reachable plane",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "For an m×n matrix, the domain is Rⁿ and the codomain is Rᵐ. The rank cannot exceed either m or n.",
-        "A 2×3 map back to the plane may discard a direction. A 3×2 embedding can be one-to-one without being onto all of 3D, so a two-sided square inverse is the wrong expectation."
+        "Input (1,0) maps to (1,0,1); input (0,1) maps to (0,1,1). Those are the two columns of a 3×2 matrix. Weighting and adding them gives (x,y,x+y).",
+        "An m×n matrix has n columns, one for each input coordinate, and m entries in each output column. ℝⁿ denotes vectors with n real coordinates. Therefore A maps ℝⁿ into ℝᵐ; it cannot create more than n independent output directions.",
+        "Our map is one-to-one because its first two output coordinates retain both inputs. Taking those two coordinates recovers the input for every point on the image plane. That recovery does not make the original map onto all of 3D, so it is not a two-sided inverse on the whole output space."
       ],
       "equations": [
-        "A=\\begin{pmatrix}1&0\\\\0&1\\\\1&1\\end{pmatrix},\\quad A\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\\\x+y\\end{pmatrix}",
-        "A\\in\\mathbb R^{m\\times n}:\\mathbb R^n\\to\\mathbb R^m,\\qquad \\operatorname{rank}A\\le\\min(m,n)"
+        "A=\\begin{pmatrix}1&0\\\\0&1\\\\1&1\\end{pmatrix},\\qquad A\\binom xy=\\begin{pmatrix}x\\\\y\\\\x+y\\end{pmatrix}",
+        "A:\\mathbb R^n\\to\\mathbb R^m,\\qquad\\operatorname{rank}A\\le\\min(m,n)"
+      ],
+      "equation_explanations": [
+        "Input (1,0) maps to (1,0,1); input (0,1) maps to (0,1,1). Those are the two columns of a 3×2 matrix. Weighting and adding them gives (x,y,x+y).",
+        "An m×n matrix has n columns, one for each input coordinate, and m entries in each output column. ℝⁿ denotes vectors with n real coordinates. Therefore A maps ℝⁿ into ℝᵐ; it cannot create more than n independent output directions."
+      ],
+      "sequence": [
+        {
+          "title": "Build columns from the two unit inputs",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Read the general shape",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Understand what kind of inverse is possible",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
       ]
     },
     {
@@ -65,13 +146,28 @@
       ],
       "equations": [
         "A(2,-1)^T=(2,-1,1)^T,\\qquad \\begin{pmatrix}3&-2\\end{pmatrix}(x,y)^T=3x-2y"
+      ],
+      "equation_explanations": [
+        "The superscript T means write the coordinates as a column. The first map sends (2,−1) to (2,−1,1). The separate row map [3,−2] multiplies the first input by 3 and the second by −2, returning one number."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -82,8 +178,22 @@
           "12 input, 1 output"
         ],
         "correct": 0,
-        "explanation": "There are three input basis directions, each assigned a four-component output column."
-      }
+        "explanation": "There are three input basis directions, each assigned a four-component output column.",
+        "feedback": [
+          "There are three input basis directions, each assigned a four-component output column.",
+          "The columns count input coordinates; rows count output coordinates. Reversing those roles would describe a 3×4 matrix.",
+          "The 12 entries specify a rule for three input numbers, rather than 12 separate inputs. Each of its four rows computes one output coordinate."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -92,7 +202,17 @@
         "The codomain is the declared output space; the image is the part actually reached. They need not be equal.",
         "Dimension mismatch also determines which products exist: an m×n matrix can multiply an n-component vector."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

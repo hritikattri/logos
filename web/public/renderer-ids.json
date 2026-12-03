@@ -10,8 +10,10 @@
   "higher-order-derivatives",
   "implicit-differentiation",
   "integration",
+  "interactive",
   "l-hopitals-rule",
   "limits",
   "taylor-series",
-  "taylor-series-geometric-view"
+  "taylor-series-geometric-view",
+  "workshop-chapter"
 ]

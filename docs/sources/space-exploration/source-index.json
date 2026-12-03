@@ -1,0 +1,443 @@
+[
+  {
+    "title": "CERN · Antimatter",
+    "url": "https://home.cern/science/physics/antimatter/",
+    "retrieved": "2026-12-03",
+    "scope": "Annihilation products and difficulty of energy conversion",
+    "chapters": [
+      "space-antimatter",
+      "space-centauri",
+      "space-energy"
+    ]
+  },
+  {
+    "title": "NIST · 2022 CODATA constants",
+    "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+    "retrieved": "2026-12-03",
+    "scope": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+    "chapters": [
+      "space-antimatter",
+      "space-communication",
+      "space-energy",
+      "space-frontier",
+      "space-fusion",
+      "space-mission-studio",
+      "space-relativity",
+      "space-scale"
+    ]
+  },
+  {
+    "title": "NASA · Solar System Facts",
+    "url": "https://science.nasa.gov/solar-system/solar-system-facts/",
+    "retrieved": "2026-12-03",
+    "scope": "Size and distance; heliosphere and outer regions",
+    "chapters": [
+      "space-centauri",
+      "space-destinations",
+      "space-frontier",
+      "space-moon-mars",
+      "space-outer-system",
+      "space-scale"
+    ]
+  },
+  {
+    "title": "NASA · How we find and characterize exoplanets",
+    "url": "https://science.nasa.gov/exoplanets/how-we-find-and-characterize/",
+    "retrieved": "2026-12-03",
+    "scope": "Transit photometry, spectroscopy and radial velocity",
+    "chapters": [
+      "space-centauri",
+      "space-destinations"
+    ]
+  },
+  {
+    "title": "NASA · Extreme solar sailing for exploration",
+    "url": "https://www.nasa.gov/general/extreme-solar-sailing-for-breakthrough-space-exploration/",
+    "retrieved": "2026-12-03",
+    "scope": "Concept study and proposed scientific missions",
+    "chapters": [
+      "space-centauri",
+      "space-sails"
+    ]
+  },
+  {
+    "title": "NASA · Proxima b 3D model description",
+    "url": "https://science.nasa.gov/resource/proxima-b-3d-model/",
+    "retrieved": "2026-12-03",
+    "scope": "Orbital period and distinction of habitable zone from habitability",
+    "chapters": [
+      "space-centauri"
+    ]
+  },
+  {
+    "title": "NASA · Newton and the rocket equation",
+    "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/",
+    "retrieved": "2026-12-03",
+    "scope": "Newton’s laws; the rocket equation",
+    "chapters": [
+      "space-chemical",
+      "space-orbits",
+      "space-rocket"
+    ]
+  },
+  {
+    "title": "NASA · In-space propulsion technology survey",
+    "url": "https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion/",
+    "retrieved": "2026-12-03",
+    "scope": "Electric propulsion and propellantless technologies",
+    "chapters": [
+      "space-chemical",
+      "space-electric",
+      "space-nuclear-electric",
+      "space-sails"
+    ]
+  },
+  {
+    "title": "NASA · Telecommunications",
+    "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter10-1/",
+    "retrieved": "2026-12-03",
+    "scope": "Telemetry, tracking and Deep Space Network",
+    "chapters": [
+      "space-communication",
+      "space-spacecraft"
+    ]
+  },
+  {
+    "title": "NASA · Basics of Space Flight",
+    "url": "https://science.nasa.gov/learn/basics-of-space-flight/",
+    "retrieved": "2026-12-03",
+    "scope": "Mission inception, trajectories, operations and spacecraft systems",
+    "chapters": [
+      "space-communication",
+      "space-history",
+      "space-mission",
+      "space-mission-studio",
+      "space-nuclear-thermal",
+      "space-orion",
+      "space-relativity",
+      "space-reliability",
+      "space-rocket",
+      "space-spacecraft"
+    ]
+  },
+  {
+    "title": "NASA Exoplanet Archive",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/",
+    "retrieved": "2026-12-03",
+    "scope": "Curated planetary system data and references",
+    "chapters": [
+      "space-destinations"
+    ]
+  },
+  {
+    "title": "NASA Exoplanet Archive · TRAPPIST-1",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1",
+    "retrieved": "2026-12-03",
+    "scope": "Planet d solution: radius ratio and transit depth",
+    "chapters": [
+      "space-destinations"
+    ]
+  },
+  {
+    "title": "NASA · Dawn ion propulsion",
+    "url": "https://science.nasa.gov/mission/dawn/technology/ion-propulsion/",
+    "retrieved": "2026-12-03",
+    "scope": "Ion engine description and long thrust duration",
+    "chapters": [
+      "space-electric",
+      "space-history"
+    ]
+  },
+  {
+    "title": "US DOE · Radiological control fundamentals",
+    "url": "https://www.energy.gov/documents/doe-hdbk-1122-99studyguidemodule104pdf",
+    "retrieved": "2026-12-03",
+    "scope": "Energy released per fission, introductory nuclear physics section",
+    "chapters": [
+      "space-energy",
+      "space-fusion"
+    ]
+  },
+  {
+    "title": "OpenStax · Strengths of covalent bonds",
+    "url": "https://openstax.org/books/chemistry-atoms-first/pages/9-4-strengths-of-ionic-and-covalent-bonds",
+    "retrieved": "2026-12-03",
+    "scope": "Hydrogen molecule bond energy example; compare per-molecule and per-mole units",
+    "chapters": [
+      "space-energy"
+    ]
+  },
+  {
+    "title": "US DOE · The Harnessed Atom educational guide",
+    "url": "https://www.energy.gov/sites/prod/files/2016/04/f30/The_Harnessed_Atom_Teachers_Edition_web_26Feb2016_3.pdf",
+    "retrieved": "2026-12-03",
+    "scope": "Introductory distinction between fission and fusion",
+    "chapters": [
+      "space-energy"
+    ]
+  },
+  {
+    "title": "NASA · Five hazards of human spaceflight",
+    "url": "https://www.nasa.gov/hrp/hazards/",
+    "retrieved": "2026-12-03",
+    "scope": "Radiation, isolation, gravity, distance and closed environments",
+    "chapters": [
+      "space-environment",
+      "space-humans",
+      "space-moon-mars",
+      "space-settlement"
+    ]
+  },
+  {
+    "title": "NASA · Parker Solar Probe",
+    "url": "https://science.nasa.gov/mission/parker-solar-probe/",
+    "retrieved": "2026-12-03",
+    "scope": "Solar corona science and close-Sun environment",
+    "chapters": [
+      "space-environment",
+      "space-history"
+    ]
+  },
+  {
+    "title": "NASA · Voyager Interstellar Mission",
+    "url": "https://science.nasa.gov/mission/voyager/interstellar-mission/",
+    "retrieved": "2026-12-03",
+    "scope": "Heliopause crossings and interstellar measurements",
+    "chapters": [
+      "space-environment",
+      "space-history",
+      "space-outer-system"
+    ]
+  },
+  {
+    "title": "NASA · Black hole anatomy",
+    "url": "https://science.nasa.gov/universe/black-holes/anatomy/",
+    "retrieved": "2026-12-03",
+    "scope": "Event horizon and observed radiation from surroundings",
+    "chapters": [
+      "space-frontier"
+    ]
+  },
+  {
+    "title": "NASA · Universe glossary",
+    "url": "https://science.nasa.gov/universe/glossary/",
+    "retrieved": "2026-12-03",
+    "scope": "Special relativity and invariant light speed",
+    "chapters": [
+      "space-frontier",
+      "space-relativity"
+    ]
+  },
+  {
+    "title": "NASA · Space Nuclear Propulsion",
+    "url": "https://www.nasa.gov/space-technology-mission-directorate/tdm/space-nuclear-propulsion/",
+    "retrieved": "2026-12-03",
+    "scope": "Thermal and electric propulsion concepts; historical Rover and NERVA context",
+    "chapters": [
+      "space-fusion",
+      "space-nuclear-electric",
+      "space-nuclear-thermal",
+      "space-orion"
+    ]
+  },
+  {
+    "title": "British Interplanetary Society · Technical projects",
+    "url": "https://www.bis-space.com/technical-projects/",
+    "retrieved": "2026-12-03",
+    "scope": "Project Daedalus and Project Icarus historical overview",
+    "chapters": [
+      "space-fusion"
+    ]
+  },
+  {
+    "title": "NASA · New Horizons",
+    "url": "https://science.nasa.gov/mission/new-horizons/",
+    "retrieved": "2026-12-03",
+    "scope": "Pluto exploration and mission profile",
+    "chapters": [
+      "space-history"
+    ]
+  },
+  {
+    "title": "NASA · Apollo 11 mission history",
+    "url": "https://science.nasa.gov/resource/saturn-apollo-program-2/",
+    "retrieved": "2026-12-03",
+    "scope": "Landing and safe return dates",
+    "chapters": [
+      "space-history"
+    ]
+  },
+  {
+    "title": "NASA · Family portrait",
+    "url": "https://science.nasa.gov/resource/first-ever-solar-system-family-portrait-1990/",
+    "retrieved": "2026-12-03",
+    "scope": "Voyager historical distance and images",
+    "chapters": [
+      "space-history",
+      "space-scale"
+    ]
+  },
+  {
+    "title": "NASA · Life support subsystems",
+    "url": "https://www.nasa.gov/reference/jsc-life-support-subsystems/",
+    "retrieved": "2026-12-03",
+    "scope": "Open and closed-loop support systems",
+    "chapters": [
+      "space-humans"
+    ]
+  },
+  {
+    "title": "NASA · ISS as a testbed for life support",
+    "url": "https://ntrs.nasa.gov/citations/20190027253",
+    "retrieved": "2026-12-03",
+    "scope": "Abstract: endurance, logistics and deep-space environment",
+    "chapters": [
+      "space-humans",
+      "space-reliability",
+      "space-settlement"
+    ]
+  },
+  {
+    "title": "NASA · Architecture white papers",
+    "url": "https://www.nasa.gov/architecture-white-papers/",
+    "retrieved": "2026-12-03",
+    "scope": "Human mission logistics and architecture considerations",
+    "chapters": [
+      "space-mission",
+      "space-mission-studio",
+      "space-moon-mars",
+      "space-reliability",
+      "space-resources"
+    ]
+  },
+  {
+    "title": "JPL · Horizons System",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "retrieved": "2026-12-03",
+    "scope": "Ephemeris data service; reference frames and epochs",
+    "chapters": [
+      "space-mission-studio"
+    ]
+  },
+  {
+    "title": "NASA · Small spacecraft thermal systems survey",
+    "url": "https://www.nasa.gov/wp-content/uploads/2025/02/7-soa-thermal-2024.pdf",
+    "retrieved": "2026-12-03",
+    "scope": "Energy balance and radiative heat rejection, p. 4",
+    "chapters": [
+      "space-nuclear-electric",
+      "space-power"
+    ]
+  },
+  {
+    "title": "NASA · Gravity & Mechanics",
+    "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/",
+    "retrieved": "2026-12-03",
+    "scope": "How orbits work; free fall",
+    "chapters": [
+      "space-orbits",
+      "space-transfers"
+    ]
+  },
+  {
+    "title": "NASA historical documents · 1963 international agreements",
+    "url": "https://www.nasa.gov/wp-content/uploads/2024/01/presrep1963.pdf",
+    "retrieved": "2026-12-03",
+    "scope": "Department of State introduction: ban on nuclear tests in atmosphere, outer space and under water",
+    "chapters": [
+      "space-orion"
+    ]
+  },
+  {
+    "title": "NASA TechPort · Solar gravitational lens concept",
+    "url": "https://techport.nasa.gov/projects/106061",
+    "retrieved": "2026-12-03",
+    "scope": "Concept study for exoplanet imaging beyond 548 AU",
+    "chapters": [
+      "space-outer-system"
+    ]
+  },
+  {
+    "title": "NASA · Onboard power systems",
+    "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter11-3/",
+    "retrieved": "2026-12-03",
+    "scope": "Solar power and spacecraft power subsystems",
+    "chapters": [
+      "space-power",
+      "space-spacecraft"
+    ]
+  },
+  {
+    "title": "OpenStax · Consequences of special relativity",
+    "url": "https://openstax.org/books/physics/pages/10-2-consequences-of-special-relativity",
+    "retrieved": "2026-12-03",
+    "scope": "Time dilation and mass-energy equivalence",
+    "chapters": [
+      "space-relativity"
+    ]
+  },
+  {
+    "title": "NASA · In-situ resource utilization",
+    "url": "https://www.nasa.gov/overview-in-situ-resource-utilization/",
+    "retrieved": "2026-12-03",
+    "scope": "Local resources and prospective mission commodities",
+    "chapters": [
+      "space-resources",
+      "space-settlement"
+    ]
+  },
+  {
+    "title": "NASA · MOXIE on Perseverance",
+    "url": "https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/",
+    "retrieved": "2026-12-03",
+    "scope": "MOXIE oxygen-producing demonstration",
+    "chapters": [
+      "space-resources"
+    ]
+  },
+  {
+    "title": "NASA · Planet Sizes and Locations",
+    "url": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/",
+    "retrieved": "2026-12-03",
+    "scope": "Table of average distance from Sun",
+    "chapters": [
+      "space-scale"
+    ]
+  },
+  {
+    "title": "NASA Moon Facts",
+    "url": "https://science.nasa.gov/moon/facts/",
+    "retrieved": "2026-12-03",
+    "scope": "Size and distance",
+    "chapters": [
+      "space-scale"
+    ]
+  },
+  {
+    "title": "NASA · Gravity Assist Primer",
+    "url": "https://science.nasa.gov/learn/basics-of-space-flight/primer/",
+    "retrieved": "2026-12-03",
+    "scope": "Momentum exchange in planetary flybys",
+    "chapters": [
+      "space-transfers"
+    ]
+  },
+  {
+    "title": "Alcubierre and Lobo · Warp drive basics",
+    "url": "https://arxiv.org/abs/2103.05610",
+    "retrieved": "2026-12-03",
+    "scope": "Abstract: energy conditions, causal horizons and closed timelike curves; book chapter published 2017, arXiv version 2021",
+    "chapters": [
+      "space-frontier"
+    ]
+  },
+  {
+    "title": "James, von Tunzelmann, Franklin and Thorne · Visualizing Interstellar’s Wormhole",
+    "url": "https://arxiv.org/abs/1502.03809",
+    "retrieved": "2026-12-03",
+    "scope": "Abstract: assumed wormhole geometries and camera-ray visualization, 2015",
+    "chapters": [
+      "space-frontier"
+    ]
+  }
+]

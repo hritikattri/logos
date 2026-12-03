@@ -9,13 +9,38 @@
         "As a function of w alone, that volume is linear. But the dot-product lesson showed that a linear measurement can be represented by a particular vector. The vector representing this volume measurement is u×v.",
         "This explains the seemingly mysterious determinant mnemonic: the cross product is the coefficient vector of a signed-volume map."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Turn a third edge into signed volume",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Represent volume as a linear measurement",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Recover an area arrow from coefficients",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Tilt u out of the xy plane and read the three components of its cross product with v. Check that dotting this normal with either input gives zero, as a volume with a repeated direction must."
+        "Keep u and v nonparallel with zero extra z component. Their cross product points along z because dotting a horizontal third edge with it should give zero volume.",
+        "Change u’s z component. The cross-product arrow tilts too. Its dot product with u and with v remains zero: using either base edge again as the third edge must flatten the volume.",
+        "The model’s cross-product length is base area, not volume. A separate third edge w would produce signed volume by contributing its perpendicular height. The calculation below shows why the dot product with w performs precisely that measurement."
       ],
       "equations": [],
       "lab": {
@@ -57,19 +82,75 @@
             "initial": 0.5,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "u and v form the base parallelogram; z lifts u and θ turns v in the xy-plane. The cross product’s three components form an area arrow perpendicular to that base. A dot product with a third edge would measure signed volume."
+      },
+      "sequence": [
+        {
+          "title": "Choose a base in the horizontal plane",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Tilt one base edge",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Separate area from volume",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Expand det[u v w] along the w column. The coefficients of w₁,w₂,w₃ are the three signed 2×2 minors. Dotting their coefficient vector with w recovers the same volume for every w.",
-        "A vector in the plane of u and v gives zero volume. Therefore the representing vector is perpendicular to that plane, and its magnitude is the base area."
+        "Let u,v form the base and w the third edge. det[u v w] is the signed volume with this ordered set of columns. Expanding only w makes volume a linear function of its three coordinates, so write it as c₁w₁+c₂w₂+c₃w₃.",
+        "For w=(1,0,0), the volume is the signed yz area u₂v₃−u₃v₂. For w=(0,1,0), it is u₃v₁−u₁v₃; for w=(0,0,1), it is u₁v₂−u₂v₁. These are the coefficients c₁,c₂,c₃ for an arbitrary third edge.",
+        "Those coefficients form the cross product u×v, since its dot product with every w returns the volume. Inputs w=u or w=v give zero volume, so it is perpendicular to the base. A unit edge perpendicular to the base gives volume equal to base area, fixing its length."
       ],
       "equations": [
-        "\\det[\\mathbf u\\ \\mathbf v\\ \\mathbf w]=(\\mathbf u\\times\\mathbf v)\\cdot\\mathbf w",
-        "\\det[\\mathbf u\\ \\mathbf v\\ \\mathbf w]=(u_2v_3-u_3v_2)w_1+(u_3v_1-u_1v_3)w_2+(u_1v_2-u_2v_1)w_3"
+        "\\det[\\mathbf u\\ \\mathbf v\\ \\mathbf w]=(u_2v_3-u_3v_2)w_1+(u_3v_1-u_1v_3)w_2+(u_1v_2-u_2v_1)w_3",
+        "(\\mathbf u\\times\\mathbf v)\\cdot\\mathbf w=\\det[\\mathbf u\\ \\mathbf v\\ \\mathbf w]"
+      ],
+      "equation_explanations": [
+        "For w=(1,0,0), the volume is the signed yz area u₂v₃−u₃v₂. For w=(0,1,0), it is u₃v₁−u₁v₃; for w=(0,0,1), it is u₁v₂−u₂v₁. These are the coefficients c₁,c₂,c₃ for an arbitrary third edge.",
+        "Those coefficients form the cross product u×v, since its dot product with every w returns the volume. Inputs w=u or w=v give zero volume, so it is perpendicular to the base. A unit edge perpendicular to the base gives volume equal to base area, fixing its length."
+      ],
+      "sequence": [
+        {
+          "title": "Hold the base fixed, vary the third edge",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Read the three coefficient areas",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Identify the representing arrow",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            1
+          ]
+        }
       ]
     },
     {
@@ -81,13 +162,28 @@
       ],
       "equations": [
         "((1,0,1)\\times(0,2,0))\\cdot(0,0,3)=(-2,0,2)\\cdot(0,0,3)=6"
+      ],
+      "equation_explanations": [
+        "First compute the perpendicular area arrow: (1,0,1) × (0,2,0) = (−2,0,2). Its dot product with the third edge (0,0,3) is −2 × 0 + 0 × 0 + 2 × 3 = 6, the signed volume."
+      ],
+      "sequence": [
+        {
+          "title": "Check a complete numerical example",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the geometric meaning to answer the question below. Explain which direction, area, or coordinate relationship fixes your answer."
       ],
       "equations": [],
       "question": {
@@ -98,8 +194,22 @@
           "Cross products commute."
         ],
         "correct": 0,
-        "explanation": "The signed determinant distributes over sums and scalings of the variable third column, giving a linear measurement."
-      }
+        "explanation": "The signed determinant distributes over sums and scalings of the variable third column, giving a linear measurement.",
+        "feedback": [
+          "The signed determinant distributes over sums and scalings of the variable third column, giving a linear measurement.",
+          "Ordinary volume is nonnegative, but this measurement is signed: reversing an edge reverses the result. Positivity would not explain linearity.",
+          "Cross products reverse sign under an input swap. The linearity here comes from varying just one determinant column while holding the other two fixed."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -108,7 +218,17 @@
         "The displayed determinant order matters. Permuting two columns changes its sign.",
         "This argument depends on identifying a linear functional with a vector using an inner product and orientation. These are geometric choices, not hidden numerical accidents."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Scope of the result",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

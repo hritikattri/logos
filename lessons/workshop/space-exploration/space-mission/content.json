@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "What counts as a successful mission?",
+      "paragraphs": [
+        "Imagine a probe sent to an icy moon. Its goal is to measure surface composition and send those measurements home. Merely reaching the moon’s distance from the Sun does not achieve that goal.",
+        "A flyby passes a target; an orbiter stays nearby; a lander reaches the surface. Each permits different observation times and imposes different arrival requirements. A return mission must also bring something safely back.",
+        "Switch from the Moon landing to the outer-planet flyby. Which mission still needs a working spacecraft after its first encounter?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Start with a question",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Select a mission",
+      "paragraphs": [
+        "Choose a destination in the model. Follow the chain from scientific question to observation to returned information. For a crewed mission, maintaining habitability is part of that chain.",
+        "A flyby may collect observations during a short passage. An orbiter can repeat observations under changing illumination. A landing can examine a small region directly. The choice depends on the question, rather than simply on distance.",
+        "Suppose two instruments each produce 50 MB during an encounter but the spacecraft can return only 60 MB. At least 40 MB must be stored for later transmission or omitted. Arrival did not guarantee science return."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Match an observation to a flight",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "How much data can return?",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Which requirement distinguishes orbiting from a flyby?",
+        "choices": [
+          "Use a larger telescope",
+          "Remain near the target for repeated observations",
+          "Travel the same distance"
+        ],
+        "correct": 1,
+        "explanation": "Orbiting enables repeated passages.",
+        "feedback": [
+          "A telescope is a payload choice.",
+          "Orbiting enables repeated passages.",
+          "Distance does not specify arrival state."
+        ]
+      },
+      "comparison": {
+        "title": "Compare the approaches",
+        "choices": [
+          {
+            "label": "Moon landing",
+            "steps": [
+              "Surface samples",
+              "Landing",
+              "Return samples"
+            ],
+            "explanation": "Landing and return both add constraints."
+          },
+          {
+            "label": "Mars orbiter",
+            "steps": [
+              "Map weather",
+              "Repeated orbit",
+              "Radio data"
+            ],
+            "explanation": "Repeated observations require a lasting orbit."
+          },
+          {
+            "label": "Outer planet flyby",
+            "steps": [
+              "Compare atmosphere",
+              "Brief encounter",
+              "Radio data"
+            ],
+            "explanation": "Observation time and data storage are limited."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "title": "Set requirements",
+      "paragraphs": [
+        "Record destination, observation, arrival mode, duration, data return and survival needs. These requirements become the yardstick for comparing technologies in later chapters.",
+        "Choose one mission and name the measurement, the event needed to obtain it, and the evidence that must come home."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Set requirements",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What belongs in the success definition?",
+        "choices": [
+          "Returned usable measurements",
+          "Maximum speed alone",
+          "Engine energy alone"
+        ],
+        "correct": 0,
+        "explanation": "Scientific information is the mission objective.",
+        "feedback": [
+          "Scientific information is the mission objective.",
+          "Speed does not ensure observation.",
+          "Energy is only one engineering input."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

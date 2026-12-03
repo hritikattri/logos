@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "reading",
+      "title": "When could information from a Proxima flyby reach Earth?",
+      "paragraphs": [
+        "Consider a robotic mission aimed at characterizing the nearby Proxima Centauri system. A useful result would include identifiable observations and data returned to Earth.",
+        "Proxima is about 4.2 light-years away. Even at a hypothetical constant speed of 0.1c, the cruise is about 42 years in the departure frame, before any acceleration or deceleration.",
+        "NASA’s planet description reports an orbit of roughly 11 days, with a possible temperate irradiation range. This is not a measurement of breathable air, liquid water, or surface conditions. A probe’s instruments would be chosen to resolve specific remaining questions.",
+        "Choose Proxima and vary the cruise speed. Compare the outward travel time with the light travel time for observations sent home."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Choose a scientifically useful goal",
+          "paragraphs": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "equations": []
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "title": "Separate the arrival modes",
+      "paragraphs": [
+        "A flyby permits a short observation window; a rendezvous requires matching the destination’s motion. A remote telescope may investigate the system without traveling there.",
+        "The distance tool shows cruise proper time and signal delay. Receiving scientific results requires additional light travel time after the observation.",
+        "Chemical and electric propulsion have flight examples; fusion, antimatter and externally driven interstellar sail concepts raise different unresolved questions. None of their conceptual motivation establishes an operational starship."
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Separate arrival from receiving the first data",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "What would each proposal have to deliver?",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "What happens after a probe collects observations at Proxima?",
+        "choices": [
+          "Earth receives it instantly",
+          "Distance becomes zero",
+          "The returned signal still takes years"
+        ],
+        "correct": 2,
+        "explanation": "Signals travel at finite speed.",
+        "feedback": [
+          "Distance requires time.",
+          "The observer is still far away.",
+          "Signals travel at finite speed."
+        ]
+      },
+      "model": "space.distance.v1"
+    },
+    {
+      "id": "conclusion",
+      "title": "Make a requirements assessment",
+      "paragraphs": [
+        "Any complete proposal must show how observations, longevity, pointing, power, data and arrival mode fit together. Here speed is a hypothetical input and no engine is claimed capable of delivering it.",
+        "Add the return signal delay to the Earth-frame cruise duration. What extra stages would a mission that stops there need?"
+      ],
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Make a requirements assessment",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ],
+      "question": {
+        "prompt": "Which fact establishes an engine can reach a prescribed cruise speed?",
+        "choices": [
+          "The proper-time factor alone",
+          "None of the kinematic calculations alone",
+          "The distance value alone"
+        ],
+        "correct": 1,
+        "explanation": "Flight capability needs independent physical and engineering evidence.",
+        "feedback": [
+          "Proper time is a kinematic consequence.",
+          "Flight capability needs independent physical and engineering evidence.",
+          "Distance sets a requirement only."
+        ]
+      }
+    }
+  ],
+  "shared_activity": "experiment"
+}

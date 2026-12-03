@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "id": "space-reliability",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 22,
+    "total": 30
+  },
+  "title": "Reliability, logistics, and mission cost",
+  "subtitle": "Understand where redundancy helps and where its assumptions fail.",
+  "description": "Understand where redundancy helps and where its assumptions fail.",
+  "subject": "Space Exploration",
+  "topic": "III · Spacecraft systems",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "reliability"
+  ],
+  "objectives": [
+    "Understand where redundancy helps and where its assumptions fail.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-spacecraft"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "How likely is a mission to finish if every essential system must survive?"
+    },
+    {
+      "id": "experiment",
+      "title": "Add a redundant unit"
+    },
+    {
+      "id": "conclusion",
+      "title": "Include logistics and cost"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "architecture",
+      "title": "NASA · Architecture white papers",
+      "url": "https://www.nasa.gov/architecture-white-papers/",
+      "note": "Human mission logistics and architecture considerations"
+    },
+    {
+      "id": "life-test",
+      "title": "NASA · ISS as a testbed for life support",
+      "url": "https://ntrs.nasa.gov/citations/20190027253",
+      "note": "Abstract: endurance, logistics and deep-space environment"
+    },
+    {
+      "id": "basics",
+      "title": "NASA · Basics of Space Flight",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/",
+      "note": "Mission inception, trajectories, operations and spacecraft systems"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "A mission may need navigation, power, communication, and thermal regulation. If each is essential, failure of any one can halt the intended science.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "architecture",
+          "locator": "Human mission logistics and architecture considerations",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "life-test",
+          "locator": "Abstract: endurance, logistics and deep-space environment",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "basics",
+          "locator": "Mission inception, trajectories, operations and spacecraft systems",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "The calculation assumes failures are independent. A common power supply, shared heat exposure, or common manufacturing fault can disable both units at once.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "architecture",
+          "locator": "Human mission logistics and architecture considerations",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "life-test",
+          "locator": "Abstract: endurance, logistics and deep-space environment",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Redundancy adds equipment and maintenance needs. Spare parts, launch mass, mission time and uncertain costs affect the decision. Use the probability model to understand one trade-off, not to certify reliability.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "architecture",
+          "locator": "Human mission logistics and architecture considerations",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "life-test",
+          "locator": "Abstract: endurance, logistics and deep-space environment",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-reliability/content.json",
+  "concepts": [
+    "probability"
+  ]
+}

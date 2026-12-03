@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "id": "space-fusion",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 12,
+    "total": 30
+  },
+  "title": "Fusion propulsion",
+  "subtitle": "Explore the scientific motivation for continuous and pulsed fusion concepts.",
+  "description": "Explore the scientific motivation for continuous and pulsed fusion concepts.",
+  "subject": "Space Exploration",
+  "topic": "II · Propulsion",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "fusion"
+  ],
+  "objectives": [
+    "Explore the scientific motivation for continuous and pulsed fusion concepts.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-energy"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "What would count as evidence for a fusion-powered spacecraft?"
+    },
+    {
+      "id": "experiment",
+      "title": "Distinguish classes of concept"
+    },
+    {
+      "id": "conclusion",
+      "title": "Set the research boundary"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "nuclear",
+      "title": "NASA · Space Nuclear Propulsion",
+      "url": "https://www.nasa.gov/space-technology-mission-directorate/tdm/space-nuclear-propulsion/",
+      "note": "Thermal and electric propulsion concepts; historical Rover and NERVA context"
+    },
+    {
+      "id": "constants",
+      "title": "NIST · 2022 CODATA constants",
+      "url": "https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf",
+      "note": "Table XXXV: eV, atomic mass unit, c and electron rest energy"
+    },
+    {
+      "id": "fission",
+      "title": "US DOE · Radiological control fundamentals",
+      "url": "https://www.energy.gov/documents/doe-hdbk-1122-99studyguidemodule104pdf",
+      "note": "Energy released per fission, introductory nuclear physics section"
+    },
+    {
+      "id": "bis",
+      "title": "British Interplanetary Society · Technical projects",
+      "url": "https://www.bis-space.com/technical-projects/",
+      "note": "Project Daedalus and Project Icarus historical overview"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "The relevant question is what scientific and engineering evidence would close the gaps between reaction-level physics and a functioning spacecraft. The study does not infer a feasible mission from energy density.",
+      "kind": "open",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "nuclear",
+          "locator": "Thermal and electric propulsion concepts; historical Rover and NERVA context",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "fission",
+          "locator": "Energy released per fission, introductory nuclear physics section",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "bis",
+          "locator": "Project Daedalus and Project Icarus historical overview",
+          "note": "Specific supporting historical record or reference datum."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "A reaction releasing energy does not demonstrate a net energy-producing integrated system. Supporting energy demand, losses, material survival and operations need independent evidence.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "nuclear",
+          "locator": "Thermal and electric propulsion concepts; historical Rover and NERVA context",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "The relevant question is what scientific and engineering evidence would close the gaps between reaction-level physics and a functioning spacecraft. The study does not infer a feasible mission from energy density.",
+      "kind": "open",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "nuclear",
+          "locator": "Thermal and electric propulsion concepts; historical Rover and NERVA context",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "constants",
+          "locator": "Table XXXV: eV, atomic mass unit, c and electron rest energy",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-fusion/content.json",
+  "concepts": [
+    "energy",
+    "evidence"
+  ]
+}

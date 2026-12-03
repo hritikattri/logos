@@ -65,7 +65,13 @@ export class ProgressSession {
           location: 'Ready to explore',
           notes: '',
         };
-    this.pending = { ...base, ...patch };
+    // Additional visual activities share a lesson with its original checkpoint schema.
+    // A renderer replacing its own state must not erase the other activities.
+    const state =
+      patch.state && base.state.learning !== undefined && patch.state.learning === undefined
+        ? { ...patch.state, learning: base.state.learning }
+        : patch.state;
+    this.pending = { ...base, ...patch, ...(state ? { state } : {}) };
     const progress: Progress = {
       ...this.pending,
       lesson_id: this.lesson.id,

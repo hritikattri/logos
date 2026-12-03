@@ -9,13 +9,38 @@
         "The velocity has the same length as the position. Starting on the unit circle therefore gives speed one. In π time units it travels an arc of length π: exactly half the circumference.",
         "The point lands at −1. That is the dynamic meaning of e^(iπ)=−1, rather than a coincidence among five famous symbols."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "Specify position and velocity",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Use a unit circle as a motion model",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Ask where half a turn ends",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "explore",
       "title": "Try the idea",
       "paragraphs": [
-        "Set radial growth to zero, angular speed to 1, starting radius to 1, and time close to π. Compare the point’s position with −1. Then reach 2π for a full turn."
+        "Use radial growth 0, angular speed 1, and starting radius 1. The point begins at 1 on the real axis. The equation z′=iz says its velocity is its current position turned by 90°.",
+        "Set time near π/2. The point is at i, the top of the circle. Turning that position arrow by another 90° gives velocity −1, toward the left, exactly tangent to the circle.",
+        "Set time near π, then 2π. Speed is one and the unit circle has circumference 2π, so these times give a half-turn to −1 and a full turn back to 1. The exponential notation below names this same motion."
       ],
       "equations": [],
       "lab": {
@@ -57,19 +82,79 @@
             "initial": 1,
             "step": 0.1
           }
-        ]
-      }
+        ],
+        "context": "Time t advances the state. A real growth rate changes the radius exponentially; angular frequency ω changes its angle in radians per time unit. A negative growth rate contracts the motion."
+      },
+      "sequence": [
+        {
+          "title": "Set the defining motion",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        },
+        {
+          "title": "Inspect a quarter-turn",
+          "paragraphs": [
+            1
+          ],
+          "equations": []
+        },
+        {
+          "title": "Complete half and then a full turn",
+          "paragraphs": [
+            2
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "derive",
       "title": "Build the mathematics",
       "paragraphs": [
-        "Write z=x+iy. The equation z′=iz becomes x′=−y and y′=x. The candidate cos t+i sin t satisfies those equations and starts at 1.",
-        "This constructs the same exponential solution from its defining differential equation. Imaginary exponentiation extends a consistent rule for proportional change."
+        "Write z=x+iy. Since iz=−y+ix, the rule z′=iz means x′=−y and y′=x. Its radial distance stays fixed: the derivative of x²+y² is 2x(−y)+2yx=0.",
+        "x=cos t and y=sin t satisfy those two rate rules and start at (1,0). The complex exponential e^(it) is the solution of proportional rate z′=iz with z(0)=1, just as a real exponential solves a real proportional rate law.",
+        "At t=π, cosine is −1 and sine zero. Substitution gives e^(iπ)=−1, or e^(iπ)+1=0. The angle is in radians, which makes unit angular speed correspond to unit arc speed on the unit circle."
       ],
       "equations": [
-        "z^{\\prime}=iz,\\quad z(0)=1,\\qquad z(t)=\\cos t+i\\sin t",
+        "z^\\prime=iz\\quad\\Longleftrightarrow\\quad x^\\prime=-y,\\ y^\\prime=x",
+        "e^{it}=\\cos t+i\\sin t",
         "e^{i\\pi}=\\cos\\pi+i\\sin\\pi=-1"
+      ],
+      "equation_explanations": [
+        "Write z=x+iy. Since iz=−y+ix, the rule z′=iz means x′=−y and y′=x. Its radial distance stays fixed: the derivative of x²+y² is 2x(−y)+2yx=0.",
+        "x=cos t and y=sin t satisfy those two rate rules and start at (1,0). The complex exponential e^(it) is the solution of proportional rate z′=iz with z(0)=1, just as a real exponential solves a real proportional rate law.",
+        "At t=π, cosine is −1 and sine zero. Substitution gives e^(iπ)=−1, or e^(iπ)+1=0. The angle is in radians, which makes unit angular speed correspond to unit arc speed on the unit circle."
+      ],
+      "sequence": [
+        {
+          "title": "Translate the complex rule into coordinates",
+          "paragraphs": [
+            0
+          ],
+          "equations": [
+            0
+          ]
+        },
+        {
+          "title": "Find a solution with the right start",
+          "paragraphs": [
+            1
+          ],
+          "equations": [
+            1
+          ]
+        },
+        {
+          "title": "Evaluate at a geometric landmark",
+          "paragraphs": [
+            2
+          ],
+          "equations": [
+            2
+          ]
+        }
       ]
     },
     {
@@ -81,13 +166,28 @@
       ],
       "equations": [
         "z(\\pi/2)=i,\\quad z^{\\prime}(\\pi/2)=-1"
+      ],
+      "equation_explanations": [
+        "At t = π/2 the point is at i, the top of the circle. Its velocity is i times its position: i × i = −1. That leftward velocity is tangent to the circle, checking the motion rule."
+      ],
+      "sequence": [
+        {
+          "title": "Follow the numerical example from start to finish",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": [
+            0
+          ]
+        }
       ]
     },
     {
       "id": "check",
       "title": "Use it yourself",
       "paragraphs": [
-        "Make your prediction before selecting an answer. Use the worked example to explain your reasoning."
+        "Use the rate law and its geometric meaning to justify your answer. The feedback explains what changes, rather than just naming a correct option."
       ],
       "equations": [],
       "question": {
@@ -98,8 +198,22 @@
           "t=2π"
         ],
         "correct": 0,
-        "explanation": "The angular speed is doubled to 2 radians per time unit, so a half-turn takes π/2."
-      }
+        "explanation": "The angular speed is doubled to 2 radians per time unit, so a half-turn takes π/2.",
+        "feedback": [
+          "The angular speed is doubled to 2 radians per time unit, so a half-turn takes π/2.",
+          "At angular speed 2, time π produces a full turn, not the first half-turn. The first arrival at −1 is when 2t=π.",
+          "At t=2π this faster point has already made two full turns. Divide the required angle π by the angular speed 2."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Use it yourself",
+          "paragraphs": [
+            0
+          ],
+          "equations": []
+        }
+      ]
     },
     {
       "id": "boundaries",
@@ -108,7 +222,17 @@
         "Radians are essential: the derivative identities for sine and cosine take this form when angles are measured in radians.",
         "The geometric interpretation follows from a definition of the complex exponential via differential equations or a convergent power series. It does not define i as an ordinary real growth rate."
       ],
-      "equations": []
+      "equations": [],
+      "sequence": [
+        {
+          "title": "What assumptions the result needs",
+          "paragraphs": [
+            0,
+            1
+          ],
+          "equations": []
+        }
+      ]
     }
   ]
 }

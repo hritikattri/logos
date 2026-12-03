@@ -1,3 +1,4 @@
+import { selectExample, selectFrame, openPractice } from './lesson-navigation';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import type { Catalog } from '../src/lib/types';
@@ -59,12 +60,7 @@ export async function checkResearch(page: Page) {
   };
   for (let i = 0; i < ids.length; i++)
     await test.step(`Research: ${ids[i]}`, async () => {
-      await page.getByRole('button', { name: /Chapters ·/ }).click();
-      await page
-        .getByRole('navigation', { name: 'Exploration chapters' })
-        .getByRole('button')
-        .nth(i)
-        .click();
+      await selectExample(page, i);
       await expect(page.locator('.research-chapter')).toHaveAttribute('data-chapter', ids[i]);
       const source = page.locator('.research-timestamp');
       expect(await source.getAttribute('href')).toContain('Y-W-w8yNiKU&t=');
@@ -128,20 +124,27 @@ export async function checkResearch(page: Page) {
         await expect(reading('Detected positron energy')).toHaveText('positive');
       }
       if (i === 11) {
+        await page.locator('.research-controls > details > summary').click();
         await page.getByRole('button', { name: 'Perfectly balanced population' }).click();
         await expect(reading('Matter left (count model)')).toHaveText('0');
         await expect(reading('Antimatter left (count model)')).toHaveText('0');
         await range('p', '3');
         await expect(reading('Energy per outgoing photon / mc²')).toHaveText('3.1623');
       }
-      await expect(page.locator('.research-explanation')).toHaveCount(3);
-      expect(await page.locator('.research-equation:visible').count()).toBeGreaterThanOrEqual(2);
-      await expect(page.locator('.research-equation:visible').first()).toHaveAttribute(
-        'data-typesetter',
-        'mathjax',
-      );
+      let explanationCount = 0,
+        equationCount = 0;
+      for (const frame of [1, 2]) {
+        await selectFrame(page, frame);
+        explanationCount += await page.locator('.research-explanation').count();
+        const equations = page.locator('.research-equation:visible');
+        equationCount += await equations.count();
+        if (await equations.count())
+          await expect(equations.first()).toHaveAttribute('data-typesetter', 'mathjax');
+      }
+      expect(explanationCount).toBe(3);
+      expect(equationCount).toBeGreaterThanOrEqual(2);
       const prose = await page
-        .locator('.research-explanation>p')
+        .locator('.lesson-research-explanation p')
         .first()
         .evaluate((el) => ({
           size: parseFloat(getComputedStyle(el).fontSize),
@@ -149,6 +152,7 @@ export async function checkResearch(page: Page) {
         }));
       expect(prose.size).toBeGreaterThanOrEqual(18);
       expect(prose.width).toBeLessThanOrEqual(800);
+      await openPractice(page);
       const choices = page
         .getByRole('region', { name: 'Check your understanding' })
         .getByRole('button');
@@ -199,12 +203,8 @@ export async function checkResearch(page: Page) {
   await page.reload();
   await expect(page.locator('.research-chapter')).toHaveAttribute('data-chapter', 'universe');
   await expect(page.getByRole('heading', { name: 'All 12 chapters checked' })).toBeVisible();
-  await page.getByRole('button', { name: /Chapters ·/ }).click();
-  await page
-    .getByRole('navigation', { name: 'Exploration chapters' })
-    .getByRole('button')
-    .nth(6)
-    .click();
+
+  await selectExample(page, 6);
   await expect(page.locator('#research-pair')).toHaveValue('2');
   await expect(page.getByRole('status').filter({ hasText: 'Saved on this device' })).toBeVisible();
   await page.evaluate(() => {
@@ -240,16 +240,7 @@ export async function checkResearch(page: Page) {
     true,
   );
   await page.getByRole('link', { name: 'Continue exploring', exact: true }).click();
-  const route = page.getByRole('button', { name: /Chapters ·/ });
-  await expect(route).toHaveAttribute('aria-expanded', 'false');
-  await route.click();
-  await expect(route).toHaveAttribute('aria-expanded', 'true');
-  await page
-    .getByRole('navigation', { name: 'Exploration chapters' })
-    .getByRole('button')
-    .first()
-    .click();
-  await expect(route).toHaveAttribute('aria-expanded', 'false');
+  await selectExample(page, 0);
   await expect(page.locator('#research-p')).toHaveValue('3');
   await page.setViewportSize({ width: 1440, height: 1080 });
 }

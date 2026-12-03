@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "space-resources",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "space-exploration",
+    "title": "Space Exploration",
+    "position": 21,
+    "total": 30
+  },
+  "title": "Living off resources in space",
+  "subtitle": "Investigate local resources and the cost of supporting a mission.",
+  "description": "Investigate local resources and the cost of supporting a mission.",
+  "subject": "Space Exploration",
+  "topic": "III · Spacecraft systems",
+  "tags": [
+    "space exploration",
+    "workshop",
+    "resources"
+  ],
+  "objectives": [
+    "Investigate local resources and the cost of supporting a mission.",
+    "Use the chapter model to explain an observed result and its assumptions."
+  ],
+  "prerequisites": [
+    "space-humans"
+  ],
+  "preparation": [
+    "Basic arithmetic and graph reading; new notation is introduced in the chapter."
+  ],
+  "outline": [
+    {
+      "id": "reading",
+      "title": "When does obtaining supplies locally save a shipment from Earth?"
+    },
+    {
+      "id": "experiment",
+      "title": "Follow a process chain"
+    },
+    {
+      "id": "conclusion",
+      "title": "Identify the unknowns"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "isru",
+      "title": "NASA · In-situ resource utilization",
+      "url": "https://www.nasa.gov/overview-in-situ-resource-utilization/",
+      "note": "Local resources and prospective mission commodities"
+    },
+    {
+      "id": "moxie",
+      "title": "NASA · MOXIE on Perseverance",
+      "url": "https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/",
+      "note": "MOXIE oxygen-producing demonstration"
+    },
+    {
+      "id": "architecture",
+      "title": "NASA · Architecture white papers",
+      "url": "https://www.nasa.gov/architecture-white-papers/",
+      "note": "Human mission logistics and architecture considerations"
+    }
+  ],
+  "claims": [
+    {
+      "id": "main-evidence",
+      "text": "Every supply launched from Earth adds logistics. Obtaining useful materials at a destination could reduce the amount transported, but it introduces equipment and power needs.",
+      "kind": "established",
+      "part": "reading",
+      "references": [
+        {
+          "source_id": "isru",
+          "locator": "Local resources and prospective mission commodities",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "moxie",
+          "locator": "MOXIE oxygen-producing demonstration",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        },
+        {
+          "source_id": "architecture",
+          "locator": "Human mission logistics and architecture considerations",
+          "note": "Research context for this chapter; see the linked source for its scope."
+        }
+      ],
+      "assumptions": [
+        "The interactive model is an educational illustration. Values designated hypothetical are not measured mission parameters."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "experiment-scope",
+      "text": "Suppose a hypothetical resource system adds 100 kg of hardware and replaces 30 kg of delivered supplies each month. Ignoring power and support mass, the delivered-mass difference crosses zero after 100/30≈3.33 months.",
+      "kind": "model",
+      "part": "experiment",
+      "references": [
+        {
+          "source_id": "isru",
+          "locator": "Local resources and prospective mission commodities",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "moxie",
+          "locator": "MOXIE oxygen-producing demonstration",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "conclusion-scope",
+      "text": "Resource abundance, accessible concentration, equipment lifetime and output quality decide whether the process helps. The arithmetic is only a first accounting comparison.",
+      "kind": "model",
+      "part": "conclusion",
+      "references": [
+        {
+          "source_id": "isru",
+          "locator": "Local resources and prospective mission commodities",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        },
+        {
+          "source_id": "moxie",
+          "locator": "MOXIE oxygen-producing demonstration",
+          "note": "Background for the authored interpretation; illustrative numerical examples are independently calculated."
+        }
+      ],
+      "assumptions": [
+        "Read model setup for quantities, units and omitted effects."
+      ],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/space-exploration/space-resources/content.json",
+  "concepts": [
+    "energy",
+    "evidence"
+  ]
+}

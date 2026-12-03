@@ -1,0 +1,3424 @@
+{
+  "scope": "End-to-end teaching review of all 61 current lessons, including every section of the 43 document lessons, both labs in each calculus-template lesson, all standalone labs and all twelve Dirac chapters.",
+  "interpretation": "Editorial review and concrete repairs. Existing clear content is retained. This inventory is not evidence of learner mastery.",
+  "reference_lesson": "combining-functions / product",
+  "compatibility": "Lesson identifiers, source titles and experiment checkpoints retained. Legacy calculus reading positions are mapped to the expanded explanations.",
+  "lessons": [
+    {
+      "lesson_id": "area-and-slope",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived the quadratic average exactly and explained why signed cancellation prevents an unsigned-area shortcut."
+      ],
+      "preparation": [
+        "Use an antiderivative to evaluate accumulated signed area",
+        "Calculate the slope between two graph points"
+      ],
+      "prerequisites": [
+        "integration"
+      ],
+      "reviewed_files": [
+        "lessons/area-and-slope/lesson.json",
+        "web/src/lessons/area-and-slope/Lesson.tsx",
+        "web/src/lessons/calculus-kit/narratives.ts",
+        "web/src/lessons/calculus-kit/context.ts"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "black-holes-white-holes",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Identified metrics as physical inputs and derived the displayed river-coordinate null speed; separated coordinate failure, collapse physics, and speculative extensions."
+      ],
+      "preparation": [
+        "Read a spacetime diagram with a spatial and a time axis",
+        "Use algebra and square roots; the spacetime metrics are introduced as physical starting relations, not derived from Einstein’s equations"
+      ],
+      "prerequisites": [],
+      "reviewed_files": [
+        "lessons/black-holes-white-holes/lesson.json",
+        "lessons/black-holes-white-holes/content.json"
+      ],
+      "previous_prerequisites": [
+        "de-pdes"
+      ],
+      "authored_arguments": [
+        {
+          "section": "falling",
+          "steps": [
+            "Separate received signals from the falling clock",
+            "Distinguish a delayed image from a frozen event"
+          ]
+        },
+        {
+          "section": "geometry",
+          "steps": [
+            "Separate event coordinates from clock readings",
+            "Locate light paths in the diagram"
+          ]
+        },
+        {
+          "section": "schwarzschild",
+          "steps": [
+            "State the idealization and horizon scale",
+            "Read the metric as a rule for intervals",
+            "Derive the outgoing speed in the displayed coordinates",
+            "What can oppose collapse?"
+          ]
+        },
+        {
+          "section": "experiment",
+          "steps": [
+            "Read the coordinate-speed graph",
+            "Cross the horizon in the model",
+            "Change mass without changing normalization"
+          ]
+        },
+        {
+          "section": "extensions",
+          "steps": [
+            "Read the eternal extension as one particular history",
+            "Compare an eternal solution with stellar collapse"
+          ]
+        },
+        {
+          "section": "bridges",
+          "steps": [
+            "Test a bridge with future-directed paths",
+            "Ask whether the ideal extension survives disturbances"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Work through the numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Separate a coordinate failure from a physical claim"
+          ]
+        },
+        {
+          "section": "status",
+          "steps": [
+            "Separate established evidence from extra regions",
+            "State what the diagram alone cannot establish"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "combining-functions",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Retained the eight-step rectangle argument; corrected the original reading’s mismatched p and q functions, defined inner and outer functions before the general chain rule, and explained small-o notation."
+      ],
+      "preparation": [
+        "Distinguish a function value, its finite change, and its derivative",
+        "Add and multiply functions; composition is explained as one output becoming another input"
+      ],
+      "prerequisites": [
+        "geometric-derivatives"
+      ],
+      "reviewed_files": [
+        "lessons/combining-functions/lesson.json",
+        "web/src/lessons/combining-functions/Diagrams.tsx",
+        "web/src/lessons/combining-functions/Explanation.tsx",
+        "web/src/lessons/combining-functions/Lesson.tsx",
+        "web/src/lessons/combining-functions/Practice.tsx",
+        "web/src/lessons/combining-functions/ProductDiagram.tsx"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "de-complex-exponents",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Expanded multiplication by i into real coordinate rates and checked the resulting solution."
+      ],
+      "preparation": [
+        "Use exponent laws and proportional rate equations",
+        "Read a point as two coordinates; multiplication by i is introduced here"
+      ],
+      "prerequisites": [
+        "eulers-number",
+        "la-vectors"
+      ],
+      "reviewed_files": [
+        "lessons/de-complex-exponents/lesson.json",
+        "lessons/de-complex-exponents/content.json"
+      ],
+      "previous_prerequisites": [
+        "de-fourier-series"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Turn proportional growth sideways",
+            "Interpret i as a quarter-turn",
+            "Read a damped oscillation as one coordinate"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Remove radial growth",
+            "Separate turning from shrinking",
+            "Change only angular speed"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Write a complex point as two real coordinates",
+            "Separate radius from angle",
+            "Check the rate rule directly"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Follow the numerical example from start to finish"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "oscillator",
+          "steps": [
+            "Find the exponential rates",
+            "Check the resulting motion and initial data"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "What assumptions the result needs"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "de-differential-equations",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived the pendulum equation from tangential acceleration, then introduced scaled time and phase-space coordinates."
+      ],
+      "preparation": [
+        "Read a derivative as a rate of change",
+        "Distinguish an angle from angular velocity; radians are used"
+      ],
+      "prerequisites": [
+        "geometric-derivatives"
+      ],
+      "reviewed_files": [
+        "lessons/de-differential-equations/lesson.json",
+        "lessons/de-differential-equations/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Why an angle is not a whole state",
+            "A rate rule predicts the next change",
+            "A solution is a path through states"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Identify what each axis measures",
+            "Follow an undamped loop",
+            "Remove energy without changing the variables"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Write the acceleration law",
+            "Choose time units and introduce velocity",
+            "Supply both starting quantities"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Follow the numerical example from start to finish"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "What assumptions the result needs"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "de-eulers-formula-dynamically",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Checked norm preservation and the rotating solution of the initial-value equation."
+      ],
+      "preparation": [
+        "Use multiplication by i as a quarter-turn",
+        "Use radians and the derivatives of sine and cosine"
+      ],
+      "prerequisites": [
+        "de-complex-exponents"
+      ],
+      "reviewed_files": [
+        "lessons/de-eulers-formula-dynamically/lesson.json",
+        "lessons/de-eulers-formula-dynamically/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Specify position and velocity",
+            "Use a unit circle as a motion model",
+            "Ask where half a turn ends"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Set the defining motion",
+            "Inspect a quarter-turn",
+            "Complete half and then a full turn"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Translate the complex rule into coordinates",
+            "Find a solution with the right start",
+            "Evaluate at a geometric landmark"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Follow the numerical example from start to finish"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "What assumptions the result needs"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "de-exponential-and-epidemics",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Separated discrete growth factors from continuous rates and derived doubling time."
+      ],
+      "preparation": [
+        "Distinguish a relative growth rate from an absolute increase",
+        "Use ln as the inverse of the exponential"
+      ],
+      "prerequisites": [
+        "eulers-number"
+      ],
+      "reviewed_files": [
+        "lessons/de-exponential-and-epidemics/lesson.json",
+        "lessons/de-exponential-and-epidemics/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Distinguish percentage growth from fixed additions",
+            "Explain why larger amounts grow faster",
+            "Separate a simple model from a forecast"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Hold the model assumptions fixed",
+            "Halve the rate, keep the elapsed time",
+            "Compare doubling times"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Start with repeated discrete multiplication",
+            "Write the continuous rate law",
+            "Solve for a doubling interval"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Follow the numerical example from start to finish"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "What assumptions the result needs"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "de-fourier-series",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived the coefficient integral, odd square-wave harmonics, and reverse-rotation interpretation of complex coefficients."
+      ],
+      "preparation": [
+        "Add sine waves and integrate over a period",
+        "Understand that a finite approximation need not equal the target"
+      ],
+      "prerequisites": [
+        "de-heat-equation",
+        "integration"
+      ],
+      "reviewed_files": [
+        "lessons/de-fourier-series/lesson.json",
+        "lessons/de-fourier-series/content.json"
+      ],
+      "previous_prerequisites": [
+        "de-heat-equation"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Build a sharp shape from smooth waves",
+            "Treat waves as coordinate directions",
+            "Use the same decomposition for heat flow"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Start with one sine component",
+            "Add the next odd frequencies",
+            "Let the components cool"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Isolate a sine coefficient by averaging",
+            "Calculate the square-wave coefficients",
+            "Extend the same idea to rotating arrows"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Follow the numerical example from start to finish"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "What assumptions the result needs"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "de-heat-equation",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Obtained decay rates from sine curvature and separated amplitudes without pointwise division at sine zeros."
+      ],
+      "preparation": [
+        "Read T_t=κT_xx and its fixed-temperature boundary condition",
+        "Differentiate sine twice and recognize exponential decay"
+      ],
+      "prerequisites": [
+        "de-pdes",
+        "eulers-number"
+      ],
+      "reviewed_files": [
+        "lessons/de-heat-equation/lesson.json",
+        "lessons/de-heat-equation/content.json"
+      ],
+      "previous_prerequisites": [
+        "de-pdes"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Find a shape that keeps its form",
+            "Turn spatial curvature into an amplitude rate",
+            "Add independently evolving modes"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Compare the broad and fine modes",
+            "Predict a rate before advancing time",
+            "Double the spatial frequency"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Choose a mode that fits the ends",
+            "Differentiate in space and time separately",
+            "Solve the amplitude equation"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Follow the numerical example from start to finish"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "What assumptions the result needs"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "de-laplace-for-odes",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Applied integration by parts twice, retaining both initial-data terms."
+      ],
+      "preparation": [
+        "Use the one-sided Laplace integral and its convergence region",
+        "Specify both position and velocity for an oscillator; integration by parts is explained in the derivation"
+      ],
+      "prerequisites": [
+        "de-laplace-transform",
+        "de-differential-equations"
+      ],
+      "reviewed_files": [
+        "lessons/de-laplace-for-odes/lesson.json",
+        "lessons/de-laplace-for-odes/content.json"
+      ],
+      "previous_prerequisites": [
+        "de-laplace-transform"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Name the forces in a driven oscillator",
+            "Replace time differentiation with algebra",
+            "Read decay and oscillation from denominator roots"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Study the exponential ingredients first",
+            "Vary the real and imaginary rates separately",
+            "Compare the probe with the signal"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Transform a first derivative without losing the start",
+            "Apply the rule once more",
+            "Collect the transformed unknown"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Follow the numerical example from start to finish"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "oscillator",
+          "steps": [
+            "Separate steady and transient response",
+            "Check the resulting motion and initial data"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "What assumptions the result needs"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "de-laplace-transform",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Integrated to finite time before taking an improper limit and giving its convergence condition."
+      ],
+      "preparation": [
+        "Interpret complex exponentials as growth and rotation",
+        "Understand a definite integral and a limit of its upper endpoint"
+      ],
+      "prerequisites": [
+        "de-complex-exponents",
+        "integration"
+      ],
+      "reviewed_files": [
+        "lessons/de-laplace-transform/lesson.json",
+        "lessons/de-laplace-transform/content.json"
+      ],
+      "previous_prerequisites": [
+        "de-complex-exponents"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Weight a signal before adding its history",
+            "Use separate decay and oscillation probes",
+            "Ask whether the infinite tail converges"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Identify signal and probe parameters",
+            "Match the oscillation",
+            "Inspect the far-time weight"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Define the one-sided transform",
+            "Test one exponential all the way to a finite cutoff",
+            "Take the infinite-time limit only where it exists"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Follow the numerical example from start to finish"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "What assumptions the result needs"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "de-matrix-exponents",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Defined the matrix power series, differentiated it, and separated even and odd rotation powers."
+      ],
+      "preparation": [
+        "Multiply a whole matrix by a vector and by another matrix",
+        "Recognize a proportional rate law; the matrix power series is introduced here"
+      ],
+      "prerequisites": [
+        "la-matrix-multiplication",
+        "de-differential-equations",
+        "eulers-number"
+      ],
+      "reviewed_files": [
+        "lessons/de-matrix-exponents/lesson.json",
+        "lessons/de-matrix-exponents/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-eigenvalues",
+        "de-eulers-formula-dynamically"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Replace a scalar state by a vector",
+            "Build continuous motion from small linear updates",
+            "Distinguish a matrix operation from entrywise powers"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Start with pure rotation",
+            "Add a radial component",
+            "Test one future state"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Define powers of a whole linear map",
+            "Check that the series solves the rate law",
+            "Recover the rotation formula from even and odd powers"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Follow the numerical example from start to finish"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "What assumptions the result needs"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "de-pdes",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived the h-squared denominator from the difference of neighboring slopes; corrected the cooling claim to strictly negative curvature."
+      ],
+      "preparation": [
+        "Hold one input fixed while differentiating another",
+        "Read a second derivative as curvature rather than slope"
+      ],
+      "prerequisites": [
+        "de-differential-equations",
+        "partial-derivatives"
+      ],
+      "reviewed_files": [
+        "lessons/de-pdes/lesson.json",
+        "lessons/de-pdes/content.json"
+      ],
+      "previous_prerequisites": [
+        "de-differential-equations"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "A temperature profile has many values",
+            "Compare a bump with a straight ramp",
+            "Separate changes in space from changes in time"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Read the two curves at time zero",
+            "Advance the same profile",
+            "Add finer detail"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Compare the slopes on the two sides",
+            "Turn a slope difference into curvature",
+            "State the heat-flow model"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Follow the numerical example from start to finish"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "What assumptions the result needs"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "derivatives-and-transforms",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Expanded the exact local-map error, covered reversal and flattening, and derived the logistic fixed-point error update and local stability criterion."
+      ],
+      "preparation": [
+        "Read a derivative as a local scale factor",
+        "Substitute a perturbed input into a function and subtract its value at the center"
+      ],
+      "prerequisites": [
+        "combining-functions"
+      ],
+      "reviewed_files": [
+        "lessons/derivatives-and-transforms/lesson.json",
+        "web/src/lessons/derivatives-and-transforms/Lesson.tsx",
+        "web/src/lessons/calculus-kit/narratives.ts",
+        "web/src/lessons/calculus-kit/context.ts"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "dirac-antimatter",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Reviewed all twelve chapters, retaining their existing physical inputs, examples, and limitations; introduced the kinetic-energy formula before numerical wave energies and defined the mixed-mode amplitude before its negative-density example."
+      ],
+      "preparation": [
+        "Basic signed algebra and square roots",
+        "Use the Veritasium video as the teaching reference; derivatives, complex amplitudes, and matrices are introduced in the chapters",
+        "Relativistic energy and quantum evolution are physical starting inputs; this is an explanatory reconstruction, not a derivation of all quantum field theory"
+      ],
+      "prerequisites": [],
+      "reviewed_files": [
+        "lessons/dirac-antimatter/lesson.json",
+        "web/src/lessons/dirac-antimatter/chapters/energy.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/initial-data.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/linearize.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/matrices.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/reflections.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/sea.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/spin.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/time.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/tracks.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/uncertainty.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/universe.mdx",
+        "web/src/lessons/dirac-antimatter/chapters/waves.mdx"
+      ],
+      "retained": "Existing twelve-chapter story and mathematical examples, including explicit boundaries of the simplified models."
+    },
+    {
+      "lesson_id": "electricity-fields-energy",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Explained local field-energy balance and derived the sinusoidal AC average with RMS factors; distinguished signal onset from steady power."
+      ],
+      "preparation": [
+        "Distinguish voltage, current, and resistance; Ohm’s law is used explicitly",
+        "Use a cross product for direction; the field-energy laws are stated starting inputs"
+      ],
+      "prerequisites": [
+        "la-cross-products"
+      ],
+      "reviewed_files": [
+        "lessons/electricity-fields-energy/lesson.json",
+        "lessons/electricity-fields-energy/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "puzzle",
+          "steps": [
+            "Define what “the bulb responds” means",
+            "Separate carrier motion from signal propagation"
+          ]
+        },
+        {
+          "section": "electrons",
+          "steps": [
+            "Follow the local electron response",
+            "Keep charges and conductor geometry in the field account"
+          ]
+        },
+        {
+          "section": "poynting",
+          "steps": [
+            "Name the energy-flow quantity",
+            "Read the direction before interpreting the circuit",
+            "Account for local energy conservation"
+          ]
+        },
+        {
+          "section": "experiment",
+          "steps": [
+            "Check a settled circuit calculation",
+            "Double voltage at fixed resistance",
+            "Compare two travel-time questions"
+          ]
+        },
+        {
+          "section": "ac",
+          "steps": [
+            "Distinguish a reversing current from reversing average power",
+            "Introduce phase and effective amplitudes",
+            "Keep storage and reflections in the story"
+          ]
+        },
+        {
+          "section": "transients",
+          "steps": [
+            "Separate earliest influence from delivered power",
+            "Include the load’s physical response"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Work through the numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Which event have you actually timed?"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "entropy-energy-time",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived the reservoir efficiency bound and a labeled-particle count; identified Boltzmann and radiation relations as inputs."
+      ],
+      "preparation": [
+        "Count equally likely arrangements and use a logarithm",
+        "Distinguish heat, work, and absolute temperature in kelvin"
+      ],
+      "prerequisites": [
+        "pr-binomial-distributions"
+      ],
+      "reviewed_files": [
+        "lessons/entropy-energy-time/lesson.json",
+        "lessons/entropy-energy-time/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "sun",
+          "steps": [
+            "Ask what sunlight supplies besides net energy",
+            "Treat Earth as an open system"
+          ]
+        },
+        {
+          "section": "engine",
+          "steps": [
+            "Keep energy and useful work distinct",
+            "Use the entropy balance to bound efficiency"
+          ]
+        },
+        {
+          "section": "counting",
+          "steps": [
+            "Specify what is counted",
+            "Relate multiplicity to entropy"
+          ]
+        },
+        {
+          "section": "experiment",
+          "steps": [
+            "Count four particles explicitly",
+            "Increase the particle count",
+            "Compare a separate heat-transfer calculation"
+          ]
+        },
+        {
+          "section": "heat",
+          "steps": [
+            "Track the same heat at two temperatures",
+            "Add the reservoir changes"
+          ]
+        },
+        {
+          "section": "life",
+          "steps": [
+            "Include the environment in the system boundary",
+            "Use the blackbody radiation result with its assumptions",
+            "Apply the comparison cautiously to Earth"
+          ]
+        },
+        {
+          "section": "past",
+          "steps": [
+            "Why a low-entropy past matters",
+            "Keep gravitational and ordinary mixing examples distinct"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Work through the numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Local order does not settle the entropy budget"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "epsilon-delta",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived safe and sharp quadratic neighborhoods and gave witnesses that rule out every proposed jump limit."
+      ],
+      "preparation": [
+        "Read absolute value as distance",
+        "Distinguish “every nearby input” from a few sampled values; the quantifier symbols are explained here"
+      ],
+      "prerequisites": [
+        "limits"
+      ],
+      "reviewed_files": [
+        "lessons/epsilon-delta/lesson.json",
+        "web/src/lessons/epsilon-delta/Lesson.tsx",
+        "web/src/lessons/calculus-kit/narratives.ts",
+        "web/src/lessons/calculus-kit/context.ts"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "eulers-number",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Reviewed base-rate calibration, exponential and logarithmic rates, and application assumptions; clarified the step-dependent base subscript before use."
+      ],
+      "preparation": [
+        "Use positive-base exponent laws such as a^(t+h)=a^t a^h",
+        "Understand a finite rate and its limit; the relative-rate coefficient is introduced here"
+      ],
+      "prerequisites": [
+        "geometric-derivatives",
+        "combining-functions"
+      ],
+      "reviewed_files": [
+        "lessons/eulers-number/lesson.json",
+        "web/src/lessons/eulers-number/Lesson.tsx",
+        "web/src/lessons/eulers-number/Narrative.tsx",
+        "web/src/lessons/eulers-number/Plots.tsx",
+        "web/src/lessons/eulers-number/Practice.tsx"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "geometric-derivatives",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Reviewed all five finite geometric arguments, construction, derivative sketching, and counterexamples; added explicit difference quotients to the latter and an explained comparison for sketches."
+      ],
+      "preparation": [
+        "Read a function graph and manipulate basic algebra",
+        "Know square and cube areas or volumes; radians and limiting rates are introduced in the examples"
+      ],
+      "prerequisites": [],
+      "reviewed_files": [
+        "lessons/geometric-derivatives/lesson.json",
+        "web/src/lessons/geometric-derivatives/Lesson.tsx"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "harmonic-waves",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Added a six-step argument connecting harmonic frequency, rotating arrows, instantaneous heights, and amplitude bars."
+      ],
+      "preparation": [
+        "Add vector components and use sine as vertical position on a circle",
+        "Measure phase in radians; amplitudes and frequency multiples are defined in the lesson"
+      ],
+      "prerequisites": [
+        "la-vectors"
+      ],
+      "reviewed_files": [
+        "lessons/harmonic-waves/lesson.json",
+        "web/src/components/learning/standaloneNarratives.ts"
+      ]
+    },
+    {
+      "lesson_id": "higher-order-derivatives",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Traced position through velocity and acceleration, then derived the second-difference scale and its cosine identity."
+      ],
+      "preparation": [
+        "Read a derivative as a rate or slope",
+        "Distinguish signed velocity from nonnegative speed"
+      ],
+      "prerequisites": [
+        "geometric-derivatives"
+      ],
+      "reviewed_files": [
+        "lessons/higher-order-derivatives/lesson.json",
+        "web/src/lessons/higher-order-derivatives/Lesson.tsx",
+        "web/src/lessons/calculus-kit/narratives.ts",
+        "web/src/lessons/calculus-kit/context.ts"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "implicit-differentiation",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Expanded the circle’s exact finite changes before division and limits; derived related rates with units and the vertical-tangent qualification."
+      ],
+      "preparation": [
+        "Apply the chain rule to a changing squared coordinate",
+        "Read x²+y²=r² as a fixed-distance constraint"
+      ],
+      "prerequisites": [
+        "combining-functions"
+      ],
+      "reviewed_files": [
+        "lessons/implicit-differentiation/lesson.json",
+        "web/src/lessons/implicit-differentiation/Lesson.tsx",
+        "web/src/lessons/calculus-kit/narratives.ts",
+        "web/src/lessons/calculus-kit/context.ts"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "integration",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Separated displacement and distance, derived the accumulation rate using continuity, and derived integration by parts from the product rule."
+      ],
+      "preparation": [
+        "Multiply a rate by an interval width to estimate a change",
+        "Use signed area and understand why refinement requires a limit"
+      ],
+      "prerequisites": [
+        "limits",
+        "geometric-derivatives"
+      ],
+      "reviewed_files": [
+        "lessons/integration/lesson.json",
+        "web/src/lessons/integration/Lesson.tsx",
+        "web/src/lessons/calculus-kit/narratives.ts",
+        "web/src/lessons/calculus-kit/context.ts"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "l-hopitals-rule",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Explained the intermediate-point mean-value argument and hypotheses, repeated application, and two failure cases."
+      ],
+      "preparation": [
+        "Differentiate the numerator and denominator separately",
+        "Recognize 0/0 as an indeterminate limiting form, not a defined number"
+      ],
+      "prerequisites": [
+        "limits",
+        "combining-functions"
+      ],
+      "reviewed_files": [
+        "lessons/l-hopitals-rule/lesson.json",
+        "web/src/lessons/l-hopitals-rule/Lesson.tsx",
+        "web/src/lessons/calculus-kit/narratives.ts",
+        "web/src/lessons/calculus-kit/context.ts"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "la-3d-transformations",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Built a three-dimensional rotation from each basis arrow’s destination."
+      ],
+      "preparation": [
+        "Read matrix columns as transformed basis arrows",
+        "Use x,y,z coordinates; a quarter-turn is π/2 radians"
+      ],
+      "prerequisites": [
+        "la-linear-transformations"
+      ],
+      "reviewed_files": [
+        "lessons/la-3d-transformations/lesson.json",
+        "lessons/la-3d-transformations/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-matrix-multiplication"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Use three coordinate directions",
+            "Read a 3×3 matrix by columns",
+            "Separate the spatial map from its projection"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Rotate without changing height",
+            "Scale the third direction",
+            "Collapse height completely"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Decompose the input into three pieces",
+            "Construct rotation from basis destinations",
+            "Check the quarter-turn numerically"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-abstract-vector-spaces",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Defined addition of function outputs and built the derivative’s matrix on a polynomial basis."
+      ],
+      "preparation": [
+        "Treat matrix columns as the images of basis objects",
+        "Differentiate constants, x, and x²"
+      ],
+      "prerequisites": [
+        "la-linear-transformations",
+        "geometric-derivatives"
+      ],
+      "reviewed_files": [
+        "lessons/la-abstract-vector-spaces/lesson.json",
+        "lessons/la-abstract-vector-spaces/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-quick-eigen"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Add and scale objects other than arrows",
+            "Use powers as polynomial basis directions",
+            "Treat differentiation as a map"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Separate a constant from changing terms",
+            "Add a linear contribution",
+            "Add curvature"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Choose the coordinate system for functions",
+            "Differentiate the basis objects",
+            "Apply the matrix and interpret the result"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-change-of-basis",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Followed coordinates through P, A, and P inverse to derive the changed matrix."
+      ],
+      "preparation": [
+        "Reconstruct a vector from weighted basis arrows",
+        "Use an inverse to undo a coordinate translation"
+      ],
+      "prerequisites": [
+        "la-inverse-matrices",
+        "la-matrix-multiplication"
+      ],
+      "reviewed_files": [
+        "lessons/la-change-of-basis/lesson.json",
+        "lessons/la-change-of-basis/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-cramers-rule"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Describe one arrow in two coordinate systems",
+            "Build the translation matrix P",
+            "Distinguish changing a vector from renaming it"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Fix the arrow, change its description",
+            "Rebuild it from the new coordinates",
+            "Destroy the coordinate system"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Translate new coordinates into old ones",
+            "Reverse the translation",
+            "Translate an entire transformation"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-cramers-rule",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived the replacement-column ratios using determinant linearity and cancellation of repeated directions."
+      ],
+      "preparation": [
+        "Calculate a 2×2 signed determinant",
+        "Interpret matrix columns as available coordinate directions"
+      ],
+      "prerequisites": [
+        "la-determinant",
+        "la-inverse-matrices"
+      ],
+      "reviewed_files": [
+        "lessons/la-cramers-rule/lesson.json",
+        "lessons/la-cramers-rule/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-cross-products-extended"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Solve for the column weights",
+            "Compare two signed areas",
+            "Apply the same map to both areas"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Check the identity map first",
+            "Change the common area scale",
+            "Make the denominator disappear"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Write the unknown combination",
+            "Replace the first column and expand",
+            "Divide and repeat for the other coordinate"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-cross-products",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Connected ordered area and perpendicular direction; identified the coordinate formula as the next derivation’s target."
+      ],
+      "preparation": [
+        "Distinguish an arrow from its length and its projection",
+        "Use base times perpendicular height for area; read 3D coordinates"
+      ],
+      "prerequisites": [
+        "la-dot-products",
+        "la-determinant"
+      ],
+      "reviewed_files": [
+        "lessons/la-cross-products/lesson.json",
+        "lessons/la-cross-products/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-dot-products"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Enclose an area with two arrows",
+            "Choose an arrow to encode oriented area",
+            "Keep input order in the result"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Begin with a rectangle",
+            "Reduce the enclosed height",
+            "Tilt the base plane"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Compute area from base and perpendicular height",
+            "Supply the direction missing from an area number",
+            "Introduce the coordinate formula with its role"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-cross-products-extended",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived cross-product coordinates from the signed volume’s coefficients."
+      ],
+      "preparation": [
+        "Read a cross product as a perpendicular oriented-area arrow",
+        "Use a dot product as a linear scalar measurement"
+      ],
+      "prerequisites": [
+        "la-cross-products",
+        "la-determinant"
+      ],
+      "reviewed_files": [
+        "lessons/la-cross-products-extended/lesson.json",
+        "lessons/la-cross-products-extended/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-cross-products"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Turn a third edge into signed volume",
+            "Represent volume as a linear measurement",
+            "Recover an area arrow from coefficients"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Choose a base in the horizontal plane",
+            "Tilt one base edge",
+            "Separate area from volume"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Hold the base fixed, vary the third edge",
+            "Read the three coefficient areas",
+            "Identify the representing arrow"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-determinant",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived ad−bc using signed area contributions, including orientation and collapse."
+      ],
+      "preparation": [
+        "Find a parallelogram area from base and perpendicular height",
+        "Read the two columns of a 2×2 matrix"
+      ],
+      "prerequisites": [
+        "la-linear-transformations"
+      ],
+      "reviewed_files": [
+        "lessons/la-determinant/lesson.json",
+        "lessons/la-determinant/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-3d-transformations"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Measure the image of a unit square",
+            "Use the same factor for other regions",
+            "Recognize collapse from zero area"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Start with an area-preserving shear",
+            "Reverse orientation",
+            "Remove a direction"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Write signed area as a two-input measurement",
+            "Account for the sign of each contribution",
+            "Apply two area scalings in succession"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-dot-products",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived projection scaling and the coordinate sum; separated projection length from the dot product."
+      ],
+      "preparation": [
+        "Resolve an arrow into horizontal and vertical components",
+        "Use cosine as a signed projection factor"
+      ],
+      "prerequisites": [
+        "la-vectors"
+      ],
+      "reviewed_files": [
+        "lessons/la-dot-products/lesson.json",
+        "lessons/la-dot-products/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-nonsquare-matrices"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Measure along a chosen direction",
+            "Separate projection length from a dot product",
+            "Recognize a linear measurement"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Use the horizontal measuring direction",
+            "Turn the measuring arrow",
+            "Double only the measuring length"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Calculate in orthonormal coordinates",
+            "Calculate the same number geometrically",
+            "Recover a projection arrow rather than a number"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-eigenvalues",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived the characteristic equation and explained when eigenvectors can form a diagonalizing basis."
+      ],
+      "preparation": [
+        "Track how a matrix changes an arrow",
+        "Use determinant zero to recognize a lost direction"
+      ],
+      "prerequisites": [
+        "la-determinant",
+        "la-linear-transformations"
+      ],
+      "reviewed_files": [
+        "lessons/la-eigenvalues/lesson.json",
+        "lessons/la-eigenvalues/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-change-of-basis"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Find directions preserved by the map",
+            "Name the arrow and its scale factor",
+            "Use preserved directions for repeated actions"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Try the diagonal direction",
+            "Find the other independent direction",
+            "Try a map with no real preserved line"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "State the preserved-direction equation",
+            "Turn the condition into an equation for λ",
+            "Use the eigenvectors as coordinate directions"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-inverse-matrices",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Verified the inverse formula by multiplication and connected nonzero determinant to recoverability."
+      ],
+      "preparation": [
+        "Use the determinant to distinguish collapse from nonzero area",
+        "Interpret Ax=b as a question about which input reaches b"
+      ],
+      "prerequisites": [
+        "la-determinant"
+      ],
+      "reviewed_files": [
+        "lessons/la-inverse-matrices/lesson.json",
+        "lessons/la-inverse-matrices/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Ask which input reaches a destination",
+            "Name reachable and invisible directions",
+            "Distinguish missing from nonunique solutions"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Compare inputs before collapse",
+            "Erase one coordinate",
+            "Look for an unreachable output"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "State what an inverse must do",
+            "Track the inputs that disappear",
+            "Verify the two-dimensional inverse formula"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-linear-transformations",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived matrix columns from transformed basis arrows and linearity, then expanded the output rows."
+      ],
+      "preparation": [
+        "Express an arrow as a combination of two basis directions",
+        "Understand that a function maps an input to an output"
+      ],
+      "prerequisites": [
+        "la-span"
+      ],
+      "reviewed_files": [
+        "lessons/la-linear-transformations/lesson.json",
+        "lessons/la-linear-transformations/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Move all points with one rule",
+            "Preserve addition and scaling",
+            "Record the two basis destinations"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Track the first unit arrow",
+            "Track the second, then their sum",
+            "Predict an arbitrary input"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "State what makes the map linear",
+            "Replace the basis arrows by their destinations",
+            "Read the output coordinates"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-matrix-multiplication",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Computed transformed columns and established right-to-left composition order and associativity."
+      ],
+      "preparation": [
+        "Read a matrix column as the destination of a basis arrow",
+        "Apply one function to the output of another"
+      ],
+      "prerequisites": [
+        "la-linear-transformations"
+      ],
+      "reviewed_files": [
+        "lessons/la-matrix-multiplication/lesson.json",
+        "lessons/la-matrix-multiplication/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Compare two successive actions",
+            "Read the action nearest the vector first",
+            "Follow basis arrows through both maps"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Choose two different shears",
+            "Follow B, then A",
+            "Reverse the same two actions"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Build the first combined column",
+            "Repeat for every input direction",
+            "Separate grouping from order"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-nonsquare-matrices",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Separated domain dimension, output dimension, image, and lost information."
+      ],
+      "preparation": [
+        "Understand a matrix as weighted output columns",
+        "Distinguish a list of coordinates from the space of reachable outputs"
+      ],
+      "prerequisites": [
+        "la-linear-transformations"
+      ],
+      "reviewed_files": [
+        "lessons/la-nonsquare-matrices/lesson.json",
+        "lessons/la-nonsquare-matrices/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-inverse-matrices"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Let input and output dimensions differ",
+            "Count columns before counting rows",
+            "Distinguish entries from independent directions"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Create a point from two inputs",
+            "Ask for an impossible destination",
+            "Move through the reachable plane"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Build columns from the two unit inputs",
+            "Read the general shape",
+            "Understand what kind of inverse is possible"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-quick-eigen",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Completed the characteristic quadratic around its midpoint to derive the two-by-two shortcut."
+      ],
+      "preparation": [
+        "Know what an eigenvalue means",
+        "Expand a quadratic and complete a square; complex roots are explained as needed"
+      ],
+      "prerequisites": [
+        "la-eigenvalues"
+      ],
+      "reviewed_files": [
+        "lessons/la-quick-eigen/lesson.json",
+        "lessons/la-quick-eigen/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Read the eigenvalue sum and product",
+            "Place the pair around their midpoint",
+            "Use the quadratic formula geometrically"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Choose a symmetric example",
+            "Make the two values coincide",
+            "Leave the real number line"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Expand the characteristic equation",
+            "Measure from the midpoint",
+            "Read the two scales"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-span",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived uniqueness by subtracting two coordinate descriptions; distinguished span from independence."
+      ],
+      "preparation": [
+        "Add arrows head to tail and scale by positive or negative numbers",
+        "Distinguish an endpoint from the directions used to reach it"
+      ],
+      "prerequisites": [
+        "la-vectors"
+      ],
+      "reviewed_files": [
+        "lessons/la-span/lesson.json",
+        "lessons/la-span/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Ask which endpoints are reachable",
+            "Combine available directions",
+            "A basis gives unique coordinates"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Reach a point in the plane",
+            "Make the directions dependent",
+            "Find two descriptions of one endpoint"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Write every possible combination",
+            "Use cancellation to test independence",
+            "Connect the test to the picture"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "la-vectors",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Developed coordinate addition and scaling from head-to-tail displacements, then tested a changed basis."
+      ],
+      "preparation": [
+        "Read a coordinate pair as horizontal and vertical moves",
+        "Multiply signed numbers and add coordinates"
+      ],
+      "prerequisites": [],
+      "reviewed_files": [
+        "lessons/la-vectors/lesson.json",
+        "lessons/la-vectors/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "An arrow records a move",
+            "Coordinates count unit steps",
+            "Addition and scaling change the move"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Build (3,2)",
+            "Reverse one contribution",
+            "Change a direction, keep its weight"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Name the two unit directions",
+            "Why coordinates add separately",
+            "Why scaling changes both coordinates"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check a complete numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Scope of the result"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "limits",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Factored the punctured quotient and separated assigned point values; used exact opposing sequences for oscillation."
+      ],
+      "preparation": [
+        "Read a graph and factor a difference of squares",
+        "Distinguish an input near a point from the value at the point"
+      ],
+      "prerequisites": [
+        "geometric-derivatives"
+      ],
+      "reviewed_files": [
+        "lessons/limits/lesson.json",
+        "web/src/lessons/limits/Lesson.tsx",
+        "web/src/lessons/calculus-kit/narratives.ts",
+        "web/src/lessons/calculus-kit/context.ts"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "local-linearity",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Added a six-step argument from centered coordinates through exact parabola error bounds and the persistent absolute-value corner."
+      ],
+      "preparation": [
+        "Read a slope from a function graph",
+        "Use absolute value; rescaled coordinates are explained before the microscope equation"
+      ],
+      "prerequisites": [
+        "geometric-derivatives"
+      ],
+      "reviewed_files": [
+        "lessons/local-linearity/lesson.json",
+        "web/src/components/learning/standaloneNarratives.ts"
+      ]
+    },
+    {
+      "lesson_id": "many-worlds-measurement",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Followed detector basis rules through linearity and environmental overlap; distinguished decoherence from an outcome or interpretation."
+      ],
+      "preparation": [
+        "Use complex amplitudes and their squared magnitudes",
+        "Understand linear evolution; ket notation and environment overlap are introduced in the lesson"
+      ],
+      "prerequisites": [
+        "de-complex-exponents",
+        "la-dot-products"
+      ],
+      "reviewed_files": [
+        "lessons/many-worlds-measurement/lesson.json",
+        "lessons/many-worlds-measurement/content.json"
+      ],
+      "previous_prerequisites": [
+        "la-abstract-vector-spaces",
+        "pr-bayes-theorem"
+      ],
+      "authored_arguments": [
+        {
+          "section": "two-rules",
+          "steps": [
+            "State the dynamical starting rule",
+            "Identify the additional measurement question"
+          ]
+        },
+        {
+          "section": "superposition",
+          "steps": [
+            "Distinguish phase-sensitive amplitudes from ignorance",
+            "Scale the measurement problem up to a macroscopic record"
+          ]
+        },
+        {
+          "section": "entanglement",
+          "steps": [
+            "Specify the detector on two separate inputs",
+            "Apply linear evolution to their superposition"
+          ]
+        },
+        {
+          "section": "decoherence",
+          "steps": [
+            "Add a record in the environment",
+            "Locate the term responsible for interference",
+            "Separate suppressed interference from a selected outcome"
+          ]
+        },
+        {
+          "section": "experiment",
+          "steps": [
+            "Change phase while preserving coherence",
+            "Remove accessible interference",
+            "Separate the observed curve from its interpretation"
+          ]
+        },
+        {
+          "section": "objections",
+          "steps": [
+            "Track conserved energy in the whole normalized state",
+            "Do not replace amplitudes with a branch count"
+          ]
+        },
+        {
+          "section": "weights",
+          "steps": [
+            "Use squared amplitudes for Born weights",
+            "Separate probability arguments from ordinary inter-branch communication"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Calculate the example",
+            "Check its interpretation"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "A compelling interpretation is still an interpretation"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "markov-chains-prediction",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived population updates, stationary flow, and the exact deviation multiplier; explained PageRank’s row convention and transpose."
+      ],
+      "preparation": [
+        "Read conditional probabilities and a probability distribution",
+        "Follow a recurrence; the PageRank section uses matrix columns"
+      ],
+      "prerequisites": [
+        "pr-bayes-theorem",
+        "la-matrix-multiplication"
+      ],
+      "reviewed_files": [
+        "lessons/markov-chains-prediction/lesson.json",
+        "lessons/markov-chains-prediction/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "feud",
+          "steps": [
+            "Avoid reversing an implication about independence",
+            "Construct regularity from dependent transitions"
+          ]
+        },
+        {
+          "section": "state",
+          "steps": [
+            "Choose a state that contains the needed information",
+            "Test whether the chosen state is rich enough"
+          ]
+        },
+        {
+          "section": "experiment",
+          "steps": [
+            "Predict one update from a known distribution",
+            "Find a stable balance",
+            "Break convergence without removing stationarity"
+          ]
+        },
+        {
+          "section": "stationary",
+          "steps": [
+            "Add the two routes into A",
+            "Solve for a distribution that is unchanged",
+            "Check whether other distributions approach it"
+          ]
+        },
+        {
+          "section": "monte-carlo",
+          "steps": [
+            "Use samples when enumeration is impractical",
+            "Separate Monte Carlo from Markov-chain sampling"
+          ]
+        },
+        {
+          "section": "pagerank",
+          "steps": [
+            "Define the probability vector and action order",
+            "Mix link-following with a restart",
+            "State what this historical model establishes"
+          ]
+        },
+        {
+          "section": "language",
+          "steps": [
+            "Enrich the state to preserve useful context",
+            "Do not identify a two-state chain with a modern language model"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Work through the numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Memoryless does not mean independent"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "one-way-speed-of-light",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Named clock locations and assigned remote times before deriving one-way speeds and their fixed round-trip combination."
+      ],
+      "preparation": [
+        "Calculate speed as distance divided by travel time",
+        "Distinguish readings made on one clock from comparisons of distant clocks"
+      ],
+      "prerequisites": [],
+      "reviewed_files": [
+        "lessons/one-way-speed-of-light/lesson.json",
+        "lessons/one-way-speed-of-light/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "measurement",
+          "steps": [
+            "Measure a journey using one clock",
+            "Locate the extra assumption in a one-way time"
+          ]
+        },
+        {
+          "section": "attempts",
+          "steps": [
+            "Find the return path hidden in a workaround",
+            "Transported clocks need a consistent synchronization model"
+          ]
+        },
+        {
+          "section": "einstein",
+          "steps": [
+            "Write the symmetric assignment",
+            "Name the general assignment"
+          ]
+        },
+        {
+          "section": "experiment",
+          "steps": [
+            "Keep the locally measured event pair fixed",
+            "Change only the distant-time assignment",
+            "Track the two kinds of statement"
+          ]
+        },
+        {
+          "section": "formula",
+          "steps": [
+            "Split the fixed total time",
+            "Divide distance by each assigned duration",
+            "Reconstruct the observable round trip"
+          ]
+        },
+        {
+          "section": "mars",
+          "steps": [
+            "Assign a remote timestamp to a reply",
+            "Distinguish relabeling from a new observable prediction"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Work through the numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "An operational distinction, not a denial of measured c"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "partial-derivatives",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Added a five-step argument from the two inputs through a fixed-coordinate slice, its derivative, and a numerical test."
+      ],
+      "preparation": [
+        "Read a tangent slope on a plane curve",
+        "Locate a point using two surface coordinates and a height"
+      ],
+      "prerequisites": [
+        "geometric-derivatives"
+      ],
+      "reviewed_files": [
+        "lessons/partial-derivatives/lesson.json",
+        "web/src/components/learning/standaloneNarratives.ts"
+      ]
+    },
+    {
+      "lesson_id": "pendulum-models",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Added a six-step argument deriving the small-angle period and interpreting nonlinear crossings and observation error."
+      ],
+      "preparation": [
+        "Read angle, angular velocity, and angular acceleration",
+        "Use radians in sine functions and distinguish a model from a measured time series"
+      ],
+      "prerequisites": [
+        "de-differential-equations"
+      ],
+      "reviewed_files": [
+        "lessons/pendulum-models/lesson.json",
+        "web/src/components/learning/standaloneNarratives.ts"
+      ],
+      "previous_prerequisites": [
+        "geometric-derivatives"
+      ]
+    },
+    {
+      "lesson_id": "pr-bayes-theorem",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived both overlap-count expressions and the full evidence denominator using natural counts."
+      ],
+      "preparation": [
+        "Read a probability as a fraction of a population",
+        "Multiply fractions and distinguish two reference populations"
+      ],
+      "prerequisites": [],
+      "reviewed_files": [
+        "lessons/pr-bayes-theorem/lesson.json",
+        "lessons/pr-bayes-theorem/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Change the reference population after a positive test",
+            "Count both kinds of positive result",
+            "Name prior, likelihood, and posterior"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Count before computing a formula",
+            "Restrict to the positive results",
+            "Change prevalence, keep the test fixed"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Count the overlap from the hypothesis side",
+            "Count the same overlap from the evidence side",
+            "Build the denominator from all evidence sources"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check the arithmetic in a complete example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Assumptions and limits of the argument"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "pr-bayes-theorem-quick",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Defined the conditioning reference group before cancellation; explained the independence special case."
+      ],
+      "preparation": [
+        "Read P(B|A) as probability of B given A",
+        "Identify an intersection as the event that both occur"
+      ],
+      "prerequisites": [
+        "pr-bayes-theorem"
+      ],
+      "reviewed_files": [
+        "lessons/pr-bayes-theorem-quick/lesson.json",
+        "lessons/pr-bayes-theorem-quick/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "One overlap has two descriptions",
+            "Conditioning changes the denominator",
+            "Derive the rule without assuming independence"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Use one set of counts",
+            "Divide the overlap by different groups",
+            "Recover the overlap either way"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Define the conditional fraction",
+            "Reverse the order of the same count",
+            "Solve for the probability you want"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check the arithmetic in a complete example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Assumptions and limits of the argument"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "pr-better-bayes",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived probability-to-odds conversion and the likelihood-ratio update."
+      ],
+      "preparation": [
+        "Distinguish sensitivity from probability after a positive result",
+        "Convert between a part-to-whole fraction and a ratio of two parts"
+      ],
+      "prerequisites": [
+        "pr-bayes-theorem"
+      ],
+      "reviewed_files": [
+        "lessons/pr-better-bayes/lesson.json",
+        "lessons/pr-better-bayes/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "See why a good test can yield many false positives",
+            "Represent a probability using odds",
+            "Use evidence as an odds multiplier"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Convert the starting fraction to odds",
+            "Measure how the evidence changes that ratio",
+            "Convert the updated odds back"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Define odds and their inverse conversion",
+            "Divide two Bayes formulas",
+            "Name the multiplier and use it correctly"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check the arithmetic in a complete example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Assumptions and limits of the argument"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "pr-binomial-distributions",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Computed one ordering’s probability before counting its distinct arrangements."
+      ],
+      "preparation": [
+        "Multiply independent trial probabilities and add disjoint alternatives",
+        "Distinguish a fixed success chance from evidence about an unknown chance"
+      ],
+      "prerequisites": [
+        "pr-bayes-theorem"
+      ],
+      "reviewed_files": [
+        "lessons/pr-binomial-distributions/lesson.json",
+        "lessons/pr-binomial-distributions/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Separate a perfect record from certainty",
+            "State the repeated-trial model",
+            "Distinguish a count prediction from inference about p"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Read the random quantity on the axis",
+            "Count one selected outcome",
+            "Change the sample size"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Find one ordered sequence probability",
+            "Count how many orderings share the count",
+            "Add the mutually exclusive orderings"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check the arithmetic in a complete example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Assumptions and limits of the argument"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "pr-clt",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived centering and variance scaling, then explicitly stated the additional convergence theorem rather than pretending to prove it from moments."
+      ],
+      "preparation": [
+        "Understand mean, variance, and standard deviation as center and spread",
+        "Distinguish a random count from its probability distribution"
+      ],
+      "prerequisites": [
+        "pr-binomial-distributions"
+      ],
+      "reviewed_files": [
+        "lessons/pr-clt/lesson.json",
+        "lessons/pr-clt/content.json"
+      ],
+      "previous_prerequisites": [
+        "pr-bayes-theorem"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Ask about a sum of random inputs",
+            "Put different sums on a comparable scale",
+            "State a theorem with assumptions"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Decode the standardized horizontal axis",
+            "Increase trials at a balanced probability",
+            "Try rare successes"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Add means and variances, then take a square root",
+            "Build a zero-centered, unit-spread quantity",
+            "Separate the theorem from this scaling calculation"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check the arithmetic in a complete example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Assumptions and limits of the argument"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "pr-convolutions2",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Built a sum probability from contributing pairs, then passed to independent densities and an integral."
+      ],
+      "preparation": [
+        "Multiply probabilities within an independent pair",
+        "Add probabilities over mutually exclusive pairs"
+      ],
+      "prerequisites": [
+        "pr-binomial-distributions"
+      ],
+      "reviewed_files": [
+        "lessons/pr-convolutions2/lesson.json",
+        "lessons/pr-convolutions2/content.json"
+      ],
+      "previous_prerequisites": [
+        "pr-clt"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "List pairs that make a target sum",
+            "Multiply within a pair, add across alternatives",
+            "Connect diagonal slices with a flipped distribution"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Count the edge sum",
+            "Count the middle sum",
+            "Change the dice, keep the reasoning"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Fix the first value and solve for the second",
+            "Add every compatible pair",
+            "Replace a discrete sum by continuous accumulation"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check the arithmetic in a complete example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Assumptions and limits of the argument"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "pr-gaussian-convolution",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Completed the square for unequal Gaussian spreads; variance addition alone is no longer presented as proof of Gaussian shape."
+      ],
+      "preparation": [
+        "Read a normal density and distinguish standard deviation from variance",
+        "Use independent convolution and complete a square"
+      ],
+      "prerequisites": [
+        "pr-convolutions2",
+        "pr-gaussian-integral",
+        "pr-pdfs"
+      ],
+      "reviewed_files": [
+        "lessons/pr-gaussian-convolution/lesson.json",
+        "lessons/pr-gaussian-convolution/content.json"
+      ],
+      "previous_prerequisites": [
+        "pr-convolutions2",
+        "pr-gaussian-integral"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "A special family is closed under independent addition",
+            "Rotate an equal-width joint Gaussian",
+            "Translate diagonal distance into sum distance"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Add equal independent widths",
+            "Change only one input width",
+            "Separate the center from spread"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Start with the centered standard case",
+            "Integrate out the unused rotated coordinate",
+            "Check unequal widths by completing the square",
+            "Restore centers and state the rule"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check the arithmetic in a complete example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Assumptions and limits of the argument"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "pr-gaussian-integral",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Explained finiteness, the two-dimensional square, and thin-ring area before the radial substitution."
+      ],
+      "preparation": [
+        "Interpret integrals as areas and products as a 2D accumulation",
+        "Use circle radius and circumference; polar area is derived in the lesson"
+      ],
+      "prerequisites": [
+        "integration"
+      ],
+      "reviewed_files": [
+        "lessons/pr-gaussian-integral/lesson.json",
+        "lessons/pr-gaussian-integral/content.json"
+      ],
+      "previous_prerequisites": [
+        "pr-clt",
+        "integration"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "An area without an elementary antiderivative",
+            "Square the question to gain rotational symmetry",
+            "Find the geometric source of π"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Read the one-dimensional cutoff",
+            "Compare a disk with a square",
+            "Let the whole region grow"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Name a finite, positive whole-line area",
+            "Multiply two copies and combine their exponents",
+            "Add thin circular rings"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check the arithmetic in a complete example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Assumptions and limits of the argument"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "pr-pdfs",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Separated point probability from density, normalized the posterior, and explained the beta-integral ratio for its mean."
+      ],
+      "preparation": [
+        "Distinguish count probability from a continuous density",
+        "Use area under a curve for interval probability; a uniform prior is specified"
+      ],
+      "prerequisites": [
+        "pr-binomial-distributions",
+        "integration"
+      ],
+      "reviewed_files": [
+        "lessons/pr-pdfs/lesson.json",
+        "lessons/pr-pdfs/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "start",
+          "steps": [
+            "Allow a continuous range of candidate probabilities",
+            "Assign probabilities to intervals using area",
+            "Update a whole density after observations"
+          ]
+        },
+        {
+          "section": "explore",
+          "steps": [
+            "Start before any observations",
+            "Update from successes and failures",
+            "Distinguish height from interval probability"
+          ]
+        },
+        {
+          "section": "derive",
+          "steps": [
+            "Define density by its interval probabilities",
+            "Use the trial likelihood to reshape a prior",
+            "Name the resulting family without hiding its meaning",
+            "Compute a posterior average as a ratio of integrals"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Check the arithmetic in a complete example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Use it yourself"
+          ]
+        },
+        {
+          "section": "boundaries",
+          "steps": [
+            "Assumptions and limits of the argument"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "quantum-paths-action",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Separated physical postulates from derivations; expanded amplitude interference and derived Euler–Lagrange through an endpoint-fixed variation."
+      ],
+      "preparation": [
+        "Add complex phase arrows before squaring their combined magnitude",
+        "Integrate a rate over a trial path; variations and fixed endpoint conditions are introduced explicitly"
+      ],
+      "prerequisites": [
+        "de-eulers-formula-dynamically",
+        "integration",
+        "partial-derivatives"
+      ],
+      "reviewed_files": [
+        "lessons/quantum-paths-action/lesson.json",
+        "lessons/quantum-paths-action/content.json"
+      ],
+      "previous_prerequisites": [
+        "de-eulers-formula-dynamically",
+        "integration"
+      ],
+      "authored_arguments": [
+        {
+          "section": "beach",
+          "steps": [
+            "Distinguish shortest distance from stationary travel time",
+            "Introduce action without pretending nature plans ahead"
+          ]
+        },
+        {
+          "section": "blackbody",
+          "steps": [
+            "Introduce the action scale used later",
+            "Connect the historical example to this lesson",
+            "Why high frequencies mattered"
+          ]
+        },
+        {
+          "section": "matter",
+          "steps": [
+            "Distinguish momentum from phase amplitude",
+            "Expand the squared sum rather than adding probabilities",
+            "Keep measurement records in the calculation"
+          ]
+        },
+        {
+          "section": "standing-waves",
+          "steps": [
+            "Fit whole wavelengths in the historical orbit model",
+            "Check a different quantization consequence"
+          ]
+        },
+        {
+          "section": "paths",
+          "steps": [
+            "Assign an action to each whole path",
+            "Use the quantum rule for its phase"
+          ]
+        },
+        {
+          "section": "experiment",
+          "steps": [
+            "Define one trial family, not all quantum paths",
+            "Calculate what a bend costs",
+            "Translate action differences into rotating arrows"
+          ]
+        },
+        {
+          "section": "stationary",
+          "steps": [
+            "Compare neighboring trial paths",
+            "Move the derivative off the trial perturbation",
+            "Explain why stationarity affects the amplitude sum"
+          ]
+        },
+        {
+          "section": "grating",
+          "steps": [
+            "Remove a cancelling contribution at one detector",
+            "Keep total energy separate from local intensity"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Calculate the example",
+            "Check its interpretation"
+          ]
+        },
+        {
+          "section": "everything",
+          "steps": [
+            "A prediction framework still needs a physical model"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "synchronization-coupled-oscillators",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Subtracted the two phase equations explicitly, then derived local error stability and explained the inconclusive threshold."
+      ],
+      "preparation": [
+        "Use phase in radians to describe a repeating cycle",
+        "Subtract rate equations and distinguish an angle from its rate"
+      ],
+      "prerequisites": [
+        "de-differential-equations"
+      ],
+      "reviewed_files": [
+        "lessons/synchronization-coupled-oscillators/lesson.json",
+        "lessons/synchronization-coupled-oscillators/content.json"
+      ],
+      "authored_arguments": [
+        {
+          "section": "bridge",
+          "steps": [
+            "Study the feedback between people and a bridge",
+            "Compare systems without assuming identical mechanisms"
+          ]
+        },
+        {
+          "section": "clocks",
+          "steps": [
+            "Let a shared support transmit timing corrections",
+            "Distinguish locking from pointing the same way"
+          ]
+        },
+        {
+          "section": "phase",
+          "steps": [
+            "Separate frequency from phase",
+            "Add a specified coupling law"
+          ]
+        },
+        {
+          "section": "experiment",
+          "steps": [
+            "Read phase as position within a cycle",
+            "Add an interaction",
+            "Compete with the interaction"
+          ]
+        },
+        {
+          "section": "locking",
+          "steps": [
+            "Write two coupled rates with an explicit convention",
+            "Subtract to obtain the gap dynamics",
+            "Check whether a small error shrinks"
+          ]
+        },
+        {
+          "section": "examples",
+          "steps": [
+            "Compare local pulses with global sinusoidal coupling",
+            "Use analogies without equating their physical mechanisms"
+          ]
+        },
+        {
+          "section": "entropy",
+          "steps": [
+            "Include power and dissipation in organized rhythms",
+            "Connect damping with the original feedback problem"
+          ]
+        },
+        {
+          "section": "worked",
+          "steps": [
+            "Work through the numerical example"
+          ]
+        },
+        {
+          "section": "check",
+          "steps": [
+            "Distinguish locking from exact agreement"
+          ]
+        }
+      ],
+      "choice_specific_feedback": 1,
+      "retained": "Source titles, numerical models, worked examples and scope qualifications; existing introductory prose retained where already clear."
+    },
+    {
+      "lesson_id": "taylor-series",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Derived factorial coefficients by evaluating derivatives at the center and separated remainder control from matching; derived the exact geometric-series remainder."
+      ],
+      "preparation": [
+        "Differentiate repeatedly at a chosen input",
+        "Use a finite sum and powers; factorial and error bounds are introduced explicitly"
+      ],
+      "prerequisites": [
+        "higher-order-derivatives",
+        "eulers-number"
+      ],
+      "reviewed_files": [
+        "lessons/taylor-series/lesson.json",
+        "web/src/lessons/taylor-series/Lesson.tsx",
+        "web/src/lessons/calculus-kit/narratives.ts",
+        "web/src/lessons/calculus-kit/context.ts"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    },
+    {
+      "lesson_id": "taylor-series-geometric-view",
+      "review": "end-to-end teaching sequence, notation, reasoning, diagram correspondence, exercise feedback, and preparation",
+      "changes": [
+        "Computed successive area contributions and factorials; derived repeated-integral terms and explained the endpoint-rectangle comparison."
+      ],
+      "preparation": [
+        "Interpret area under a rate graph as change in its accumulated function",
+        "Use rectangle and triangle areas; keep F distinct from F′"
+      ],
+      "prerequisites": [
+        "taylor-series",
+        "area-and-slope"
+      ],
+      "reviewed_files": [
+        "lessons/taylor-series-geometric-view/lesson.json",
+        "web/src/lessons/taylor-series-geometric-view/Lesson.tsx",
+        "web/src/lessons/calculus-kit/narratives.ts",
+        "web/src/lessons/calculus-kit/context.ts"
+      ],
+      "retained": "Existing controls, mathematical models and exercises; reading expanded where steps were missing."
+    }
+  ],
+  "verification": {
+    "frontend_unit_tests": 241,
+    "rust_tests": 28,
+    "browser_journeys": 28,
+    "catalog_lessons": 61,
+    "finite_geometry_checks": 184,
+    "browser_coverage": "All lesson destinations; every document derivation, all video-article reading frames, all calculus labs and exercises, all twelve Dirac chapters, standalone arguments, phone layouts, accessibility and saved-state restoration.",
+    "checks": "Formatting, TypeScript, production frontend build, Rust formatting and clippy, unit and API tests, catalogue validation, Chromium journeys, and representative screenshot inspection."
+  }
+}
