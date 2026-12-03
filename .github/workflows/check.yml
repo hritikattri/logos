@@ -1,5 +1,14 @@
 name: Check Logos
-on: [push, pull_request]
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -16,7 +25,9 @@ jobs:
       - name: Install browser
         run: cd web && npx playwright install --with-deps chromium
       - name: Validate and exercise the product
-        run: ./scripts/check --browser
+        run: |
+          python3 scripts/verify-space-exploration.py
+          ./scripts/check --browser
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

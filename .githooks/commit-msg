@@ -1,0 +1,10 @@
+#!/bin/sh
+# Accept plain-English subjects and Conventional Commits alike.
+subject=$(head -n 1 "$1")
+if ! printf '%s\n' "$subject" | grep -q '[[:alnum:]]'; then
+  echo 'Write a commit subject describing the change.' >&2
+  exit 1
+fi
+if [ "${#subject}" -gt 88 ]; then
+  echo 'Tip: keep the subject short and put the details in the commit body.' >&2
+fi

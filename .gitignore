@@ -28,3 +28,12 @@ web/dist/
 web/test-results/
 web/playwright-report/
 *.tsbuildinfo
+
+# Private workspace notes, credentials, and local databases
+/MY_FILE.md
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
