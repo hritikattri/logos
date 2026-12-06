@@ -78,17 +78,59 @@ But relativity does not hand you `E`. It hands you `E²`. That single fact is th
 
 <Explanation>
 
-### The one relation we import from relativity
+### Building the energy relation from the ground up
 
-Everything in this chapter rests on one equation, so it is worth seeing where it comes from rather than taking it on trust.
+Everything in this chapter rests on one equation, so it is worth building it from the ground rather than taking it on trust. Three things need justifying: the factor `γ`, the two formulas it appears in, and the particular combination we are about to form.
 
-Special relativity supplies two definitions for a freely moving particle. Its total energy is `E = γmc²`, and its momentum is `p = γmv`, where the factor `γ` grows without limit as the speed `v` approaches `c`. Those two definitions are the only thing imported from outside this lesson; MIT 8.01SC and Taylor & Wheeler's _Spacetime Physics_ both derive them.
+#### Where γ comes from
+
+Start from the one experimental fact relativity is built on: **every observer measures the same speed of light**, no matter how they are moving. That single stubborn fact forces clocks to disagree, and `γ` measures by how much.
+
+Picture a clock made of two mirrors a distance `L` apart with a pulse of light bouncing between them. One round trip is one tick. At rest, the light covers `2L`, so a tick takes `t₀ = 2L/c`.
+
+Now watch that same clock fly past you at speed `v`. During one tick the clock moves sideways, so the light does not travel straight up and down — it travels a diagonal, and a diagonal is longer. But the light cannot go faster to compensate, because its speed is the same for you as for the clock. A longer path at the same speed means a longer tick.
+
+Put numbers on it with Pythagoras. In your frame the tick takes `t`, the clock slides `vt` sideways, and the light covers `ct` along two hypotenuses:
 
 <Equation
-  tex={'\\gamma=\\frac{1}{\\sqrt{1-v^2/c^2}},\\qquad E=\\gamma mc^2,\\qquad p=\\gamma mv'}
+  tex={
+    '\\begin{aligned}(ct)^2&=(2L)^2+(vt)^2\\\\t^2(c^2-v^2)&=4L^2\\\\t&=\\frac{2L/c}{\\sqrt{1-v^2/c^2}}=\\gamma\\,t_0\\end{aligned}'
+  }
 />
 
-Combining them eliminates the awkward factor entirely. Square both, and the combination `E² − (pc)²` collapses to something that does not depend on how fast the particle is moving at all. Substitute both definitions and factor out the common `γ²m²c⁴`:
+So `γ` is not a definition anyone chose. It is what Pythagoras returns when you refuse to let light change speed, and it is the factor by which a moving clock runs slow.
+
+<Equation tex={'\\gamma\\equiv\\frac{1}{\\sqrt{1-v^2/c^2}}\\;\\ge\\;1'} />
+
+#### Why E = γmc² and not E = mc²
+
+You are right that Einstein's famous equation is `E = mc²`. What the slogan leaves out is that it describes a particle **at rest**. It is the `v = 0` case, not the general one — and at `v = 0`, `γ = 1`.
+
+The general statements for a free particle are these, and the honest way to read them is as proposals that have to earn their keep:
+
+<Equation tex={'E=\\gamma mc^2,\\qquad \\mathbf p=\\gamma m\\mathbf v'} />
+
+They earn it in two ways. At rest they collapse to `E = mc²` and `p = 0`, as they must. And at ordinary speeds they must reproduce Newton, which is the real test — expand `γ` for `v ≪ c`:
+
+<Equation
+  tex={
+    '\\gamma\\approx1+\\frac{v^2}{2c^2}\\quad\\Longrightarrow\\quad E\\approx mc^2+\\tfrac12mv^2,\\qquad \\mathbf p\\approx m\\mathbf v'
+  }
+/>
+
+Out falls `½mv²`, the kinetic energy you already know, sitting on top of a constant `mc²`. And momentum becomes plain `mv`. These are not arbitrary formulas; they are the only ones that both respect the slow clock and reduce to Newtonian mechanics when things move slowly. (The full argument that `γmv` — and not `mv` — is the quantity actually conserved in collisions is done in MIT 8.01SC and in Taylor & Wheeler's _Spacetime Physics_; that conservation is the one step this chapter imports rather than derives.)
+
+#### Why we form E² − (pc)²
+
+This is the step that looks unmotivated, so here is the motive.
+
+`E` and `p` both contain `γ`, and `γ` contains `v` — the speed **relative to whoever is watching**. So two observers moving differently disagree about this particle's energy and about its momentum. Neither number is a property of the particle alone. We want something that is.
+
+The introduction already showed what an observer-independent quantity looks like in relativity. The interval `s² = (ct)² − x² − y² − z²` is the same for everyone, and notice its shape: a time-like piece **minus** a space-like piece. Energy plays the time-like role and momentum the space-like role, so the same shape is the natural thing to try:
+
+<Equation tex={'E^2-(pc)^2\\;\\overset{?}{=}\\;\\text{something every observer agrees on}'} />
+
+That is a guess, and the next three lines test it. Substitute both definitions and factor out the common `γ²m²c⁴`:
 
 <Equation
   tex={
@@ -96,9 +138,11 @@ Combining them eliminates the awkward factor entirely. Square both, and the comb
   }
 />
 
-The third line is the whole trick: the bracket `1 − v²/c²` is exactly `1/γ²` by the definition above, so it cancels the `γ²` in front. Every trace of the speed disappears, which is why the result holds for a particle at any speed — and why the equation can be written without `v` appearing anywhere.
+The third line is the whole trick: the bracket `1 − v²/c²` is exactly `1/γ²` by the definition above, so it cancels the `γ²` in front.
 
-Move `(pc)²` across and you have the relation this chapter is built on. It is not an axiom; it is three lines of algebra away from the two definitions relativity hands you.
+Look at what survived. The answer is `(mc²)²` — the rest mass and the speed of light, and **nothing else**. No `v`, so no `γ`, so no trace of who is watching or how fast they are moving. The guess was right: `E² − (pc)²` is the same number for every observer, even though `E` and `p` separately are not. Two observers will hand you different energies and different momenta for this electron, and that one combination of their numbers will agree.
+
+Move `(pc)²` across and you have the relation this chapter is built on. It is not an axiom. It is a frame-independent statement, assembled from a slow clock and three lines of algebra.
 
 <Equation tex={'E^2=(pc)^2+(mc^2)^2'} />
 
