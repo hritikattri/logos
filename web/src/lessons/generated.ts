@@ -20,5 +20,6 @@ export const renderers: Record<string, LazyExoticComponent<ComponentType<LessonP
   'reading-papers': lazy(() => import('./reading-papers/Lesson')),
   'taylor-series': lazy(() => import('./taylor-series/Lesson')),
   'taylor-series-geometric-view': lazy(() => import('./taylor-series-geometric-view/Lesson')),
+  'wave-and-equation': lazy(() => import('./wave-and-equation/Lesson')),
   'workshop-chapter': lazy(() => import('./workshop-chapter/Lesson')),
 };

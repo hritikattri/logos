@@ -1,0 +1,115 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+The cosine wants an angle. You have a distance in metres. So a converter is needed — and the obvious question, the one that is almost never answered, is why that converter has to be a **multiplication**.
+
+Why not add something? Why not square it? Something is being assumed, and this chapter is about dragging it into the open and testing it.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### Addition is dead on arrival
+
+This one takes a single line, and it is about units rather than physics.
+
+`x` is measured in **metres**. The cosine needs **radians**. You cannot write `x + K` and have it mean anything — that is adding 5 kilograms to 3 seconds. Addition demands that both things already be the same kind of quantity, and they are not.
+
+To _convert_ metres into radians you have no choice but to multiply by something measured in **radians per metre**. That is what conversion is. Miles to kilometres: multiply by 1.609 km per mile. Hours to minutes: multiply by 60 minutes per hour.
+
+So the operation is forced before a single word has been said about waves.
+
+</Explanation>
+
+<Explanation>
+
+### But why a _constant_ multiplier?
+
+Fair follow-up. Multiplication, yes — but why by a plain fixed number, rather than by something that changes as you walk?
+
+This is where the controls earn their keep. Three candidate rules for the accumulated angle:
+
+<Equation tex={'\\text{(a) } kx \\qquad \\text{(b) } x^2 \\qquad \\text{(c) } kx+\\varphi'} />
+
+<Symbols
+  items={[
+    { symbol: 'x', meaning: 'how far you have walked along the wave.', units: 'metres' },
+    {
+      symbol: 'k',
+      meaning: 'a fixed number — the candidate exchange rate.',
+      units: 'radians per metre',
+    },
+    {
+      symbol: '\\varphi',
+      meaning: '“phi” — a fixed angle added at the start, before you have walked anywhere.',
+      units: 'radians',
+    },
+  ]}
+/>
+
+Switch between them and watch the bar chart, which measures the distance from each crest to the next.
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<WorkedExample>
+
+### What the bars show
+
+Under **(b) x²** the gaps collapse: 2.507 m, then 1.038 m, then 0.797 m. Each successive metre buys more angle than the last, so the ripples tighten as you walk. This object is perfectly real — radar and bat sonar both use it, and it is called a _chirp_ — but it has a different wavelength everywhere, which means it has no wavelength.
+
+<Equation
+  tex={
+    '\\text{crest }n\\text{ at } x=\\sqrt{2\\pi n}\\quad\\Longrightarrow\\quad \\text{gaps shrink forever}'
+  }
+/>
+
+Under **(a) kx** every gap is identical, forever. Under **(c) kx + φ** every gap is _also_ identical — only the starting point slides.
+
+</WorkedExample>
+
+<Explanation>
+
+### What that actually proves
+
+Put the two observations together and the answer falls out.
+
+“This wave has one wavelength” and “angle accumulates at a constant rate” are the **same sentence**. And a constant rate is exactly what multiplying by a fixed number does — that is what the word _rate_ means.
+
+So you never chose multiplication. You chose _one wavelength_, and multiplication came with it.
+
+</Explanation>
+
+<Explanation>
+
+### Where addition does belong
+
+Notice that (c) was not disqualified. Adding `φ` is legitimate — it just does a different job. It sets **where in the cycle you are standing at x = 0**, sliding the whole wave sideways without changing its length.
+
+<Equation tex={'\\cos(kx+\\varphi)'} />
+
+So the two operations divide the labour cleanly: **multiplying sets the rate**, which fixes the wavelength; **adding sets an offset**, which fixes the starting phase. We drop `φ` from here on only because we want a crest sitting at the origin, which means `φ = 0`.
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+The converter must be a constant multiplier. We have been calling it `k` without saying what it equals — that comes next, and it is forced too.
+
+**Before moving on, on paper:** the simulation does not offer `\sqrt{x}` as a rule. Work out where its crests would fall, and say whether the gaps grow or shrink. Then say what that object would be useful for.
+
+</Section>

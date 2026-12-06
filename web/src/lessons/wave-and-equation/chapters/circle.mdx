@@ -1,0 +1,118 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+Before any physics, one piece of vocabulary has to be nailed down, because everything later is built on it and it is almost always taught in a way that hides the connection.
+
+You met cosine at school as a ratio of triangle sides. You will meet it here as a position on a circle. Those are the same thing, and five minutes spent seeing why will save you an hour later.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### The school definition, and where it goes
+
+Cosine arrives in most classrooms as a mouthful about triangles:
+
+<Equation tex={'\\cos\\theta=\\frac{\\text{adjacent}}{\\text{hypotenuse}}'} />
+
+<Symbols
+  items={[
+    {
+      symbol: '\\theta',
+      meaning: '“theta” — the angle at the corner you are measuring from.',
+      units: 'radians (or degrees; the maths prefers radians)',
+    },
+    {
+      symbol: '\\text{adjacent}',
+      meaning: 'the side next to that angle, lying along the horizontal.',
+      units: 'any length unit',
+    },
+    {
+      symbol: '\\text{hypotenuse}',
+      meaning: 'the long side, opposite the right angle.',
+      units: 'the same length unit',
+    },
+  ]}
+/>
+
+Now do one thing to it. Draw that triangle inside a circle whose radius is exactly **1**, with the hypotenuse lying along the radius. The hypotenuse is now 1 — and dividing by 1 does nothing at all.
+
+<Equation tex={'\\cos\\theta=\\frac{\\text{adjacent}}{1}=\\text{adjacent}'} />
+
+Cosine has stopped being a ratio. It is now a **distance**: how far across from the centre the point sits.
+
+</Explanation>
+
+<Explanation>
+
+### Across, not height
+
+This is the part worth being careful about, because getting it backwards makes every later diagram incomprehensible.
+
+**Cosine is the across. Sine is the height.** Switch on the second control to see both at once.
+
+<Equation tex={'\\cos^2\\theta+\\sin^2\\theta=1'} />
+
+<Symbols
+  items={[
+    {
+      symbol: '\\cos\\theta',
+      meaning: 'horizontal distance from the centre.',
+      units: 'dimensionless on a unit circle',
+    },
+    {
+      symbol: '\\sin\\theta',
+      meaning: 'vertical distance from the centre.',
+      units: 'dimensionless on a unit circle',
+    },
+  ]}
+/>
+
+That identity is not a new fact to memorise. It is Pythagoras applied to the triangle you just drew: the two sides squared add to the hypotenuse squared, and the hypotenuse is 1. The readout checks it live as you drag.
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<WorkedExample>
+
+### Read three angles off the circle
+
+At `θ = 0` the point sits on the far right: fully across, no height. So `cos 0 = 1` and `sin 0 = 0`.
+
+At `θ = π/2` — a quarter turn — it is directly above the centre: no across at all, full height. So `cos(π/2) = 0`.
+
+At `θ = π` — half a turn — it is on the far left. The across-distance is as negative as it gets: `cos π = −1`.
+
+<Equation tex={'\\cos 0=1,\\qquad \\cos\\tfrac{\\pi}{2}=0,\\qquad \\cos\\pi=-1'} />
+
+</WorkedExample>
+
+<Explanation>
+
+### Why this produces a wave
+
+Keep the point going round. The across-distance starts at its largest, shrinks to nothing, goes as negative as it can, comes back. Plot that against the angle and you have drawn a wave — not something wave-_like_, the actual thing.
+
+One honest note about the right-hand plot: cos θ appears there as a **height** purely because graphs put their output on the vertical axis. That is a drawing convention, not geometry. Do not look for a physical link between the dot's height on the circle and the curve's height on the graph; there isn't one.
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+Cosine is a position on a circle, and a full trip round produces one full wave. Next: to describe a real wave we need to feed the cosine an angle, but what we actually have is a distance in metres. Something has to convert — and the form that converter must take is less free than it looks.
+
+</Section>

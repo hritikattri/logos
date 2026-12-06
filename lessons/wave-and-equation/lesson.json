@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "wave-and-equation",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "wave-and-equation",
+  "collection": "research",
+  "format": "video",
+  "title": "Where the Wave Comes From",
+  "subtitle": "Building ψ = e^{i(kx − ωt)} from nothing, one forced step at a time.",
+  "description": "Act I of a derivation lesson. Cosine as a position rather than a ratio; why the metres-to-radians converter must be a multiplication; why k is 2π/λ and ω is 2πf. Every claim is a control you can falsify rather than a statement to accept.",
+  "subject": "Physics",
+  "topic": "Quantum physics",
+  "tags": [
+    "waves",
+    "trigonometry",
+    "radians",
+    "de Broglie",
+    "Schrodinger",
+    "derivation",
+    "foundations"
+  ],
+  "objectives": [
+    "Read cosine as a distance on a unit circle rather than a ratio of sides",
+    "Say why the metres-to-radians converter must be a constant multiplication",
+    "Derive k = 2π/λ and ω = 2πf instead of accepting them"
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "No calculus and no physics are assumed",
+    "Pen and paper for the step at the end of each chapter",
+    "Knowing what a circle is, and that a right triangle has a hypotenuse"
+  ],
+  "outline": [
+    { "id": "circle", "title": "Is cosine the height, or the across?" },
+    { "id": "rate", "title": "Why must the converter be a multiplication?" },
+    { "id": "k-lambda", "title": "Where does 2π⁄λ come from?" },
+    { "id": "omega-f", "title": "The same argument, on the time axis" }
+  ],
+  "suggested_minutes": 45,
+  "sources": [
+    {
+      "title": "MIT 8.04 · Quantum Physics I",
+      "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/",
+      "note": "Standard reference for the wave description of matter. This lesson derives the pieces from scratch rather than following the course order.",
+      "id": "mit-8-04"
+    },
+    {
+      "title": "MIT 18.01SC · Single Variable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "note": "For the derivative work that later acts depend on. Not needed for Act I.",
+      "id": "mit-18-01sc"
+    }
+  ],
+  "concepts": ["waves", "functions", "complex-numbers"],
+  "claims": [
+    {
+      "id": "multiplication-forced",
+      "text": "The converter from distance to angle must be a constant multiplication.",
+      "kind": "model",
+      "part": "rate",
+      "references": [
+        {
+          "source_id": "mit-8-04",
+          "locator": "Wave description of matter",
+          "note": "The chirp counter-example and the crest-gap measurement are original Logos illustrations."
+        }
+      ],
+      "assumptions": [
+        "Addition is excluded on dimensional grounds: metres and radians cannot be added.",
+        "A changing multiplier is excluded by requiring a single wavelength, not by any physical law."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "k-solved-not-chosen",
+      "text": "k = 2π/λ follows from solving for the repeat distance, rather than being defined.",
+      "kind": "established",
+      "part": "k-lambda",
+      "references": [
+        {
+          "source_id": "mit-8-04",
+          "locator": "Wavenumber and wavelength",
+          "note": "The two-ruler figure is an original illustration."
+        }
+      ],
+      "assumptions": ["A cosine repeats when its argument increases by 2π."],
+      "corrections": []
+    }
+  ]
+}

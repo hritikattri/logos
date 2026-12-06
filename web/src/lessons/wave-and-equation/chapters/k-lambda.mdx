@@ -1,0 +1,110 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+We have established that the converter is a constant multiplier, `k`. Now: what number is it?
+
+This is the step that most often reads as pulled out of thin air. It is not. `k` is not chosen — it is **solved for**.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### Solve for it rather than be told it
+
+Forget waves for a moment. Write a cosine with an unknown coefficient in front of `x`, and ask one question: how far must you walk before the pattern repeats?
+
+You already have the only fact needed — a cosine repeats when its input climbs by 2π.
+
+<Equation tex={'k\\,\\Delta x=2\\pi\\quad\\Longrightarrow\\quad \\Delta x=\\frac{2\\pi}{k}'} />
+
+<Symbols
+  items={[
+    {
+      symbol: '\\Delta x',
+      meaning: 'the distance you walk before the pattern repeats — which is what wavelength means.',
+      units: 'metres',
+    },
+    {
+      symbol: 'k',
+      meaning: 'the constant multiplier from the previous chapter.',
+      units: 'radians per metre',
+    },
+    {
+      symbol: '2\\pi',
+      meaning:
+        'how much input a cosine needs before it repeats. Not a fact about waves — a fact about cosine.',
+      units: 'radians',
+    },
+  ]}
+/>
+
+That `Δx` **is** the wavelength. So `λ = 2π/k`, and turning it round:
+
+<Equation tex={'k=\\frac{2\\pi}{\\lambda}'} />
+
+Nobody came up with that. It is a division.
+
+</Explanation>
+
+<Explanation>
+
+### Why λ ends up underneath
+
+You have a fixed budget of angle — 2π per cycle, always. You are spreading it over λ metres. Spread the same angle over a longer distance and you spend less of it per metre.
+
+Long wave, small `k`. Short wave, big `k`. The λ sits downstairs because `k` is a _per metre_ rate, and anything “per X” puts X on the bottom — exactly like kilometres per litre.
+
+Drag the wavelength slider and watch `k` move the opposite way.
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<WorkedExample>
+
+### Check it with the walk control
+
+Set λ = 2 m. Then `k = 2π ÷ 2 = π ≈ 3.14` radians per metre.
+
+Now walk 1 metre. You have been handed π radians — half a turn — so you should be standing in a trough. Walk a second metre: 2π total, a full turn, back on a crest.
+
+<Equation
+  tex={
+    '\\lambda=2\\,\\text{m}\;\\Rightarrow\;k=\\pi\;\\Rightarrow\;\\text{angle after }1\\,\\text{m}=\\pi'
+  }
+/>
+
+The readouts confirm it as you drag. The formula works because it was built to.
+
+</WorkedExample>
+
+<Explanation>
+
+### What is actually arbitrary here
+
+Only the **name**. Somebody decided to call `2π/λ` the _wavenumber_ and write it `k`, because the combination kept appearing and writing it out longhand got tedious — the same reason we define “speed” instead of always saying “distance divided by time”.
+
+The quantity is forced. The symbol is a convenience.
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+Space is handled. The time axis needs the identical treatment, and the argument will be word for word the same.
+
+**Before moving on, on paper:** choose λ so that `k` comes out as exactly 1 radian per metre. Work out the number before touching the slider, then check.
+
+</Section>

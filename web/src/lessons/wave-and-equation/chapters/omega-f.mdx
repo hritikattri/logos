@@ -1,0 +1,89 @@
+import {
+  Section,
+  Explanation,
+  Equation,
+  Symbols,
+  WorkedExample,
+} from '../../../components/reading/Reading';
+
+<Section name="introduction">
+
+Stand still and let time pass. The wave still goes up and down where you are standing. So the cosine needs to be fed angle as **time** runs, too — and the argument is the one you have just done, with seconds in place of metres.
+
+</Section>
+
+<Section name="before">
+
+<Explanation>
+
+### The same solve, on the other axis
+
+One complete cycle is still 2π of angle — nothing about what a cycle is has changed. In time, one cycle takes `T` seconds, which is called the **period**.
+
+<Equation tex={'\\omega\\,T=2\\pi\\quad\\Longrightarrow\\quad \\omega=\\frac{2\\pi}{T}'} />
+
+<Symbols
+  items={[
+    {
+      symbol: '\\omega',
+      meaning: '“omega” — how much angle piles up each second.',
+      units: 'radians per second',
+    },
+    { symbol: 'T', meaning: 'the period: how long one complete cycle takes.', units: 'seconds' },
+    {
+      symbol: 'f',
+      meaning: 'the frequency: how many complete cycles happen each second.',
+      units: 'hertz',
+    },
+  ]}
+/>
+
+And frequency is just the period upside down: if one cycle takes a quarter of a second, you get 4 of them a second.
+
+<Equation tex={'f=\\frac1T\\quad\\Longrightarrow\\quad \\omega=2\\pi f'} />
+
+</Explanation>
+
+</Section>
+
+<Section name="after">
+
+<WorkedExample>
+
+### Three hertz
+
+A 3 Hz wave completes 3 cycles every second. Each one costs 2π ≈ 6.28 radians of angle.
+
+<Equation tex={'\\omega=3\\times 2\\pi\\approx 18.85\\ \\text{rad/s}'} />
+
+Set the frequency slider to 3 and run the time control. After one second the angle readout should pass 18.85 radians, which is 3 complete turns.
+
+</WorkedExample>
+
+<Explanation>
+
+### The symmetry worth noticing
+
+`k` and `ω` are not two ideas. They are one idea pointed at two different axes:
+
+<Equation
+  tex={
+    'k=\\frac{2\\pi}{\\lambda}\\quad\\text{(per metre)}\\qquad\\qquad \\omega=\\frac{2\\pi}{T}\\quad\\text{(per second)}'
+  }
+/>
+
+Both are “one full turn, divided by how much of the thing a single cycle costs you”.
+
+Space and time are being handled identically here — which is worth filing away, because much later relativity will insist on exactly that, and Schrödinger's equation will turn out to break it.
+
+</Explanation>
+
+</Section>
+
+<Section name="conclusion">
+
+Both converters are built. Putting them in the same bracket gives `cos(kx − ωt)` — and that minus sign, which has not been justified yet, is the only thing that makes the wave travel.
+
+**Before moving on, on paper:** derive `ω = 2π/T` from scratch using the wavelength argument from the previous chapter, without looking at it. The two derivations should come out identical with the words swapped.
+
+</Section>
