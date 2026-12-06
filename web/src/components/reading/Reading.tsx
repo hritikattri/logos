@@ -45,10 +45,22 @@ export function Symbols({
     </dl>
   );
 }
-export function MoreMath({ tex, children }: { tex: string; children: ReactNode }) {
+// Open by default. A derivation folded behind a disclosure reads as optional, and the
+// reader meets the result before the argument for it -- which is the exact complaint this
+// component was meant to answer. It stays a <details> so it can still be folded away once
+// the algebra is understood; pass open={false} for an aside that is genuinely optional.
+export function MoreMath({
+  tex,
+  children,
+  open = true,
+}: {
+  tex: string;
+  children: ReactNode;
+  open?: boolean;
+}) {
   return (
-    <details className="research-math-detail">
-      <summary>More mathematical detail</summary>
+    <details className="research-math-detail" open={open}>
+      <summary>The algebra behind this step</summary>
       {children}
       <Equation tex={tex} />
     </details>

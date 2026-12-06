@@ -3,7 +3,6 @@ import {
   Explanation,
   Equation,
   Symbols,
-  MoreMath,
   WorkedExample,
 } from '../../../components/reading/Reading';
 
@@ -31,11 +30,7 @@ Special relativity supplies two definitions for a freely moving particle. Its to
   tex={'\\gamma=\\frac{1}{\\sqrt{1-v^2/c^2}},\\qquad E=\\gamma mc^2,\\qquad p=\\gamma mv'}
 />
 
-Combining them eliminates the awkward factor entirely. Square both, and the combination `E² − (pc)²` collapses to something that does not depend on how fast the particle is moving at all.
-
-<MoreMath tex={'E^2=(pc)^2+(mc^2)^2'}>
-
-Substitute both definitions and factor out the common `γ²m²c⁴`:
+Combining them eliminates the awkward factor entirely. Square both, and the combination `E² − (pc)²` collapses to something that does not depend on how fast the particle is moving at all. Substitute both definitions and factor out the common `γ²m²c⁴`:
 
 <Equation
   tex={
@@ -43,9 +38,11 @@ Substitute both definitions and factor out the common `γ²m²c⁴`:
   }
 />
 
-The third line is the whole trick: the bracket is exactly `1/γ²`, so it cancels the `γ²` in front. Every trace of the speed disappears, which is why the result holds for a particle at any speed.
+The third line is the whole trick: the bracket `1 − v²/c²` is exactly `1/γ²` by the definition above, so it cancels the `γ²` in front. Every trace of the speed disappears, which is why the result holds for a particle at any speed — and why the equation can be written without `v` appearing anywhere.
 
-</MoreMath>
+Move `(pc)²` across and you have the relation this chapter is built on. It is not an axiom; it is three lines of algebra away from the two definitions relativity hands you.
+
+<Equation tex={'E^2=(pc)^2+(mc^2)^2'} />
 
 </Explanation>
 
