@@ -2,12 +2,16 @@
 set -euo pipefail
 logos_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$logos_root"
-mkdir -p .build outputs
-printf 'fund=false\naudit=false\n' > .build/npmrc
-touch .build/npm-globalrc
-export CARGO_HOME="$logos_root/.build/cargo"
-export CARGO_TARGET_DIR="$logos_root/.build/target"
-npm ci --prefix web --cache "$logos_root/.build/npm-cache" --userconfig "$logos_root/.build/npmrc" --globalconfig "$logos_root/.build/npm-globalrc"
+mkdir -p outputs
+. "$logos_root/scripts/lib/cache.sh"
+logos_cache="$(logos_cache_dir)"
+mkdir -p "$logos_cache"
+printf 'fund=false\naudit=false\n' > "$logos_cache/npmrc"
+touch "$logos_cache/npm-globalrc"
+export CARGO_HOME="$logos_cache/cargo"
+export CARGO_TARGET_DIR="$logos_cache/target"
+npm ci --prefix web --cache "$logos_cache/npm-cache" --userconfig "$logos_cache/npmrc" --globalconfig "$logos_cache/npm-globalrc"
 npm --prefix web run build
 cargo build --release --locked
 printf '\nBuilt Logos. Run: %s/logos\n' "$logos_root"
+printf 'Build cache: %s\n' "$logos_cache"

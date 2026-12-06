@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 logos_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-logos_binary="$logos_root/.build/target/release/logos"
+. "$logos_root/scripts/lib/cache.sh"
+logos_binary="$(logos_cache_dir)/target/release/logos"
 if [[ ! -x "$logos_binary" ]]; then
   printf 'Build Logos first: %s/scripts/build\n' "$logos_root" >&2
   exit 1

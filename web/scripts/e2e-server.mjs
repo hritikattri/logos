@@ -2,7 +2,12 @@ import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync, readdirSync
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
+import { homedir } from 'node:os';
 const root = fileURLToPath(new URL('../../', import.meta.url));
+// Keep this default in sync with scripts/lib/cache.sh.
+const cacheDir =
+  process.env.LOGOS_CACHE_DIR ??
+  join(process.env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'logos');
 const fixture = join(root, 'outputs/e2e-workspace');
 const marker = join(fixture, '.logos-test-fixture');
 if (existsSync(fixture)) {
@@ -25,7 +30,7 @@ function copyCatalog(source, destination) {
 }
 copyCatalog(join(root, 'lessons'), join(fixture, 'lessons'));
 const child = spawn(
-  process.env.LOGOS_TEST_BINARY ?? join(root, '.build/target/debug/logos'),
+  process.env.LOGOS_TEST_BINARY ?? join(cacheDir, 'target/debug/logos'),
   ['--root', fixture, '--port', '43122', '--no-open'],
   { stdio: 'inherit' },
 );

@@ -8,10 +8,15 @@ import {
   copyFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
+import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 export const repository = fileURLToPath(new URL('../../', import.meta.url));
-export const binary = join(repository, '.build/target/debug/logos');
+// Keep this default in sync with scripts/lib/cache.sh.
+export const cacheDir =
+  process.env.LOGOS_CACHE_DIR ??
+  join(process.env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'logos');
+export const binary = join(cacheDir, 'target/debug/logos');
 export function copyLessons(source: string, target: string) {
   mkdirSync(target, { recursive: true });
   for (const entry of readdirSync(source, { withFileTypes: true })) {

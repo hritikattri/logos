@@ -55,7 +55,7 @@ The service binds only to `127.0.0.1`, chooses an available port by default, and
 
 Run `./scripts/build` to install locked web dependencies and compile the release binary. `./logos` launches it. All build caches and personal records are ignored by Git.
 
-For frontend iteration, build once, run `.build/target/debug/logos --no-open --port 43120` after `cargo build` with the project-local Cargo environment, and run `npm --prefix web run dev` in another terminal. Open Vite’s printed loopback URL. Its development proxy forwards API requests to that backend; rebuild Rust when changing server code. Use `./scripts/check` to build the debug binary and run the usual checks first.
+For frontend iteration, build once, run `~/.cache/logos/target/debug/logos --no-open --port 43120` after `cargo build` with the project-local Cargo environment, and run `npm --prefix web run dev` in another terminal. Open Vite’s printed loopback URL. Its development proxy forwards API requests to that backend; rebuild Rust when changing server code. Use `./scripts/check` to build the debug binary and run the usual checks first.
 
 The checks include TypeScript, formatting, model identities and limits, checkpoint recovery and migration, backup restoration, staged pack updates, concept dependencies, revision conflicts, and loopback API boundaries. Browser journeys use independent marked workspaces, databases, and browser processes under `outputs/`. Each calculus lesson has a separate case; common UI has desktop/mobile visual baselines. Personal records are never test fixtures. The original standalone lesson’s 184 finite-change checks remain in place.
 

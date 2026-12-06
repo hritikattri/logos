@@ -17,7 +17,11 @@ from urllib.request import Request, urlopen
 from editorial import MODEL, OUT, main as screen
 
 ROOT = Path.cwd()
-BUILD = ROOT / ".build"
+# Keep this default in sync with scripts/lib/cache.sh.
+BUILD = Path(
+    os.environ.get("LOGOS_CACHE_DIR")
+    or Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "logos"
+)
 RUNTIME = BUILD / "ollama"
 STATE = OUT / "results.json"
 API = "http://127.0.0.1:11439"

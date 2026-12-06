@@ -43,7 +43,7 @@ The export is the original standalone HTML lesson edition; it excludes your reco
 
 `--no-open` prints the local address without launching a browser; `--port 0` selects an available port. Stop the local server with Ctrl+C. The launcher uses this repository as its workspace; the Rust binary also supports `--root PATH` and `LOGOS_ROOT`.
 
-Personal records live in `.logos/progress.sqlite3` and are ignored by Git. Build output and caches live in `.build/`. No telemetry, login, or runtime Internet connection is required. The [standalone lesson](mathematics/calculus/geometric-derivatives/index.html) still opens directly from disk.
+Personal records live in `.logos/progress.sqlite3` and are ignored by Git. Build output and caches live outside the checkout, under `${XDG_CACHE_HOME:-~/.cache}/logos` — override with `LOGOS_CACHE_DIR`. No telemetry, login, or runtime Internet connection is required. The [standalone lesson](mathematics/calculus/geometric-derivatives/index.html) still opens directly from disk.
 
 See [architecture and design](docs/product-direction.md), [the visualization toolkit](docs/visualization-toolkit.md), and [adding a lesson](docs/adding-a-lesson.md). Run `./scripts/check` for source, model, storage, and API checks; `./scripts/check --browser` also exercises the product in Chromium (install it first with `cd web && npx playwright install chromium`).
 
