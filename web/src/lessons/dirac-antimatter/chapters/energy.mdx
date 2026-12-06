@@ -10,9 +10,67 @@ import {
 
 An electron is a small particle with negative electric charge. Electrons are part of every ordinary atom. In 1928, Paul Dirac was looking for an equation that could describe how an electron behaves, including when it moves very fast.
 
-Two working theories had to agree, and they were built on different foundations. Quantum mechanics describes particles such as electrons, and its central equation — Schrödinger's — treats time and space differently from each other. Special relativity insists they be treated alike. An electron in an atom moves fast enough that the difference shows up in measurements, so this was not a matter of taste. Someone had to write one equation obeying both.
+<Explanation>
 
-The whole lesson turns on a single sign. We will reach it in about five minutes, and by the end of this chapter you should be able to say exactly why it ruins everything.
+### The conflict, written out
+
+Quantum mechanics had one equation of motion, Schrödinger's. Here it is for a free particle, and the only thing you need to read off it is how many derivatives sit on each side.
+
+<Equation tex={'i\\hbar\\frac{\\partial\\psi}{\\partial t}=-\\frac{\\hbar^2}{2m}\\nabla^2\\psi'} />
+
+Count them. **One** derivative in time on the left. **Two** in space on the right — `∇²` means differentiate twice with respect to position. Time and space are not being treated alike; one is differentiated once, the other twice.
+
+Now relativity. Its central claim is that space and time are parts of a single geometry, and the quantity every observer agrees on is the interval:
+
+<Equation tex={'s^2=(ct)^2-x^2-y^2-z^2'} />
+
+Time and space appear there in the same way — each squared, differing only by a sign. A law that holds for every observer has to respect that symmetry, which means it cannot differentiate once with respect to `t` and twice with respect to `x`. Schrödinger's equation does exactly that, so it cannot be relativistic. That is not an accident: it was built from the Newtonian energy relation `E = p²/2m`, which has one power of energy and two of momentum. The asymmetry in the derivatives is that asymmetry, copied.
+
+</Explanation>
+
+<Explanation>
+
+### Why you cannot just ignore it
+
+The standard excuse for a non-relativistic equation is that electrons in atoms move slowly. For hydrogen that holds. For heavy atoms it collapses.
+
+In the hydrogen-like estimate, the innermost electron of an atom with `Z` protons moves at `v/c ≈ Zα`, where `α ≈ 1/137` is the fine-structure constant.
+
+<Equation
+  tex={
+    '\\text{hydrogen }(Z=1):\\ \\frac vc\\approx\\frac1{137}\\approx0.007,\\qquad \\gamma\\approx1.00003'
+  }
+/>
+
+<Equation
+  tex={
+    '\\text{gold }(Z=79):\\ \\frac vc\\approx\\frac{79}{137}\\approx0.577,\\qquad \\gamma=\\frac1{\\sqrt{1-0.577^2}}\\approx1.22'
+  }
+/>
+
+Hydrogen's correction is under three parts in a hundred thousand — genuinely ignorable. Gold's is **22%**. No one calls a 22% error a correction. It is the reason gold is yellow instead of silver-white: the relativistic contraction of its outer orbital shifts the energy gap down until the metal absorbs blue light. Mercury is liquid at room temperature for a related reason.
+
+So Dirac was not tidying up a formalism. The non-relativistic equation gives visibly wrong answers about objects you can hold.
+
+</Explanation>
+
+<Explanation>
+
+### Where the second sign is going to come from
+
+Quantum mechanics builds an equation by taking a classical relation between energy and momentum and replacing both with derivative operators:
+
+<Equation
+  tex={
+    'E\\;\\longrightarrow\\;i\\hbar\\frac{\\partial}{\\partial t},\\qquad \\mathbf p\\;\\longrightarrow\\;-i\\hbar\\nabla'
+  }
+/>
+
+Schrödinger applied that recipe to `E = p²/2m`. One `E` became one time derivative; the squared `p` became two space derivatives. The obvious repair is to run the same recipe on relativity's energy relation instead.
+
+But relativity does not hand you `E`. It hands you `E²`. That single fact is the whole problem, and the rest of this chapter is about what it costs — because a relation fixing `E²` cannot tell you the sign of `E`.
+
+</Explanation>
 
 </Section>
 
