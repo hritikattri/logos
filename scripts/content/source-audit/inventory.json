@@ -1,0 +1,620 @@
+[
+  {
+    "topic": "linear-algebra",
+    "order": 1,
+    "slug": "vectors",
+    "title": "Vectors",
+    "description": "This lesson describes the multiple interpretations for what vectors are and the operations on vectors.",
+    "date": "2016-08-06",
+    "chapter": 1,
+    "video": "fNk_zzaMoSs",
+    "source": "_2016/eola/chapter1.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss",
+      "Text adaptation by River Way"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/vectors"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 2,
+    "slug": "span",
+    "title": "Linear combinations, span, and basis vectors",
+    "description": "Some foundational ideas in linear algebra: Span, linear combinations, and linear dependence.",
+    "date": "2016-08-06",
+    "chapter": 2,
+    "video": "k7RM-ot2NWY",
+    "source": "_2016/eola/chapter2.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss",
+      "Text adaptation by River Way"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/span"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 3,
+    "slug": "linear-transformations",
+    "title": "Linear transformations and matrices",
+    "description": "When you think of matrices as transforming space, rather than as grids of numbers, so much of linear algebra starts to make sense.",
+    "date": "2016-08-07",
+    "chapter": 3,
+    "video": "kYB8IZa5AuE",
+    "source": "_2016/eola/chapter3.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss",
+      "Text adaptation by River Way"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/linear-transformations"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 4,
+    "slug": "matrix-multiplication",
+    "title": "Matrix multiplication as composition",
+    "description": "How to think about matrix multiplication visually as successively applying two different linear transformations.",
+    "date": "2016-08-08",
+    "chapter": 4,
+    "video": "XkY2DOUCWMU",
+    "source": "_2016/eola/chapter4.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text Adaption by River Way"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/matrix-multiplication"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 5,
+    "slug": "3d-transformations",
+    "title": "Three-dimensional linear transformations",
+    "description": "How to think of 3x3 matrices as transforming 3d space",
+    "date": "2016-08-09",
+    "chapter": 5,
+    "video": "rHLEWRxRGiM",
+    "source": "_2016/eola/footnote.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/3d-transformations"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 6,
+    "slug": "determinant",
+    "title": "The determinant",
+    "description": "The determinant has a very natural visual intuition, even though it's formula can make it seem more complicated than it really is.",
+    "date": "2016-08-10",
+    "chapter": 6,
+    "video": "Ip3X9LOh2dk",
+    "source": "_2016/eola/chapter5.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text Adaption by River Way"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/determinant"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 7,
+    "slug": "inverse-matrices",
+    "title": "Inverse matrices, column space, and null space",
+    "description": "How do you think about the column space and null space of a matrix visually?  How do you think about the inverse of a matrix?",
+    "date": "2016-08-15",
+    "chapter": 7,
+    "video": "uQhTuRlWMxw",
+    "source": "_2016/eola/chapter6.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text Adaption by River Way"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/inverse-matrices"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 8,
+    "slug": "nonsquare-matrices",
+    "title": "Nonsquare matrices as transformations between dimensions",
+    "description": "How do you think about a non-square matrix as a transformation?",
+    "date": "2016-08-16",
+    "chapter": 8,
+    "video": "v8VSDg_WQlA",
+    "source": "_2016/eola/footnote2.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/nonsquare-matrices"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 9,
+    "slug": "dot-products",
+    "title": "Dot products and duality",
+    "description": "What is the dot product?  What does it represent?  Why does it have the formula that it does?  All this is explained visually.",
+    "date": "2016-08-24",
+    "chapter": 9,
+    "video": "LyGKycYT2v0",
+    "source": "_2016/eola/chapter7.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/dot-products"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 10,
+    "slug": "cross-products",
+    "title": "Cross products",
+    "description": "The cross product is a way to multiple to vectors in 3d. This video shows how to visualize what it means.",
+    "date": "2016-09-01",
+    "chapter": 10,
+    "video": "eu6i7WJeinw",
+    "source": "_2016/eola/chapter8p2.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/cross-products"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 11,
+    "slug": "cross-products-extended",
+    "title": "Cross products in the light of linear transformations",
+    "description": "The formula for the cross product can feel like a mystery, or some kind of crazy coincidence. But it isn't. There is a fundamental connection between the cross product and determinants.",
+    "date": "2016-09-01",
+    "chapter": 11,
+    "video": "BaM7OCEm3G0",
+    "source": "_2016/eola/chapter8.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/cross-products-extended"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 12,
+    "slug": "cramers-rule",
+    "title": "Cramer's rule, explained geometrically",
+    "description": "What Cramer's rule is, and a geometric reason it's true",
+    "date": "2019-03-17",
+    "chapter": 12,
+    "video": "jBsC34PxzoM",
+    "source": "_2018/cramer.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/cramers-rule"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 13,
+    "slug": "change-of-basis",
+    "title": "Change of basis",
+    "description": "What is a change of basis, and how do you do it?",
+    "date": "2016-09-11",
+    "chapter": 13,
+    "video": "P2LTAUO1TdA",
+    "source": "_2016/eola/chapter9.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/change-of-basis"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 14,
+    "slug": "eigenvalues",
+    "title": "Eigenvectors and eigenvalues",
+    "description": "Eigenvalues and eigenvectors are one of the most important ideas in linear algebra, but what on earth are they?",
+    "date": "2016-09-15",
+    "chapter": 14,
+    "video": "PFDu9oVAE-g",
+    "source": "_2016/eola/chapter10.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/eigenvalues"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 15,
+    "slug": "quick-eigen",
+    "title": "A quick trick for computing eigenvalues",
+    "description": "A quick way to compute eigenvalues of a 2x2 matrix",
+    "date": "2021-05-07",
+    "chapter": 15,
+    "video": "e50Bj7jn9IQ",
+    "source": "_2021/quick_eigen.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/quick-eigen"
+  },
+  {
+    "topic": "linear-algebra",
+    "order": 16,
+    "slug": "abstract-vector-spaces",
+    "title": "Abstract vector spaces",
+    "description": "What is a vector space?  Even though they are initial taught in the context of arrows in space, or with vectors being lists of numbers, the idea is much more general and far-reaching.",
+    "date": "2016-09-24",
+    "chapter": 16,
+    "video": "TgKwz5Ikpc8",
+    "source": "_2016/eola/chapter11.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Kurt Bruns",
+      "Text adaptation by James Schloss"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/abstract-vector-spaces"
+  },
+  {
+    "topic": "differential-equations",
+    "order": 1,
+    "slug": "differential-equations",
+    "title": "Differential equations, a tourist's guide",
+    "description": "What is a differential equation, the pendulum equation, and some basic numerical methods",
+    "date": "2019-03-31",
+    "chapter": 1,
+    "video": "p_di4Zn4wz4",
+    "source": "_2019/diffyq/part1",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/differential-equations"
+  },
+  {
+    "topic": "differential-equations",
+    "order": 2,
+    "slug": "pdes",
+    "title": "But what is a partial differential equation?",
+    "description": "The heat equation, as an introductory PDE.",
+    "date": "2019-04-21",
+    "chapter": 2,
+    "video": "ly4S0oi3Yz8",
+    "source": "_2019/diffyq/par $T_2$",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text Adaptation by Vivek Verma"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/pdes"
+  },
+  {
+    "topic": "differential-equations",
+    "order": 3,
+    "slug": "heat-equation",
+    "title": "Solving the heat equation",
+    "description": "Solving the heat equation.",
+    "date": "2019-06-16",
+    "chapter": 3,
+    "video": "ToIXSwZ1pJU",
+    "source": "_2019/diffyq/part3",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/heat-equation"
+  },
+  {
+    "topic": "differential-equations",
+    "order": 4,
+    "slug": "fourier-series",
+    "title": "But what is a Fourier series? From heat flow to drawing with circles",
+    "description": "How Fourier series arose from studying heat flow, and how they can be thought of as decomposing any drawing in 2d into a sum of rotations.",
+    "date": "2019-06-30",
+    "chapter": 4,
+    "video": "r6sGWTCMz2k",
+    "source": "_2019/diffyq/part4",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text Adaptation by Vivek Verma"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/fourier-series"
+  },
+  {
+    "topic": "differential-equations",
+    "order": 5,
+    "slug": "complex-exponents",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "date": "2025-10-05",
+    "description": "How dynamics explain Euler's formula, and vice versa. Solutions to differential equations can often be broken down as sums of complex exponentials, and understanding this sets up an understanding of the Laplace Transform.",
+    "source": "_2025/laplace/",
+    "title": "The Physics of Euler's Formula | Laplace Transform Prelude",
+    "video": "-j8PzkZ70Lg",
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/complex-exponents"
+  },
+  {
+    "topic": "differential-equations",
+    "order": 6,
+    "slug": "laplace-transform",
+    "title": "But what is a Laplace Transform?",
+    "description": "Visualizing the most important tool for differential equations, and how it decomposes functions into exponential pieces.",
+    "date": "2025-10-11",
+    "video": "j0wJBEZdwLs",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "source": "_2025/laplace/",
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/laplace-transform"
+  },
+  {
+    "topic": "differential-equations",
+    "order": 7,
+    "slug": "laplace-for-odes",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "date": "2025-11-05",
+    "description": "Studying the forced harmonic oscillator by taking a Laplace transform and studying its poles.",
+    "source": "_2025/laplace/",
+    "title": "Why Laplace transforms are so useful",
+    "video": "FE-hM1kRK4Y",
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/laplace-for-odes"
+  },
+  {
+    "topic": "differential-equations",
+    "order": 8,
+    "slug": "eulers-formula-dynamically",
+    "title": "e^(iπ) in 3.14 minutes, using dynamics",
+    "description": "A quick explanation of e^(pi i) in terms of motion and differential equations",
+    "date": "2019-07-07",
+    "chapter": 5,
+    "video": "v0YEaeIClKY",
+    "source": "_2019/diffyq/part5",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text Adaptation by Vivek Verma"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/eulers-formula-dynamically"
+  },
+  {
+    "topic": "differential-equations",
+    "order": 9,
+    "slug": "matrix-exponents",
+    "title": "How (and why) to raise e to the power of a matrix",
+    "description": "Exponentiating matrices, and the kinds of linear differential equations this solves.",
+    "date": "2021-04-01",
+    "chapter": 6,
+    "video": "O85OWBJ2ayo",
+    "source": "_2021/matrix_exp.py",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/matrix-exponents"
+  },
+  {
+    "topic": "differential-equations",
+    "order": 10,
+    "slug": "exponential-and-epidemics",
+    "title": "Exponential growth and epidemics",
+    "description": "A primer on exponential and logistic growth, with epidemics as a central example",
+    "date": "2020-03-08",
+    "video": "Kas0tIxDvrg",
+    "source": "_2020/covid.py",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/exponential-and-epidemics"
+  },
+  {
+    "topic": "probability",
+    "order": 1,
+    "slug": "bayes-theorem",
+    "title": "Bayes theorem, the geometry of changing beliefs",
+    "description": "A visual way to think about Bayes' theorem, and strategies for making probability more intuitive.",
+    "date": "2019-12-22",
+    "video": "HZGCoVF3YvM",
+    "source": "_2019/bayes/part1.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Text adaptation by Josh Pullen"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/bayes-theorem"
+  },
+  {
+    "topic": "probability",
+    "order": 2,
+    "slug": "clt",
+    "title": "But what is the Central Limit Theorem?",
+    "description": "A visual introduction to one of probabilty's most important theorems",
+    "date": "2023-03-14",
+    "video": "zeJD6dqJ5lo",
+    "source": "_2023/clt/main.py",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/clt"
+  },
+  {
+    "topic": "probability",
+    "order": 3,
+    "slug": "gaussian-integral",
+    "title": "Why π is in the normal distribution (beyond integral tricks)",
+    "description": "A classic proof explaining the pi in a Gaussian distribution, combined with a derivation of that distribution, the Herschel-Maxwell derivation, that explains why the proof is reasonable.",
+    "date": "2023-04-02",
+    "video": "cy8r7WSuT1I",
+    "source": "_2023/clt/integral.py",
+    "credits": [
+      "Lesson by Grant Sanderson",
+      "Artwork by Kurt Bruns + Midjourney"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/gaussian-integral"
+  },
+  {
+    "topic": "probability",
+    "order": 4,
+    "slug": "convolutions2",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "date": "2023-06-27",
+    "description": "How to add random variables, with a focus on two distinct ways to visualize the continuous case",
+    "source": "_2023/convolutions2/",
+    "title": "Convolutions | Why X+Y in probability is a beautiful mess",
+    "video": "IaSGqQa5O-M",
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/convolutions2"
+  },
+  {
+    "topic": "probability",
+    "order": 5,
+    "slug": "gaussian-convolution",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "date": "2023-07-11",
+    "description": "A visual trick for computing the sum of two normally-distributed variables, and how it fits into the Central Limit Theorem",
+    "source": "_2023/convolutions2/gauss_example_supplements.py",
+    "title": "A pretty reason why Gaussian + Gaussian = Gaussian",
+    "video": "d_qvLDhkg00",
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/gaussian-convolution"
+  },
+  {
+    "topic": "probability",
+    "order": 6,
+    "slug": "better-bayes",
+    "title": "The medical test paradox, and redesigning Bayes' rule",
+    "description": "",
+    "date": "2020-12-22",
+    "video": "lG4VkPoG3ko",
+    "source": "_2020/med_test.py",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/better-bayes"
+  },
+  {
+    "topic": "probability",
+    "order": 7,
+    "slug": "bayes-theorem-quick",
+    "title": "The quick proof of Bayes' theorem",
+    "description": "A short explanation of why Bayes' theorem is true, together with discussion on a common misconception in probability",
+    "date": "2019-12-22",
+    "video": "U_85TaXbeIo",
+    "source": "_2019/bayes/footnote.py",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/bayes-theorem-quick"
+  },
+  {
+    "topic": "probability",
+    "order": 8,
+    "slug": "binomial-distributions",
+    "title": "Binomial distributions | Probabilities of probabilities, part 1",
+    "description": "The binomial distribution, introduced as setup to talk about the beta distribution",
+    "date": "2020-03-15",
+    "video": "8idr1WZ1A7Q",
+    "source": "_2020/beta/beta1.py",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/binomial-distributions"
+  },
+  {
+    "topic": "probability",
+    "order": 9,
+    "slug": "pdfs",
+    "title": "Why \"probability of 0\" does not mean \"impossible\" | Probabilities of probabilities, part 2",
+    "description": "Introduction to probability density functions.",
+    "date": "2020-04-12",
+    "video": "ZA4JkHKZM50",
+    "source": "_2020/beta/beta2.py",
+    "credits": [
+      "Lesson by Grant Sanderson"
+    ],
+    "readable": null,
+    "interactive": null,
+    "url": "https://www.3blue1brown.com/lessons/pdfs"
+  }
+]
