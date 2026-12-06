@@ -18,14 +18,17 @@ export const readings: Record<
 > = {
   energy: {
     title: 'Why does the energy equation give two answers?',
-    question: 'Start with the problem Dirac was trying to solve.',
+    question:
+      'Start with the problem Dirac was trying to solve: the energy equation returns two answers, and the usual reason for discarding one of them stops working.',
     setup: [
+      'This graph exists to make one feature visible: the two branches never meet. Plot every energy the equation allows, and a band of width 2mc² is left empty. That emptiness is what lets relativity ignore the negative answer — and what quantum mechanics will take away.',
       'The horizontal axis is momentum. The vertical axis is total energy. Teal marks the positive answer; pink marks the negative answer. Gold shows the slow-motion approximation.',
       'To keep the numbers manageable, one energy unit is mc², the energy of the particle while stationary (its rest energy). A reading of 2 therefore means twice its rest energy. The momentum scale similarly uses mc as one unit. A slider value of 3 means momentum p = 3mc; it does not mean a speed of three times the speed of light.',
     ],
-    action: 'Select “Particle at rest”, then increase momentum to 3.',
+    action:
+      'Select “Particle at rest”, then increase momentum to 3. Watch three things: the gap at p = 0, the momentum where gold leaves teal, and the shape teal settles into.',
     observe:
-      'At rest the two curves give +1 and −1. As momentum increases, their energy magnitudes grow. The gold approximation becomes less accurate.',
+      'At rest the two curves give +1 and −1, so two rest energies separate them and nothing exists in between. As momentum grows both magnitudes grow, and teal straightens towards E = pc — at high momentum the mass stops mattering. Gold tracks teal only while p is small; where it peels away is where Newtonian mechanics stops being usable.',
     legend:
       'Teal: positive total energy. Pink: negative mathematical answer. Gold: rest energy plus the slow-motion kinetic-energy formula.',
     limits:

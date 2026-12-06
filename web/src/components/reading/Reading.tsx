@@ -21,7 +21,11 @@ export function Explanation({ children }: { children: ReactNode }) {
 export function WorkedExample({ children }: { children: ReactNode }) {
   return <section className="research-worked-example">{children}</section>;
 }
-export function Symbols({ items }: { items: { symbol: string; meaning: string }[] }) {
+export function Symbols({
+  items,
+}: {
+  items: { symbol: string; meaning: string; units?: string }[];
+}) {
   return (
     <dl className="research-symbols">
       {items.map((s) => (
@@ -29,7 +33,13 @@ export function Symbols({ items }: { items: { symbol: string; meaning: string }[
           <dt>
             <MathText tex={s.symbol} />
           </dt>
-          <dd>{s.meaning}</dd>
+          <dd>
+            {s.meaning}
+            {/* Units are what tell a reader whether a quantity is a length, a rate or a
+                pure number. Leaving them out is the most common way a symbol list looks
+                complete while still being unusable. */}
+            {s.units && <span className="research-symbol-units">{s.units}</span>}
+          </dd>
         </div>
       ))}
     </dl>
