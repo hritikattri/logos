@@ -18,7 +18,12 @@ function ResultRow({ result }: { result: Result }) {
         </strong>
       </div>
       <div className="result-working">
-        <p>{result.calculation}</p>
+        <div className="result-law" role="group" aria-label={result.label + ' rule'} tabIndex={0}>
+          <MathText tex={result.law} display />
+        </div>
+        {result.calculation.split('\n\n').map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
         {result.tex && (
           <div
             className="result-equation"

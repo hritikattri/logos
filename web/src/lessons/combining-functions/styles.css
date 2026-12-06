@@ -1200,3 +1200,16 @@
     padding: 0 3px;
   }
 }
+
+/* Keep worked mathematics legible when a derivation shares a row with the lab. */
+.cf-lesson .cf-explanation p,
+.cf-lesson .cf-intro > p,
+.cf-lesson .cf-map-values dd {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.cf-lesson .cf-equation .math-display {
+  font-size: clamp(1.06rem, 1.55vw, 1.3rem);
+  max-width: 100%;
+  overflow-x: auto;
+}

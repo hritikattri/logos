@@ -126,6 +126,7 @@ async fn serves_the_spa_and_bundled_assets_but_never_workspace_files() {
     let app = application();
     for path in [
         "/research",
+        "/author/review",
         "/workshop",
         "/workshop/space-exploration",
         "/design-lab?study=spatial",

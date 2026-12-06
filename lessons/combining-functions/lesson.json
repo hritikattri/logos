@@ -5,8 +5,8 @@
   "checkpoint_version": 1,
   "renderer": "combining-functions",
   "title": "Visualizing the chain rule and product rule",
-  "subtitle": "The sum, product, and chain rules, derived from changes in lengths and areas.",
-  "description": "Add signed changes, grow a rectangle, and pass a nudge through two functions. Build the sum, product, and chain rules from exact changes, then use all three together.",
+  "subtitle": "A square is 3 cm wide. Its side grows at 2 cm per second. How fast is its area growing right now?",
+  "description": "Watch two edges sweep out new area, then rewind the same movement with a ruler and clock. Derive the product and chain rules, and use them on a new example.",
   "subject": "Mathematics",
   "topic": "Calculus",
   "tags": [

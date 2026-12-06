@@ -34,6 +34,7 @@ After building, Node.js is unnecessary for running the app. The executable conta
 ./logos open eulers-number
 ./logos resume
 ./logos check
+./logos review dyson-coverage   # local editorial report in your browser
 ./logos export geometric-derivatives --output outputs/derivatives-share
 ./logos progress --json > outputs/personal-progress.json
 ```

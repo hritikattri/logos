@@ -27,13 +27,14 @@ export const tools = {
       'The corner has area h². Dividing by h leaves h, which tends to zero while the two x contributions remain.',
   },
   product: {
-    title: 'Two changing sides',
-    lead: 'Select a piece of the rectangle or its matching equation term.',
+    title: 'How fast is this rectangle growing?',
+    lead: 'The product rule answers a question about multiplication. If both factors change, how fast does their product change? Draw the factors as the width and height of a rectangle. Each patch swept out by a moving edge shows what one factor adds to their product.',
     component: lazy(() => import('./ProductArea')),
-    prompt: 'For this example, what is the contribution of the corner to ΔA / h?',
-    choices: ['2h', '2', 'h²'],
+    prompt: 'For this example, what is the contribution of the corner to the average rate ΔA / Δt?',
+    choices: ['2Δt', '2', '(Δt)²'],
     correct: 0,
-    explanation: 'Here Δp = h and Δq = 2h. Their product is 2h²; dividing by h leaves 2h.',
+    explanation:
+      'The corner grows by Δt in width and 2Δt in height. Its area is 2(Δt)². Divide by Δt seconds to get 2Δt square units per second.',
   },
   cross: {
     title: 'Read a cross product in 3D',
@@ -152,7 +153,7 @@ export const experiences: Record<string, Experience> = {
   'combining-functions': {
     tools: ['product'],
     first: 'product',
-    readingLabel: 'Adding and composing',
+    readingLabel: 'Rule experiments and practice',
   },
   'la-cross-products': {
     tools: ['cross', 'inverse'],

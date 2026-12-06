@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "dyson-search",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "dyson-spheres",
+    "title": "Dyson spheres",
+    "position": 6,
+    "total": 7
+  },
+  "title": "How did five million stars become seven?",
+  "subtitle": "Follow the decisions that shaped two infrared searches.",
+  "description": "Follow the decisions that shaped two infrared searches.",
+  "subject": "Astronomy",
+  "topic": "Observation",
+  "tags": [
+    "dyson spheres",
+    "infrared astronomy"
+  ],
+  "objectives": [
+    "Follow the decisions that shaped two infrared searches."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Ordinary arithmetic. New quantities are introduced in the lesson."
+  ],
+  "outline": [
+    {
+      "id": "investigate",
+      "title": "How did five million stars become seven?"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "s5",
+      "title": "Carrigan · IRAS search",
+      "url": "https://technosearch.seti.org/wp-content/uploads/2018-09/Carrigan_2009_ApJ_698_2075.pdf",
+      "note": "2009, low-resolution infrared spectra and rejection of natural sources"
+    },
+    {
+      "id": "s6",
+      "title": "Suazo et al. · Project Hephaistos II",
+      "url": "https://arxiv.org/html/2405.02927v1",
+      "note": "Tables 4 and 5; selection and model fits"
+    }
+  ],
+  "claims": [
+    {
+      "id": "evidence",
+      "text": "A cut changes the question a survey answers. Rejecting variable stars removes many young, dusty objects. It might also discard a swarm whose largest collectors periodically block our view. Seven survivors count interesting measurements; the count alone gives no frequency of civilizations.",
+      "kind": "established",
+      "part": "investigate",
+      "references": [
+        {
+          "source_id": "s5",
+          "locator": "2009, low-resolution infrared spectra and rejection of natural sources",
+          "note": "Carrigan · IRAS search"
+        },
+        {
+          "source_id": "s6",
+          "locator": "Tables 4 and 5; selection and model fits",
+          "note": "Suazo et al. · Project Hephaistos II"
+        }
+      ],
+      "assumptions": [],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/dyson-spheres/dyson-search/content.json",
+  "concepts": []
+}

@@ -47,6 +47,7 @@ impl From<StoreError> for ApiError {
 pub fn app(state: AppState) -> Router {
     Router::new()
         .route("/api/catalog", get(catalog))
+        .route("/api/editorial", get(editorial))
         .route("/api/content/{id}", get(knowledge::document))
         .route("/api/search", get(knowledge::search))
         .route("/api/concepts", get(knowledge::concepts))
@@ -133,6 +134,35 @@ async fn current_catalog(state: &AppState) -> Result<Catalog, ApiError> {
         Ok((*state.catalog).clone())
     }
 }
+async fn editorial(State(state): State<AppState>) -> Result<Json<serde_json::Value>, ApiError> {
+    let Some(workspace) = state.workspace else {
+        return Ok(Json(serde_json::json!([])));
+    };
+    if !workspace
+        .root
+        .join("outputs/editorial/results.json")
+        .is_file()
+    {
+        return Ok(Json(serde_json::json!([])));
+    }
+    let rows = tokio::task::spawn_blocking(move || -> anyhow::Result<serde_json::Value> {
+        let output = std::process::Command::new("python3")
+            .args([
+                "-I",
+                "-c",
+                include_str!("../../../scripts/review-scope.py"),
+                "status",
+            ])
+            .current_dir(workspace.root)
+            .output()?;
+        anyhow::ensure!(output.status.success(), "Local review status unavailable");
+        Ok(serde_json::from_slice(&output.stdout)?)
+    })
+    .await
+    .map_err(|e| ApiError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?
+    .map_err(|e| ApiError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+    Ok(Json(rows))
+}
 async fn catalog(State(state): State<AppState>) -> Result<Json<serde_json::Value>, ApiError> {
     let mut value = serde_json::to_value(current_catalog(&state).await?).unwrap();
     value["preview"] = serde_json::json!(state.preview);
@@ -206,7 +236,7 @@ async fn assets(request: Request) -> Response {
             || path == "search"
             || path == "concepts"
             || path == "workspace"
-            || path == "author/experiments"
+            || matches!(path, "author/experiments" | "author/review")
             || path == "design"
             || path == "design-lab"
             || path == "explanation-lab"

@@ -15,6 +15,7 @@ import {
   Network,
   Archive,
 } from 'lucide-react';
+import { LocalReview, ReviewBadge } from './pages/LocalReview';
 import { Mark } from './components/Mark';
 import { Loading, ErrorState } from './components/Feedback';
 import { WorkshopPage } from './pages/WorkshopPage';
@@ -27,7 +28,10 @@ import { WorkspaceData } from './pages/WorkspaceData';
 import { request } from './lib/api';
 import { collectionOf } from './lib/catalog';
 import type { Catalog } from './lib/types';
+const DysonReview = lazy(() => import('./pages/DysonReview'));
 const ExperimentPreview = lazy(() => import('./pages/ExperimentPreview'));
+const ChainRuleRecall = lazy(() => import('./lessons/combining-functions/ChainRuleRecall'));
+const ProductRuleRecall = lazy(() => import('./lessons/combining-functions/ProductRuleRecall'));
 const DesignGallery = lazy(() =>
   import('./pages/DesignGallery').then((module) => ({ default: module.DesignGallery })),
 );
@@ -40,6 +44,8 @@ export default function App() {
   const [previewError, setPreviewError] = useState('');
   const catalogReady = useRef(false);
   const pageNames: Record<string, string> = {
+    '/lesson/combining-functions/chain-rule': 'The chain rule',
+    '/lesson/combining-functions/product-rule': 'The product rule',
     '/search': 'Search',
     '/concepts': 'Concepts',
     '/workspace': 'Workspace data',
@@ -218,6 +224,9 @@ export default function App() {
           </div>
         </header>
         <main id="main" tabIndex={-1}>
+          {preview && (currentLesson || where.pathname === '/workshop/dyson-spheres/review') && (
+            <ReviewBadge id={currentLesson?.id ?? '@dyson-review'} />
+          )}
           {previewError && (
             <p className="ui-notice ui-notice-error" role="alert">
               Preview update failed: {previewError}. The last valid lesson is still shown.
@@ -230,6 +239,22 @@ export default function App() {
           ) : (
             <Routes>
               <Route
+                path="/lesson/combining-functions/chain-rule"
+                element={
+                  <Suspense fallback={<Loading />}>
+                    <ChainRuleRecall />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/lesson/combining-functions/product-rule"
+                element={
+                  <Suspense fallback={<Loading />}>
+                    <ProductRuleRecall />
+                  </Suspense>
+                }
+              />
+              <Route
                 path="/"
                 element={<LibraryPage key="learn" catalog={catalog} collection="learn" />}
               />
@@ -237,7 +262,16 @@ export default function App() {
                 path="/research"
                 element={<LibraryPage key="research" catalog={catalog} collection="research" />}
               />
+              <Route path="/author/review" element={<LocalReview catalog={catalog} />} />
               <Route path="/workshop" element={<WorkshopPage catalog={catalog} />} />
+              <Route
+                path="/workshop/dyson-spheres/review"
+                element={
+                  <Suspense fallback={<Loading />}>
+                    <DysonReview />
+                  </Suspense>
+                }
+              />
               <Route path="/workshop/:projectId" element={<WorkshopPage catalog={catalog} />} />
               <Route path="/practice" element={<Practice catalog={catalog} />} />
               <Route path="/search" element={<KnowledgeSearch catalog={catalog} />} />

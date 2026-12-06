@@ -26,9 +26,11 @@ export const Explanation = memo(function Explanation({
             <>
               <h3>One input. Two contributions.</h3>
               <p>
-                Let <M tex="p(x)=x^2" /> and <M tex="q(x)=kx" />. Their sum takes both outputs at
-                the <em>same</em> input. Nudge that input by <M tex="h" /> and follow each signed
-                change. A negative change points left.
+                If one score rises by 3 and another falls by 2, their total rises by 1. Can both
+                scores move while their total barely changes? Follow the arrows head to tail. Here
+                both scores depend on one input, x. The square <M tex="p(x)=x^2" /> gives us a score
+                whose rate varies. The line <M tex="q(x)=kx" /> lets you choose a positive or
+                negative rate k. Move x forward by a small amount h.
               </p>
               <Equation label="The experiment" tex="y=p(x)+q(x)=x^2+kx" />
               <p className="cf-insight">
@@ -78,8 +80,11 @@ export const Explanation = memo(function Explanation({
             <>
               <h3>The sum keeps both local rates.</h3>
               <p>
-                If each function is differentiable at <M tex="x" />, the limit of each finite rate
-                exists. Taking their sum gives the rate of the total.
+                For the square, the rise per unit of input is 2x + h. For the line it is k. Their
+                total rise per unit is therefore 2x + h + k for every positive step h. Keep x fixed
+                and shorten the step. Only h shrinks, leaving 2x + k. Those two surviving terms are
+                the slopes of the two functions you added. The same reasoning works wherever both
+                functions have derivatives.
               </p>
               <Equation label="The sum rule" tex="\frac{d}{dx}[p(x)+q(x)]=p'(x)+q'(x)" />
               <Equation label="Our example" tex="\frac{d}{dx}(x^2+kx)=2x+k" />
@@ -106,7 +111,8 @@ export const Explanation = memo(function Explanation({
             <>
               <h3>A product is a changing area.</h3>
               <p>
-                Use <M tex="p(x)=x^2+1" /> as the width and{' '}
+                Does the strip picture still work when the width grows faster with each step? To
+                test that, give the width a square term, <M tex="p(x)=x^2+1" />, and use{' '}
                 <M tex={frozen ? 'q(x)=3' : 'q(x)=2x+1'} /> as the height.
                 {frozen
                   ? ' Only the width changes in this frozen-height variation.'
@@ -118,7 +124,8 @@ export const Explanation = memo(function Explanation({
                 tex={frozen ? 'y=3(x^2+1)' : 'y=p(x)q(x)=(x^2+1)(2x+1)'}
               />
               <p className="cf-insight">
-                Freeze the height at 3. Watch which pieces disappear before reading the rule.
+                Imagine holding the top edge still while the right edge moves. Which patch survives?
+                Use “Freeze height” to check.
               </p>
             </>
           )}
@@ -200,17 +207,19 @@ export const Explanation = memo(function Explanation({
             <>
               <h3>The output of one map is the next input.</h3>
               <p>
-                First square <M tex="x" /> to get <M tex="u" />. Then feed <M tex="u" /> into sine.
-                The last line never sees the original input directly: it responds to the middle
-                line.
+                If one change feeds into another, can the final output move backward even when the
+                input moves forward? The three number lines let you follow one small push. First
+                square <M tex="x" /> to get the middle value <M tex="u" />. Sine then takes that
+                value as its input. We chose sine because it rises at some angles and falls at
+                others.
               </p>
               <Equation
                 label="The experiment"
                 tex="x\ \xrightarrow{\ u=x^2\ }\ u\ \xrightarrow{\ y=\sin u\ }\ y"
               />
               <p className="cf-insight">
-                Try “Reverse the response.” A rightward nudge on the middle line can move the final
-                output left.
+                Predict where the last marker will go if the middle value increases on a falling
+                part of sine. Then try “Reverse the response.”
               </p>
             </>
           )}
@@ -218,9 +227,10 @@ export const Explanation = memo(function Explanation({
             <>
               <h3>Keep the intermediate nudge.</h3>
               <p>
-                The change reaching sine is <M tex="\Delta u" />, not <M tex="h" />. First compute
-                the change in the square, then pass that exact change through sine. Angles are in
-                radians.
+                For example, moving x from 1 to 1.1 moves its square from 1 to 1.21. Sine receives
+                an angle increase of 0.21 radians. The change reaching sine is <M tex="\Delta u" />,
+                not <M tex="h" />. First compute the change in the square, then pass that exact
+                change through sine. Angles are in radians.
               </p>
               <Equation label="The inner map" tex="\Delta u=(x+h)^2-x^2=2xh+h^2" />
               <Equation label="The outer map" tex="\Delta y=\sin(u+\Delta u)-\sin u" />
@@ -234,17 +244,22 @@ export const Explanation = memo(function Explanation({
             <>
               <h3>Local scale factors multiply.</h3>
               <p>
-                When <M tex="\Delta u\ne0" />, split the exact output-to-input rate into two ratios.
-                The first describes sine per unit of its own input; the second describes the square
-                per unit of the original input.
+                We want output change per unit of x. Sine gives us output change per radian, while
+                the square tells us how many radians we get per unit of x. Multiply the two rates
+                and the units of angle cancel. When <M tex="\Delta u\ne0" />, we can write that
+                product exactly. The first describes sine per unit of its own input; the second
+                describes the square per unit of the original input.
               </p>
               <Equation
                 label="Exact, when Δu is nonzero"
                 tex="\frac{\Delta y}{h}=\underbrace{\frac{\Delta y}{\Delta u}}_{\text{outer response}}\ \underbrace{\frac{\Delta u}{h}}_{\text{inner response}}"
               />
               <p className="cf-insight">
-                The middle quantity cancels because the same intermediate change connects the two
-                maps. This is multiplication of responses, not addition of displacements.
+                At x = 1 with h = 0.1, the square passes on 0.21 radians. The outer response is the
+                change in sine divided by 0.21; the inner response is 0.21 divided by 0.1. Their
+                product is the change in sine divided by 0.1. The middle quantity cancels because
+                the same intermediate change connects the two maps. This is multiplication of
+                responses, not addition of displacements.
               </p>
               <p>
                 If the middle change is zero, those split ratios cannot be used. The total finite

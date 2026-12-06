@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "investigate",
+      "title": "Where does a watt go?",
+      "paragraphs": [
+        "A watt is one joule of energy each second. Imagine collecting one watt steadily. If the equipment has stopped warming up, where is that energy going?",
+        "An ideal black surface at absolute temperature T emits σT⁴ watts per square metre. Kelvin measures temperature from absolute zero. The measured scale factor σ is about 5.67 × 10⁻⁸ W/(m² K⁴). At half the temperature each square metre emits one sixteenth as much.",
+        "If a transmitter sends some power away in a beam, only the remainder enters this heat account. If some thermal light returns to the star, surface emission exceeds the heat that escapes directly. Track both paths before interpreting a measured brightness."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Halve temperature at fixed emitted power. How much area is needed?",
+        "choices": [
+          "Sixteen times the area",
+          "Half the area"
+        ],
+        "correct": 0,
+        "explanation": "Each square metre now releases one sixteenth of its former power.",
+        "feedback": [
+          "Each square metre now releases one sixteenth of its former power.",
+          "Each square metre now releases one sixteenth of its former power."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Where does a watt go?",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "model": "dyson.heat.v1"
+    }
+  ],
+  "shared_activity": "investigate"
+}

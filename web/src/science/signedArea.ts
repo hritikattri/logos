@@ -19,6 +19,7 @@ export const area: Model = {
       label: 'Signed area',
       value: signedArea(v),
       unit: 'square units',
+      law: String.raw`A=x_1 y_2-y_1 x_2`,
       calculation:
         'Multiply the first x-coordinate by the second y-coordinate. Subtract the product of the other two coordinates.',
       tex: equation`\det\!\begin{pmatrix}${v.a}&${v.c}\\${v.b}&${v.d}\end{pmatrix}=${v.a}\cdot${v.d}-${v.b}\cdot${v.c}`,

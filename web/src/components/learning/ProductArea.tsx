@@ -40,22 +40,24 @@ function Range({
   );
 }
 function ProductPicture({
-  h,
+  m,
   active,
   onHover,
   onSelect,
   step,
+  showFirstStrip,
+  originalHeight,
 }: {
-  h: number;
+  m: ReturnType<typeof areaModel>;
   step: number;
+  showFirstStrip: boolean;
+  originalHeight: number;
   active: Piece;
   onHover: (p: Piece) => void;
   onSelect: (p: Piece) => void;
 }) {
   const view = useScene(),
-    p = view.project,
-    m = areaModel(h),
-    insetX = view.width - 137;
+    p = view.project;
   const shape = (id: Exclude<Piece, null>, x: number, y: number, w: number, height: number) => {
     const a = p([x, y + height]),
       b = p([x + w, y]),
@@ -99,7 +101,7 @@ function ProductPicture({
             className="lg-shape-text"
             textAnchor="middle"
           >
-            pq = 3 × 2 = 6
+            3 × {originalHeight} = {3 * originalHeight}
           </text>
         )}
         {id === 'height' && height * view.unitY > 23 && (
@@ -120,7 +122,7 @@ function ProductPicture({
             className="lg-shape-text"
             textAnchor="middle"
           >
-            {step >= 2 ? 'q Δp' : fmt(m.width, 4)}
+            {step === 0 ? '' : step >= 2 ? 'q Δp' : fmt(m.width, 4)}
           </text>
         )}
       </g>
@@ -128,9 +130,9 @@ function ProductPicture({
   };
   const origin = p([0, 0]),
     right = p([m.p, 0]),
-    top = p([0, m.q]),
+    top = p([0, originalHeight]),
     tip = p([m.p + m.dp, m.q + m.dq]);
-  const corner = p([m.p + m.dp / 2, m.q + m.dq / 2]);
+
   return (
     <>
       <defs>
@@ -156,14 +158,14 @@ function ProductPicture({
         fill="url(#lg-paper-grid)"
         opacity=".65"
       />
-      {shape('original', 0, 0, m.p, m.q)}
-      {step >= 1 && shape('width', m.p, 0, m.dp, m.q)}
+      {shape('original', 0, 0, m.p, originalHeight)}
+      {(step >= 1 || showFirstStrip) && m.dp > 0 && shape('width', m.p, 0, m.dp, originalHeight)}
       {step >= 1 && shape('height', 0, m.q, m.p, m.dq)}
-      {step >= 3 && shape('corner', m.p, m.q, m.dp, m.dq)}
+      {step >= 3 && m.dp > 0 && shape('corner', m.p, m.q, m.dp, m.dq)}
       <g className="lg-dimensions">
         <path d={`M${origin[0]} ${origin[1] + 23}v7 H${right[0]}v-7`} fill="none" />
         <text x={(origin[0] + right[0]) / 2} y={origin[1] + 50} textAnchor="middle">
-          p = 3
+          width 3
         </text>
         <path d={`M${origin[0] - 23} ${origin[1]}h-7 V${top[1]}h7`} fill="none" />
         <text
@@ -172,94 +174,129 @@ function ProductPicture({
           textAnchor="end"
           transform={`rotate(-90 ${Math.max(22, origin[0] - 41)} ${(origin[1] + top[1]) / 2 + 5})`}
         >
-          q = 2
+          height {originalHeight}
         </text>
         <text x={tip[0] + 9} y={(top[1] + tip[1]) / 2 + 5}>
           {step >= 1 ? 'Δq' : ''}
         </text>
       </g>
-      {step >= 3 && (
-        <>
-          <path
-            d={`M${corner[0]} ${corner[1]} L${insetX + 15} 144`}
-            fill="none"
-            stroke="#b96a8c"
-            strokeDasharray="4 5"
-          />
-          <g transform={`translate(${insetX} 17)`} className="lg-corner-inset">
-            <rect width="123" height="128" rx="9" fill="#fffdf6" stroke="#d7c5cc" />
-            <text x="61" y="21" textAnchor="middle">
-              Corner · detail
-            </text>
-            <rect
-              x="35"
-              y="35"
-              width="30"
-              height="60"
-              rx="1"
-              fill={pieceColors.corner}
-              opacity={!active || active === 'corner' ? 0.9 : 0.35}
-            />
-            <text x="76" y="68">
-              Δq
-            </text>
-            <text x="50" y="113" textAnchor="middle">
-              Δp
-            </text>
-          </g>
-        </>
-      )}
     </>
   );
 }
+const pages = [
+  [
+    'What can one edge tell us?',
+    'One moving edge sweeps out a strip. The same half-unit pull adds 1 square unit at height 2 and only 0.5 at height 1.',
+  ],
+  [
+    'Let both edges move',
+    'In one second the width goes from 3 to 4 and the height from 2 to 4. The area grows from 6 to 16.',
+  ],
+  [
+    'Where are the missing two squares?',
+    'Along the original edges, the right strip adds 2 squares and the top strip adds 6 in one second. That accounts for 8 of the 10 new squares.',
+  ],
+  [
+    'Find the corner',
+    'The corner spans both gains. After one second it is 1 wide and 2 tall, accounting for the missing 2 squares.',
+  ],
+  [
+    'Count the whole gain',
+    'After t seconds from the start, the area gained is 2t + 6t + 2t². The first two terms count strips and the last counts the corner.',
+  ],
+  [
+    'Turn area into a rate',
+    'Divide the gain by the time watched. The average rate from the start is 8 + 2t square units per second.',
+  ],
+  [
+    'Look closer to the start',
+    'Over 1, 0.1 and 0.01 seconds the average rates are 10, 8.2 and 8.02. The corner’s rate shrinks toward zero, leaving 8 at the start.',
+  ],
+  [
+    'Predict with one edge held still',
+    'Area grows at height × width speed plus width × height speed. Freeze the width at 3 and only the rising top edge contributes, at 3 × 2 = 6 square units per second.',
+  ],
+  [
+    'The whole derivation',
+    'A(t) = (3 + t)(2 + 2t). Subtract the starting area, divide by elapsed seconds and shorten the observation to get A′(0) = 8 square units per second.',
+  ],
+] as const;
+const titles = pages.map(([title]) => title);
+
 export default function ProductArea() {
-  const [h, setH] = useLearningValue('h', 0.45),
+  const [h, setH] = useLearningValue('h', 1),
+    [showFirstStrip, setShowFirstStrip] = useState(false),
+    [widthFixed, setWidthFixed] = useState(false),
+    [shorter, setShorter] = useState(false),
     [selected, setSelected] = useState<Piece>(null),
     [hover, setHover] = useState<Piece>(null),
-    [step, setStep] = useSavedFrame('product', 8),
+    [step, setStep] = useSavedFrame('product', 9),
+    originalHeight = step === 0 && showFirstStrip && shorter ? 1 : 2,
     active = hover ?? selected,
-    m = areaModel(h);
-  const titles = [
-    'Start with the rectangle',
-    'Move both sides',
-    'Count the two strips',
-    'Include the corner',
-    'Write the whole area change',
-    'Divide by the input change',
-    'Shrink the input change',
-    'The product rule',
-  ];
+    m = areaModel(h, step === 7 && widthFixed);
   const explanations = [
     <>
       <p>
-        We want to find how quickly a rectangle’s area changes when both sides change. Call its
-        width <strong>p</strong> and its height <strong>q</strong>. For now, p = 3 and q = 2.
+        First move just the right edge half a unit. Try the same pull at two heights. What decides
+        how much area that edge adds?
       </p>
-      <p>
-        Area is width times height. Call the area <strong>A</strong>: A = pq = 6 square units. The
-        gray rectangle is this original area.
-      </p>
-      <Formula tex={String.raw`A=pq=3\times2=6`} />
     </>,
     <>
       <p>
-        Both sides will depend on the same input, <strong>x</strong>. Choose width p(x) = x + 2 and
-        height q(x) = 2x. At x = 1 these give our original sides, 3 and 2.
+        The first pull swept the full height of the edge. Now let the top rise as the right edge
+        moves. Both edges will get longer during the observation. Start the clock at zero and watch
+        how far each edge travels.
       </p>
+      <p>Δt is the time you watch. Each gain below is the edge’s speed times those seconds.</p>
+      <table className="lg-side-readings">
+        <caption>After {fmt(h)} seconds</caption>
+        <thead>
+          <tr>
+            <th scope="col">Side</th>
+            <th scope="col">Start</th>
+            <th scope="col">Gain</th>
+            <th scope="col">New length</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Width</th>
+            <td>3</td>
+            <td>
+              1 × {fmt(h)} = {fmt(h)}
+            </td>
+            <td>{fmt(3 + h)}</td>
+          </tr>
+          <tr>
+            <th scope="row">Height</th>
+            <td>2</td>
+            <td>
+              2 × {fmt(h)} = {fmt(2 * h)}
+            </td>
+            <td>{fmt(2 + 2 * h)}</td>
+          </tr>
+        </tbody>
+      </table>
       <p>
-        Increase x by <strong>h</strong>, currently {fmt(h)}. The width gains h, but the height
-        gains 2h because its rule doubles x.
+        <strong>Δ means “change in.”</strong> We call the width p and the height q. The two gains in
+        the table are Δp and Δq.
       </p>
-      <p>
-        <strong>Δ means “change in.”</strong> The added width is Δp = h = {fmt(h)}; the added height
-        is Δq = 2h = {fmt(2 * h)}. These are changes in side lengths, not areas.
-      </p>
-      <Formula tex={String.raw`\Delta p=p(1+h)-p(1)=h,\qquad\Delta q=q(1+h)-q(1)=2h`} />
+      <details>
+        <summary>Write the motion as two functions</summary>
+        <p>
+          Let t be the time in seconds. Each length is its starting length plus its gain. After Δt
+          seconds, subtract the starting length to find how far each edge moved.
+        </p>
+        <Formula tex={String.raw`p(t)=3+t,\qquad q(t)=2+2t`} />
+        <Formula tex={String.raw`\Delta p=p(\Delta t)-p(0)=(3+\Delta t)-3=\Delta t`} />
+        <Formula tex={String.raw`\Delta q=q(\Delta t)-q(0)=(2+2\Delta t)-2=2\Delta t`} />
+      </details>
     </>,
     <>
       <p>
-        The teal strip is <strong>added width × original height</strong>: Δp × q = {fmt(h)} × 2 ={' '}
-        {fmt(m.width, 4)} square units.
+        After one second the whole rectangle has gained 10 square units. How much of that can the
+        two old edges explain? The teal strip is <strong>added width × original height</strong>: Δp
+        × q = {fmt(h)} × 2 = {fmt(m.width, 4)} square units.
       </p>
       <p>
         The amber strip is <strong>original width × added height</strong>: p × Δq = 3 × {fmt(2 * h)}{' '}
@@ -277,7 +314,7 @@ export default function ProductArea() {
         square units.
       </p>
       <Formula
-        tex={String.raw`\underbrace{\Delta p}_{\text{added width}}\;\underbrace{\Delta q}_{\text{added height}}=h(2h)=2h^2`}
+        tex={String.raw`\underbrace{\Delta p}_{\text{added width}}\;\underbrace{\Delta q}_{\text{added height}}=\Delta t(2\Delta t)=2(\Delta t)^2`}
       />
       <p>
         We need this piece because both sides grew. If we counted only the two strips, we would
@@ -293,53 +330,133 @@ export default function ProductArea() {
         tex={String.raw`\Delta A=\underbrace{q\,\Delta p}_{\text{teal strip}}+\underbrace{p\,\Delta q}_{\text{amber strip}}+\underbrace{\Delta p\,\Delta q}_{\text{corner}}`}
       />
       <p>
-        For our sides this is 2h + 6h + 2h². At the current input change, ΔA = {fmt(m.total, 4)};
+        For our sides this is 2Δt + 6Δt + 2(Δt)². After {fmt(h)} seconds, ΔA = {fmt(m.total, 4)};
         the whole new rectangle has area {fmt(6 + m.total, 4)}.
       </p>
     </>,
     <>
       <p>
-        A change in area is not yet a rate. Divide it by{' '}
-        <strong>h, the change in the shared input x</strong>. The result tells us the average area
-        change per unit of input change.
+        How much area would that be per second? Divide the added area by{' '}
+        <strong>Δt, the elapsed time in seconds</strong>. The result tells us the average area
+        change per second.
       </p>
-      <Formula
-        tex={String.raw`\frac{\Delta A}{h}=\frac{2h}{h}+\frac{6h}{h}+\frac{2h^2}{h}=2+6+2h`}
-      />
+      <Formula tex={String.raw`\frac{\Delta A}{\Delta t}=2+6+2\Delta t`} />
       <p>
-        At h = {fmt(h)}, this rate is {fmt(m.total / h, 4)}. We divide every piece by the same h.
-        The corner contributes 2h after division, not 2h².
+        Over {fmt(h)} seconds we gain {fmt(m.total, 4)} square units. Divide these numbers to get{' '}
+        {fmt(m.total / h, 4)} square units per second. The strip terms each lose their one factor of
+        Δt. The corner started with two factors, so one remains.
       </p>
     </>,
     <>
       <p>
-        Make h smaller with the slider. The strip contributions after division stay at 2 and 6. The
-        corner contribution is 2h, currently {fmt(2 * h)}, and approaches zero.
+        Which part made the one-second average reach 10? Try each observation time in the picture.
+        Watch the corner and compare the area gained per second. The two strips always contribute 2
+        + 6 per second.
       </p>
-      <Formula tex={String.raw`A'(1)=\lim_{h\to0}\frac{\Delta A}{h}=2+6+0=8`} />
+      <table className="lg-side-readings">
+        <caption>Area gained per second of observation</caption>
+        <thead>
+          <tr>
+            <th>Time watched</th>
+            <th>Two strips</th>
+            <th>Corner</th>
+            <th>Total rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[1, 0.1, 0.01].map((seconds) => {
+            const sample = areaModel(seconds);
+            return (
+              <tr key={seconds}>
+                <th scope="row">{seconds} s</th>
+                <td>2 + 6</td>
+                <td>{fmt(sample.corner / seconds)}</td>
+                <td>{fmt(sample.total / seconds)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
       <p>
-        The prime in <strong>A′(1)</strong> means the instantaneous rate of area change at x = 1. We
-        approach h = 0 through nonzero changes; we never divide by zero. The rate approaches 8.
+        Both moving edges already have length when the clock starts. The corner starts with zero
+        width and zero height. Watch for a tenth as long and each corner dimension shrinks tenfold.
+        Its area shrinks a hundredfold. Even after dividing by the shorter time, its contribution
+        per second shrinks tenfold.
+      </p>
+      <p>
+        The rate approaches 8 square units per second. Read the limit below as “watch for shorter
+        and shorter times.” The symbol dA/dt names the instantaneous area gained per second. The 0
+        specifies when we want that rate.
+      </p>
+      <Formula
+        tex={String.raw`\left.\frac{dA}{dt}\right|_{t=0}=\lim_{\Delta t\to0^+}\frac{\Delta A}{\Delta t}=8`}
+      />
+    </>,
+    <>
+      <p>
+        Predict first: if the width stays at 3 while the height keeps growing, which piece survives?
+        Hold the width still in the picture. Then release it to trace both contributions. At any
+        time t, call the width p(t) and the height q(t). During the next Δt seconds, the edges gain
+        Δp and Δq. Divide the three new areas by that observation time.
+      </p>
+      <Formula
+        tex={String.raw`\frac{\Delta A}{\Delta t}=q\frac{\Delta p}{\Delta t}+p\frac{\Delta q}{\Delta t}+\frac{\Delta p}{\Delta t}\Delta q`}
+      />
+      <p>
+        For smoothly moving edges, Δp/Δt approaches the width speed dp/dt. Likewise Δq/Δt approaches
+        the height speed dq/dt. The corner term is a finite speed times a height gain that
+        approaches zero. That leaves just the two strips.
+      </p>
+      <Formula tex={String.raw`\frac{dA}{dt}=q\frac{dp}{dt}+p\frac{dq}{dt}`} />
+      <p>
+        {widthFixed
+          ? 'With width held still, the starting rate is 2 × 0 + 3 × 2 = 6 square units per second.'
+          : 'With both edges moving, the starting rate is 2 × 1 + 3 × 2 = 8 square units per second.'}{' '}
+        Multiplying the side rates alone would miss the original side lengths.
       </p>
     </>,
     <>
       <p>
-        Now replace our particular side-length rules with any two differentiable functions p(x) and
-        q(x). <strong>p′(x)</strong> is the width’s rate of change; <strong>q′(x)</strong> is the
-        height’s rate of change.
+        How fast is the rectangle gaining area when the clock starts? Let t count seconds since the
+        start. Because we start at zero, t also tells us how long we watched. Write A(t) for the
+        area at that time.
       </p>
-      <Formula
-        tex={String.raw`\frac{\Delta A}{h}=q\frac{\Delta p}{h}+p\frac{\Delta q}{h}+\frac{\Delta p}{h}\Delta q`}
-      />
-      <p>
-        As h approaches zero, Δp/h approaches p′ and Δq/h approaches q′. In the corner term, Δp/h
-        stays finite while Δq approaches zero. That is why only the two strip rates remain.
-      </p>
-      <Formula tex={String.raw`\frac{d}{dx}[p(x)q(x)]=q(x)p'(x)+p(x)q'(x)`} />
-      <p>
-        In our example p′ = 1 and q′ = 2, so the rate at x = 1 is 2 × 1 + 3 × 2 = 8. Multiplying the
-        side rates alone would miss the original side lengths.
-      </p>
+      <ol className="lg-product-summary">
+        <li>
+          <strong>What is the area after t seconds?</strong> The width starts at 3 and gains 1 unit
+          per second. The height starts at 2 and gains 2 units per second. Multiply the two lengths.
+          <Formula tex={String.raw`A(t)=(3+t)(2+2t)`} />
+          <Formula tex={String.raw`A(t)=6+2t+6t+2t^2`} />
+          You can read the picture in that line. The original rectangle has area 6. The right strip
+          adds 2t and the top strip adds 6t. The corner adds 2t².
+        </li>
+        <li>
+          <strong>How fast did the area grow, on average?</strong> Subtract the starting area, A(0)
+          = 6. The two strips together added 8t, so the total gain was
+          <Formula tex={String.raw`A(t)-A(0)=8t+2t^2.`} />
+          Divide by the seconds you watched. For any positive t, the average gain per second is
+          <Formula tex={String.raw`\frac{A(t)-A(0)}{t}=\frac{8t+2t^2}{t}=8+2t.`} />
+        </li>
+        <li>
+          <strong>How fast was it growing at the start?</strong> Watch for 1 second and the average
+          rate is 10. Watch for 0.1 seconds and it is 8.2. As the observation gets shorter, the
+          strips still contribute 8 per second and the corner’s contribution, 2t, approaches zero.
+          <Formula tex={String.raw`A'(0)=\lim_{t\to0^+}(8+2t)=8.`} />
+          Read A′(0) as “the area’s rate of change at time zero.” The little + means we approach
+          zero through positive observation times. The starting rate is{' '}
+          <strong>8 square units per second.</strong>
+        </li>
+      </ol>
+      <details>
+        <summary>How does this give the general product rule?</summary>
+        <p>
+          Call the current width p and height q. The right edge sweeps out area at the height times
+          the width’s speed, dp/dt. The top edge adds the width times the height’s speed, dq/dt.
+          Adding those rates gives
+        </p>
+        <Formula tex={String.raw`\frac{dA}{dt}=q\frac{dp}{dt}+p\frac{dq}{dt}`} />
+        <p>At the start of our example this reads 2 × 1 + 3 × 2 = 8.</p>
+      </details>
     </>,
   ];
   useLessonNavigation(
@@ -349,7 +466,7 @@ export default function ProductArea() {
       title: titles[step],
       back: step > 0 ? () => setStep(step - 1) : undefined,
       next:
-        step < 7
+        step < titles.length - 1
           ? () => setStep(step + 1)
           : () => {
               const p = document.getElementById('activity-practice');
@@ -358,79 +475,185 @@ export default function ProductArea() {
                 p.scrollIntoView({ block: 'start' });
               }
             },
-      nextLabel: step === 7 ? 'Try it' : undefined,
+      nextLabel: step === titles.length - 1 ? 'Try it' : undefined,
     },
     2,
   );
   return (
     <div className="lg-workbench lesson-guided-product">
-      <aside className="lg-explanation">
-        <FramePicker titles={titles} index={step} onChange={setStep} />
-        <h2>{titles[step]}</h2>
-        {explanations[step]}
-      </aside>
-      <section className="lg-figure lg-product-figure" aria-label="Linked product rule experiment">
-        <div className="lg-figure-top">
-          <span>Original width p = 3 · original height q = 2</span>
-          <button
-            aria-label="Reset area experiment"
-            onClick={() => {
-              setH(0.45);
-              setSelected(null);
-            }}
-          >
-            <RotateCcw size={16} />
-            Reset
-          </button>
-        </div>
-        <Scene
-          title="Product-rule areas linked to equation terms"
-          description="The original rectangle and all three new pieces share a scale. The corner detail uses a separate scale."
-          camera={{ x: [-0.7, 4.5], y: [-0.7, 4.1], padding: 40 }}
-          height={(w) => (w < 500 ? 350 : 450)}
-        >
-          <ProductPicture
-            step={step}
-            h={h}
-            active={active}
-            onHover={setHover}
-            onSelect={(p) => setSelected(selected === p ? null : p)}
-          />
-        </Scene>
-        {step >= 1 && (
-          <div className="lg-figure-controls">
-            <Range
-              label="Input change h"
-              value={h}
-              min={0.02}
-              max={0.8}
-              step={0.01}
-              onChange={setH}
-            />
-            <p>
-              h = input change; Δp = added width = {fmt(h)}; Δq = added height = {fmt(2 * h)}.
-            </p>
-          </div>
-        )}
-        <LiveExplanation>
-          {step === 0 ? (
-            <p>Width p = 3, height q = 2. Their product is the original area, 6.</p>
-          ) : (
-            <p>
-              Added width Δp = {fmt(h)}; added height Δq = {fmt(2 * h)}.{' '}
-              {step >= 3 ? (
-                <>
-                  The two strips and corner add{' '}
-                  <strong data-testid="added-area">{fmt(m.total, 4)}</strong> square units.
-                </>
-              ) : (
-                'The corner will be counted separately.'
-              )}
-            </p>
+      <aside className={step === 8 ? 'lg-explanation lg-product-recap' : 'lg-explanation'}>
+        <header className="lg-product-heading">
+          <FramePicker titles={titles} index={step} onChange={setStep} />
+          <h2>{titles[step]}</h2>
+          {step === 0 && (
+            <>
+              {' '}
+              <p>
+                We want the rate of a product when both factors change. Draw the factors as side
+                lengths so their product is the area. Moving one edge first lets us measure exactly
+                what changing one factor contributes.
+              </p>
+              <p>
+                A rectangle starts 3 units wide and 2 tall. Each second it gains 1 unit of width and
+                2 of height. One second later it is 4 by 4. That’s 16 − 6 = 10 new square units. Was
+                it already gaining 10 square units per second at the instant it started?
+              </p>
+            </>
           )}
-        </LiveExplanation>
-      </section>
-      {step >= 2 && (
+        </header>
+        <div className="lg-product-text">
+          {explanations[step]}
+          <div className="lg-takeaway">
+            <strong>Takeaway</strong>
+            <p>{pages[step][1]}</p>
+          </div>
+          {step === 8 && (
+            <details className="lg-revision">
+              <summary>Review all nine takeaways</summary>
+              <ol>
+                {pages.map(([title, gist]) => (
+                  <li key={title}>
+                    <strong>{title}</strong>
+                    <p>{gist}</p>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+        </div>
+      </aside>
+      {step < 8 && (
+        <section
+          className="lg-figure lg-product-figure"
+          aria-label="Linked product rule experiment"
+        >
+          <div className="lg-figure-top">
+            <span>Starting width 3 · starting height {originalHeight}</span>
+            <button
+              aria-label="Reset area experiment"
+              onClick={() => {
+                setShorter(false);
+                setShowFirstStrip(false);
+                setWidthFixed(false);
+                setH(1);
+                setSelected(null);
+              }}
+            >
+              <RotateCcw size={16} />
+              Reset
+            </button>
+          </div>
+          <Scene
+            title="Product-rule areas linked to equation terms"
+            description="The original rectangle, added strips and corner share one scale."
+            camera={{ x: [-0.7, 4.5], y: [-0.7, 4.5], padding: 40 }}
+            height={(w) => (w < 500 ? 255 : 330)}
+          >
+            <ProductPicture
+              step={step}
+              originalHeight={originalHeight}
+              showFirstStrip={step === 0 && showFirstStrip}
+              m={step === 0 ? areaModel(0.5) : m}
+              active={active}
+              onHover={setHover}
+              onSelect={(p) => setSelected(selected === p ? null : p)}
+            />
+          </Scene>
+          {step === 0 && (
+            <div className="lg-figure-controls">
+              <button
+                type="button"
+                data-review-action={showFirstStrip ? undefined : 1}
+                aria-pressed={showFirstStrip}
+                onClick={() => {
+                  setShorter(false);
+                  setShowFirstStrip(!showFirstStrip);
+                }}
+              >
+                {showFirstStrip ? 'Return the right edge' : 'Move only the right edge'}
+              </button>
+              {showFirstStrip && (
+                <button
+                  type="button"
+                  data-review-action={shorter ? undefined : 2}
+                  aria-pressed={shorter}
+                  onClick={() => setShorter(!shorter)}
+                >
+                  {shorter ? 'Restore height to 2' : 'Try the same pull at height 1'}
+                </button>
+              )}
+            </div>
+          )}
+          {step >= 1 && (
+            <div className="lg-figure-controls">
+              {step === 6 && (
+                <div className="lg-time-presets" aria-label="Compare observation times">
+                  {[1, 0.1, 0.01].map((seconds) => (
+                    <button
+                      key={seconds}
+                      type="button"
+                      aria-pressed={seconds === h}
+                      onClick={() => setH(seconds)}
+                    >
+                      {seconds} s
+                    </button>
+                  ))}
+                </div>
+              )}
+              {step === 7 && (
+                <button
+                  type="button"
+                  aria-pressed={widthFixed}
+                  onClick={() => setWidthFixed(!widthFixed)}
+                >
+                  {widthFixed ? 'Release the width' : 'Hold the width still'}
+                </button>
+              )}
+              <Range
+                label="Observation time Δt (seconds)"
+                value={h}
+                min={0.01}
+                max={1}
+                step={0.01}
+                onChange={setH}
+              />
+              <p>
+                Width gain {fmt(m.dp)} · height gain {fmt(m.dq)}.
+              </p>
+            </div>
+          )}
+          <LiveExplanation>
+            {step === 0 ? (
+              <p>
+                {showFirstStrip
+                  ? shorter
+                    ? 'Same half-unit pull, half the height: 0.5 × 1 adds just 0.5 square unit.'
+                    : 'The teal strip runs the full height of the old rectangle. Half a unit of new width × 2 units of old height adds 1 square unit. The same pull on a taller rectangle would add more area.'
+                  : 'The gray rectangle is 3 units wide and 2 units tall. Move its right edge to see the extra area.'}
+              </p>
+            ) : (
+              <p>
+                Width gain {fmt(m.dp)} and height gain {fmt(m.dq)}.{' '}
+                {step >= 5 ? (
+                  <>
+                    <strong data-testid="added-area">{fmt(m.total, 4)}</strong> square units gained
+                    ÷ {fmt(h)} seconds ={' '}
+                    <strong>{fmt(m.total / h, 4)} square units per second</strong>.
+                  </>
+                ) : step >= 3 ? (
+                  <>
+                    The two strips and corner add{' '}
+                    <strong data-testid="added-area">{fmt(m.total, 4)}</strong> square units.
+                  </>
+                ) : (
+                  'The empty patch at the top right lies beyond both old edges, so neither strip covers it.'
+                )}
+              </p>
+            )}
+          </LiveExplanation>
+        </section>
+      )}
+      {step < 8 && step >= 2 && (
         <div className="lesson-reading-details">
           <div className="lesson-calculations">
             {(['width', 'height', 'corner'] as const)
@@ -445,7 +668,9 @@ export default function ProductArea() {
                     if (open) setSelected(id);
                     else if (selected === id) setSelected(null);
                   }}
-                  formula={['2 × ' + fmt(h), '3 × ' + fmt(2 * h), fmt(h) + ' × ' + fmt(2 * h)][i]}
+                  formula={
+                    ['2 × ' + fmt(m.dp), '3 × ' + fmt(m.dq), fmt(m.dp) + ' × ' + fmt(m.dq)][i]
+                  }
                 >
                   <span>
                     {

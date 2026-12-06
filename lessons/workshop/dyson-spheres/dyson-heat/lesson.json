@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "dyson-heat",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "dyson-spheres",
+    "title": "Dyson spheres",
+    "position": 4,
+    "total": 7
+  },
+  "title": "Where does a watt go?",
+  "subtitle": "Balance collected sunlight against heat escaping to space.",
+  "description": "Balance collected sunlight against heat escaping to space.",
+  "subject": "Astronomy",
+  "topic": "Engineering",
+  "tags": [
+    "dyson spheres",
+    "infrared astronomy"
+  ],
+  "objectives": [
+    "Balance collected sunlight against heat escaping to space."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Ordinary arithmetic. New quantities are introduced in the lesson."
+  ],
+  "outline": [
+    {
+      "id": "investigate",
+      "title": "Where does a watt go?"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Dyson · Search for Artificial Stellar Sources of Infrared Radiation",
+      "url": "https://wucj.lab.westlake.edu.cn/Others/dyson1960.pdf",
+      "note": "1960, Science 131, 1667–1668"
+    },
+    {
+      "id": "s4",
+      "title": "Wright · Thermodynamics of Radiation",
+      "url": "https://arxiv.org/abs/2309.06564",
+      "note": "Work extraction, directed energy and dissipation"
+    },
+    {
+      "id": "s3",
+      "title": "Wright · Dyson Spheres",
+      "url": "https://arxiv.org/abs/2006.16734",
+      "note": "Historical correspondence, shell stability and radiative coupling"
+    }
+  ],
+  "claims": [
+    {
+      "id": "evidence",
+      "text": "If a transmitter sends some power away in a beam, only the remainder enters this heat account. If some thermal light returns to the star, surface emission exceeds the heat that escapes directly. Track both paths before interpreting a measured brightness.",
+      "kind": "model",
+      "part": "investigate",
+      "references": [
+        {
+          "source_id": "s1",
+          "locator": "1960, Science 131, 1667–1668",
+          "note": "Dyson · Search for Artificial Stellar Sources of Infrared Radiation"
+        },
+        {
+          "source_id": "s4",
+          "locator": "Work extraction, directed energy and dissipation",
+          "note": "Wright · Thermodynamics of Radiation"
+        },
+        {
+          "source_id": "s3",
+          "locator": "Historical correspondence, shell stability and radiative coupling",
+          "note": "Wright · Dyson Spheres"
+        }
+      ],
+      "assumptions": [],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/dyson-spheres/dyson-heat/content.json",
+  "concepts": []
+}

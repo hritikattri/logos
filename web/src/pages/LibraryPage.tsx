@@ -7,6 +7,7 @@ import { orderLessons } from '../lib/orderLessons';
 import { collectionOf, formatLabel } from '../lib/catalog';
 import type { Collection } from '../lib/catalog';
 import type { Catalog, Lesson, Progress } from '../lib/types';
+import references from '../lessons/combining-functions/references.json';
 export function LibraryPage({ catalog, collection }: { catalog: Catalog; collection: Collection }) {
   const [params, setParams] = useSearchParams();
   const query = params.get('q') ?? '',
@@ -54,6 +55,11 @@ export function LibraryPage({ catalog, collection }: { catalog: Catalog; collect
     return () => window.removeEventListener('keydown', handler);
   }, []);
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const referenceHits = terms.length
+    ? references.filter((ref) =>
+        terms.every((term) => (ref.title + ' ' + ref.text).toLowerCase().includes(term)),
+      )
+    : [];
   const filtered = orderLessons(entries).filter((lesson) => {
     const haystack = [
       lesson.title,
@@ -67,7 +73,8 @@ export function LibraryPage({ catalog, collection }: { catalog: Catalog; collect
       .toLowerCase();
     const record = records.find((p) => p.lesson_id === lesson.id);
     return (
-      terms.every((term) => haystack.includes(term)) &&
+      (terms.every((term) => haystack.includes(term)) ||
+        referenceHits.some((ref) => ref.lesson_id === lesson.id)) &&
       (subject === 'all' || lesson.subject === subject) &&
       (topic === 'all' || lesson.topic === topic) &&
       (status === 'all' || (status === 'new' ? !record : record?.status === status))
@@ -100,6 +107,20 @@ export function LibraryPage({ catalog, collection }: { catalog: Catalog; collect
           <b>{catalog.lessons.filter((l) => collectionOf(l) === 'research').length}</b>
         </Link>
       </nav>
+      {collection === 'learn' && !query && topic === 'all' && subject === 'all' && (
+        <Link
+          to="/lesson/reading-papers"
+          className="continue-strip journey-entry"
+          aria-label="Open the reading research papers journey"
+        >
+          <BookOpen size={22} />
+          <div>
+            <strong>Reading research papers</strong>
+            <span>Follow the study journey · start with a planet’s shadow</span>
+          </div>
+          <ArrowRight size={18} />
+        </Link>
+      )}
       {topic === 'all' && !query && (
         <nav className="course-grid" aria-label="Browse by topic">
           {topics.map((name) => {
@@ -204,6 +225,17 @@ export function LibraryPage({ catalog, collection }: { catalog: Catalog; collect
         <p className="inline-warning" role="alert">
           Your saved practice couldn’t be read. {error}
         </p>
+      )}
+      {referenceHits.some((ref) => filtered.some((lesson) => lesson.id === ref.lesson_id)) && (
+        <nav className="prerequisite-links" aria-label="Matching lesson references">
+          {referenceHits
+            .filter((ref) => filtered.some((lesson) => lesson.id === ref.lesson_id))
+            .map((ref) => (
+              <Link key={ref.part} to={`/lesson/${ref.lesson_id}/${ref.part}`}>
+                {ref.title} →
+              </Link>
+            ))}
+        </nav>
       )}
       <div className="catalogue-path">
         <span>{collection === 'learn' ? 'Learn' : 'Research'}</span>

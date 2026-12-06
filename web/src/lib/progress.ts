@@ -102,6 +102,7 @@ export class ProgressSession {
     }
   };
   private async writePending(): Promise<boolean> {
+    let retriedRevision = false;
     while (this.pending) {
       const outgoing = this.pending;
       this.pending = null;
@@ -118,6 +119,38 @@ export class ProgressSession {
         });
       } catch (error) {
         this.pending ??= outgoing;
+        // Rebase a checkpoint-only edit over a reflection saved in another tab.
+        // A mounted experiment can carry stale state, so never rebase over remote experiment edits.
+        if (error instanceof ApiError && error.status === 409 && this.saved && !retriedRevision) {
+          const base = this.saved;
+          const remote = await this.transport<Progress | null>(
+            `/api/progress/${this.lesson.id}`,
+          ).catch(() => null);
+          const draft = this.pending;
+          if (
+            remote &&
+            remote.lesson_version === base.lesson_version &&
+            remote.checkpoint_version === base.checkpoint_version &&
+            remote.location === base.location &&
+            remote.status === base.status &&
+            JSON.stringify(remote.state) === JSON.stringify(base.state) &&
+            (draft.notes === base.notes || draft.notes === remote.notes)
+          ) {
+            this.saved = remote;
+            this.pending = { ...draft, notes: remote.notes };
+            this.emit({
+              progress: {
+                ...this.snapshot.progress!,
+                notes: remote.notes,
+                revision: remote.revision,
+              },
+              phase: 'unsaved',
+              error: null,
+            });
+            retriedRevision = true;
+            continue;
+          }
+        }
         this.emit({
           ...this.snapshot,
           phase: error instanceof ApiError && error.status === 409 ? 'conflict' : 'error',
@@ -158,6 +191,9 @@ export async function prepareDataOperation() {
 }
 export function clearSavedSessions() {
   for (const [key, session] of sessions) if (!session.hasPending()) sessions.delete(key);
+}
+export function hasUnsavedLessonWork() {
+  return [...sessions.values()].some((session) => session.hasPending());
 }
 export async function flushAll() {
   await Promise.all([...sessions.values()].map((session) => session.flush()));

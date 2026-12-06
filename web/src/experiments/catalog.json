@@ -216,5 +216,164 @@
         "note": "Area scaling and orientation under a linear transformation."
       }
     ]
+  },
+  "dyson.origins.v1": {
+    "family": "dyson",
+    "name": "origins",
+    "title": "Who imagined catching a star’s light?",
+    "sources": [
+      {
+        "title": "Stapledon · Star Maker",
+        "url": "https://s3.us-west-1.wasabisys.com/luminist/EB/S/Stapledon%20-%20Star%20Maker.pdf",
+        "note": "1937, p. 186, the stellar light traps"
+      },
+      {
+        "title": "Dyson · Search for Artificial Stellar Sources of Infrared Radiation",
+        "url": "https://wucj.lab.westlake.edu.cn/Others/dyson1960.pdf",
+        "note": "1960, Science 131, 1667–1668"
+      },
+      {
+        "title": "Wright · Dyson Spheres",
+        "url": "https://arxiv.org/abs/2006.16734",
+        "note": "Historical correspondence, shell stability and radiative coupling"
+      },
+      {
+        "title": "Kardashev · Transmission of Information by Extraterrestrial Civilizations",
+        "url": "https://adsabs.harvard.edu/pdf/1964SvA.....8..217K",
+        "note": "1964, classification by available power"
+      }
+    ]
+  },
+  "dyson.mass.v1": {
+    "family": "dyson",
+    "name": "mass",
+    "title": "How far would a Jupiter’s worth of material stretch?",
+    "sources": [
+      {
+        "title": "Dyson · Search for Artificial Stellar Sources of Infrared Radiation",
+        "url": "https://wucj.lab.westlake.edu.cn/Others/dyson1960.pdf",
+        "note": "1960, Science 131, 1667–1668"
+      },
+      {
+        "title": "Wright · Dyson Spheres",
+        "url": "https://arxiv.org/abs/2006.16734",
+        "note": "Historical correspondence, shell stability and radiative coupling"
+      }
+    ]
+  },
+  "dyson.coverage.v1": {
+    "family": "dyson",
+    "name": "coverage",
+    "title": "Which panels actually catch sunlight?",
+    "sources": [
+      {
+        "title": "Wright · Dyson Spheres",
+        "url": "https://arxiv.org/abs/2006.16734",
+        "note": "Historical correspondence, shell stability and radiative coupling"
+      }
+    ]
+  },
+  "dyson.heat.v1": {
+    "family": "dyson",
+    "name": "heat",
+    "title": "Where does a watt go?",
+    "sources": [
+      {
+        "title": "Dyson · Search for Artificial Stellar Sources of Infrared Radiation",
+        "url": "https://wucj.lab.westlake.edu.cn/Others/dyson1960.pdf",
+        "note": "1960, Science 131, 1667–1668"
+      },
+      {
+        "title": "Wright · Thermodynamics of Radiation",
+        "url": "https://arxiv.org/abs/2309.06564",
+        "note": "Work extraction, directed energy and dissipation"
+      },
+      {
+        "title": "Wright · Dyson Spheres",
+        "url": "https://arxiv.org/abs/2006.16734",
+        "note": "Historical correspondence, shell stability and radiative coupling"
+      }
+    ]
+  },
+  "dyson.spectrum.v1": {
+    "family": "dyson",
+    "name": "spectrum",
+    "title": "What colour is waste heat?",
+    "sources": [
+      {
+        "title": "Wright · Thermodynamics of Radiation",
+        "url": "https://arxiv.org/abs/2309.06564",
+        "note": "Work extraction, directed energy and dissipation"
+      },
+      {
+        "title": "Suazo et al. · Project Hephaistos II",
+        "url": "https://arxiv.org/html/2405.02927v1",
+        "note": "Tables 4 and 5; selection and model fits"
+      },
+      {
+        "title": "AllWISE explanatory supplement",
+        "url": "https://wise2.ipac.caltech.edu/docs/release/allwise/expsup/",
+        "note": "Magnitude system, bands and calibration"
+      }
+    ]
+  },
+  "dyson.search.v1": {
+    "family": "dyson",
+    "name": "search",
+    "title": "How did five million stars become seven?",
+    "sources": [
+      {
+        "title": "Carrigan · IRAS search",
+        "url": "https://technosearch.seti.org/wp-content/uploads/2018-09/Carrigan_2009_ApJ_698_2075.pdf",
+        "note": "2009, low-resolution infrared spectra and rejection of natural sources"
+      },
+      {
+        "title": "Suazo et al. · Project Hephaistos II",
+        "url": "https://arxiv.org/html/2405.02927v1",
+        "note": "Tables 4 and 5; selection and model fits"
+      }
+    ]
+  },
+  "dyson.candidate-g.v1": {
+    "family": "dyson",
+    "name": "candidate-g",
+    "title": "Whose light reached the telescope?",
+    "sources": [
+      {
+        "title": "Suazo et al. · Project Hephaistos II",
+        "url": "https://arxiv.org/html/2405.02927v1",
+        "note": "Tables 4 and 5; selection and model fits"
+      },
+      {
+        "title": "AllWISE source catalogue · IRSA",
+        "url": "https://irsa.ipac.caltech.edu/Missions/wise.html",
+        "note": "AllWISE J233532.45-000424.7, profile-fit photometry"
+      },
+      {
+        "title": "AllWISE explanatory supplement",
+        "url": "https://wise2.ipac.caltech.edu/docs/release/allwise/expsup/",
+        "note": "Magnitude system, bands and calibration"
+      },
+      {
+        "title": "Ren et al. · Candidate G at radio wavelengths",
+        "url": "https://arxiv.org/html/2501.05152v4",
+        "note": "2025, Figure 2 and sections 3.2 and 4"
+      },
+      {
+        "title": "Korn et al. · Project Hephaistos III",
+        "url": "https://arxiv.org/html/2607.25701v1",
+        "note": "Table 1, star G; stellar properties and competing explanations"
+      },
+      {
+        "title": "Project Hephaistos IV · JWST observations",
+        "url": "https://arxiv.org/abs/2607.09460",
+        "note": "Candidate D and candidate E only"
+      },
+      {
+        "title": "Archival diagnostics of background contaminants",
+        "url": "https://academic.oup.com/mnras/article/554/1/stag1558/9176388",
+        "note": "Positions compared at common epochs and background counterparts"
+      }
+    ]
   }
 }

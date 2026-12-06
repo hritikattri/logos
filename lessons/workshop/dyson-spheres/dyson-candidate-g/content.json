@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "investigate",
+      "title": "Whose light reached the telescope?",
+      "paragraphs": [
+        "In 2024 a cool red star labelled G looked too bright at long wavelengths. Suppose the catalogue assigned all that light to the star. What temperature would describe the extra component? Can the same measurements tell you where it originated?",
+        "Each plotted point combines light in one filter. Its uncertainty tells you how much the measurement could move. Adjust a warm component and compare its prediction with the long-wavelength points. Record a first interpretation before opening the positional evidence.",
+        "Separate three claims: excess light was measured, a warm curve describes it, and a particular object emitted it. For your final verdict identify the observation that tests the third claim. For a fresh candidate, specify the wavelength and angular detail your next observation needs."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Which evidence can distinguish a background source?",
+        "choices": [
+          "A wavelength-dependent shift toward a resolved galaxy",
+          "An accurate temperature fit alone"
+        ],
+        "correct": 0,
+        "explanation": "Position identifies a neighbour that a temperature fit cannot separate.",
+        "feedback": [
+          "Position identifies a neighbour that a temperature fit cannot separate.",
+          "Position identifies a neighbour that a temperature fit cannot separate."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Whose light reached the telescope?",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "model": "dyson.candidate-g.v1"
+    }
+  ],
+  "shared_activity": "investigate"
+}

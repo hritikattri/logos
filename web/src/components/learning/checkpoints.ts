@@ -31,7 +31,7 @@ const camera = {
 };
 const schemas: Record<ToolId, Record<string, Validator>> = {
   derivation: { x: number(1, 2.5), h: number(0.2, 1), timeline: number(0, 1) },
-  product: { h: number(0.02, 0.8) },
+  product: { h: number(0.01, 1) },
   cross: {
     tilt: number(-0.4, 1.8),
     lean: number(0, 1.3),
@@ -112,7 +112,7 @@ export function restoreLearning(raw: unknown): LearningCheckpoint {
   }
   if (
     typeof raw.active === 'string' &&
-    (raw.active === 'reading' || toolIds.includes(raw.active as ToolId))
+    (raw.active === 'reading' || raw.active === 'article' || toolIds.includes(raw.active as ToolId))
   )
     next.active = raw.active;
   for (const id of toolIds) {

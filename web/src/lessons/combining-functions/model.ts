@@ -10,7 +10,26 @@ export const bounds: Record<Rule, [number, number]> = {
   product: [0.35, 2],
   chain: [-1.8, 1.8],
 };
-export const stages = ['Observe', 'Account', 'Divide', 'Limit'] as const;
+export const stageTitles = {
+  sum: [
+    'Can two changes cancel?',
+    'Add the signed changes',
+    'Use the same input step',
+    'Add the slopes',
+  ],
+  product: [
+    'Move the edges',
+    'Measure the strips and corner',
+    'Divide the added area by the step',
+    'Keep the two strip rates',
+  ],
+  chain: [
+    'Trace the input through sine',
+    'Measure the angle change',
+    'Convert between the two rates',
+    'Evaluate both slopes',
+  ],
+} as const;
 export interface Experiment {
   x: number;
   slider: number;

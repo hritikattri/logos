@@ -12,6 +12,7 @@ export type Result = {
   label: string;
   value: number;
   unit: string;
+  law: string;
   calculation: string;
   tex: string;
 };

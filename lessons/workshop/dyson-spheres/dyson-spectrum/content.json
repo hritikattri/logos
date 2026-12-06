@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "investigate",
+      "title": "What colour is waste heat?",
+      "paragraphs": [
+        "A prism separates visible colours. An infrared instrument does something similar beyond red. A spectrum records brightness at each wavelength. Where along that ruler would a room-temperature collector appear brightest?",
+        "For ideal thermal light plotted per unit wavelength, multiply the peak wavelength by temperature and you always get about 2,898 micrometre-kelvins (Wien’s law). A micrometre is a millionth of a metre. At 300 K the peak is 2,898 ÷ 300 ≈ 9.7 micrometres.",
+        "WISE sampled light in four bands centred near 3.4, 4.6, 12 and 22 micrometres. A telescope only samples part of the curve. Warm dust absorbing starlight can produce the same broad thermal colours as collectors at the same temperature."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Can identical thermal colours identify the material?",
+        "choices": [
+          "No; compare other observations",
+          "Yes; temperature identifies the builder"
+        ],
+        "correct": 0,
+        "explanation": "Dust can absorb and reradiate sunlight too.",
+        "feedback": [
+          "Dust can absorb and reradiate sunlight too.",
+          "Dust can absorb and reradiate sunlight too."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "What colour is waste heat?",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "model": "dyson.spectrum.v1"
+    }
+  ],
+  "shared_activity": "investigate"
+}

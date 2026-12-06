@@ -1,3 +1,4 @@
+import { expectControlsFit } from './control-layout';
 import { test, expect } from './fixtures';
 import { selectSection, selectFrame, openPractice } from './lesson-navigation';
 import { accessibilityReport } from './accessibility';
@@ -11,7 +12,7 @@ test('all thirty workshop chapters have complete usable reading and model journe
     lessons: Lesson[];
   };
   const chapters = catalog.lessons
-    .filter((l) => l.collection === 'workshop')
+    .filter((l) => l.series?.id === 'space-exploration')
     .sort((a, b) => a.series!.position - b.series!.position);
   expect(chapters).toHaveLength(30);
   await page.goto('/workshop');
@@ -142,7 +143,9 @@ test('scale and transfer openings let readers reproduce and change the worked ex
   await expect(rows.nth(2).locator('.result-working')).toContainText('0.1 light-years per year');
   await expect(rows.nth(2).locator('.result-heading')).toContainText('42 years');
   await unit.selectOption('1');
-  await expect(distanceWorking.locator('annotation')).toHaveText(/4\.2.*9460730472580\.8/);
+  await expect(distanceWorking.locator('.result-equation annotation')).toHaveText(
+    /4\.2.*9460730472580\.8/,
+  );
   await expect(page.locator('.save-indicator')).toContainText('Saved on this device');
   await page.reload();
   await selectSection(page, 'section/reading');
@@ -185,8 +188,43 @@ test('every distance and ruler matches a calculation from the source units', asy
       expect(Math.abs(displayed - expected)).toBeLessThanOrEqual(
         Math.max(0.0000051, expected * 0.00051),
       );
-      await expect(first.locator('.katex')).toBeVisible();
+      await expect(first.locator('.result-law .katex')).toBeVisible();
+      await expect(first.locator('.result-equation .katex')).toBeVisible();
       await expect(first.locator('.result-working p')).toBeVisible();
     }
+  }
+});
+
+test('distance controls fit their cells and leave every neighbouring control clickable', async ({
+  page,
+}) => {
+  await page.goto('/lesson/space-scale?part=reading');
+  const panel = page.locator('.numeric-controls');
+  await panel.getByRole('combobox', { name: 'Distance reference' }).selectOption('3');
+  for (const width of [320, 390, 768, 900, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await panel.scrollIntoViewIfNeeded();
+    await expectControlsFit(panel, String(width), true);
+  }
+});
+
+test('the onboard clock explains the law and updates the worked example', async ({ page }) => {
+  await page.goto('/lesson/space-scale?part=reading');
+  await page.getByRole('combobox', { name: 'Distance reference' }).selectOption('5');
+  const row = page
+    .locator('.result-row')
+    .filter({ has: page.getByText('Onboard cruise time', { exact: true }) });
+  const law = row.locator('.result-law annotation');
+  const speed = page.getByRole('slider', { name: 'Speed as a fraction of light speed' });
+  for (const [beta, years] of [
+    [0.6, 5.6],
+    [0.8, 3.15],
+  ]) {
+    await speed.fill(String(beta));
+    await expect(row.locator('.result-heading strong')).toHaveText(years + ' years');
+    await expect(law).toHaveText(String.raw`\tau=t\sqrt{1-(v/c)^2}`);
+    await expect(row.getByText(/longer diagonal/)).toBeVisible();
+    await expect(row.getByText(/Pythagoras gives/)).toBeVisible();
+    await expect(row.locator('.result-equation annotation')).toContainText(beta.toString());
   }
 });

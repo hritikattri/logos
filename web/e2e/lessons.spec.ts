@@ -7,8 +7,11 @@ import { checkToolkit } from './toolkit';
 import { checkDiagramFramework } from './diagrams';
 test('research: chapter interactions, sources, checks, and saved progress', async ({ page }) =>
   checkResearch(page));
-test('combining: addition, multiplication, composition, and transfer', async ({ page }) =>
-  checkCombiningLesson(page));
+test(
+  'combining: addition, multiplication, composition, and transfer',
+  { tag: '@review:combining-functions' },
+  async ({ page }) => checkCombiningLesson(page),
+);
 test('exponential: rates, logarithms, and saved work', async ({ page }) => checkEulerLesson(page));
 for (const item of calculusCases)
   test(`calculus: ${item.id} controls, exercises, and saved progress`, async ({ page }) =>

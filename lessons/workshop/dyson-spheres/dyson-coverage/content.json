@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "investigate",
+      "title": "Place the second collector",
+      "paragraphs": [
+        "Picture a ray travelling out from the star until it hits the first panel. Place the second panel directly behind the first. Can that same ray reach it? Now slide the second panel sideways until light that used to escape hits it instead.",
+        "Look along the rays. Only directions covered by at least one panel count. This fraction of all directions is the covering fraction. Our little patch represents equal shares of the star’s outgoing light.",
+        "A panel turned edge-on presents a smaller shadow. Both faces can still radiate heat if they face open space. Keep three measurements separate: area of material, area of shadow seen from the star, and area that can radiate to space."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Two panels line up exactly. Which area doubles?",
+        "choices": [
+          "Material area",
+          "Area of their combined shadow"
+        ],
+        "correct": 0,
+        "explanation": "The rear panel sees the front panel blocking the same rays.",
+        "feedback": [
+          "The rear panel sees the front panel blocking the same rays.",
+          "The rear panel sees the front panel blocking the same rays."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Follow one ray",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "model": "dyson.coverage.v1"
+    }
+  ],
+  "shared_activity": "investigate"
+}

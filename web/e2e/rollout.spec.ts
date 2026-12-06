@@ -51,15 +51,17 @@ test('shipped geometry and sketch activities preserve checkpoints and earlier wo
   await saved(page);
   await open(page, 'geometric-derivatives');
   await expect(page.locator('#starting-input')).toHaveValue('2.5');
-  await open(page, 'combining-functions');
+  await open(page, 'combining-functions', 'product');
   await selectFrame(page, 3);
   await page.getByLabel('How is width strip calculated?', { exact: true }).click();
   await expect(page.locator('[data-piece=width]')).toHaveAttribute('data-selected', 'true');
-  await slider(page, 'Input change h', 0.2);
+  await slider(page, 'Observation time Δt (seconds)', 0.2);
   await expect(page.getByTestId('added-area')).toHaveText('1.68');
   await saved(page);
   await page.reload();
-  await expect(page.getByRole('slider', { name: 'Input change h' })).toHaveValue('0.2');
+  await expect(page.getByRole('slider', { name: 'Observation time Δt (seconds)' })).toHaveValue(
+    '0.2',
+  );
   await page.screenshot({ path: '../outputs/rollout/product-rule.png', fullPage: true });
 });
 test('3D diagrams, inverse construction, camera preferences and linked surface cuts are shipped', async ({

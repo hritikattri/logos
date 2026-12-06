@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "investigate",
+      "title": "How did five million stars become seven?",
+      "paragraphs": [
+        "Carrigan searched IRAS spectra for the smooth heat signature of a star largely enclosed by radiators. A dusty natural source can have bumps in its spectrum. Keeping the individual wavelengths helped him investigate those lookalikes.",
+        "Hephaistos looked for partial coverage. Gaia measured stars in visible light, 2MASS sampled near infrared, and WISE reached longer wavelengths. First establish the star’s ordinary brightness pattern; then look for extra infrared light. Step through the authors’ counts.",
+        "A cut changes the question a survey answers. Rejecting variable stars removes many young, dusty objects. It might also discard a swarm whose largest collectors periodically block our view. Seven survivors count interesting measurements; the count alone gives no frequency of civilizations."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Why look at the sky images after fitting the brightnesses?",
+        "choices": [
+          "Two sources can blend into one catalogue entry",
+          "A good fit guarantees the source identity"
+        ],
+        "correct": 0,
+        "explanation": "A catalogue can combine neighbouring light that a sharper image separates.",
+        "feedback": [
+          "A catalogue can combine neighbouring light that a sharper image separates.",
+          "A catalogue can combine neighbouring light that a sharper image separates."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "How did five million stars become seven?",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "model": "dyson.search.v1"
+    }
+  ],
+  "shared_activity": "investigate"
+}

@@ -64,7 +64,11 @@ export function KnowledgeSearch({ catalog }: { catalog: Catalog }) {
             </span>
             <h2>
               <Link
-                to={`/lesson/${hit.lesson_id}${hit.part ? `?part=${encodeURIComponent(hit.part)}` : ''}${hit.kind === 'your-note' ? '#reflection' : ''}`}
+                to={
+                  hit.kind === 'reference'
+                    ? `/lesson/${hit.lesson_id}/${hit.part}`
+                    : `/lesson/${hit.lesson_id}${hit.part ? `?part=${encodeURIComponent(hit.part)}` : ''}${hit.kind === 'your-note' ? '#reflection' : ''}`
+                }
               >
                 {hit.title}
               </Link>

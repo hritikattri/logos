@@ -83,6 +83,37 @@ describe('checkpoint saving', () => {
     expect(await session.flush()).toBe(true);
     expect(session.getSnapshot().progress?.notes).toBe('Keep this thought');
   });
+  it('carries a concurrently saved reflection into a non-overlapping checkpoint write', async () => {
+    const base: Progress = {
+      lesson_id: 'test',
+      lesson_version: 1,
+      checkpoint_version: 1,
+      state: {},
+      location: 'start',
+      status: 'in_progress',
+      notes: 'before',
+      revision: 1,
+      updated_at: 1,
+    };
+    const remote = { ...base, notes: 'from the other tab', revision: 2 };
+    let reads = 0;
+    const transport = vi.fn(async (_path: string, init?: RequestInit) => {
+      if (!init) return ++reads === 1 ? base : remote;
+      const draft = JSON.parse(String(init.body));
+      if (draft.expected_revision === 1) throw new ApiError(409, 'Updated elsewhere');
+      expect(draft).toMatchObject({
+        expected_revision: 2,
+        notes: remote.notes,
+        state: { frame: 3 },
+      });
+      return response(String(init.body), 3);
+    }) as typeof request;
+    const session = new ProgressSession(lesson, transport);
+    await session.load();
+    session.update({ state: { frame: 3 } });
+    expect(await session.flush()).toBe(true);
+    expect(session.getSnapshot().progress?.notes).toBe(remote.notes);
+  });
   it('does not automatically overwrite work from another tab', async () => {
     const transport = vi.fn(async (_path: string, init?: RequestInit) => {
       if (!init) return null;

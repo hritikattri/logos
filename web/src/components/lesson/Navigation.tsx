@@ -77,6 +77,46 @@ export function LessonNavigation({
     if (content && content.getBoundingClientRect().top < 0)
       content.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (
+        !event.key.startsWith('Arrow') ||
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        document.querySelector('dialog[open], [aria-modal="true"]:not([hidden])')
+      )
+        return;
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        !target.closest('.lesson-dock') &&
+        target.closest(
+          'input, textarea, select, button, a, summary, [contenteditable], [role="slider"], [role="application"], [tabindex]:not([tabindex="-1"])',
+        )
+      )
+        return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        const forward = event.key === 'ArrowRight';
+        const action = forward ? nav?.next : nav?.back;
+        if (!action) return;
+        event.preventDefault();
+        move(action, !(forward && nav?.nextLabel === 'Try it'));
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        const { all, selected, choose } = sectionChoices(menuList);
+        const index = all.findIndex((option) => option.key === selected);
+        if (index < 0 || all.length < 2) return;
+        event.preventDefault();
+        const next = all[index + (event.key === 'ArrowDown' ? 1 : -1)];
+        if (next) move(() => choose(next.key));
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [nav, menuList]);
   return (
     <Context.Provider value={value}>
       <Menus.Provider value={menuList}>
@@ -92,6 +132,7 @@ export function LessonNavigation({
                 {nav.index + 1} / {nav.total}
               </span>
               <strong>{nav.title}</strong>
+              <small className="lesson-key-hint">← → steps · ↑ ↓ sections</small>
             </div>
             <button
               className="lesson-next"
@@ -162,11 +203,7 @@ export function SectionPicker({
   );
   return null;
 }
-/** Render one predictable menu, including additional examples when an older reading is open. */
-export function LessonSectionMenu() {
-  const menus = useContext(Menus),
-    id = useId();
-  if (!menus.length) return null;
+function sectionChoices(menus: SectionMenu[]) {
   const hasSections = menus.some((m) => m.kind === 'section'),
     groups = menus.map((m) => ({
       ...m,
@@ -176,19 +213,24 @@ export function LessonSectionMenu() {
     })),
     current = menus.find((m) => m.kind === 'section') ?? menus[0];
   const all = groups.flatMap((m) => m.options.map((o) => ({ key: m.kind + '/' + o.id, ...o }))),
-    selected = current.kind + '/' + current.value;
+    selected = current ? current.kind + '/' + current.value : '';
+  function choose(key: string) {
+    const [kind, ...parts] = key.split('/');
+    menus.find((m) => m.kind === kind)?.onChange(parts.join('/'));
+  }
+  return { groups, all, selected, choose };
+}
+/** Render one predictable menu, including additional examples when an older reading is open. */
+export function LessonSectionMenu() {
+  const menus = useContext(Menus),
+    id = useId();
+  if (!menus.length) return null;
+  const { groups, all, selected, choose } = sectionChoices(menus);
   return (
     <div className="lesson-section-picker">
       <label htmlFor={id}>Lesson section</label>
       <div>
-        <select
-          id={id}
-          value={selected}
-          onChange={(e) => {
-            const [kind, ...parts] = e.target.value.split('/');
-            menus.find((m) => m.kind === kind)?.onChange(parts.join('/'));
-          }}
-        >
+        <select id={id} value={selected} onChange={(e) => choose(e.target.value)}>
           {groups.map((g) =>
             groups.length > 1 ? (
               <optgroup key={g.kind} label={g.kind === 'activity' ? 'Activities' : 'Examples'}>

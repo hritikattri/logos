@@ -10,10 +10,10 @@ export const cross = (u: V3, v: V3): V3 => [
 export const dot = (a: V3, b: V3) => a.reduce((s, x, i) => s + x * b[i], 0);
 export const surface = (x: number, y: number) => 0.28 * (x * x - y * y);
 export const surfaceSlope = (x: number) => 0.56 * x;
-export function areaModel(h: number) {
+export function areaModel(h: number, widthFixed = false) {
   const p = 3,
     q = 2,
-    dp = h,
+    dp = widthFixed ? 0 : h,
     dq = 2 * h;
   return {
     p,

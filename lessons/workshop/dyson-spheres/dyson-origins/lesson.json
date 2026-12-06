@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "dyson-origins",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "dyson-spheres",
+    "title": "Dyson spheres",
+    "position": 1,
+    "total": 7
+  },
+  "title": "Who imagined catching a star’s light?",
+  "subtitle": "Read a novel, a search proposal and a scale of civilizations.",
+  "description": "Read a novel, a search proposal and a scale of civilizations.",
+  "subject": "Astronomy",
+  "topic": "Origins",
+  "tags": [
+    "dyson spheres",
+    "infrared astronomy"
+  ],
+  "objectives": [
+    "Read a novel, a search proposal and a scale of civilizations."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Ordinary arithmetic. New quantities are introduced in the lesson."
+  ],
+  "outline": [
+    {
+      "id": "investigate",
+      "title": "Who imagined catching a star’s light?"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "s0",
+      "title": "Stapledon · Star Maker",
+      "url": "https://s3.us-west-1.wasabisys.com/luminist/EB/S/Stapledon%20-%20Star%20Maker.pdf",
+      "note": "1937, p. 186, the stellar light traps"
+    },
+    {
+      "id": "s1",
+      "title": "Dyson · Search for Artificial Stellar Sources of Infrared Radiation",
+      "url": "https://wucj.lab.westlake.edu.cn/Others/dyson1960.pdf",
+      "note": "1960, Science 131, 1667–1668"
+    },
+    {
+      "id": "s3",
+      "title": "Wright · Dyson Spheres",
+      "url": "https://arxiv.org/abs/2006.16734",
+      "note": "Historical correspondence, shell stability and radiative coupling"
+    },
+    {
+      "id": "s2",
+      "title": "Kardashev · Transmission of Information by Extraterrestrial Civilizations",
+      "url": "https://adsabs.harvard.edu/pdf/1964SvA.....8..217K",
+      "note": "1964, classification by available power"
+    }
+  ],
+  "claims": [
+    {
+      "id": "evidence",
+      "text": "Kardashev asked how much power a civilization could command for communication. Power means energy per second. Knowing that budget alone tells us neither the layout of its machines nor how much infrared light reaches our telescope.",
+      "kind": "established",
+      "part": "investigate",
+      "references": [
+        {
+          "source_id": "s0",
+          "locator": "1937, p. 186, the stellar light traps",
+          "note": "Stapledon · Star Maker"
+        },
+        {
+          "source_id": "s1",
+          "locator": "1960, Science 131, 1667–1668",
+          "note": "Dyson · Search for Artificial Stellar Sources of Infrared Radiation"
+        },
+        {
+          "source_id": "s3",
+          "locator": "Historical correspondence, shell stability and radiative coupling",
+          "note": "Wright · Dyson Spheres"
+        },
+        {
+          "source_id": "s2",
+          "locator": "1964, classification by available power",
+          "note": "Kardashev · Transmission of Information by Extraterrestrial Civilizations"
+        }
+      ],
+      "assumptions": [],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/dyson-spheres/dyson-origins/content.json",
+  "concepts": []
+}

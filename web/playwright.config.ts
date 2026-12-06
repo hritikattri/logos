@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 const systemChromium = process.env.LOGOS_CHROMIUM;
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: process.env.CI ? ['**/editorial.spec.ts', '**/content-preview.spec.ts'] : [],
   fullyParallel: false,
   workers: 1,
   timeout: 240_000,

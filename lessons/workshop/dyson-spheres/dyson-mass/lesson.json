@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "dyson-mass",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "dyson-spheres",
+    "title": "Dyson spheres",
+    "position": 2,
+    "total": 7
+  },
+  "title": "How far would a Jupiter’s worth of material stretch?",
+  "subtitle": "Rebuild Dyson’s estimate one square metre at a time.",
+  "description": "Rebuild Dyson’s estimate one square metre at a time.",
+  "subject": "Astronomy",
+  "topic": "Origins",
+  "tags": [
+    "dyson spheres",
+    "infrared astronomy"
+  ],
+  "objectives": [
+    "Rebuild Dyson’s estimate one square metre at a time."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Ordinary arithmetic. New quantities are introduced in the lesson."
+  ],
+  "outline": [
+    {
+      "id": "investigate",
+      "title": "How far would a Jupiter’s worth of material stretch?"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Dyson · Search for Artificial Stellar Sources of Infrared Radiation",
+      "url": "https://wucj.lab.westlake.edu.cn/Others/dyson1960.pdf",
+      "note": "1960, Science 131, 1667–1668"
+    },
+    {
+      "id": "s3",
+      "title": "Wright · Dyson Spheres",
+      "url": "https://arxiv.org/abs/2006.16734",
+      "note": "Historical correspondence, shell stability and radiative coupling"
+    }
+  ],
+  "claims": [
+    {
+      "id": "evidence",
+      "text": "Dyson reported roughly 200 g/cm². One kilogram per square metre is 1,000 grams spread over 10,000 square centimetres. His figure is about 2,000 kg/m². Turning this into thickness needs another assumption: kilograms per cubic metre. Dividing by a water-like density gives metres. Recovering raw materials and maintaining orbits remain separate engineering problems.",
+      "kind": "model",
+      "part": "investigate",
+      "references": [
+        {
+          "source_id": "s1",
+          "locator": "1960, Science 131, 1667–1668",
+          "note": "Dyson · Search for Artificial Stellar Sources of Infrared Radiation"
+        },
+        {
+          "source_id": "s3",
+          "locator": "Historical correspondence, shell stability and radiative coupling",
+          "note": "Wright · Dyson Spheres"
+        }
+      ],
+      "assumptions": [],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/dyson-spheres/dyson-mass/content.json",
+  "concepts": []
+}

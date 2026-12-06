@@ -1,3 +1,4 @@
+import { squareGrowth } from './squareGrowth';
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -138,4 +139,20 @@ describe('combining changes, independently of the diagrams', () => {
     ])
       expect(math(tex)).toContain('katex-mathml');
   });
+});
+
+describe('two measurements of the growing square', () => {
+  for (const seconds of [0.1, 0.05, 0.025]) {
+    it(`accounts for the whole gain over ${seconds} seconds`, () => {
+      for (const side of [3, 6]) {
+        const m = squareGrowth(seconds, false, side),
+          half = squareGrowth(seconds / 2, false, side);
+        expect(m.gain).toBeCloseTo((side + 2 * seconds) ** 2 - side ** 2, 12);
+        expect(half.corner / (seconds / 2)).toBeCloseTo(m.corner / seconds / 2, 12);
+        expect(half.right / (seconds / 2)).toBeCloseTo(m.right / seconds, 12);
+        expect(m.areaPerCm * m.cmPerSecond).toBeCloseTo(m.rate, 12);
+        expect(squareGrowth(seconds, true, side).rate).toBeCloseTo(2 * side, 12);
+      }
+    });
+  }
 });

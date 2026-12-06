@@ -24,7 +24,7 @@ import {
   productModel,
   restoreCheckpoint,
   rules,
-  stages,
+  stageTitles,
 } from './model';
 import type { Checkpoint, Experiment, Rule } from './model';
 import './styles.css';
@@ -32,9 +32,9 @@ import './styles.css';
 const info = {
   sum: {
     symbol: '+',
-    tag: 'ADD THE CHANGES',
-    title: 'Two changes can reinforce—or cancel.',
-    description: 'A shared input moves both outputs. Their signed changes add.',
+    title: 'Can two moving quantities have a stationary sum?',
+    description:
+      'Increase x once. Watch the square gain and the falling line lose. Their combined movement will tell us how to differentiate a sum.',
     function: 'y=x^2+kx',
     general: "(p+q)'=p'+q'",
     question: 'At x = 1.5, p = x² and q = −3x. What is the instantaneous rate of p + q?',
@@ -44,9 +44,9 @@ const info = {
   },
   product: {
     symbol: '×',
-    tag: 'ACCOUNT FOR EVERY PIECE',
-    title: 'One changing side is only half the story.',
-    description: 'Two changing lengths create two strips and a small corner.',
+    title: 'What does one moving edge contribute to a product?',
+    description:
+      'Freeze the height and grow the width. The area gained depends on how tall the rectangle already is. Release the height to see the second contribution.',
     function: 'y=(x^2+1)(2x+1)',
     general: String.raw`(pq)'=q\,p'+p\,q'`,
     question: 'Hold q fixed at 3. What is the derivative of the product pq?',
@@ -56,9 +56,9 @@ const info = {
   },
   chain: {
     symbol: '∘',
-    tag: 'FOLLOW THE INTERMEDIATE CHANGE',
-    title: 'A nudge becomes the next map’s input.',
-    description: 'Each map rescales the response reaching the next one.',
+    title: 'How much of a change in x reaches sine?',
+    description:
+      'To find the slope of sin(x²), we need the change in sine per unit of x. Sine measures its input in radians. Squaring x tells us how many radians it receives.',
     function: String.raw`y=\sin(x^2)`,
     general: String.raw`(f\circ g)'=(f'\circ g)\,g'`,
     question: 'For sin(x²), which value belongs inside the outer cosine?',
@@ -79,7 +79,8 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
   const [animating, setAnimating] = useState(false);
   const active = checkpoint.active,
     e = checkpoint.experiments[active],
-    copy = info[active];
+    copy = info[active],
+    stages = stageTitles[active];
   const h = inputChange(e.slider),
     result = evaluate(active, e);
   function commit(next: Checkpoint) {
@@ -90,7 +91,7 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
       lesson_version: session.lesson.version,
       checkpoint_version: 1,
       status: complete(next) ? 'explored' : 'in_progress',
-      location: `${names[next.active]} functions · ${stages[next.experiments[next.active].stage]}`,
+      location: `${names[next.active]} functions · ${stageTitles[next.active][next.experiments[next.active].stage]}`,
     });
   }
   function update(patch: Partial<Experiment>) {
@@ -174,17 +175,6 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
   );
   return (
     <div className="cf-lesson">
-      <div className="cf-orientation">
-        <span>
-          01 <span>Combine the pictures.</span>
-        </span>
-        <span>
-          02 <span>Build the rules.</span>
-        </span>
-        <span>
-          03 <span>Try them together.</span>
-        </span>
-      </div>
       <SectionPicker
         label="Lesson section"
         value={active}
@@ -192,22 +182,39 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
         onChange={(id) => select(id as Rule)}
       />
       <header className="cf-intro">
-        <p className="eyebrow">{copy.tag}</p>
         <h2>{copy.title}</h2>
         <p>{copy.description}</p>
       </header>
       <div className="cf-workbench">
         <section className="cf-reasoning" aria-label={`${names[active]} derivation`}>
           <FramePicker titles={stages} index={e.stage} onChange={setStage} />
-          <p className="lesson-essential-context">
-            {active === 'sum'
-              ? 'x is the shared input; p=x² and q=kx are its two outputs. k is the line’s fixed slope. h is an input increase. Δ means “change in”: Δp=p(x+h)−p(x), and similarly for Δq and the total y. A prime means derivative with respect to x.'
-              : active === 'product'
-                ? 'This reading uses a second example: p=x²+1 is width and q=2x+1 is height; y=pq is area. h changes the shared input x. Δp and Δq are added lengths; Δy is added area. In “Freeze height,” q stays at 3 instead. A prime marks a side’s rate of change with x.'
-                : 'The inner function turns x into u=x². The outer function turns u into y=sin u. h is the change in x; Δu and Δy are the resulting changes in the intermediate and final outputs. dy/dx is the final rate per input change.'}
-          </p>
           <div className="cf-reasoning-body">
             <Explanation rule={active} stage={e.stage} frozen={e.frozen} />
+            {active === 'chain' && (
+              <div className="lg-takeaway">
+                <strong>Takeaway</strong>
+                <p>
+                  {
+                    [
+                      'Read the operations in order: square the input, then take sine of the resulting angle.',
+                      'A step of 0.1 from x = 1 sends 0.21 radians to sine. The middle step can differ from the original one.',
+                      'Multiply output change per radian by radians per unit of x. The shared angle change cancels.',
+                      'At each input, evaluate the outer slope at the inner output. For sin(x²) the two slopes give cos(x²) × 2x.',
+                    ][e.stage]
+                  }
+                </p>
+              </div>
+            )}
+            <details>
+              <summary>Read the symbols</summary>
+              <p className="lesson-essential-context">
+                {active === 'sum'
+                  ? 'x is the shared input; p=x² and q=kx are its two outputs. k is the line’s fixed slope. h is an input increase. Δ means “change in”: Δp=p(x+h)−p(x), and similarly for Δq and the total y. A prime means derivative with respect to x.'
+                  : active === 'product'
+                    ? 'This reading uses a second example: p=x²+1 is width and q=2x+1 is height; y=pq is area. h changes the shared input x. Δp and Δq are added lengths; Δy is added area. In “Freeze height,” q stays at 3 instead. A prime marks a side’s rate of change with x.'
+                    : 'The inner function turns x into u=x². The outer function turns u into y=sin u. h is the change in x; Δu and Δy are the resulting changes in the intermediate and final outputs. dy/dx is the final rate per input change.'}
+              </p>
+            </details>
             {e.stage >= 2 && (
               <div className="cf-live-rates">
                 <p className="cf-mini-label">AT YOUR CURRENT INPUT</p>
@@ -480,7 +487,8 @@ export default function CombiningFunctions({ session, initial, requestedPart }: 
                 : active === 'product'
                   ? 'Positive lengths keep the area picture literal. The general product identity also works with signed values.'
                   : 'The axes have different scales and units. Read the numerical ratios, not pixel lengths. Sine uses radians.'}{' '}
-              The displayed h stays positive.
+              Here h is the distance you move x to the right. Shrinking that distance lets you
+              compare rates closer and closer to the starting point.
             </p>
           </div>
         </section>

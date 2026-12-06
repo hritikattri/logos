@@ -1,0 +1,89 @@
+# Dyson research notebook
+
+## Who imagined catching a star’s light?
+
+In 1937 Olaf Stapledon imagined a “gauze of light traps” around stars. Picture sunlight slipping through its gaps. From far away, what would give those collectors away?
+
+Dyson’s 1960 paper proposed looking for infrared radiation: light with wavelengths longer than our eyes can see. A society could do useful things with sunlight and still have to release heat. His later reply described many bodies on separate orbits. A single rigid roof is a different mechanical proposition.
+
+Kardashev asked how much power a civilization could command for communication. Power means energy per second. Knowing that budget alone tells us neither the layout of its machines nor how much infrared light reaches our telescope.
+
+[Stapledon · Star Maker](https://s3.us-west-1.wasabisys.com/luminist/EB/S/Stapledon%20-%20Star%20Maker.pdf) — 1937, p. 186, the stellar light traps · [Dyson · Search for Artificial Stellar Sources of Infrared Radiation](https://wucj.lab.westlake.edu.cn/Others/dyson1960.pdf) — 1960, Science 131, 1667–1668 · [Wright · Dyson Spheres](https://arxiv.org/abs/2006.16734) — Historical correspondence, shell stability and radiative coupling · [Kardashev · Transmission of Information by Extraterrestrial Civilizations](https://adsabs.harvard.edu/pdf/1964SvA.....8..217K) — 1964, classification by available power
+
+## How far would a Jupiter’s worth of material stretch?
+
+Dyson imagined distributing Jupiter’s mass at twice Earth’s distance from the Sun. If you stood on one square metre of that imagined surface, how much material would be yours?
+
+Use rounded rulers: Jupiter weighs about 1.9 × 10²⁷ kg and Earth orbits about 150 billion metres from the Sun. A sphere of radius r has area 4πr². Divide the mass by that area. Double the radius before calculating and predict the change.
+
+Dyson reported roughly 200 g/cm². One kilogram per square metre is 1,000 grams spread over 10,000 square centimetres. His figure is about 2,000 kg/m². Turning this into thickness needs another assumption: kilograms per cubic metre. Dividing by a water-like density gives metres. Recovering raw materials and maintaining orbits remain separate engineering problems.
+
+[Dyson · Search for Artificial Stellar Sources of Infrared Radiation](https://wucj.lab.westlake.edu.cn/Others/dyson1960.pdf) — 1960, Science 131, 1667–1668 · [Wright · Dyson Spheres](https://arxiv.org/abs/2006.16734) — Historical correspondence, shell stability and radiative coupling
+
+## Which panels actually catch sunlight?
+
+Imagine standing at the star and looking through two small panels. Slide the second panel behind the first. You have just as much hardware. Does it catch just as much light?
+
+Look along the rays. Only directions covered by at least one panel count. This fraction of all directions is the covering fraction. Our little patch represents equal shares of the star’s outgoing light.
+
+A panel turned edge-on presents a smaller shadow. Both faces can still radiate heat if they face open space. Keep three measurements separate: area of material, area of shadow seen from the star, and area that can radiate to space.
+
+[Wright · Dyson Spheres](https://arxiv.org/abs/2006.16734) — Historical correspondence, shell stability and radiative coupling
+
+## Where does a watt go?
+
+A watt is one joule of energy each second. Imagine collecting one watt steadily. If the equipment has stopped warming up, where is that energy going?
+
+An ideal black surface at absolute temperature T emits σT⁴ watts per square metre. Kelvin measures temperature from absolute zero. The measured scale factor σ is about 5.67 × 10⁻⁸ W/(m² K⁴). At half the temperature each square metre emits one sixteenth as much.
+
+If a transmitter sends some power away in a beam, only the remainder enters this heat account. If some thermal light returns to the star, surface emission exceeds the heat that escapes directly. Track both paths before interpreting a measured brightness.
+
+[Dyson · Search for Artificial Stellar Sources of Infrared Radiation](https://wucj.lab.westlake.edu.cn/Others/dyson1960.pdf) — 1960, Science 131, 1667–1668 · [Wright · Thermodynamics of Radiation](https://arxiv.org/abs/2309.06564) — Work extraction, directed energy and dissipation · [Wright · Dyson Spheres](https://arxiv.org/abs/2006.16734) — Historical correspondence, shell stability and radiative coupling
+
+## What colour is waste heat?
+
+A prism separates visible colours. An infrared instrument does something similar beyond red. A spectrum records brightness at each wavelength. Where along that ruler would a room-temperature collector appear brightest?
+
+For ideal thermal light plotted per unit wavelength, multiply the peak wavelength by temperature and you always get about 2,898 micrometre-kelvins (Wien’s law). A micrometre is a millionth of a metre. At 300 K the peak is 2,898 ÷ 300 ≈ 9.7 micrometres.
+
+WISE sampled light in four bands centred near 3.4, 4.6, 12 and 22 micrometres. A telescope only samples part of the curve. Warm dust absorbing starlight can produce the same broad thermal colours as collectors at the same temperature.
+
+[Wright · Thermodynamics of Radiation](https://arxiv.org/abs/2309.06564) — Work extraction, directed energy and dissipation · [Suazo et al. · Project Hephaistos II](https://arxiv.org/html/2405.02927v1) — Tables 4 and 5; selection and model fits · [AllWISE explanatory supplement](https://wise2.ipac.caltech.edu/docs/release/allwise/expsup/) — Magnitude system, bands and calibration
+
+## How did five million stars become seven?
+
+Carrigan searched IRAS spectra for the smooth heat signature of a star largely enclosed by radiators. A dusty natural source can have bumps in its spectrum. Keeping the individual wavelengths helped him investigate those lookalikes.
+
+Hephaistos looked for partial coverage. Gaia measured stars in visible light, 2MASS sampled near infrared, and WISE reached longer wavelengths. First establish the star’s ordinary brightness pattern; then look for extra infrared light. Step through the authors’ counts.
+
+A cut changes the question a survey answers. Rejecting variable stars removes many young, dusty objects. It might also discard a swarm whose largest collectors periodically block our view. Seven survivors count interesting measurements; the count alone gives no frequency of civilizations.
+
+[Carrigan · IRAS search](https://technosearch.seti.org/wp-content/uploads/2018-09/Carrigan_2009_ApJ_698_2075.pdf) — 2009, low-resolution infrared spectra and rejection of natural sources · [Suazo et al. · Project Hephaistos II](https://arxiv.org/html/2405.02927v1) — Tables 4 and 5; selection and model fits
+
+## Whose light reached the telescope?
+
+In 2024 a cool red star labelled G looked too bright at long wavelengths. Suppose the catalogue assigned all that light to the star. What temperature would describe the extra component? Can the same measurements tell you where it originated?
+
+Each plotted point combines light in one filter. Its uncertainty tells you how much the measurement could move. Adjust a warm component and compare its prediction with the long-wavelength points. Record a first interpretation before opening the positional evidence.
+
+Separate three claims: excess light was measured, a warm curve describes it, and a particular object emitted it. For your final verdict identify the observation that tests the third claim. For a fresh candidate, specify the wavelength and angular detail your next observation needs.
+
+[Suazo et al. · Project Hephaistos II](https://arxiv.org/html/2405.02927v1) — Tables 4 and 5; selection and model fits · [AllWISE source catalogue · IRSA](https://irsa.ipac.caltech.edu/Missions/wise.html) — AllWISE J233532.45-000424.7, profile-fit photometry · [AllWISE explanatory supplement](https://wise2.ipac.caltech.edu/docs/release/allwise/expsup/) — Magnitude system, bands and calibration · [Ren et al. · Candidate G at radio wavelengths](https://arxiv.org/html/2501.05152v4) — 2025, Figure 2 and sections 3.2 and 4 · [Korn et al. · Project Hephaistos III](https://arxiv.org/html/2607.25701v1) — Table 1, star G; stellar properties and competing explanations · [Project Hephaistos IV · JWST observations](https://arxiv.org/abs/2607.09460) — Candidate D and candidate E only · [Archival diagnostics of background contaminants](https://academic.oup.com/mnras/article/554/1/stag1558/9176388) — Positions compared at common epochs and background counterparts
+
+## Reproduce the numbers
+
+At 2 AU use radius 3.0 × 10¹¹ m. Area = 4πr² ≈ 1.13 × 10²⁴ m². Modern rounded Jupiter mass 1.9 × 10²⁷ kg divided by area gives 1,680 kg/m², or 168 g/cm². Dyson rounded to about 200 g/cm². At an assumed 1,000 kg/m³ our column would be 1.68 m thick. Much of Jupiter is gas; the estimate counts raw mass and says nothing about its suitability as structure.
+
+An ideal surface at 300 K releases 5.67 × 10⁻⁸ × 300⁴ ≈ 459 W/m². One watt requires 0.00218 m². At 150 K each square metre emits about 28.7 W and the required area is 0.0348 m². For a star emitting L watts, multiply the one-watt area by the number of watts absorbed. The peak of the wavelength spectrum moves from 2898/300 to 2898/150 µm. A spectrum plotted per unit frequency has a different peak.
+
+## Evidence ledger • G • consulted 4 December 2026
+
+2024 · Suazo et al., Tables 4–5. Catalogue association Gaia DR3 2644370304260053376. Sample → W3/W4 detections → fit cut → cloud rejection → other quality cuts → signal quality → inspection: approximately 5 million → approximately 320,000 → 11,243 → 5,732 → 5,137 → 368 → 7. A candidate belongs to a selected sample, not a random sample of confirmed structures.
+
+AllWISE profile-fit magnitudes for J233532.45-000424.7 (RA 353.8852306°, Dec −0.0735375°, AllWISE catalogue, primarily 2010 measurements). W1 12.954 ± 0.024; W2 12.835 ± 0.026; W3 11.508 ± 0.218; W4 8.273 ± 0.310. Retrieve by designation in IRSA TAP table allwise_p3as_psd, fields w1mpro through w4mpro and corresponding sigmpro. No missing value or upper limit was treated as a detection.
+
+For each band take its zero-magnitude flux density (309.54, 171.787, 31.674 or 8.363 Jy) and multiply by 1000 × 10^(−0.4 × magnitude) to get mJy. First-order uncertainty = flux × 0.4 ln(10) × magnitude error. The teaching fit treats each band as one wavelength, anchors the star at W1 and the combined model at W4, and displays the other two predictions. It approximates the star with a blackbody. A paper-quality fit integrates spectra over filter transmission and uses a stellar atmosphere. Suazo’s fitted covering fraction 0.131 ± 0.028 and warm temperature 100 ± 9 K are conditional on the single-system interpretation, not direct measurements of equipment.
+
+2025 · Ren et al., Figure 2, Table 3 and sections 3.2 and 4. The radio source east of G has a 1.5 GHz central component at 23:35:32.8414, −00:04:25.098 with flux density 14.06 ± 1.08 mJy; high-resolution radio observations resolve multiple components. In the published comparison W1 and W2 peak near the star, W3 and W4 toward the radio galaxy. The star's 5 GHz nondetection is an upper limit (0.165 mJy/beam), not zero flux.
+
+2026 · Korn et al., Table 1: distance 249.9 ± 3.7 pc; stellar temperature estimate 3,480 K. Archival diagnostics compare Gaia positions propagated to the relevant observing epochs. A moving foreground star must be brought to a common date with the other measurement before comparing positions. Our schematic uses the authors' measured relative separation, not catalogue coordinates subtracted across epochs. Hephaistos IV used JWST for D and E. These are independent examples of confusion and do not supply a JWST observation of G.

@@ -266,5 +266,9 @@ for (const manifest of manifests)
       kind: 'explanation',
     });
   }
+const references = JSON.parse(
+  readFileSync(join(root, 'web/src/lessons/combining-functions/references.json'), 'utf8'),
+);
+for (const reference of references) index.push({ ...reference, kind: 'reference' });
 writeFileSync(join(root, 'web/public/knowledge-index.json'), JSON.stringify(index, null, 2) + '\n');
 console.log(`Indexed ${index.length} authored sections; generated ${ids.length} lazy renderers.`);

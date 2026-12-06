@@ -179,6 +179,18 @@ function LessonWorkspace({
               {saved.phase === 'conflict' &&
                 'Copy any reflection you want to keep before loading the saved version.'}
             </p>
+            {saved.phase === 'conflict' && saved.progress && (
+              <a
+                className="button outline"
+                download={lesson.id + '-unsaved-checkpoint.json'}
+                href={
+                  'data:application/json;charset=utf-8,' +
+                  encodeURIComponent(JSON.stringify(saved.progress, null, 2))
+                }
+              >
+                Download this tab’s draft
+              </a>
+            )}
             {saved.phase === 'conflict' ? (
               <button
                 className="button outline"
@@ -250,6 +262,22 @@ function LessonWorkspace({
                   </LessonExperience>
                 )}
               </ErrorBoundary>
+              {lesson.id === 'combining-functions' && (
+                <nav aria-label="Lesson references">
+                  <Link
+                    className="lesson-reference-link"
+                    to="/lesson/combining-functions/product-rule"
+                  >
+                    Product rule reference <span aria-hidden="true">→</span>
+                  </Link>{' '}
+                  <Link
+                    className="lesson-reference-link"
+                    to="/lesson/combining-functions/chain-rule"
+                  >
+                    Chain rule reference →
+                  </Link>
+                </nav>
+              )}
             </div>
           </Suspense>
         )}

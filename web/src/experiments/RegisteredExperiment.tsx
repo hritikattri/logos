@@ -8,6 +8,7 @@ export interface ExperimentProps {
   change: (v: unknown) => void;
 }
 const families: Record<string, ComponentType<ExperimentProps>> = {
+  dyson: lazy(() => import('../lessons/dyson-workshop/Experiment')),
   space: lazy(() => import('./Space')),
   algebra: lazy(() => import('./Area')),
 };

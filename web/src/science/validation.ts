@@ -20,8 +20,17 @@ export function validateModel(model: Model) {
     for (const edge of [min, max, Infinity])
       scenarios.push(restore(model, { ...initial, [key]: edge }));
   }
+  const laws = new Map<string, string>();
   for (const v of scenarios) {
     const results = model.calculate(v);
+    for (const row of results) {
+      const previous = laws.get(row.label);
+      if (!row.law?.includes('=') || row.law === row.tex || (previous && row.law !== previous))
+        throw new Error(
+          `Missing or input-dependent general rule for ${row.label} in ${model.title}`,
+        );
+      laws.set(row.label, row.law);
+    }
     if (
       !results.length ||
       results.some(

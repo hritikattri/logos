@@ -1,3 +1,4 @@
+import { expectControlsFit } from './control-layout';
 import { test, expect } from './fixtures';
 test('an author can compare diagrams in isolation and open the same experiment in a lesson', async ({
   page,
@@ -51,7 +52,7 @@ test('visible calculation steps render readable mathematics across the experimen
 }, info) => {
   await page.goto('/author/experiments');
   const picker = page.getByRole('combobox', { name: 'Experiment' });
-  await expect(picker.locator('option')).toHaveCount(14);
+  await expect(picker.locator('option')).toHaveCount(21);
   const ids = await picker
     .locator('option')
     .evaluateAll((opts) => opts.map((o) => (o as HTMLOptionElement).value));
@@ -59,11 +60,24 @@ test('visible calculation steps render readable mathematics across the experimen
     await page.setViewportSize({ width, height: 850 });
     for (const id of ids) {
       await picker.selectOption(id);
+      if (id.startsWith('dyson.')) {
+        const investigation = page.locator('.dyson-lab');
+        await expect(investigation).toBeVisible();
+        expect(await investigation.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(
+          true,
+        );
+        continue;
+      }
+      await expectControlsFit(page.locator('.numeric-controls'), id + ' at ' + width);
       const rows = page.locator('.result-row');
       await expect(rows.first()).toBeVisible();
       for (const row of await rows.all()) {
         await expect(row.locator('.result-equation')).toBeVisible();
-        await expect(row.locator('.katex math')).toHaveCount(1);
+        await expect(row.locator('.result-law .katex')).toBeVisible();
+        await expect(row.locator('.result-equation .katex')).toBeVisible();
+        const law = await row.locator('.result-law annotation').textContent();
+        expect(law).toContain('=');
+        expect(law).not.toBe(await row.locator('.result-equation annotation').textContent());
         expect(await row.evaluate((e) => e.getBoundingClientRect().right <= innerWidth + 1)).toBe(
           true,
         );

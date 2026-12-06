@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "dyson-spectrum",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "dyson-spheres",
+    "title": "Dyson spheres",
+    "position": 5,
+    "total": 7
+  },
+  "title": "What colour is waste heat?",
+  "subtitle": "Discover which wavelengths carry the excess.",
+  "description": "Discover which wavelengths carry the excess.",
+  "subject": "Astronomy",
+  "topic": "Observation",
+  "tags": [
+    "dyson spheres",
+    "infrared astronomy"
+  ],
+  "objectives": [
+    "Discover which wavelengths carry the excess."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Ordinary arithmetic. New quantities are introduced in the lesson."
+  ],
+  "outline": [
+    {
+      "id": "investigate",
+      "title": "What colour is waste heat?"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "s4",
+      "title": "Wright · Thermodynamics of Radiation",
+      "url": "https://arxiv.org/abs/2309.06564",
+      "note": "Work extraction, directed energy and dissipation"
+    },
+    {
+      "id": "s6",
+      "title": "Suazo et al. · Project Hephaistos II",
+      "url": "https://arxiv.org/html/2405.02927v1",
+      "note": "Tables 4 and 5; selection and model fits"
+    },
+    {
+      "id": "s12",
+      "title": "AllWISE explanatory supplement",
+      "url": "https://wise2.ipac.caltech.edu/docs/release/allwise/expsup/",
+      "note": "Magnitude system, bands and calibration"
+    }
+  ],
+  "claims": [
+    {
+      "id": "evidence",
+      "text": "WISE sampled light in four bands centred near 3.4, 4.6, 12 and 22 micrometres. A telescope only samples part of the curve. Warm dust absorbing starlight can produce the same broad thermal colours as collectors at the same temperature.",
+      "kind": "model",
+      "part": "investigate",
+      "references": [
+        {
+          "source_id": "s4",
+          "locator": "Work extraction, directed energy and dissipation",
+          "note": "Wright · Thermodynamics of Radiation"
+        },
+        {
+          "source_id": "s6",
+          "locator": "Tables 4 and 5; selection and model fits",
+          "note": "Suazo et al. · Project Hephaistos II"
+        },
+        {
+          "source_id": "s12",
+          "locator": "Magnitude system, bands and calibration",
+          "note": "AllWISE explanatory supplement"
+        }
+      ],
+      "assumptions": [],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/dyson-spheres/dyson-spectrum/content.json",
+  "concepts": []
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "dyson-candidate-g",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "dyson-spheres",
+    "title": "Dyson spheres",
+    "position": 7,
+    "total": 7
+  },
+  "title": "Whose light reached the telescope?",
+  "subtitle": "Reconstruct candidate G and judge the follow-up.",
+  "description": "Reconstruct candidate G and judge the follow-up.",
+  "subject": "Astronomy",
+  "topic": "Evidence",
+  "tags": [
+    "dyson spheres",
+    "infrared astronomy"
+  ],
+  "objectives": [
+    "Reconstruct candidate G and judge the follow-up."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Ordinary arithmetic. New quantities are introduced in the lesson."
+  ],
+  "outline": [
+    {
+      "id": "investigate",
+      "title": "Whose light reached the telescope?"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "s6",
+      "title": "Suazo et al. · Project Hephaistos II",
+      "url": "https://arxiv.org/html/2405.02927v1",
+      "note": "Tables 4 and 5; selection and model fits"
+    },
+    {
+      "id": "s11",
+      "title": "AllWISE source catalogue · IRSA",
+      "url": "https://irsa.ipac.caltech.edu/Missions/wise.html",
+      "note": "AllWISE J233532.45-000424.7, profile-fit photometry"
+    },
+    {
+      "id": "s12",
+      "title": "AllWISE explanatory supplement",
+      "url": "https://wise2.ipac.caltech.edu/docs/release/allwise/expsup/",
+      "note": "Magnitude system, bands and calibration"
+    },
+    {
+      "id": "s7",
+      "title": "Ren et al. · Candidate G at radio wavelengths",
+      "url": "https://arxiv.org/html/2501.05152v4",
+      "note": "2025, Figure 2 and sections 3.2 and 4"
+    },
+    {
+      "id": "s8",
+      "title": "Korn et al. · Project Hephaistos III",
+      "url": "https://arxiv.org/html/2607.25701v1",
+      "note": "Table 1, star G; stellar properties and competing explanations"
+    },
+    {
+      "id": "s9",
+      "title": "Project Hephaistos IV · JWST observations",
+      "url": "https://arxiv.org/abs/2607.09460",
+      "note": "Candidate D and candidate E only"
+    },
+    {
+      "id": "s10",
+      "title": "Archival diagnostics of background contaminants",
+      "url": "https://academic.oup.com/mnras/article/554/1/stag1558/9176388",
+      "note": "Positions compared at common epochs and background counterparts"
+    }
+  ],
+  "claims": [
+    {
+      "id": "evidence",
+      "text": "Separate three claims: excess light was measured, a warm curve describes it, and a particular object emitted it. For your final verdict identify the observation that tests the third claim. For a fresh candidate, specify the wavelength and angular detail your next observation needs.",
+      "kind": "established",
+      "part": "investigate",
+      "references": [
+        {
+          "source_id": "s6",
+          "locator": "Tables 4 and 5; selection and model fits",
+          "note": "Suazo et al. · Project Hephaistos II"
+        },
+        {
+          "source_id": "s11",
+          "locator": "AllWISE J233532.45-000424.7, profile-fit photometry",
+          "note": "AllWISE source catalogue · IRSA"
+        },
+        {
+          "source_id": "s12",
+          "locator": "Magnitude system, bands and calibration",
+          "note": "AllWISE explanatory supplement"
+        },
+        {
+          "source_id": "s7",
+          "locator": "2025, Figure 2 and sections 3.2 and 4",
+          "note": "Ren et al. · Candidate G at radio wavelengths"
+        },
+        {
+          "source_id": "s8",
+          "locator": "Table 1, star G; stellar properties and competing explanations",
+          "note": "Korn et al. · Project Hephaistos III"
+        },
+        {
+          "source_id": "s9",
+          "locator": "Candidate D and candidate E only",
+          "note": "Project Hephaistos IV · JWST observations"
+        },
+        {
+          "source_id": "s10",
+          "locator": "Positions compared at common epochs and background counterparts",
+          "note": "Archival diagnostics of background contaminants"
+        }
+      ],
+      "assumptions": [],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/dyson-spheres/dyson-candidate-g/content.json",
+  "concepts": []
+}

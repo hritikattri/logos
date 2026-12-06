@@ -761,12 +761,30 @@
   box-shadow: inset 0 -3px #538a78;
 }
 #lesson-content .lesson-guided-product {
-  grid-template-areas: 'explanation model' 'details model';
-  grid-template-rows: auto 1fr;
-  row-gap: 20px;
+  grid-template-areas: 'heading model' 'text model' 'details model';
+  grid-template-rows: auto auto 1fr;
+  gap: 16px 32px;
 }
 #lesson-content .lesson-guided-product > .lg-explanation {
-  grid-area: explanation;
+  display: contents;
+}
+.lg-product-heading {
+  grid-area: heading;
+}
+.lg-product-text {
+  grid-area: text;
+  min-width: 0;
+}
+.lg-product-heading h2 {
+  margin-block: 0 0.4em;
+}
+.lg-product-heading p,
+.lg-product-text p {
+  line-height: 1.55;
+}
+#lesson-content .lesson-guided-product:has(.lg-product-recap) {
+  display: block;
+  max-width: 48rem;
 }
 #lesson-content .lesson-guided-product > .lg-product-figure {
   grid-area: model;
@@ -778,11 +796,38 @@
 #lesson-content .lesson-reading-details .lesson-calculations {
   margin-top: 0;
 }
+.lg-takeaway {
+  border-inline-start: 3px solid #367c71;
+  padding: 0.3rem 0 0.3rem 1rem;
+  margin-block: 1.2rem;
+}
+.lg-takeaway p,
+.lg-revision li p {
+  margin: 0.25em 0;
+}
+.lg-revision li + li {
+  margin-top: 1em;
+}
+.lg-time-presets {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+.lg-time-presets button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #71897e;
+  border-radius: 0.4rem;
+}
+.lg-time-presets button[aria-pressed='true'] {
+  background: #305c50;
+  color: white;
+}
 @media (max-width: 1000px) {
   #lesson-content .lesson-guided-product {
-    grid-template-areas: 'explanation' 'model' 'details';
+    grid-template-areas: 'heading' 'model' 'text' 'details';
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
-    gap: 24px;
+    gap: 12px;
   }
 }
 #lesson-content .lesson-research-model {
@@ -832,4 +877,41 @@
 }
 #lesson-content .lesson-equation-explanation {
   margin-bottom: 20px;
+}
+
+.lesson-key-hint {
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+@media (pointer: coarse) {
+  .lesson-key-hint {
+    display: none;
+  }
+}
+
+.lg-side-readings {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.lg-side-readings caption {
+  text-align: start;
+  font-weight: 600;
+}
+.lg-side-readings :is(th, td) {
+  padding: 0.4rem 0.2rem;
+  text-align: start;
+  border-bottom: 1px solid #ccd5c9;
+}
+
+#lesson-content .lesson-reference-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #87a095;
+  border-radius: 0.4rem;
+  color: #245749;
+  font-weight: 600;
 }

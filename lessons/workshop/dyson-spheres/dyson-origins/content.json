@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "investigate",
+      "title": "Who imagined catching a star’s light?",
+      "paragraphs": [
+        "In 1937 Olaf Stapledon imagined a “gauze of light traps” around stars. Picture sunlight slipping through its gaps. From far away, what would give those collectors away?",
+        "Dyson’s 1960 paper proposed looking for infrared radiation: light with wavelengths longer than our eyes can see. A society could do useful things with sunlight and still have to release heat. His later reply described many bodies on separate orbits. A single rigid roof is a different mechanical proposition.",
+        "Kardashev asked how much power a civilization could command for communication. Power means energy per second. Knowing that budget alone tells us neither the layout of its machines nor how much infrared light reaches our telescope."
+      ],
+      "equations": [],
+      "question": {
+        "prompt": "Which idea can a telescope test?",
+        "choices": [
+          "Collectors would radiate energy",
+          "The builders intended to contact us"
+        ],
+        "correct": 0,
+        "explanation": "A telescope measures arriving light. Intent would require other evidence.",
+        "feedback": [
+          "A telescope measures arriving light. Intent would require other evidence.",
+          "A telescope measures arriving light. Intent would require other evidence."
+        ]
+      },
+      "sequence": [
+        {
+          "title": "Who imagined catching a star’s light?",
+          "paragraphs": [
+            0,
+            1,
+            2
+          ],
+          "equations": []
+        }
+      ],
+      "model": "dyson.origins.v1"
+    }
+  ],
+  "shared_activity": "investigate"
+}

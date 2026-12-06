@@ -858,3 +858,14 @@
   background: #276b60;
   border-color: #276b60;
 }
+
+#lesson-content .lesson-guided-product > .lg-explanation.lg-product-recap {
+  grid-column: 1 / -1;
+  max-width: 48rem;
+}
+.lg-product-summary {
+  padding-inline-start: 1.6rem;
+}
+.lg-product-summary li + li {
+  margin-top: 1.3rem;
+}

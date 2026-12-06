@@ -1,0 +1,48 @@
+.dyson-lab {
+  background: #faf8ef;
+  color: #213d37;
+  border: 1px solid #b6c9bd;
+  border-radius: 8px;
+  padding: clamp(0.8rem, 3vw, 2rem);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  min-width: 0;
+}
+.dyson-lab label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0.8rem 0;
+}
+.dyson-lab :is(input, textarea) {
+  grid-column: 1/-1;
+  width: 100%;
+  box-sizing: border-box;
+  accent-color: #276b59;
+}
+.dyson-lab svg {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin: 1rem auto;
+}
+.dyson-lab svg text {
+  font: 11px system-ui;
+  fill: currentColor;
+}
+.dyson-lab table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.dyson-lab :is(td, th) {
+  text-align: left;
+  padding: 0.3rem;
+  border-bottom: 1px solid #ced7ce;
+}
+.dyson-lab details {
+  margin-top: 1rem;
+}
+.dyson-lab textarea {
+  min-height: 5rem;
+  font: inherit;
+}

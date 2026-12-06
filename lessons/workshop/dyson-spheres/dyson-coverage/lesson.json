@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "dyson-coverage",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "document",
+  "collection": "workshop",
+  "format": "lesson",
+  "series": {
+    "id": "dyson-spheres",
+    "title": "Dyson spheres",
+    "position": 3,
+    "total": 7
+  },
+  "title": "Which panels actually catch sunlight?",
+  "subtitle": "A Dyson swarm collects starlight with orbiting panels. Where should a second panel go to collect more power?",
+  "description": "Move two solar collectors and compare how much light reaches them when their shadows overlap.",
+  "subject": "Astronomy",
+  "topic": "Engineering",
+  "tags": [
+    "dyson spheres",
+    "infrared astronomy"
+  ],
+  "objectives": [
+    "Count shadows from the star’s point of view."
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Ordinary arithmetic. New quantities are introduced in the lesson."
+  ],
+  "outline": [
+    {
+      "id": "investigate",
+      "title": "Place the second collector"
+    }
+  ],
+  "suggested_minutes": 25,
+  "sources": [
+    {
+      "id": "s3",
+      "title": "Wright · Dyson Spheres",
+      "url": "https://arxiv.org/abs/2006.16734",
+      "note": "Historical correspondence, shell stability and radiative coupling"
+    }
+  ],
+  "claims": [
+    {
+      "id": "evidence",
+      "text": "A panel turned edge-on presents a smaller shadow. Both faces can still radiate heat if they face open space. Keep three measurements separate: area of material, area of shadow seen from the star, and area that can radiate to space.",
+      "kind": "model",
+      "part": "investigate",
+      "references": [
+        {
+          "source_id": "s3",
+          "locator": "Historical correspondence, shell stability and radiative coupling",
+          "note": "Wright · Dyson Spheres"
+        }
+      ],
+      "assumptions": [],
+      "corrections": []
+    }
+  ],
+  "content_file": "lessons/workshop/dyson-spheres/dyson-coverage/content.json",
+  "concepts": []
+}

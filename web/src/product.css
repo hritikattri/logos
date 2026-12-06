@@ -122,3 +122,23 @@
   margin: 1rem 0;
   line-height: 1.6;
 }
+
+.experiment-preview > label {
+  grid-template-columns: minmax(0, 1fr);
+}
+.experiment-preview > label select {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.journey-entry strong {
+  display: block;
+  font-size: 1.15rem;
+}
+.journey-entry > svg {
+  flex-shrink: 0;
+}
+.journey-entry > svg:last-child {
+  margin-left: auto;
+}

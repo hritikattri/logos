@@ -15,12 +15,14 @@ const c = (
 ): Control => ({ key, label, min, max, step, initial });
 const r = (
   label: string,
+  law: string,
   tex: string,
   value: number,
   unit: string,
   calculation: string,
 ): Result => ({
   label,
+  law,
   value,
   unit,
   calculation,
@@ -91,6 +93,7 @@ const distance: Model = {
           : seconds < YEAR
             ? ([86400, 'days'] as const)
             : ([YEAR, 'years'] as const);
+    const clockFactor = Math.sqrt(1 - v.beta ** 2);
     const target = targets[v.target];
     const divisor = v.unit === 1 ? 1 : v.unit === 2 ? LY : AU;
     const numerator =
@@ -102,6 +105,7 @@ const distance: Model = {
     return [
       r(
         'Distance',
+        String.raw`\text{ruler count}=\frac{\text{distance in km}}{\text{km per ruler}}`,
         sameUnit
           ? equation`${target.value}`
           : divisor === 1
@@ -121,6 +125,7 @@ const distance: Model = {
       ),
       r(
         'Light travel time',
+        String.raw`\text{signal time}=\frac{\text{distance}}{\text{light speed}}`,
         stellar
           ? equation`\frac{${target.value}\,\mathrm{ly}}{1\,\mathrm{ly/yr}}`
           : secondsPerUnit === 1
@@ -137,6 +142,7 @@ const distance: Model = {
       ),
       r(
         'Earth-frame cruise time',
+        String.raw`\text{cruise time}=\frac{\text{distance}}{\text{cruise speed}}`,
         stellar
           ? equation`\frac{${target.value}}{${v.beta}}`
           : equation`\frac{${d}}{${speed}\cdot ${YEAR}}`,
@@ -148,10 +154,15 @@ const distance: Model = {
       ),
       r(
         'Onboard cruise time',
+        String.raw`\tau=t\sqrt{1-(v/c)^2}`,
         equation`${t}\sqrt{1-${v.beta}^{2}}`,
-        t * Math.sqrt(1 - v.beta ** 2),
+        t * clockFactor,
         'years',
-        'Start with the Earth-frame cruise time above. Multiply by the square root of one minus the squared speed fraction to obtain elapsed years on the moving clock.',
+        [
+          'Imagine timing the flight with a pulse of light bouncing between two mirrors across the cabin. The crew sees the pulse cross straight up. From Earth it follows a longer diagonal because the ship moves sideways during the crossing. Both observers measure the same light speed, so the Earth-frame clock records more time per crossing.',
+          'Call the Earth-frame time t, the crew’s time τ, the ship’s speed v and light speed c. The diagonal is ct, the sideways leg is vt and the mirror spacing is cτ. Pythagoras gives (ct)² = (vt)² + (cτ)². Solving for τ gives the rule above. At constant speed the same ratio holds for every tick of the trip.',
+          `Your speed setting gives v/c = ${v.beta}. The onboard clock accumulates √(1 − ${v.beta}²) ≈ ${Number(clockFactor.toPrecision(6))} years for each Earth-frame year. Multiply the Earth-frame trip time above by this factor.`,
+        ].join('\n\n'),
       ),
     ];
   },
@@ -173,6 +184,7 @@ const orbit: Model = {
     return [
       r(
         'Specific energy',
+        String.raw`\text{energy per mass}=v^2/2-GM/r`,
         equation`\frac{${v.speed}^{2}}{2}-1`,
         e,
         'normalized',
@@ -180,17 +192,19 @@ const orbit: Model = {
       ),
       r(
         'Angular momentum',
+        String.raw`\text{angular momentum per mass}=r v\cos\theta`,
         equation`${v.speed}\cos(${v.angle}^{\circ})`,
         h,
         'normalized',
-        'At unit starting radius, multiply speed by the cosine of the angle from the tangent. Set the calculator to degrees.',
+        'Here r is starting radius, v is speed and θ is the angle from the tangent. At unit starting radius, multiply speed by the cosine of the angle from the tangent. Set the calculator to degrees.',
       ),
       r(
         'Eccentricity',
+        String.raw`e=\sqrt{1+2\varepsilon h^2}`,
         equation`\sqrt{1+2\cdot${e}\cdot${h}^{2}}`,
         ecc,
         '',
-        'Use the specific energy and angular momentum above. Square the angular momentum, multiply by twice the energy, add one and take the square root.',
+        'Use the specific energy and angular momentum above. Here ε is energy per unit mass, h is angular momentum per unit mass, and e describes the shape. The chosen units give GM = 1. Square the angular momentum, multiply by twice the energy, add one and take the square root.',
       ),
     ];
   },
@@ -222,6 +236,7 @@ const transfer: Model = {
     return [
       r(
         'Transfer semi-major axis',
+        String.raw`\text{semi-major axis}=\frac{\text{inner radius}+\text{outer radius}}{2}`,
         equation`\frac{1+${v.outer}}{2}`,
         a,
         'AU',
@@ -229,6 +244,7 @@ const transfer: Model = {
       ),
       r(
         'Transfer half-period',
+        String.raw`\text{flight time}=\tfrac12(\text{semi-major axis in AU})^{3/2}\,\mathrm{yr}`,
         equation`\frac{1}{2}\cdot${a}^{3/2}`,
         0.5 * a ** 1.5,
         'years',
@@ -236,6 +252,7 @@ const transfer: Model = {
       ),
       r(
         'Outer orbital period',
+        String.raw`\text{period}=(\text{radius in AU})^{3/2}\,\mathrm{yr}`,
         equation`${v.outer}^{3/2}`,
         v.outer ** 1.5,
         'years',
@@ -256,9 +273,17 @@ const mass: Model = {
     c('exhaust', 'Effective exhaust speed · km/s', 2, 5, 0.1, 3),
   ],
   calculate: (v) => [
-    r('Initial mass', equation`${v.dry}+${v.fuel}`, v.dry + v.fuel, 'kg', 'Dry mass + propellant'),
+    r(
+      'Initial mass',
+      String.raw`\text{initial mass}=\text{dry mass}+\text{propellant mass}`,
+      equation`${v.dry}+${v.fuel}`,
+      v.dry + v.fuel,
+      'kg',
+      'Dry mass + propellant',
+    ),
     r(
       'Mass ratio',
+      String.raw`\text{mass ratio}=\frac{\text{initial mass}}{\text{final mass}}`,
       equation`\frac{${v.dry}+${v.fuel}}{${v.dry}}`,
       (v.dry + v.fuel) / v.dry,
       '',
@@ -266,6 +291,7 @@ const mass: Model = {
     ),
     r(
       'Ideal change in speed',
+      String.raw`\text{speed change}=\text{exhaust speed}\times\ln(\text{mass ratio})`,
       equation`${v.exhaust}\ln\!\left(\frac{${v.dry + v.fuel}}{${v.dry}}\right)`,
       v.exhaust * Math.log1p(v.fuel / v.dry),
       'km/s',
@@ -288,6 +314,7 @@ const energy: Model = {
     return [
       r(
         'Representative energy',
+        String.raw`E_{\mathrm{eV}}=10^6 E_{\mathrm{MeV}}`,
         ['3\\,\\mathrm{eV}', '200\\cdot10^6', '17.6\\cdot10^6', '2\\cdot0.511\\cdot10^6'][v.event],
         ev,
         'eV',
@@ -300,6 +327,7 @@ const energy: Model = {
       ),
       r(
         'Illustrative fraction of initial rest energy',
+        String.raw`\text{percentage}=100\frac{\text{energy released}}{\text{initial rest energy}}`,
         v.event === 3
           ? equation`100\frac{${ev}}{2\cdot 0.511\cdot 10^6}`
           : equation`100\frac{${ev}}{${[30, 236, 5][v.event]}\cdot 931.494\cdot 10^6}`,
@@ -340,6 +368,7 @@ const power: Model = {
     return [
       r(
         'Available power',
+        String.raw`\text{available watts}=\frac{\text{watts at 1 AU}}{(\text{distance in AU})^2}`,
         equation`\frac{${v.rated}}{${v.distance}^{2}}`,
         supply,
         'W',
@@ -347,14 +376,23 @@ const power: Model = {
       ),
       r(
         'Mean load',
+        String.raw`\text{load}=\text{base power}+\text{instrument power}\times\text{on-time fraction}`,
         equation`${v.base}+${v.instrument}\cdot\frac{${v.duty}}{100}`,
         load,
         'W',
         'Housekeeping + instrument × duty cycle',
       ),
-      r('Power margin', equation`${supply}-${load}`, supply - load, 'W', 'Available − load'),
+      r(
+        'Power margin',
+        String.raw`\text{margin}=\text{available power}-\text{load}`,
+        equation`${supply}-${load}`,
+        supply - load,
+        'W',
+        'Available − load',
+      ),
       r(
         'Ideal emitting area',
+        String.raw`\text{area}=\frac{\text{heat load}}{\text{emissivity}\times\sigma T^4}`,
         equation`\frac{${load}}{0.85\cdot5.670374419\times10^{-8}\cdot${v.temperature}^{4}}`,
         load / (0.85 * 5.670374419e-8 * v.temperature ** 4),
         'm²',
@@ -362,6 +400,7 @@ const power: Model = {
       ),
       r(
         'Maximum average instrument duty cycle',
+        String.raw`\text{duty fraction}=\frac{\text{available power}-\text{base load}}{\text{instrument power}}`,
         equation`\operatorname{clamp}_{[0,100]}\!\left(100\frac{${supply}-${v.base}}{${v.instrument}}\right)`,
         Math.max(0, Math.min(100, (100 * (supply - v.base)) / v.instrument)),
         '%',
@@ -389,6 +428,7 @@ const habitat: Model = {
     return [
       r(
         'Water throughput',
+        String.raw`\text{throughput}=\text{people}\times\text{days}\times\text{daily demand per person}`,
         equation`${v.crew}\cdot${v.days}\cdot${v.demand}`,
         total,
         'kg',
@@ -396,6 +436,7 @@ const habitat: Model = {
       ),
       r(
         'Returned to loop',
+        String.raw`\text{returned water}=\text{throughput}\times\text{recovered fraction}`,
         equation`${total}\cdot\frac{${v.recover}}{100}`,
         (total * v.recover) / 100,
         'kg',
@@ -403,6 +444,7 @@ const habitat: Model = {
       ),
       r(
         'Makeup water',
+        String.raw`\text{makeup water}=\text{throughput}\times(1-\text{recovered fraction})`,
         equation`${total}\left(1-\frac{${v.recover}}{100}\right)`,
         total * (1 - v.recover / 100),
         'kg',
@@ -428,6 +470,7 @@ const comm: Model = {
     return [
       r(
         'One-way light delay',
+        String.raw`\text{signal time}=\frac{\text{distance}}{\text{light speed}}`,
         equation`\frac{${v.distance}\cdot${AU}}{60\cdot${C}}`,
         convert(convert(v.distance, 'au', 'km') / C, 's', 'min'),
         'min',
@@ -435,6 +478,7 @@ const comm: Model = {
       ),
       r(
         'Daily downlink capacity',
+        String.raw`\text{data sent}=\text{bit rate}\times\text{contact time}`,
         equation`\frac{${v.rate}\cdot${v.hours}\cdot3600}{8000}`,
         sent,
         'MB',
@@ -442,6 +486,7 @@ const comm: Model = {
       ),
       r(
         'Daily backlog growth',
+        String.raw`\text{added backlog}=\max(0,\text{data generated}-\text{capacity})`,
         equation`\max(0,\,${v.produce}-${sent})`,
         Math.max(0, v.produce - sent),
         'MB',
@@ -465,17 +510,19 @@ const reliability: Model = {
   calculate: (v) => [
     r(
       'All primary units survive',
+      String.raw`P_{\rm all}=p^n`,
       equation`100\cdot${v.p}^{${v.n}}`,
       100 * v.p ** v.n,
       '%',
-      'Each required function must survive. Multiply its survival probability by itself across all independent functions, then multiply by 100 for percent.',
+      'Here p is the survival probability for one unit and n counts required functions. Each required function must survive. Multiply its survival probability by itself across all independent functions, then multiply by 100 for percent.',
     ),
     r(
       'Each function has two independent units',
+      String.raw`P_{\rm all}=[1-(1-p)^2]^n`,
       equation`100\left[1-(1-${v.p})^2\right]^{${v.n}}`,
       100 * (1 - (1 - v.p) ** 2) ** v.n,
       '%',
-      'Subtract survival probability from one to get the chance one unit fails. Square that chance for two independent failures. Subtract from one for a working pair, then multiply once per required function and convert to percent.',
+      'Let p be the survival probability of one unit and n the number of required functions. Subtract survival probability from one to get the chance one unit fails. Square that chance for two independent failures. Subtract from one for a working pair, then multiply once per required function and convert to percent.',
     ),
   ],
   observation: () =>
@@ -510,7 +557,14 @@ function transitWorking(r: number, position: number): Result {
     `Use stellar radius 1, planet radius r = ${r}, and centre separation d = ${d}. In radians, find A = acos((d² + 1 − r²)/(2d)) and B = acos((d² + r² − 1)/(2dr)). The two covered segments have total area A − sin(2A)/2 + r²[B − sin(2B)/2]. For this position the sum is ${digits(overlap)} square stellar radii. Divide by the stellar area π, then multiply by 100 for percent.`,
   );
   function rResult(tex: string, reason: string) {
-    return { label: 'Current light blocked', value, unit: '%', tex, calculation: reason };
+    return {
+      label: 'Current light blocked',
+      value,
+      unit: '%',
+      law: String.raw`\text{light blocked (percent)}=100\frac{\text{overlap area}}{\text{stellar disc area}}`,
+      tex,
+      calculation: reason,
+    };
   }
 }
 const transit: Model = {
@@ -524,6 +578,7 @@ const transit: Model = {
   calculate: (v) => [
     r(
       'Central transit depth',
+      String.raw`\text{depth (percent)}=100\left(\frac{\text{planet radius}}{\text{star radius}}\right)^2`,
       equation`100\cdot${v.ratio}^2`,
       100 * v.ratio ** 2,
       '%',
@@ -545,6 +600,7 @@ const electric: Model = {
   calculate: (v) => [
     r(
       'Speed increment',
+      String.raw`\text{speed gained}=\text{acceleration}\times\text{time}`,
       equation`\frac{${v.a}}{1000}\cdot(${v.days}\cdot86400)`,
       (v.a / 1000) * convert(v.days, 'day', 's'),
       'm/s',
@@ -552,6 +608,7 @@ const electric: Model = {
     ),
     r(
       'Distance from rest',
+      String.raw`\text{distance}=\tfrac12\,\text{acceleration}\times\text{time}^2`,
       equation`\frac{(${v.a}/1000)\cdot(${v.days}\cdot86400)^2}{2\cdot1000}`,
       (((0.5 * v.a) / 1000) * convert(v.days, 'day', 's') ** 2) / 1000,
       'km',
@@ -593,6 +650,7 @@ const journeyModel: Model = {
     const readings = [
       r(
         'Distance needed for speed-change legs',
+        String.raw`\text{ramp distance}=\text{legs}\times\text{mean ramp speed}\times\text{leg time}`,
         equation`\frac{${j.ramps}\cdot${v.beta}\cdot${v.ramp}}{2}`,
         j.rampDistance,
         'ly',
@@ -604,6 +662,7 @@ const journeyModel: Model = {
       ...readings,
       r(
         'Cruise duration',
+        String.raw`\text{cruise time}=\frac{\text{remaining distance}}{\text{cruise speed}}`,
         equation`\frac{${v.distance}-${j.rampDistance}}{${v.beta}}`,
         j.coast,
         'years',
@@ -611,6 +670,7 @@ const journeyModel: Model = {
       ),
       r(
         'Station-frame duration',
+        String.raw`\text{station time}=\text{time on ramps}+\text{cruise time}`,
         equation`${j.ramps}\cdot${v.ramp}+${j.coast}`,
         j.total,
         'years',
@@ -618,6 +678,7 @@ const journeyModel: Model = {
       ),
       r(
         'Onboard proper time',
+        String.raw`\text{onboard time}=\text{onboard ramp time}+\text{onboard coast time}`,
         equation`${j.ramps}\cdot${j.rampClock}+${j.coast}\sqrt{1-${v.beta}^2}`,
         j.own,
         'years',
@@ -641,6 +702,7 @@ const spin: Model = {
   calculate: (v) => [
     r(
       'Radial acceleration',
+      String.raw`\text{inward acceleration}=\text{radius}\times\text{angular speed}^2`,
       equation`${v.radius}\left(\frac{2\pi\cdot${v.rpm}}{60}\right)^2`,
       v.radius * ((2 * Math.PI * v.rpm) / 60) ** 2,
       'm/s²',
@@ -648,6 +710,7 @@ const spin: Model = {
     ),
     r(
       'Fraction of Earth gravity',
+      String.raw`\text{Earth-gravity fraction}=\frac{\text{inward acceleration}}{\text{standard Earth gravity}}`,
       equation`\frac{${v.radius * ((2 * Math.PI * v.rpm) / 60) ** 2}}{9.80665}`,
       (v.radius * ((2 * Math.PI * v.rpm) / 60) ** 2) / 9.80665,
       'g',

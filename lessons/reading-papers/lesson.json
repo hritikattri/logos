@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "reading-papers",
+  "version": 1,
+  "checkpoint_version": 1,
+  "renderer": "reading-papers",
+  "title": "Reading research papers",
+  "subtitle": "How much can a dip in starlight tell you about an unseen planet? Start with its size, then follow the evidence into physics, chemistry and mathematics.",
+  "description": "A personal study journey at seven hours a week, from a first transit measurement to independent research memos.",
+  "subject": "Science",
+  "topic": "Research methods",
+  "tags": [
+    "study plan",
+    "learning journey",
+    "astronomy",
+    "chemistry",
+    "mathematics"
+  ],
+  "objectives": [
+    "Reconstruct a published calculation",
+    "Distinguish measurements, assumptions and proofs",
+    "Critique a research claim using independent evidence"
+  ],
+  "prerequisites": [],
+  "preparation": [
+    "Bring a calculator and paper. The opening exercise uses percentages and circle area."
+  ],
+  "outline": [
+    {
+      "id": "planet",
+      "title": "0–10 h · Measure a planet"
+    },
+    {
+      "id": "noise",
+      "title": "10–30 h · Test the dip"
+    },
+    {
+      "id": "sensitivity",
+      "title": "30–50 h · How wrong could the radius be?"
+    },
+    {
+      "id": "carbon",
+      "title": "50–75 h · Weigh a carbon cage"
+    },
+    {
+      "id": "proof",
+      "title": "75–100 h · Prove a constraint on the cage"
+    },
+    {
+      "id": "foundations",
+      "title": "100–350 h · Predict a reaction rate"
+    },
+    {
+      "id": "spectrum",
+      "title": "350–700 h · Identify a gas and read a proof"
+    },
+    {
+      "id": "dyson",
+      "title": "700–1,100 h · Test Dyson’s prediction"
+    },
+    {
+      "id": "beyond",
+      "title": "Beyond · Fundamental physics"
+    }
+  ],
+  "suggested_minutes": 60,
+  "sources": [
+    {
+      "id": "transit",
+      "title": "Charbonneau et al. · Detection of Planetary Transits Across a Sun-like Star",
+      "url": "https://groups.csail.mit.edu/mac/users/wisdom/extrasolar/charbonneau1.pdf#page=2",
+      "note": "Figures 1 and 2 show observations and the fitted transit."
+    },
+    {
+      "id": "lab",
+      "title": "NASA · Analyze a transit with EXOTIC",
+      "url": "https://science.nasa.gov/citizen-science/exoplanet-watch/how-to-contribute/how-to-analyze-your-data/",
+      "note": "Use the Beginner Tutorial with sample observations."
+    },
+    {
+      "id": "calc",
+      "title": "MIT · Single Variable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/",
+      "note": "Use the differentiation exercises and worked solutions."
+    },
+    {
+      "id": "cage",
+      "title": "Kroto et al. · C₆₀ Buckminsterfullerene",
+      "url": "https://sheffield.ac.uk/media/26202/download#page=2",
+      "note": "Figure 3 on page 163 shows the mass spectra. Figure 1 introduces the proposed cage."
+    },
+    {
+      "id": "courses",
+      "title": "MIT · OCW Scholar courses",
+      "url": "https://ocw.mit.edu/courses/ocw-scholar/",
+      "note": "Classical Mechanics 8.01SC and Linear Algebra 18.06SC."
+    },
+    {
+      "id": "chem",
+      "title": "MIT · Principles of Chemical Science",
+      "url": "https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/resource-index/",
+      "note": "Problem sets on bonding, energy, equilibrium and kinetics."
+    },
+    {
+      "id": "webb",
+      "title": "JWST team · Identification of carbon dioxide in an exoplanet atmosphere",
+      "url": "https://arxiv.org/abs/2208.11692",
+      "note": "Compare transit depths across wavelengths."
+    },
+    {
+      "id": "rationals",
+      "title": "Calkin and Wilf · Recounting the Rationals",
+      "url": "https://cecas.clemson.edu/~calkin/Papers/recount.pdf",
+      "note": "Follow the tree of positive fractions."
+    },
+    {
+      "id": "dyson",
+      "title": "Dyson · Search for Artificial Stellar Sources of Infrared Radiation",
+      "url": "https://wucj.lab.westlake.edu.cn/Others/dyson1960.pdf",
+      "note": "Read the original proposal for an infrared search."
+    },
+    {
+      "id": "wise",
+      "title": "Griffith et al. · The Reddest Extended Sources in WISE",
+      "url": "https://arxiv.org/abs/1504.03418",
+      "note": "A galaxy-scale observational search and its limits."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { SectionPicker, useLessonNavigation } from '../lesson/Navigation';
-import { Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import type { LessonProps } from '../../lessons/registry';
@@ -9,6 +9,7 @@ import type { ToolId } from './checkpoints';
 import { LearningProvider } from './state';
 import './original.css';
 import './learning.css';
+const CombiningReading = lazy(() => import('../../lessons/combining-functions/Reading'));
 export default function LessonExperience({
   session,
   requestedPart,
@@ -18,49 +19,55 @@ export default function LessonExperience({
     [, setParams] = useSearchParams(),
     heading = useRef<HTMLHeadingElement>(null);
   const learning = restoreLearning(session.getSnapshot().progress?.state.learning);
+  const hasArticle = session.lesson.id === 'combining-functions';
+  const sections = config
+    ? [
+        ...(hasArticle ? [{ id: 'article', title: 'Read the lesson' }] : []),
+        ...config.tools.map((id) => ({ id, title: tools[id].title })),
+        ...(children
+          ? [{ id: 'reading', title: config.readingLabel ?? 'Explanation and examples' }]
+          : []),
+      ]
+    : [];
   const saved =
     learning.active ??
     (children && typeof session.getSnapshot().progress?.state.active === 'string'
       ? 'reading'
-      : undefined);
-  const selected = requestedPart
-    ? config?.tools.includes(requestedPart as ToolId)
-      ? requestedPart
-      : children
-        ? 'reading'
-        : config?.first
-    : saved && (config?.tools.includes(saved as ToolId) || (!!children && saved === 'reading'))
-      ? saved
-      : config?.first;
+      : hasArticle && (learning.frames?.product !== undefined || learning.tools.product)
+        ? 'product'
+        : undefined);
+  const match = (id: string | null | undefined) => sections.find((s) => s.id === id);
+  const active = (
+    requestedPart
+      ? (match(requestedPart)?.id ?? (children ? 'reading' : config?.first))
+      : (match(saved)?.id ?? (hasArticle ? 'article' : config?.first))
+  ) as ToolId | 'reading' | 'article';
+  const tool = active === 'reading' || active === 'article' ? null : tools[active],
+    Component = tool?.component;
   useEffect(
     () => () => {
       void session.flush();
     },
     [session],
   );
-  // An older reading bookmark should remain the resume destination after a spatial activity.
-  const hasReading = !!children;
+  const hasReadingForLink = !!children && active === 'reading';
   useEffect(() => {
-    if (!config || !hasReading || !requestedPart || config.tools.includes(requestedPart as ToolId))
-      return;
+    if (!requestedPart || !config) return;
     const current = session.getSnapshot().progress;
-    if (!current) return;
-    const next = restoreLearning(current.state.learning);
-    if (next.active === 'reading') return;
-    next.active = 'reading';
-    session.update({ state: { ...current.state, learning: next } });
-  }, [config, hasReading, requestedPart, session]);
-
-  const active = selected as ToolId | 'reading',
-    tool = active !== 'reading' ? tools[active] : null,
-    Component = tool?.component;
+    if (!hasArticle && (!current || !hasReadingForLink)) return;
+    const next = restoreLearning(current?.state.learning);
+    if (next.active === active) return;
+    // A direct link is also the destination for returning from a reference.
+    next.active = active;
+    session.update({ state: { ...current?.state, learning: next } });
+  }, [active, config, hasArticle, hasReadingForLink, requestedPart, session]);
   const choose = (id: string) => {
     const current = session.getSnapshot().progress,
       l = restoreLearning(current?.state.learning);
     l.active = id;
     session.update({
       state: { ...current?.state, learning: l },
-      location: id === 'reading' ? (config.readingLabel ?? 'Reading') : tools[id as ToolId].title,
+      location: match(id)?.title ?? 'Reading',
     });
     setParams((p) => {
       const next = new URLSearchParams(p);
@@ -68,14 +75,6 @@ export default function LessonExperience({
       return next;
     });
   };
-  const sections = config
-    ? [
-        ...config.tools.map((id) => ({ id, title: tools[id].title })),
-        ...(children
-          ? [{ id: 'reading', title: config.readingLabel ?? 'Explanation and examples' }]
-          : []),
-      ]
-    : [];
   const position = sections.findIndex((s) => s.id === active);
   useLessonNavigation({
     index: Math.max(0, position),
@@ -99,11 +98,17 @@ export default function LessonExperience({
   const single = config.tools.length === 1 && !children;
   return (
     <div
-      className={active === 'reading' ? 'learning-shell' : 'learning-shell learning'}
+      className={
+        active === 'reading' || active === 'article' ? 'learning-shell' : 'learning-shell learning'
+      }
       data-learning-lesson={session.lesson.id}
     >
       <SectionPicker label="Lesson activity" value={active} options={sections} onChange={choose} />
-      {tool && Component ? (
+      {active === 'article' ? (
+        <Suspense fallback={<p>Opening the lesson…</p>}>
+          <CombiningReading />
+        </Suspense>
+      ) : tool && Component ? (
         <section
           className="learning-activity"
           data-activity={active}

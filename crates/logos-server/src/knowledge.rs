@@ -273,7 +273,8 @@ pub async fn search(
                 .iter()
                 .map(|t| if title.contains(t) { 8 } else { 1 })
                 .sum::<usize>()
-                + usize::from(entry.kind == "your-note") * 3;
+                + usize::from(entry.kind == "your-note") * 3
+                + usize::from(entry.kind == "reference" && title == terms.join(" ")) * 10;
             hits.push(Hit {
                 excerpt: excerpt(&entry.text, terms[0]),
                 entry,

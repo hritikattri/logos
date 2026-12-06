@@ -1,0 +1,20 @@
+[
+  {
+    "lesson_id": "combining-functions",
+    "part": "product-rule",
+    "title": "Product rule",
+    "text": "Recall why the two strip rates add and how to differentiate a product of changing factors."
+  },
+  {
+    "lesson_id": "combining-functions",
+    "part": "chain-rule",
+    "title": "Chain rule",
+    "text": "Recall why rates multiply in a composition. Follow one input change through the square and sine."
+  },
+  {
+    "lesson_id": "combining-functions",
+    "part": "product-rule#corner",
+    "title": "Why does the corner disappear?",
+    "text": "In the rectangle proof of the product rule, dividing the corner area by elapsed time leaves one shrinking factor."
+  }
+]

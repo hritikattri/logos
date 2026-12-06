@@ -63,6 +63,14 @@ enum Command {
         #[command(subcommand)]
         command: PackCommand,
     },
+    /// Review changed lessons on this machine and open the findings.
+    Review {
+        /// Optional lesson IDs (or @dyson-review). Defaults to working-tree changes.
+        #[arg(conflicts_with = "all")]
+        ids: Vec<String>,
+        #[arg(long)]
+        all: bool,
+    },
     /// Open the lesson library.
     Serve,
     /// List available lessons.
@@ -139,6 +147,26 @@ async fn main() -> Result<()> {
         }
     }
     let route = match cli.command {
+        Some(Command::Review { ids, all }) => {
+            let mut reviewer = local_reviewer(&workspace)?;
+            reviewer.args(ids);
+            if all {
+                reviewer.arg("--all");
+            }
+            let status = reviewer
+                .status()
+                .context("Start the local editorial reviewer")?;
+            if !status.success() && status.code() != Some(3) {
+                bail!("Local review did not complete");
+            }
+            if cli.no_open {
+                if !status.success() {
+                    bail!("Review found passages that need revision");
+                }
+                return Ok(());
+            }
+            "/author/review".into()
+        }
         Some(Command::New {
             id,
             title,
@@ -235,6 +263,12 @@ async fn main() -> Result<()> {
             let lesson = catalog.find(&id).context("Unknown lesson ID")?;
             if lesson.renderer != "document" && !interactive_preview {
                 bail!("Use logos preview {id} --interactive for a coded lesson");
+            }
+            if let Ok(mut reviewer) = local_reviewer(&workspace) {
+                let mut child = reviewer.arg("--if-stale").arg(&id).spawn()?;
+                std::thread::spawn(move || {
+                    let _ = child.wait();
+                });
             }
             format!("/lesson/{id}?preview=1")
         }
@@ -409,6 +443,21 @@ async fn main() -> Result<()> {
         })
         .await?;
     Ok(())
+}
+
+fn local_reviewer(workspace: &Workspace) -> Result<std::process::Command> {
+    // Opening an imported workspace must never execute Python supplied by that workspace.
+    let checkout = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../..")
+        .canonicalize()?;
+    if workspace.root.canonicalize()? != checkout {
+        bail!("Run editorial review in the Logos source checkout");
+    }
+    let mut command = std::process::Command::new("python3");
+    command
+        .arg(checkout.join("scripts/local-review.py"))
+        .current_dir(checkout);
+    Ok(command)
 }
 
 fn open_browser(url: &str) -> std::io::Result<()> {

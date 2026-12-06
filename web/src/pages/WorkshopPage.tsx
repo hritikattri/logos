@@ -7,6 +7,7 @@ import '../lessons/workshop-chapter/workshop.css';
 export function WorkshopPage({ catalog }: { catalog: Catalog }) {
   const gradient = useId();
   const { projectId } = useParams();
+  const space = projectId === 'space-exploration';
   const projects = Array.from(
     new Set(
       catalog.lessons
@@ -31,7 +32,7 @@ export function WorkshopPage({ catalog }: { catalog: Catalog }) {
               <Orbit size={48} />
               <div>
                 <h2>{group[0].series!.title}</h2>
-                <p>{group.length} chapters · Mission Design Studio</p>
+                <p>{group.length} chapters</p>
               </div>
               <ArrowRight />
             </Link>
@@ -56,71 +57,85 @@ export function WorkshopPage({ catalog }: { catalog: Catalog }) {
       <Link to="/workshop">← Workshop</Link>
       <header className="ws-hero">
         <div>
-          <p>WORKSHOP / PROJECT 01</p>
           <h1>{chapters[0].series!.title}</h1>
           <p>
-            From the energy in an atom to the distances between stars. Investigate propulsion,
-            spacecraft and the limits of the journey.
+            {space
+              ? 'Investigate spacecraft, propulsion and the distances between stars.'
+              : projectId === 'dyson-spheres'
+                ? 'Could we recognize a civilization by its waste heat? Follow Dyson’s estimate from a science-fiction story to the telescope measurements of a real star.'
+                : chapters[0].description}
           </p>
           <Link className="button" to={'/lesson/' + resume}>
             {recent ? 'Resume project' : 'Begin exploring'} <ArrowRight size={17} />
           </Link>
         </div>
-        <svg
-          viewBox="0 0 360 220"
-          role="img"
-          aria-label="Illustration of nested planetary orbits around the Sun"
-        >
-          <defs>
-            <radialGradient id={gradient}>
-              <stop stopColor="#ffe8a7" />
-              <stop offset="1" stopColor="#dda14d" />
-            </radialGradient>
-          </defs>
-          {[42, 67, 96, 136].map((r) => (
-            <ellipse
-              key={r}
-              cx="180"
-              cy="110"
-              rx={r}
-              ry={r * 0.58}
-              transform="rotate(-23 180 110)"
-              stroke="#a8b8c0"
-              opacity={0.55}
-              fill="none"
-            />
-          ))}
-          <circle cx="180" cy="110" r="20" fill={`url(#${gradient})`} />
-          <circle cx="229" cy="79" r="7" fill="#91b6cc" />
-          <circle cx="80" cy="145" r="10" fill="#d2a579" />
-          <circle cx="310" cy="75" r="4" fill="#e1e9ef" />
-        </svg>
+        {space && (
+          <svg
+            viewBox="0 0 360 220"
+            role="img"
+            aria-label="Illustration of nested planetary orbits around the Sun"
+          >
+            <defs>
+              <radialGradient id={gradient}>
+                <stop stopColor="#ffe8a7" />
+                <stop offset="1" stopColor="#dda14d" />
+              </radialGradient>
+            </defs>
+            {[42, 67, 96, 136].map((r) => (
+              <ellipse
+                key={r}
+                cx="180"
+                cy="110"
+                rx={r}
+                ry={r * 0.58}
+                transform="rotate(-23 180 110)"
+                stroke="#a8b8c0"
+                opacity={0.55}
+                fill="none"
+              />
+            ))}
+            <circle cx="180" cy="110" r="20" fill={`url(#${gradient})`} />
+            <circle cx="229" cy="79" r="7" fill="#91b6cc" />
+            <circle cx="80" cy="145" r="10" fill="#d2a579" />
+            <circle cx="310" cy="75" r="4" fill="#e1e9ef" />
+          </svg>
+        )}
       </header>
       <div className="ws-summary">
+        {projectId === 'dyson-spheres' && (
+          <Link to="/workshop/dyson-spheres/review">Try the shadow and sky investigations →</Link>
+        )}
         <span>
           {done} / {chapters.length} explored
         </span>
         <progress value={done} max={chapters.length} />
-        <Link to="/lesson/space-mission-studio">Mission Design Studio →</Link>
+        {space && <Link to="/lesson/space-mission-studio">Mission Design Studio →</Link>}
       </div>
-      <details className="ws-tool-links">
-        <summary>Scientific tools</summary>
-        <div>
-          {[
-            ['scale', 'Distance and travel time'],
-            ['orbits', 'Orbital mechanics'],
-            ['rocket', 'Rocket mass budget'],
-            ['power', 'Power and heat'],
-            ['humans', 'Habitat resources'],
-            ['communication', 'Communication and science'],
-            ['mission-studio', 'Mission comparison'],
-          ].map(([id, label]) => (
-            <Link key={id} to={'/lesson/space-' + id + '?part=experiment'}>
-              {label} <ArrowRight size={14} />
-            </Link>
-          ))}
-        </div>
-      </details>
+      {space && (
+        <p>
+          <Link to="/workshop/dyson-spheres">Related investigation · Dyson spheres →</Link>
+        </p>
+      )}
+      {space && (
+        <details className="ws-tool-links">
+          <summary>Scientific tools</summary>
+          <div>
+            {[
+              ['scale', 'Distance and travel time'],
+              ['orbits', 'Orbital mechanics'],
+              ['rocket', 'Rocket mass budget'],
+              ['power', 'Power and heat'],
+              ['humans', 'Habitat resources'],
+              ['communication', 'Communication and science'],
+              ['mission-studio', 'Mission comparison'],
+            ].map(([id, label]) => (
+              <Link key={id} to={'/lesson/space-' + id + '?part=experiment'}>
+                {label} <ArrowRight size={14} />
+              </Link>
+            ))}
+          </div>
+        </details>
+      )}
       {[...new Set(chapters.map((l) => l.topic))].map((topic) => (
         <section key={topic} className="ws-part">
           <h2>{topic}</h2>

@@ -1,0 +1,5 @@
+Candidate G: Gaia DR3 2644370304260053376. Gaia archive ICRS position epoch 2016.0 = 353.88516033694015, -0.07361180991359333 degrees. Proper motion (RA*cos(dec), Dec) = (-47.48499745,-49.64560934) milliarcseconds/year. Propagate -5.5 years and divide by 3600000 mas/degree, correcting RA by cos(dec). Working centre 353.885233, -0.073536. Approximate AllWISE effective epoch; combined exposures are not simultaneous.
+
+WISE is a UCLA / JPL-Caltech project funded by NASA. AllWISE survey images distributed by CDS. For each of W1, W3, W4 request:
+https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS/P/allWISE/W1&width=160&height=160&fov=0.0166666667&projection=TAN&coordsys=icrs&ra=353.885233&dec=-0.073536&format=fits
+Change only the band identifier. FITS CRPIX=(80,80), CDELT=(-0.375,+0.375) arcsec/pixel. Flip rows for north-up PNG. Reference point at SVG pixel centre (79.5,80.5). Per image, linearly map the 5th and 99.5th percentiles to black and white, clipping outside. These display images are for positional comparison, not flux measurement. Reference: Ren et al. 2025, doi:10.1093/mnrasl/slaf006, Fig 2.

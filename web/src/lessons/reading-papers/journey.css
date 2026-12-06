@@ -1,0 +1,134 @@
+.paper-journey {
+  max-width: 75ch;
+  margin: 1.5rem auto 3rem;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.22rem);
+  line-height: 1.6;
+}
+.paper-journey h2 {
+  font:
+    500 clamp(1.85rem, 4vw, 2.8rem)/1.12 Georgia,
+    serif;
+  margin: 0.45rem 0 1rem;
+}
+.paper-journey h3 {
+  font-size: 1.25em;
+  line-height: 1.3;
+  margin: 1.6rem 0 0.5rem;
+}
+.paper-journey li {
+  margin: 0.65rem 0;
+}
+.paper-journey ol {
+  padding-left: 1.5em;
+}
+.paper-journey summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.paper-journey a,
+.journey-outline button {
+  color: #245e51;
+  text-underline-offset: 0.18em;
+}
+.journey-outline {
+  padding: 0.8rem 0;
+  border-block: 1px solid #c0c8ba;
+}
+.journey-outline button {
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0;
+  text-align: left;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.journey-period {
+  font-weight: 650;
+  color: #436055;
+  margin: 1.8rem 0 0.4rem;
+}
+.journey-shadow {
+  margin: 1.3em 0;
+  background: #e9eee4;
+  border-radius: 12px;
+  padding: clamp(1rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(125px, 0.65fr) minmax(0, 1.35fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+.journey-shadow p {
+  margin: 0.6rem 0;
+}
+.journey-disks {
+  padding: 0.8rem;
+  background: #1a332f;
+  border-radius: 8px;
+}
+.journey-star,
+.journey-planet {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.journey-star {
+  background: #efcd83;
+  display: grid;
+  place-items: center;
+}
+.journey-planet {
+  background: #192d2a;
+}
+.journey-shadow input {
+  display: block;
+  width: 100%;
+  accent-color: #28614d;
+}
+.journey-shadow .math-display {
+  font-size: 1.05em;
+}
+.journey-check {
+  margin: 1.8rem 0;
+  padding: 1px 1.2rem 1.25rem;
+  border-left: 4px solid #508372;
+  background: #edf0e9;
+}
+.journey-check label {
+  display: block;
+  margin-top: 1rem;
+}
+@media (max-width: 700px) {
+  .journey-shadow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .journey-disks {
+    width: min(100%, 190px);
+    justify-self: center;
+  }
+}
+
+.journey-answers {
+  margin-top: 1.2rem;
+}
+.journey-answers h4 {
+  font-size: 1.1em;
+  line-height: 1.35;
+  margin: 1.5rem 0 0.5rem;
+}
+.journey-answers p {
+  margin: 0.6em 0;
+}
+.journey-answers dl > div {
+  margin-bottom: 1em;
+}
+.journey-answers dt {
+  font-weight: 650;
+}
+.journey-answers dd {
+  margin: 0.2em 0 0;
+}
+.journey-answers .math-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}

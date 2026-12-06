@@ -1,0 +1,12 @@
+{
+  "square-clock": [
+    {"quantity":"elapsed time in seconds","alternatives":[[0.1]]},
+    {"quantity":"side growth in centimetres, or its two endpoints","alternatives":[[0.2],[3,3.2]]},
+    {"quantity":"area gained in square centimetres, or its two endpoints","alternatives":[[1.24],[9,10.24]]}
+  ],
+  "square-pieces": [
+    {"quantity":"length gained by each edge in centimetres","alternatives":[[0.2],[3,3.2]]},
+    {"quantity":"area of one strip in square centimetres","alternatives":[[0.6]]},
+    {"quantity":"area of the corner in square centimetres","alternatives":[[0.04]]}
+  ]
+}
