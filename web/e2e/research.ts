@@ -139,7 +139,7 @@ export async function checkResearch(page: Page) {
         const equations = page.locator('.research-equation:visible');
         equationCount += await equations.count();
         if (await equations.count())
-          await expect(equations.first()).toHaveAttribute('data-typesetter', 'mathjax');
+          await expect(equations.first()).toHaveAttribute('data-typesetter', 'katex');
       }
       expect(explanationCount).toBe(3);
       expect(equationCount).toBeGreaterThanOrEqual(2);

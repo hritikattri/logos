@@ -1,4 +1,7 @@
-/* Reading size is deliberate: prose 19px, controls 16px, secondary text at least 15px. */
+/* Reading size is deliberate, and now expressed only in type-scale tokens:
+   prose --text-md, display equations --text-xl, controls and secondary text
+   --text-ui/--text-sm. No px literals here; px ignores the reader's browser
+   font-size setting, and 31 ad-hoc sizes are what made this surface feel loose. */
 .research-page {
   max-width: 1040px;
   padding-top: 32px;
@@ -7,12 +10,12 @@
   margin-bottom: 25px;
 }
 .research-page .lesson-title h1 {
-  font-size: 40px;
+  font-size: var(--text-3xl);
   line-height: 1.22;
   max-width: 24ch;
 }
 .research-page .lesson-title > p:last-of-type {
-  font-size: 19px;
+  font-size: var(--text-md);
   line-height: 1.7;
   color: #3c4e42;
   max-width: 65ch;
@@ -34,7 +37,7 @@
 }
 .research-page .preparation p,
 .research-page .preparation li {
-  font-size: 17px;
+  font-size: var(--text-sm);
   line-height: 1.75;
 }
 .research-page .lesson-topline {
@@ -48,11 +51,11 @@
   max-width: 780px;
   margin: 0 auto;
   color: #26392f;
-  font-size: 19px;
+  font-size: var(--text-md);
   line-height: 1.8;
 }
 .research-workbench p {
-  font-size: 19px;
+  font-size: var(--text-md);
   line-height: 1.85;
   margin: 0 0 22px;
 }
@@ -62,7 +65,7 @@
   letter-spacing: -0.35px;
 }
 .research-workbench h3 {
-  font: 600 25px/1.4 var(--serif);
+  font: 600 var(--text-xl)/1.4 var(--serif);
   margin: 0 0 20px;
 }
 .research-source-card {
@@ -149,12 +152,12 @@
   color: #4a6550;
 }
 .research-chapter-intro h2 {
-  font: 38px/1.25 var(--serif);
+  font: var(--text-3xl)/1.25 var(--serif);
   margin: 0 0 20px;
   scroll-margin-top: 24px;
 }
 .research-chapter-intro > p.research-question {
-  font-size: 21px;
+  font-size: var(--text-lg);
   color: #405645;
   margin-bottom: 24px;
 }
@@ -172,7 +175,7 @@
   margin: 38px 0;
 }
 .research-equation {
-  font-size: 23px;
+  font-size: var(--text-xl);
   line-height: 1.5;
   overflow-x: auto;
   padding: 20px 4px;
@@ -203,17 +206,17 @@
   align-items: baseline;
 }
 .research-symbols dt {
-  font-size: 20px;
+  font-size: var(--text-lg);
 }
 .research-symbols dd {
-  font-size: 17px;
+  font-size: var(--text-sm);
   line-height: 1.7;
   margin: 0;
-  color: #3d5042;
+  color: var(--ink-muted-text);
 }
 .research-math-detail {
   margin: 28px 0;
-  border-left: 3px solid #bbcab0;
+  border-left: 3px solid var(--ink-rule);
   padding-left: 20px;
 }
 .research-math-detail summary,
@@ -224,13 +227,13 @@
   align-items: center;
   gap: 15px;
   cursor: pointer;
-  font-size: 17px;
+  font-size: var(--text-sm);
   color: #35573f;
   line-height: 1.6;
 }
 .research-math-detail > p {
   margin: 20px 0;
-  font-size: 18px;
+  font-size: var(--text-md);
 }
 .research-experiment {
   margin: 38px 0 45px;
@@ -257,7 +260,7 @@
   padding: 22px 28px 0;
 }
 .research-setup > p {
-  font-size: 18px;
+  font-size: var(--text-md);
   line-height: 1.8;
 }
 .research-action {
@@ -281,7 +284,7 @@
 }
 .research-control output {
   font:
-    17px/1.65 ui-monospace,
+    var(--text-sm)/1.65 ui-monospace,
     monospace;
 }
 .research-control select {
@@ -328,9 +331,13 @@
   width: 100%;
   height: auto;
   fill: #354d3c;
-  font:
-    19px system-ui,
-    sans-serif;
+  /* A font-size here is in viewBox user units, so it shrinks with the rendered
+     width: 19 units in a 600-unit box rendered at 339px read as 10.7px against
+     18px body copy. useSvgTypography() already measures the element and inverts
+     that scale into --svg-label-size; this rule is what consumes it, so labels
+     hold their reading size at every width. */
+  font-family: Inter, system-ui, sans-serif;
+  font-size: var(--svg-label-size, 15px);
 }
 .study-grid {
   stroke: #d1ddc9;
@@ -367,7 +374,7 @@
 }
 .research-readings strong {
   font:
-    20px/1.6 ui-monospace,
+    var(--text-lg)/1.6 ui-monospace,
     monospace;
   color: #204b32;
   overflow-wrap: anywhere;
@@ -375,12 +382,12 @@
 .research-workbench p.research-observe {
   padding: 23px 28px;
   margin: 0;
-  font-size: 18px;
+  font-size: var(--text-md);
   line-height: 1.8;
 }
 .study-mini-formula,
 .study-cross-term {
-  font-size: 24px;
+  font-size: var(--text-xl);
   overflow-x: auto;
   padding: 20px 24px;
 }
@@ -388,7 +395,7 @@
 .study-cross-term > span:first-child {
   display: block;
   font:
-    16px/1.7 system-ui,
+    var(--text-sm)/1.7 system-ui,
     sans-serif;
   margin: 14px 0;
   color: #405843;
@@ -416,7 +423,7 @@
 .study-matrix-bench .math-display {
   display: block;
   overflow-x: auto;
-  font-size: 23px;
+  font-size: var(--text-xl);
 }
 .study-matrix-bench .katex-display > .katex {
   text-align: center !important;
@@ -433,7 +440,7 @@
   background: #f4e6d6;
 }
 .study-matrix-bench > p {
-  font-size: 17px;
+  font-size: var(--text-sm);
   margin: 5px 0;
 }
 .study-matrix-products {
@@ -442,7 +449,7 @@
   padding: 18px 0 0;
 }
 .study-matrix-products > summary {
-  font-size: 17px;
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 .study-matrix-products > div {
@@ -452,7 +459,7 @@
   margin: 20px 0;
 }
 .study-matrix-products > p {
-  font-size: 17px;
+  font-size: var(--text-sm);
   line-height: 1.75;
 }
 .research-worked-example {
@@ -462,13 +469,13 @@
   border-left: 3px solid #a3814c;
 }
 .research-worked-example > p {
-  font-size: 19px;
+  font-size: var(--text-md);
 }
 .research-workbench p.research-conclusion {
   border-top: 1px solid #ccd8c6;
   padding-top: 25px;
   margin: 35px 0;
-  font-size: 19px;
+  font-size: var(--text-md);
 }
 .research-prediction {
   margin: 38px 0;
@@ -478,10 +485,10 @@
   background: #f5f8ee;
 }
 .research-prediction h3 {
-  font-size: 25px;
+  font-size: var(--text-xl);
 }
 .research-workbench .research-question-text {
-  font-size: 20px;
+  font-size: var(--text-lg);
   line-height: 1.7;
 }
 .research-choices {
@@ -499,7 +506,7 @@
   border-radius: 5px;
   background: #fffef9;
   color: #283f2d;
-  font-size: 18px;
+  font-size: var(--text-md);
   line-height: 1.7;
 }
 .research-choices > button > span {
@@ -525,7 +532,7 @@
   border-color: #ac825f;
 }
 .research-workbench p.research-feedback {
-  font-size: 18px;
+  font-size: var(--text-md);
   margin: 23px 0 0;
 }
 .research-model-limits {
@@ -533,7 +540,7 @@
   border-bottom: 1px solid #d0dbca;
 }
 .research-model-limits p {
-  font-size: 18px;
+  font-size: var(--text-md);
   margin: 22px 0 0;
 }
 .research-chapter-navigation {
@@ -553,7 +560,7 @@
   border-top: 1px solid #c3d4ba;
 }
 .research-finish h2 {
-  font-size: 29px;
+  font-size: var(--text-2xl);
 }
 .research-glossary {
   padding: 23px 0;
@@ -564,17 +571,17 @@
   margin: 25px 0 0;
 }
 .research-glossary dt {
-  font-size: 19px;
+  font-size: var(--text-md);
   font-weight: 600;
   margin: 22px 0 5px;
 }
 .research-glossary dd {
-  font-size: 18px;
+  font-size: var(--text-md);
   line-height: 1.8;
   margin: 0;
 }
 .research-page .lesson-sources summary {
-  font-size: 17px;
+  font-size: var(--text-sm);
 }
 .research-page .lesson-sources p,
 .research-page .lesson-sources p > span {
@@ -585,7 +592,7 @@
   grid-template-columns: 1fr;
 }
 .research-page .reflection p {
-  font-size: 19px;
+  font-size: var(--text-md);
   line-height: 1.8;
 }
 .research-page .reflection-intro > span,
@@ -593,7 +600,7 @@
   font-size: var(--text-ui);
 }
 .research-page .reflection textarea {
-  font-size: 19px;
+  font-size: var(--text-md);
   line-height: 1.8;
 }
 @media (max-width: 680px) {
@@ -601,10 +608,10 @@
     padding: 24px 22px 40px;
   }
   .research-page .lesson-title h1 {
-    font-size: 34px;
+    font-size: var(--text-3xl);
   }
   .research-page .lesson-title > p:last-of-type {
-    font-size: 18px;
+    font-size: var(--text-md);
   }
   .research-page .lesson-topline {
     align-items: flex-start;
@@ -615,7 +622,7 @@
     line-height: 1.6;
   }
   .research-workbench p {
-    font-size: 18px;
+    font-size: var(--text-md);
     line-height: 1.85;
   }
   .research-route {
@@ -633,20 +640,20 @@
     font-size: var(--text-ui);
   }
   .research-chapter-intro h2 {
-    font-size: 31px;
+    font-size: var(--text-2xl);
   }
   .research-chapter-intro > p.research-question {
-    font-size: 20px;
+    font-size: var(--text-lg);
   }
   .research-workbench h3 {
-    font-size: 25px;
+    font-size: var(--text-xl);
   }
   .research-symbols > div {
     grid-template-columns: 62px minmax(0, 1fr);
     gap: 15px;
   }
   .research-symbols dd {
-    font-size: 17px;
+    font-size: var(--text-sm);
   }
   .research-experiment > header {
     padding: 22px 18px 0;
@@ -677,14 +684,11 @@
     flex: 1;
   }
   .research-readings strong {
-    font-size: 19px;
+    font-size: var(--text-md);
     max-width: 55%;
   }
   .research-workbench p.research-observe {
     padding: 22px 18px;
-  }
-  .study-svg {
-    font-size: 24px;
   }
   .study-matrix-bench {
     grid-template-columns: 1fr;
@@ -699,10 +703,10 @@
     grid-template-columns: 1fr;
   }
   .study-matrix-bench .math-display {
-    font-size: 22px;
+    font-size: var(--text-lg);
   }
   .research-equation {
-    font-size: 22px;
+    font-size: var(--text-lg);
   }
   .research-worked-example {
     padding: 24px 18px;
@@ -711,7 +715,7 @@
     padding: 24px 18px;
   }
   .research-choices > button {
-    font-size: 18px;
+    font-size: var(--text-md);
     padding: 12px;
     gap: 12px;
   }
@@ -731,14 +735,6 @@
     letter-spacing: 0;
   }
 }
-@media (max-width: 680px) {
-  .study-svg {
-    font-size: 30px;
-  }
-  .study-plot {
-    font-size: 34px;
-  }
-}
 .research-route nav[hidden] {
   display: none;
 }
@@ -747,5 +743,5 @@
   border-top: 1px solid #ccd8c6;
   padding-top: 24px;
   margin: 35px 0;
-  font-size: 19px;
+  font-size: var(--text-md);
 }

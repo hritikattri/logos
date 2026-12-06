@@ -418,7 +418,7 @@ test('equations retain their own explanations and model definitions stay with th
       await expect(page.locator('.lesson-reading-frame h3')).toHaveText(frame.title);
       await expect(
         page.locator('.lesson-reading-frame .research-equation').nth(frame.equations.indexOf(i)),
-      ).toHaveAttribute('data-typesetter', 'mathjax');
+      ).toHaveAttribute('data-typesetter', 'katex');
     }
     await page.setViewportSize({ width: 390, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(

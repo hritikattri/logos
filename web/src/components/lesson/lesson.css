@@ -14,7 +14,7 @@
   margin: 10px 0 12px;
 }
 .lesson-page .lesson-title > p:not(.eyebrow) {
-  font-size: 18px;
+  font-size: var(--text-md);
   line-height: 1.6;
   margin: 10px 0;
 }
@@ -39,7 +39,7 @@
   background: #fffdf6;
   color: #294638;
   font:
-    500 14px/1.45 Inter,
+    500 var(--text-xs)/1.45 Inter,
     ui-sans-serif,
     system-ui,
     sans-serif;
@@ -87,12 +87,12 @@
   min-height: 28px;
 }
 #lesson-content :where(p) {
-  font-size: 18px;
+  font-size: var(--text-md);
   line-height: 1.75;
 }
 #lesson-content
   :where(.eyebrow, .lg-kicker, .lg-small-label, .ck-mini-label, .cf-mini-label, .eu-mini-label) {
-  font-size: 11px !important;
+  font-size: var(--text-2xs) !important;
   letter-spacing: 0.08em;
   line-height: 1.6;
 }
@@ -112,7 +112,7 @@
   border-bottom: 1px solid var(--lesson-border);
 }
 #lesson-content .lesson-section-picker > label {
-  font-size: 12px;
+  font-size: var(--text-2xs);
   font-weight: 500;
   flex-shrink: 0;
   color: var(--lesson-muted);
@@ -125,7 +125,7 @@
 }
 #lesson-content .lesson-section-picker select {
   width: 100%;
-  font-size: 15px;
+  font-size: var(--text-xs);
 }
 #lesson-content .lesson-section-picker svg,
 #lesson-content .lesson-frame-picker svg {
@@ -138,7 +138,7 @@
 }
 #lesson-content .lesson-section-picker > span {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--text-2xs);
   white-space: nowrap;
   color: var(--lesson-muted);
 }
@@ -149,7 +149,7 @@
   margin: 0 0 22px;
 }
 #lesson-content .lesson-frame-picker label {
-  font-size: 11px;
+  font-size: var(--text-2xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 600;
@@ -159,7 +159,7 @@
   position: relative;
 }
 #lesson-content .lesson-frame-picker select {
-  font-size: 14px;
+  font-size: var(--text-xs);
   width: 100%;
   background: #f5f6ec;
   border-color: #d2dccb;
@@ -198,7 +198,7 @@
   background: #fffdf6;
   color: #2b493b;
   font:
-    500 14px/1.4 Inter,
+    500 var(--text-xs)/1.4 Inter,
     system-ui,
     sans-serif;
   cursor: pointer;
@@ -224,13 +224,13 @@
   line-height: 1.3;
 }
 .lesson-dock-position > span {
-  font-size: 10px;
+  font-size: var(--text-2xs);
   letter-spacing: 0.1em;
   color: #587154;
 }
 .lesson-dock-position strong {
   font-weight: 500;
-  font-size: 13px;
+  font-size: var(--text-2xs);
   color: #2e503b;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -312,7 +312,7 @@
   padding: 20px 0;
   cursor: pointer;
   font:
-    500 16px/1.5 Inter,
+    500 var(--text-sm)/1.5 Inter,
     system-ui,
     sans-serif;
   color: #31563d;
@@ -333,15 +333,15 @@
   border-top: 1px solid var(--lesson-border);
   padding: 18px 0;
   margin: 22px 0;
-  font-size: 14px;
+  font-size: var(--text-xs);
 }
 #lesson-content .lesson-support > summary {
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--text-xs);
   color: #52694e;
 }
 #lesson-content .lesson-support p {
-  font-size: 16px;
+  font-size: var(--text-sm);
   margin-top: 15px;
 }
 #lesson-content .lesson-reading-frame {
@@ -386,14 +386,14 @@
   padding: 16px 3px;
   cursor: pointer;
   list-style: none;
-  font-size: 13px;
+  font-size: var(--text-2xs);
   line-height: 1.5;
 }
 #lesson-content .lesson-calculation > summary::-webkit-details-marker {
   display: none;
 }
 #lesson-content .lesson-calculation summary strong {
-  font-size: 23px;
+  font-size: var(--text-xl);
   font-weight: 400;
   font-family: Georgia, serif;
   color: #2b563f;
@@ -402,7 +402,7 @@
   align-self: center;
 }
 #lesson-content .lesson-calculation summary small {
-  font-size: 11px;
+  font-size: var(--text-2xs);
   color: #486b50;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -412,7 +412,7 @@
 }
 #lesson-content .lesson-calculation[open] summary small:after {
   content: 'Hide calculation';
-  font-size: 11px;
+  font-size: var(--text-2xs);
 }
 #lesson-content .lesson-calculation[data-selected='true'] {
   border-left: 3px solid #5d937c;
@@ -420,17 +420,17 @@
 }
 #lesson-content .lesson-calculation-body {
   padding: 0 3px 17px;
-  font-size: 15px;
+  font-size: var(--text-xs);
 }
 #lesson-content .lesson-calculation-body p {
-  font-size: 15px;
+  font-size: var(--text-xs);
   margin: 8px 0 0;
 }
 #lesson-content .lesson-calculation-formula {
   padding: 12px 14px;
   background: #eaf0e2;
   border-radius: 6px;
-  font-size: 20px;
+  font-size: var(--text-lg);
   overflow: auto;
 }
 #lesson-content .lesson-live-explanation {
@@ -440,7 +440,7 @@
 }
 #lesson-content .lesson-live-explanation > span {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-2xs);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #536f4f;
@@ -448,7 +448,7 @@
   font-weight: 600;
 }
 #lesson-content .lesson-live-explanation p {
-  font-size: 15px;
+  font-size: var(--text-xs);
   line-height: 1.7;
   margin: 0;
 }
@@ -456,14 +456,14 @@
   padding: 15px 18px;
   background: #f3ecdc;
   border-left: 3px solid #ab7c41;
-  font-size: 16px;
+  font-size: var(--text-sm);
 }
 #lesson-content .research-experiment {
   margin: 0;
 }
 #lesson-content .research-experiment .research-action {
   padding: 0 22px 15px;
-  font-size: 15px;
+  font-size: var(--text-xs);
 }
 #lesson-content .research-experiment .research-controls {
   padding: 20px 22px;
@@ -482,7 +482,7 @@
   border: 0;
 }
 #lesson-content .lesson-research-explanation > p {
-  font-size: 18px;
+  font-size: var(--text-md);
   line-height: 1.75;
 }
 #lesson-content .lg-floating-labels button {
@@ -499,7 +499,7 @@
   color: #dbe7e0;
   background: #203743;
   border-color: #48616a;
-  font-size: 11px;
+  font-size: var(--text-2xs);
   min-height: 36px;
   padding: 7px 10px;
 }
@@ -522,11 +522,11 @@
 #lesson-content .ck-domain,
 #lesson-content .cf-domain,
 #lesson-content .eu-domain {
-  font-size: 14px;
+  font-size: var(--text-xs);
   line-height: 1.75;
 }
 #lesson-content .research-equation {
-  font-size: 19px;
+  font-size: var(--text-md);
 }
 @media (max-width: 1180px) {
   .lesson-dock {
@@ -566,13 +566,13 @@
 }
 @media (max-width: 600px) {
   .lesson-page .lesson-title > p:not(.eyebrow) {
-    font-size: 16px;
+    font-size: var(--text-sm);
   }
   .lesson-page .lesson-topline {
     margin-bottom: 15px;
   }
   #lesson-content :where(p) {
-    font-size: 17px;
+    font-size: var(--text-sm);
   }
   #lesson-content .lesson-section-picker {
     display: grid;
@@ -593,7 +593,7 @@
     grid-row: 1;
   }
   #lesson-content .lesson-section-picker select {
-    font-size: 14px;
+    font-size: var(--text-xs);
   }
   #lesson-content .lesson-frame-picker {
     margin-bottom: 17px;
@@ -607,21 +607,21 @@
     padding: 8px;
   }
   .lesson-dock button {
-    font-size: 12px;
+    font-size: var(--text-2xs);
     padding: 9px 10px;
     gap: 6px;
   }
   .lesson-dock-position strong {
-    font-size: 11px;
+    font-size: var(--text-2xs);
   }
   .lesson-dock-position > span {
-    font-size: 9px;
+    font-size: var(--text-2xs);
   }
   #lesson-content .lesson-live-explanation {
     padding: 16px;
   }
   #lesson-content .lesson-calculation summary strong {
-    font-size: 22px;
+    font-size: var(--text-lg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -651,7 +651,7 @@
 }
 #lesson-content .exploration-lab > header h3 {
   font:
-    600 14px/1.5 Inter,
+    600 var(--text-xs)/1.5 Inter,
     system-ui,
     sans-serif;
   margin: 0;
@@ -682,7 +682,7 @@
 #lesson-content .lesson-projection {
   position: relative;
   margin: 0;
-  font-size: 12px;
+  font-size: var(--text-2xs);
   align-self: center;
 }
 #lesson-content .lesson-projection > summary {
@@ -714,7 +714,7 @@
   background: #203743;
 }
 #lesson-content .lesson-source p {
-  font-size: 13px;
+  font-size: var(--text-2xs);
   line-height: 1.7;
   margin: 0 0 22px;
   color: #56704f;
@@ -724,14 +724,14 @@
   text-underline-offset: 3px;
 }
 .lesson-title p.series-position {
-  font-size: 13px;
+  font-size: var(--text-2xs);
   line-height: 1.5;
 }
 #lesson-content .lesson-triangle-key {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--text-2xs);
   padding: 16px 22px;
   border-top: 1px solid #d6dfce;
 }
@@ -865,7 +865,7 @@
 
 /* Definitions are part of the explanation, never a tooltip or collapsed prerequisite. */
 #lesson-content :is(.lesson-essential-context, .lesson-model-context) {
-  font-size: 17px;
+  font-size: var(--text-sm);
   line-height: 1.65;
   color: #334b40;
   border-left: 2px solid #b7c7b2;

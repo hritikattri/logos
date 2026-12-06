@@ -155,28 +155,29 @@ export async function checkToolkit(page: Page) {
       await page.setViewportSize({ width: 1440, height: 1080 });
     });
   }
-  for (const engine of ['katex', 'mathjax']) {
-    await test.step(`Narrow equation comparison: ${engine}`, async () => {
-      await page.setViewportSize({ width: 320, height: 900 });
-      await page.goto(`/lesson/dirac-antimatter?part=reflections&typesetter=${engine}`);
-      await selectFrame(page, 1);
-      const equation = page.locator('.research-explanation .research-equation').last();
-      await expect(equation).toHaveAttribute('data-typesetter', engine);
-      if (engine === 'mathjax') {
-        await expect
-          .poll(() => equation.evaluate((el) => el.scrollWidth <= el.clientWidth + 2))
-          .toBe(true);
-      }
-      report[engine] = await equation.evaluate((el) => ({
-        width: el.clientWidth,
-        contentWidth: el.scrollWidth,
-        height: el.getBoundingClientRect().height,
-        mathML: !!el.querySelector('math'),
-        svg: !!el.querySelector('svg'),
-      }));
-      await equation.screenshot({ path: `../outputs/toolkit-${engine}-equation.png` });
-    });
-  }
+  await test.step('Narrow equation behaviour at 320px', async () => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto('/lesson/dirac-antimatter?part=reflections');
+    await selectFrame(page, 1);
+    const equation = page.locator('.research-explanation .research-equation').last();
+    await expect(equation).toHaveAttribute('data-typesetter', 'katex');
+    // KaTeX does not line-break, so a wide expression scrolls instead of wrapping. That is
+    // the accepted trade for one typesetter across prose, glossary and display equations;
+    // whenever it overflows the reader must be told it can scroll.
+    const overflows = await equation.evaluate((el) => el.scrollWidth > el.clientWidth + 2);
+    if (overflows)
+      await expect(
+        page.getByText('Scroll sideways to see the rest of this equation.').first(),
+      ).toBeVisible();
+    report.katex = await equation.evaluate((el) => ({
+      width: el.clientWidth,
+      contentWidth: el.scrollWidth,
+      height: el.getBoundingClientRect().height,
+      mathML: !!el.querySelector('math'),
+      svg: !!el.querySelector('svg'),
+    }));
+    await equation.screenshot({ path: '../outputs/toolkit-katex-equation.png' });
+  });
   writeFileSync('../outputs/toolkit-comparison.json', JSON.stringify(report, null, 2) + '\n');
   await page.setViewportSize({ width: 1440, height: 1080 });
 }

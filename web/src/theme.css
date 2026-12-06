@@ -1,9 +1,22 @@
 :root {
-  --text-caption: 0.875rem;
-  --text-ui: 1rem;
-  --text-note: 1rem;
-  --text-body: 1.125rem;
+  /* Type scale. Every font-size on the reading surface is one of these steps.
+     Values are rem so they respect the reader's browser font-size setting;
+     px literals do not, which is why they are being retired. */
+  --text-2xs: 0.75rem; /* 12px */
+  --text-xs: 0.875rem; /* 14px */
+  --text-sm: 1rem; /* 16px */
+  --text-md: 1.125rem; /* 18px — body copy */
+  --text-lg: 1.25rem; /* 20px */
+  --text-xl: 1.5rem; /* 24px */
+  --text-2xl: 1.75rem; /* 28px */
+  --text-3xl: 2.125rem; /* 34px */
+  /* Named roles. These are the long-standing call sites; they alias the scale
+     so the two vocabularies cannot drift apart. */
+  --text-caption: var(--text-xs);
+  --text-ui: var(--text-sm);
+  --text-body: var(--text-md);
   --text-title: clamp(1.75rem, 3vw, 2.75rem);
+  --text-hero: clamp(2.5rem, 3.2vw, 3.5rem); /* 40px → 56px, replaces three breakpoints */
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -12,6 +25,10 @@
   --radius-panel: 12px;
   --ui-surface: #fffefa;
   --ui-border: #c4d3ca;
+  /* Diagram ink. Mirrors the `ink` object in components/research/Plot.tsx so a
+     rule drawn in SVG and one drawn in CSS cannot drift apart. */
+  --ink-rule: #bbcbb0;
+  --ink-muted-text: #3d5042;
   --ui-accent: #275b4d;
   --ui-error: #8d303a;
 }

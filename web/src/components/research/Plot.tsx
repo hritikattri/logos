@@ -1,7 +1,14 @@
 import { useSvgTypography } from '../diagram/useSvgTypography';
 import { useId } from 'react';
 import type { ReactNode } from 'react';
-export const ink = { teal: '#207e7c', gold: '#a5742d', pink: '#aa4d6b', muted: '#91a795' };
+// Keep in sync with --ink-rule / --ink-muted-text in theme.css.
+export const ink = {
+  teal: '#207e7c',
+  gold: '#a5742d',
+  pink: '#aa4d6b',
+  muted: '#91a795',
+  rule: '#bbcbb0',
+};
 export interface Scale {
   x: (v: number) => number;
   y: (v: number) => number;

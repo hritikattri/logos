@@ -11,18 +11,18 @@
 }
 .reflection-studio .rs-kicker {
   font:
-    600 12px/1.6 system-ui,
+    600 var(--text-2xs)/1.6 system-ui,
     sans-serif;
   letter-spacing: 0.13em;
   color: #526b74;
   margin-bottom: 10px;
 }
 .rs-header h3 {
-  font: 500 32px/1.3 var(--serif);
+  font: 500 var(--text-2xl)/1.3 var(--serif);
   margin: 0 0 15px;
 }
 .reflection-studio p {
-  font-size: 18px;
+  font-size: var(--text-md);
   line-height: 1.8;
 }
 .rs-inputs {
@@ -45,7 +45,7 @@
   border-radius: 6px;
   padding: 10px;
   background: white;
-  font-size: 18px;
+  font-size: var(--text-md);
   color: #304550;
 }
 .rs-reset {
@@ -84,7 +84,7 @@
   gap: 10px;
   align-items: center;
   font:
-    600 19px/1.6 system-ui,
+    600 var(--text-md)/1.6 system-ui,
     sans-serif;
   flex-wrap: wrap;
 }
@@ -103,7 +103,7 @@
   flex-wrap: wrap;
   min-height: 58px;
   font:
-    16px/1.6 ui-monospace,
+    var(--text-sm)/1.6 ui-monospace,
     monospace;
   background: #fbfdfb;
 }
@@ -129,7 +129,7 @@
   background: #286e76;
   padding: 12px 18px;
   border-radius: 7px;
-  font-size: 17px;
+  font-size: var(--text-sm);
   min-width: 100px;
 }
 .rs-play-row label {
@@ -194,7 +194,7 @@
 .rs-calculation summary {
   cursor: pointer;
   padding: 22px 28px;
-  font-size: 18px;
+  font-size: var(--text-md);
   font-weight: 500;
 }
 .rs-calculation-body {
@@ -211,7 +211,7 @@
   border: 1px solid #b9cccf;
   border-radius: 6px;
   padding: 12px;
-  font-size: 17px;
+  font-size: var(--text-sm);
   background: white;
   color: #304550;
   margin-bottom: 15px;
@@ -222,7 +222,7 @@
   gap: 18px;
   justify-content: center;
   font:
-    22px/1.5 ui-monospace,
+    var(--text-lg)/1.5 ui-monospace,
     monospace;
   margin: 25px 0;
 }
@@ -265,7 +265,7 @@
   border-radius: 7px;
   background: #e8f1f2;
   font:
-    19px/1.8 ui-monospace,
+    var(--text-md)/1.8 ui-monospace,
     monospace;
   overflow-wrap: anywhere;
 }
@@ -281,7 +281,7 @@
 .rs-readings dd {
   margin: 8px 0;
   font:
-    20px/1.7 ui-monospace,
+    var(--text-lg)/1.7 ui-monospace,
     monospace;
 }
 .reflection-studio .rs-current {
@@ -296,7 +296,7 @@
   background: #fff;
 }
 .rs-cancellation h4 {
-  font: 500 28px/1.4 var(--serif);
+  font: 500 var(--text-2xl)/1.4 var(--serif);
   margin: 10px 0;
 }
 .rs-join {
@@ -313,7 +313,7 @@
   justify-content: center;
   padding: 20px 5px;
   font:
-    22px/1.8 ui-monospace,
+    var(--text-lg)/1.8 ui-monospace,
     monospace;
 }
 .rs-spatial {
@@ -321,7 +321,7 @@
   padding: 22px 28px;
 }
 .rs-spatial summary {
-  font-size: 17px;
+  font-size: var(--text-sm);
   cursor: pointer;
 }
 .rs-spatial .spatial-canvas {
@@ -359,7 +359,7 @@
     padding: 23px 18px;
   }
   .rs-header h3 {
-    font-size: 28px;
+    font-size: var(--text-2xl);
   }
   .rs-inputs {
     padding: 0 18px 22px;
@@ -384,7 +384,7 @@
     gap: 15px;
   }
   .rs-matrix {
-    font-size: 18px;
+    font-size: var(--text-md);
     gap: 9px;
   }
   .rs-matrix-rows button {

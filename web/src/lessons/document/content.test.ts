@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { math } from '../../lib/math';
-import { renderMathJax } from '../../lib/typesetting/mathjax';
 import { standaloneNarratives } from '../../components/learning/standaloneNarratives';
 import type { ContentDocument } from '../../lib/types';
 
@@ -29,10 +28,7 @@ describe('published reading sequences', () => {
         const equations = new Set(section.sequence!.flatMap((f) => f.equations ?? []));
         expect([...paragraphs].sort((a, b) => a - b)).toEqual(section.paragraphs.map((_, i) => i));
         expect([...equations].sort((a, b) => a - b)).toEqual(section.equations.map((_, i) => i));
-        for (const tex of section.equations) {
-          expect(math(tex, true)).toContain('katex-mathml');
-          expect(renderMathJax(tex, 320, 22)).toContain('<svg');
-        }
+        for (const tex of section.equations) expect(math(tex, true)).toContain('katex-mathml');
       }
     });
   }

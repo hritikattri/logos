@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useSvgTypography } from '../../components/diagram/useSvgTypography';
 import { MathText as M } from '../../components/Math';
 import { Plot, Point, ink } from '../../components/research/Plot';
 import type { Values } from '../../components/research/types';
@@ -15,8 +16,17 @@ const pairIndices = [
 const names = [String.raw`\alpha_x`, String.raw`\alpha_y`, String.raw`\alpha_z`, String.raw`\beta`];
 function Frame({ title, children }: { title: string; children: ReactNode }) {
   const id = useId();
+  // Same label-scaling contract as Plot: without this the hand-drawn scenes
+  // render their text in raw viewBox units and shrink away from the body copy.
+  const typography = useSvgTypography(600);
   return (
-    <svg className="study-svg study-tall" viewBox="0 0 600 360" role="img" aria-labelledby={id}>
+    <svg
+      {...typography}
+      className="study-svg study-tall"
+      viewBox="0 0 600 360"
+      role="img"
+      aria-labelledby={id}
+    >
       <title id={id}>{title}</title>
       {children}
     </svg>
@@ -79,8 +89,8 @@ function Waves({ values: v }: { values: Values }) {
         ]}
       />
       <Frame title="The complex amplitude at x = 0 turns on a unit circle as time changes">
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#bbcdb0" strokeWidth="1.5" />
-        <path d="M170 145H430M300 25V265" stroke="#bdcdb3" />
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke={ink.rule} strokeWidth="1.5" />
+        <path d="M170 145H430M300 25V265" stroke={ink.rule} />
         <line
           x1={cx}
           y1={cy}
