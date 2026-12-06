@@ -61,15 +61,17 @@
       "paragraphs": [
         "E is electric field and B magnetic field. In vacuum, electromagnetism gives energy-flux vector S=(E×B)/μ₀, where μ₀ is vacuum permeability. Flux means power per area, with a direction. We adopt this field law rather than trying to derive all Maxwell equations from a circuit picture.",
         "The cross product makes S perpendicular to both E and B. In a two-conductor line, the electric field points between conductors and the magnetic field wraps around their currents. Their combination can direct energy along the surrounding field toward the load, without one electron traveling the source-to-load distance.",
-        "u is field energy per volume, J current density, and ∇·S net outward energy flow per volume. The rate ∂u/∂t plus outward flow equals −J·E, the field’s energy loss to matter. For a resistor J·E is positive: the field delivers energy that becomes heat."
+        "u is the field energy per volume, u=ε₀E²/2+B²/(2μ₀), J is current density, and ∇·S the net outward energy flow per volume. The rate ∂u/∂t plus outward flow equals −J·E, the field’s energy loss to matter. For a resistor J·E is positive: the field delivers energy that becomes heat."
       ],
       "equations": [
         "\\mathbf S=\\frac1{\\mu_0}\\mathbf E\\times\\mathbf B",
+        "u=\\frac{\\varepsilon_0E^2}2+\\frac{B^2}{2\\mu_0}",
         "\\frac{\\partial u}{\\partial t}+\\nabla\\cdot\\mathbf S=-\\mathbf J\\cdot\\mathbf E"
       ],
       "equation_explanations": [
-        "E is electric field and B magnetic field. In vacuum, electromagnetism gives energy-flux vector S=(E×B)/μ₀, where μ₀ is vacuum permeability. Flux means power per area, with a direction. We adopt this field law rather than trying to derive all Maxwell equations from a circuit picture.",
-        "u is field energy per volume, J current density, and ∇·S net outward energy flow per volume. The rate ∂u/∂t plus outward flow equals −J·E, the field’s energy loss to matter. For a resistor J·E is positive: the field delivers energy that becomes heat."
+        "S is the Poynting vector, in watts per square metre. E is the electric field in volts per metre, B the magnetic field in tesla, and μ₀≈4π×10⁻⁷ H/m the vacuum permeability. The cross product fixes the direction: S is perpendicular to both fields, which is why energy can travel alongside the conductors rather than through them.",
+        "u is energy stored per unit volume of field, in joules per cubic metre. The first term is the electric contribution, with ε₀≈8.854×10⁻¹² F/m the vacuum permittivity; the second is the magnetic contribution. Each field stores energy in proportion to the square of its own magnitude, so u is never negative.",
+        "Local bookkeeping. ∂u/∂t is the rate stored field energy changes at a point, ∇·S is the net energy leaving that point per unit volume, and J is current density in amperes per square metre. Their sum equals −J·E, the power per volume the field hands to matter. In a resistor J·E>0, so the right-hand side is negative: field energy drains away and appears as heat."
       ],
       "sequence": [
         {
@@ -94,7 +96,8 @@
             2
           ],
           "equations": [
-            1
+            1,
+            2
           ]
         }
       ]
@@ -104,10 +107,15 @@
       "title": "A schematic field picture with explicit limits",
       "paragraphs": [
         "Set voltage 12 V and resistance 6 Ω. Ohm’s law gives current 2 A; multiplying voltage by current gives steady power 24 W. The schematic field arrows describe energy direction in a matched line, not a computed transient of the enormous-wire puzzle.",
-        "The current doubles, so power increases fourfold, from 24 W to 96 W. This follows from P=V²/R. It is a prediction about a settled resistive load, not the amplitude of the first arriving disturbance.",
+        "Now double the voltage to 24 V, holding resistance at 6 Ω. Ohm’s law gives I=V/R=4 A, so the current doubles as a consequence, and the power quadruples from 24 W to 96 W. Both forms agree: P=VI=(24 V)(4 A)=96 W, and P=V²/R=(576 V²)/(6 Ω)=96 W. The fourfold rise tracks the voltage, because V is what you changed and P∝V² at fixed R. Doubling the current the other way, by halving the resistance at fixed voltage, would only double the power to 48 W. It is a prediction about a settled resistive load, not the amplitude of the first arriving disturbance.",
         "Read the delay for the direct separation and the delay for the full wire length. Distance divided by c supplies a causal vacuum travel scale. It does not tell how much power reaches the bulb then, or whether its filament is visibly bright."
       ],
-      "equations": [],
+      "equations": [
+        "P=\\frac{V^2}R=\\frac{(24\\,\\text{V})^2}{6\\,\\Omega}=96\\,\\text{W}\\qquad P=VI=(24\\,\\text{V})(4\\,\\text{A})=96\\,\\text{W}"
+      ],
+      "equation_explanations": [
+        "V is the source voltage in volts, R the resistance in ohms, I=V/R the steady current in amperes, and P the power in watts. Both expressions for P are the same statement: substituting I=V/R into P=VI gives P=V²/R. Use the V²/R form when voltage is the quantity you control, as here; note that it contains no I, so it cannot by itself justify any claim about what a change in current does."
+      ],
       "lab": {
         "kind": "electricity",
         "mode": "",
@@ -163,7 +171,9 @@
           "paragraphs": [
             1
           ],
-          "equations": []
+          "equations": [
+            0
+          ]
         },
         {
           "title": "Compare two travel-time questions",
